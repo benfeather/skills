@@ -62,6 +62,11 @@
           "ticket": 257,
           "branch": "refactor/to-spec-third",
           "commit": "67ffb7dfc194202fbacbe0ccb82f770b750659a4"
+        },
+        "to-spec-fourth": {
+          "ticket": 257,
+          "branch": "refactor/to-spec-fourth",
+          "commit": "d9f0495e6d80543baccd782f7a9c3f8929ad38ae"
         }
       }
     },
