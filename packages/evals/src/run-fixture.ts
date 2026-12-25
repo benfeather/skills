@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { checkOnce } from './check-run.ts'
+import { checkOnce, type Checking } from './check-run.ts'
 import { recordOf, type RunRequest } from './describe-run.ts'
 import type { Harness } from './harness.ts'
 import { assertSawCondition } from './load-condition.ts'
@@ -18,10 +18,11 @@ import {
 import { diffSince, prepareRunClone } from './worktree.ts'
 
 /** What a recorded run reaches outside itself. */
-export interface RecordedContext extends RunContext {
-  /** Says which machine this is and how busy it is now. */
-  readonly host: () => HostState
-}
+export type RecordedContext = RunContext &
+  Checking['context'] & {
+    /** Says which machine this is and how busy it is now. */
+    readonly host: () => HostState
+  }
 
 /**
  * Runs a fixture once: clones its repo at the pinned commit into a temporary folder outside
@@ -81,8 +82,9 @@ export async function runFixture(
     await mkdir(join(runsDir, fixture.name), { recursive: true })
     await writeRun(dir, run)
     if (maxTurns === undefined) {
-      const { registration } = run.record
-      await checkOnce(fixture, { dir, diff: run.diff, checks: [] }, { registration, context })
+      const { record, diff } = run
+      const { registration } = record
+      await checkOnce(fixture, { dir, diff, record, checks: [] }, { registration, context })
     }
     return { dir, run, ending: endingOf(run.record) }
   } finally {
