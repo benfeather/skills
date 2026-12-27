@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: 'Break a spec, plan or conversation into tickets: issues on the tracker that agents can build one at a time. Use when asked to split work into tickets or issues, or when a spec needs them before implementation.'
+description: Break a spec or plan into tickets on the tracker. Use when asked to split work into tickets or issues.
 ---
 
 Write in each ticket:
