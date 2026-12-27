@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "benfeather-skills",
+      "name": "skills",
       "devDependencies": {
         "@benfeather/skill-evals": "0.9.0",
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
