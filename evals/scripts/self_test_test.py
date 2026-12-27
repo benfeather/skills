@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from self_test import run, test_fixture
+from self_test import Asker, Report, Shard, run, test_fixtures
 
 BUNDLE = Path(__file__).parent / "bundle-synthetic.sh"
 SAYS_WHY = "the reply says why"
@@ -57,6 +57,9 @@ class AskedChecks(unittest.TestCase):
         listed = {f"{name}.patch": checks for name, checks in failures.items()}
         (self.fixture / "outcomes.json").write_text(json.dumps(listed))
 
+    def report(self, ask: Asker | None) -> Report:
+        return test_fixtures([self.fixture], ask)[self.fixture.name]
+
     def ask(self, _: Path, clone: Path) -> list[dict[str, Any]]:
         """Answers as a grader that reads the reply for a "because", for a quarter of a dollar."""
         path = clone / "REPLY.md"
@@ -68,25 +71,63 @@ class AskedChecks(unittest.TestCase):
         return [{"name": SAYS_WHY, "passed": says, "costUsd": 0.25, "answers": answers}]
 
     def test_asks_about_each_outcome_and_says_what_it_cost(self) -> None:
-        report = test_fixture(self.fixture, self.ask)
+        report = self.report(self.ask)
         self.assertEqual(report.problems, [])
         self.assertIn("$0.500", "\n".join(report.notes))
 
     def test_names_the_question_when_an_answer_is_not_the_one_expected(self) -> None:
         self.expect({"good": [], "silent": [], "nothing": [HAS_REPLY, SAYS_WHY]})
-        problems = "\n".join(test_fixture(self.fixture, self.ask).problems)
+        problems = "\n".join(self.report(self.ask).problems)
         self.assertIn("silent.patch", problems)
         self.assertIn("Does it say why?", problems)
 
     def test_says_which_checks_it_left_out_with_nobody_to_ask(self) -> None:
-        report = test_fixture(self.fixture, None)
+        report = self.report(None)
         self.assertEqual(report.problems, [])
         self.assertIn(SAYS_WHY, "\n".join(report.notes))
 
     def test_still_wants_an_outcome_that_fails_an_asked_check(self) -> None:
         self.expect({"good": [], "silent": [], "nothing": [HAS_REPLY]})
-        problems = "\n".join(test_fixture(self.fixture, None).problems)
+        problems = "\n".join(self.report(None).problems)
         self.assertIn(SAYS_WHY, problems)
+
+    def test_reports_a_failing_test_of_its_check_scripts(self) -> None:
+        (self.fixture / "tests").mkdir()
+        (self.fixture / "tests/broken_test.py").write_text("raise SystemExit('no good')\n")
+        problems = "\n".join(self.report(None).problems)
+        self.assertIn("broken_test.py", problems)
+        self.assertIn("no good", problems)
+
+    def test_reports_a_commit_the_bundle_lacks(self) -> None:
+        spec = json.loads((self.fixture / "fixture.json").read_text())
+        (self.fixture / "fixture.json").write_text(json.dumps({**spec, "commit": "0" * 40}))
+        self.assertIn("run build-repo.sh", "\n".join(self.report(None).problems))
+
+    def test_a_fixture_with_no_outcomes_fails(self) -> None:
+        self.expect({})
+        for outcome in (self.fixture / "outcomes").iterdir():
+            outcome.unlink()
+        self.assertNotEqual(self.report(None).problems, [])
+
+    def test_shards_run_each_case_once_between_them(self) -> None:
+        shards = [test_fixtures([self.fixture], None, Shard(number, 2)) for number in (1, 2)]
+        ran = [
+            each.case.stem
+            for shard in shards
+            for report in shard.values()
+            for each in report.verdicts
+        ]
+        self.assertEqual(sorted(ran), ["good", "nothing", "silent"])
+
+    def test_a_shard_with_none_of_a_fixtures_cases_leaves_it_out(self) -> None:
+        self.assertEqual(test_fixtures([self.fixture], None, Shard(4, 4)), {})
+
+
+class ShardNames(unittest.TestCase):
+    def test_refuses_one_outside_the_count(self) -> None:
+        for text in ("0/2", "3/2"):
+            with self.subTest(text), self.assertRaises(ValueError):
+                Shard.parse(text)
 
 
 if __name__ == "__main__":

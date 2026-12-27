@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Checks the flake's dev shell has every program the gate and the engine tests run, Bun at
-# package.json's packageManager version, and on Linux the private network namespace the engine tests
-# start in. CI's engine-tests job runs it first, so a missing program fails by name rather than
+# Checks the flake's dev shell has every program the gate and the evals' fixtures run, Bun at
+# package.json's packageManager version, and on Linux the private network namespace godot-cli
+# runs an engine in. CI's gate job runs it first, so a missing program fails by name rather than
 # skipping its tests. Run it as `nix develop --command scripts/dev-shell-check.sh`.
 set -euo pipefail
 
@@ -9,7 +9,6 @@ cd "$(dirname "$0")/.."
 
 programs=(bun node git git-lfs python3 ffmpeg ffprobe magick fc-match gdformat gdlint ruff basedpyright shellcheck uv godot)
 [[ $(uname -s) == Linux ]] && programs+=(Xvfb sway unshare ip bwrap curl jq ps rg which)
-[[ $(uname -s) == Darwin ]] && programs+=(blender)
 
 failed=0
 for program in "${programs[@]}"; do

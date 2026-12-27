@@ -18,7 +18,7 @@ since each run is searched for the skills of all of them. Four things are hits:
   in another run's folder, since commands hold much that only looks like a path.
 
 With `--inputs`, it checks instead what the grader is shown: the file holds the cohort's built
-inputs, as `packages/evals/scripts/grader-inputs.ts` prints them. A skill's name, a plugin's name
+inputs, as `skill-evals grader-inputs` prints them. A skill's name, a plugin's name
 or a redaction mark in a reply or a command list fails it. It prints each condition's count of
 marks, each run counted once, and the marks by run, and exits 1 when there is any.
 """
