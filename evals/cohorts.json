@@ -194,7 +194,13 @@
     },
     "tickets-capsules": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:to-tickets/SKILL.md` before you write an issue, and follow it.",
-      "rewrites": {}
+      "rewrites": {
+        "short": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "8aecd2c04d0b2972bd2dd22f80e0e5a108e17a55"
+        }
+      }
     },
     "ghost-begin": {
       "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
