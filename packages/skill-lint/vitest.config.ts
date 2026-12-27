@@ -1,5 +1,7 @@
-import { testLimitMs } from '@benfeather-skills/vitest-setup/waits'
 import { defineConfig } from 'vitest/config'
+
+/** How long a test may run: no load reaches it, so it ends only what hangs. */
+const testLimitMs = 600_000
 
 export default defineConfig({
   test: {

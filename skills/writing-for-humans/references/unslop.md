@@ -4,7 +4,7 @@ Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Pres
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
-In benfeather-skills, skill-lint fails a skill whose prose breaks a rule marked [lint], and names the rule as `unslop-<number>`. It checks a fixed list of words, phrases and characters for each, so a clean run does not prove the rule is kept. The other rules need judgement.
+In benfeather/skills, skill-lint fails a skill whose prose breaks a rule marked [lint], and names the rule as `unslop-<number>`. It checks a fixed list of words, phrases and characters for each, so a clean run does not prove the rule is kept. The other rules need judgement.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring..."). [lint]
 5. No vague attributions ("experts believe"). Name the source or delete. [lint]

@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "origin/master"
 FIXTURES = "evals/fixtures/"
-SHARED = ("evals/scripts/", "packages/evals/")
+# The lockfile pins skill-evals, the harness that runs the fixtures.
+SHARED = ("evals/scripts/", "bun.lock")
 SCOPE = "EVALS_SELF_TESTS"
 
 

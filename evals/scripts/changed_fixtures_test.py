@@ -71,7 +71,7 @@ class ChangedFixtures(unittest.TestCase):
         self.assertEqual(self.chosen(), ["one", "two"])
 
     def test_all_for_the_code_they_rest_on(self) -> None:
-        for path in ("evals/scripts/self_test.py", "packages/evals/src/run-checks.ts"):
+        for path in ("evals/scripts/self_test.py", "bun.lock"):
             with self.subTest(path):
                 self.assertEqual(to_test(FIXTURES, [path]), ["one", "two"])
 

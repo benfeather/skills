@@ -1,5 +1,7 @@
 # Changelog
 
+The npm packages' releases up to v0.8.1, cut while they lived here. Later ones are in [agent-tools' changelog](https://github.com/benfeather/agent-tools/blob/master/CHANGELOG.md).
+
 ## v0.8.1 (2026-12-22)
 
 - Help works outside a project, and lists the commands in one order (#227) (24d3693c)

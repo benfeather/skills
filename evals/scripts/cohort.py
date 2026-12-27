@@ -32,8 +32,6 @@ from openings import Made, openings
 
 ROOT = Path(__file__).resolve().parents[2]
 COHORTS = ROOT / "evals/cohorts.json"
-# The script that prints every input a fixture's grader would get.
-INPUTS = "packages/evals/scripts/grader-inputs.ts"
 BASELINE = "none"
 CURRENT = "current"
 # The agent every run is made with, as `evals run` takes it and run.json records it.
@@ -318,7 +316,7 @@ def forecast(plan: Plan, stages: tuple[bool, bool], bun: BunRun) -> str:
 
 def input_marks(plan: Plan, runs: Sequence[Run], bun: BunRun) -> list[str]:
     """What in the grader's inputs could give a run away, by run; or why they can't be built."""
-    built = bun([INPUTS, str(plan.fixture), str(plan.folder)])
+    built = bun(["evals", "grader-inputs", *plan.where])
     if built.returncode != 0:
         return [f"nothing graded, as the grader's inputs can't be audited: {why(built)}"]
     with tempfile.TemporaryDirectory() as scratch:
