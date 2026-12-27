@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Prints the fixtures whose self-tests the gate must run, as paths from evals/, one a line.
 
-A fixture's self-test runs when a file in its folder, or in the eval code every self-test rests on,
-differs from the merge-base with origin/master, whether committed or not. EVALS_SELF_TESTS=all asks
-for every fixture, as CI does, where the gate also runs on master itself.
+A fixture's self-test runs when a file in its folder, or one that every self-test rests on, differs
+from the merge-base with origin/master, whether committed or not. EVALS_SELF_TESTS=all asks for
+every fixture and `none` for none, as CI's gate does, whose self-tests are jobs of their own.
 """
 
 import os
@@ -15,8 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "origin/master"
 FIXTURES = "evals/fixtures/"
-# The lockfile pins skill-evals, the harness that runs the fixtures.
-SHARED = ("evals/scripts/", "bun.lock")
+# The testbed's fixtures link its folder, the lockfile pins skill-evals, the harness that runs the
+# fixtures, the flake pins the programs they run, and .github/ holds how CI runs them.
+SHARED = ("evals/scripts/", "evals/testbed/", "bun.lock", "flake.", ".github/")
 SCOPE = "EVALS_SELF_TESTS"
 
 
@@ -51,12 +52,15 @@ def to_test(fixtures: Iterable[str], changed: Iterable[str]) -> list[str]:
 def main() -> int:
     """Prints the fixtures to test, says how many it left out, and returns the exit code."""
     scope = os.environ.get(SCOPE, "")
-    if scope not in ("", "all"):
-        print(f"{SCOPE} is {scope!r}: set it to 'all', or leave it unset", file=sys.stderr)
+    if scope not in ("", "all", "none"):
+        print(
+            f"{SCOPE} is {scope!r}: set it to 'all' or 'none', or leave it unset", file=sys.stderr
+        )
         return 2
-    fixtures = [path.name for path in (ROOT / FIXTURES).iterdir() if path.is_dir()]
+    fixtures = sorted(path.name for path in (ROOT / FIXTURES).iterdir() if path.is_dir())
+    chosen = {"all": fixtures, "none": []}.get(scope)
     try:
-        chosen = sorted(fixtures) if scope == "all" else to_test(fixtures, changed_files(ROOT))
+        chosen = to_test(fixtures, changed_files(ROOT)) if chosen is None else chosen
     except subprocess.CalledProcessError:
         print(f"can't compare with {BASE}: run `git fetch origin master`", file=sys.stderr)
         return 1

@@ -13,16 +13,53 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The gate in the flake's dev shell, which holds every program the fixtures' self-tests run
+  # Everything in the gate but the fixtures' self-tests, which are jobs of their own below
   gate:
     name: bun run check
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    env:
+      EVALS_SELF_TESTS: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - run: nix develop .#gate --command bash -euo pipefail -c 'bun install --frozen-lockfile && bun run check'
+
+  # The fixtures the PR can have broken. None for most PRs, as a skill's text is in no self-test
+  changed:
+    name: changed fixtures
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      fixtures: ${{ steps.changed.outputs.fixtures }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to compare with the merge-base
+          persist-credentials: false
+      - id: changed
+        run: |
+          fixtures=$(python3 evals/scripts/changed_fixtures.py)
+          echo "$fixtures"
+          echo "fixtures=${fixtures//$'\n'/ }" >>"$GITHUB_OUTPUT"
+
+  # Each job tests a share of those fixtures' outcomes, so the slow ones run side by side
+  self-tests:
+    name: self-tests ${{ matrix.shard }}
+    needs: changed
+    if: needs.changed.outputs.fixtures != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     defaults:
       run:
         shell: nix develop --command bash -euo pipefail {0}
-    env:
-      EVALS_SELF_TESTS: all # not only the fixtures the branch changed, as the local gate runs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,5 +70,10 @@ jobs:
       - shell: bash
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: scripts/dev-shell-check.sh
-      - run: bun install --frozen-lockfile
-      - run: bun run check
+      - working-directory: evals
+        env:
+          FIXTURES: ${{ needs.changed.outputs.fixtures }}
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: |
+          read -ra fixtures <<<"$FIXTURES"
+          python3 scripts/self_test.py --shard "$SHARD" "${fixtures[@]}"

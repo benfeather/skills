@@ -8,9 +8,9 @@ How a ticket's work reaches `master`.
 
 Run it in the dev shell, `nix develop --command bun run check`, since outside it the fixtures' programs are missing. Run one gate at a time on a machine, and start it when the one-minute load is under 20 (`uptime`).
 
-CI is the second gate: `.github/workflows/ci.yml` runs `bun run check` on Linux for every push to `master` and every PR, inside the flake's dev shell (`flake.nix`), and self-tests every fixture (`EVALS_SELF_TESTS=all`), where the local gate tests only those the branch changed. `land.sh` runs the gate locally, then waits for every job of the PR's CI on the commit it lands and refuses a red one, so a red CI run means something differs between the two machines, not that the local gate can be skipped.
+CI is the second gate: `.github/workflows/ci.yml` runs `bun run check` on Linux for every push to `master` and every PR, in the flake's `gate` shell, which leaves out Godot. On a PR, parallel jobs in the full dev shell self-test the fixtures it can have broken, chosen as the local gate chooses them. A PR that touches no eval code has none to test. `land.sh` runs the gate locally, then waits for every job of the PR's CI on the commit it lands and refuses a red one, so a red CI run means something differs between the two machines, not that the local gate can be skipped.
 
-To run the gate as CI does, on Linux: `nix develop --command scripts/dev-shell-check.sh`, then `EVALS_SELF_TESTS=all nix develop --command bun run check`. The check names any program the shell lacks, and a Bun that differs from `package.json`'s `packageManager`: bump `flake.lock` (`nix flake update`) to match.
+To run the gate as CI does, on Linux: `nix develop --command scripts/dev-shell-check.sh`, then `nix develop --command bun run check`. `EVALS_SELF_TESTS=all` self-tests every fixture. The check names any program the shell lacks, and a Bun that differs from `package.json`'s `packageManager`: bump `flake.lock` (`nix flake update`) to match.
 
 ## Branches and worktrees
 

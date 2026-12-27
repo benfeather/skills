@@ -20,11 +20,13 @@ skill-evals lives in [benfeather/agent-tools](https://github.com/benfeather/agen
 
 ## Self-test
 
-`python3 evals/scripts/self_test.py evals/fixtures/<name>` needs no agent, and no credential without `--ask`. It rebuilds the bundle and compares commit ids, runs the checks on each outcome as the harness does, and wants at least one outcome that passes them all and one that fails each check. A real run's `diff.patch` can be dropped into `outcomes/` as it is.
+`python3 evals/scripts/self_test.py evals/fixtures/<name>` needs no agent, and no credential without `--ask`. It rebuilds the bundle and compares commit ids, runs the tests of its check scripts (`tests/*_test.py`), runs the checks on each outcome as the harness does, and wants at least one outcome that passes them all and one that fails each check. A real run's `diff.patch` can be dropped into `outcomes/` as it is.
 
-`bun run eval-fixtures`, part of `bun run check`, runs ruff and basedpyright, then the self-test of each fixture the branch changed: a file in its folder, committed or not, differs from the merge-base with `origin/master`. A change under `evals/scripts/` or to `bun.lock`, which pins the harness, runs them all, and so does `EVALS_SELF_TESTS=all`, which CI sets. A synthetic repo's Python is linted with the rest.
+`bun run eval-fixtures`, part of `bun run check`, runs ruff and basedpyright, then the self-test of each fixture the branch changed: a file in its folder, committed or not, differs from the merge-base with `origin/master`. A change to what they all rest on (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`) runs them all, and so does `EVALS_SELF_TESTS=all`. A synthetic repo's Python is linted with the rest.
 
-A self-test runs four outcomes at once, so a check has to pass on a busy machine: count events or compare processor time, not wall time.
+CI chooses a PR's fixtures the same way, and deals their outcomes over parallel jobs with `self_test.py --shard <n>/<of>`. A PR that changes none runs no self-test. Each job ends by naming its slowest outcomes.
+
+A self-test runs three outcomes at once, so a check has to pass on a busy machine: count events or compare processor time, not wall time.
 
 A check that asks a question (skill-evals' README, Asked checks) is left out, and the self-test says so. `--ask` has the harness ask about every outcome, with live calls and the grader's credential, and prints the cost: $0.05 for `false-premise` and $0.22 for `scene-bench-spec`. The gate never passes it, so run it yourself after changing a question or an outcome, before you commit.
 
