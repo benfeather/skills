@@ -17,9 +17,9 @@ Creating a repo, or changing its lint, format, typecheck, test or coverage setup
 
 A **script** is one bash or Python file using only the standard library: glue, a wrapper, a one-off check. It passes shellcheck, or ruff and basedpyright, and lives in a `scripts/` folder beside the code that runs it. A skill's script lives in that skill's `scripts/`, so it ships with the skill.
 
-Anything bigger is a **tool**: several modules, third-party packages, subcommands, a server (MCP included), or state kept between runs. A tool is a package in benfeather-skills' Bun workspace (`packages/<name>`), held to that repo's strict TypeScript setup and published to npm under `@benfeather`. A project adds it as a devDependency (`bun add -d @benfeather/<name>`) and runs it with `bunx --no-install <bin>` or a `package.json` script. Plain `bunx` would fetch whatever npm package holds that name when the project's install is missing.
+Anything bigger is a **tool**: several modules, third-party packages, subcommands, a server (MCP included), or state kept between runs. A tool is a package in the `benfeather/agent-tools` Bun workspace (`packages/<name>`), held to that repo's strict TypeScript setup and published to npm under `@benfeather`. A project adds it as a devDependency (`bun add -d @benfeather/<name>`) and runs it with `bunx --no-install <bin>` or a `package.json` script. Plain `bunx` would fetch whatever npm package holds that name when the project's install is missing.
 
-A script that outgrows these bounds is ported to a package in benfeather-skills, and its callers switch to the package's command in the same change.
+A script that outgrows these bounds is ported to a package in `benfeather/agent-tools`, and its callers switch to the package's command in the same change.
 
 ## Design
 

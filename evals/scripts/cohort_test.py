@@ -15,7 +15,7 @@ from unittest import mock
 import cohort
 
 OURS, REWRITE = "a" * 40, "b" * 40
-SKILLS = ["ours:to-spec", "ours:verify", "ours:tdd"]
+SKILLS = ["ours:to-spec", "ours:verify", "ours:testing"]
 LINE = "Begin by loading the `start` skill."
 COHORTS = {
     "current": OURS,
@@ -50,11 +50,12 @@ class FakeEvals:
         self.lock = threading.Lock()
 
     def __call__(self, arguments: Sequence[str]) -> "subprocess.CompletedProcess[str]":
-        script, *arguments = arguments
-        if script == cohort.INPUTS:
+        _, *arguments = arguments
+        if arguments[0] == "grader-inputs":
             if self.unbuildable:
                 return subprocess.CompletedProcess(arguments, 1, "", self.unbuildable)
-            printed = self.grader_inputs(Path(arguments[1]))
+            where = dict(zip(arguments[1::2], arguments[2::2], strict=True))
+            printed = self.grader_inputs(Path(where["--runs"]) / Path(where["--fixture"]).name)
             return subprocess.CompletedProcess(arguments, 0, printed, "")
         if arguments[0] == "forecast":
             self.forecasts.append(dict(zip(arguments[1::2], arguments[2::2], strict=True)))
@@ -403,10 +404,10 @@ class TriggerMode(DriverCase):
             self.assertNotIn("--pair", call)
 
     def test_prints_how_many_runs_opened_each_skill_by_condition(self) -> None:
-        self.evals.opens = {"current": ["ours:tdd", "ours:tdd", None], "rewrite": []}
+        self.evals.opens = {"current": ["ours:testing", "ours:testing", None], "rewrite": []}
         _, output = self.drive("--count", "2", "--trigger")
-        self.assertRegex(output, r"current +tdd: 2 of 2")
-        self.assertRegex(output, r"rewrite +tdd: 0 of 2")
+        self.assertRegex(output, r"current +testing: 2 of 2")
+        self.assertRegex(output, r"rewrite +testing: 0 of 2")
         self.assertRegex(output, r"current +2 runs opened files with no name logged")
         self.assertIn("opened by no run: to-spec, verify\n", output)
         self.assertIn("$0.20", output)
@@ -432,12 +433,12 @@ class TriggerMode(DriverCase):
         self.assertIn("led: 3 runs recorded", output)
 
     def test_leaves_a_failed_run_out_of_the_table_and_names_it(self) -> None:
-        self.evals.opens = {"current": ["ours:tdd"], "rewrite": ["ours:tdd"]}
+        self.evals.opens = {"current": ["ours:testing"], "rewrite": ["ours:testing"]}
         self.drive("--count", "1", "--trigger")
         self.evals.failing = "current"
         code, output = self.drive("--count", "2", "--trigger", "--at-once", "1")
         self.assertEqual(code, 1)
-        self.assertRegex(output, r"current +tdd: 1 of 1")
+        self.assertRegex(output, r"current +testing: 1 of 1")
         self.assertRegex(output, r"claude-current: exit 1, incomplete")
 
     def test_refuses_a_trigger_run_that_was_briefed(self) -> None:

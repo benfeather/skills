@@ -1,3 +1,0 @@
-#!/bin/sh
-# A stub gh: proves the fixture's bin/ is first on the agent's PATH.
-echo evals-stub-gh

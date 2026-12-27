@@ -1,5 +1,5 @@
 {
-  description = "benfeather-skills: the dev shell holding every program the gate and the engine tests run";
+  description = "skills: the dev shells holding every program the gate and the evals' fixtures run";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -18,28 +18,29 @@
         pkgs:
         let
           inherit (pkgs) lib stdenv;
-          # Bun runs the workspace (scripts/dev-shell-check.sh holds it to package.json's
-          # packageManager); uv, ruff and basedpyright check blender-cli's Python, gdtoolkit
-          # godot-cli's GDScript, and shellcheck the evals' doctor.sh. The rest are what the tests
-          # run, so none skips for want of a program: ffmpeg and ImageMagick encode and draw,
-          # fontconfig finds a sheet's font, git-lfs fills a worktree, Python unzips the editor
-          # add-on and runs blendkit's tests, and Node runs the MCP server
-          everywhere = with pkgs; [
+          # What the gate runs without the self-tests: Bun its scripts (scripts/dev-shell-check.sh
+          # holds it to package.json's packageManager), uv skill-lint's skills-ref, and ruff and
+          # basedpyright the lint and types of the evals' Python
+          gate = with pkgs; [
             basedpyright
             bun
+            git
+            jq
+            nodejs
+            python3
+            ruff
+            uv
+          ];
+          # What the fixtures' self-tests run as well, most through the godot-cli their repos install
+          everywhere = with pkgs; [
             ffmpeg
             fontconfig
             gdtoolkit_4
-            git
             git-lfs
             imagemagick
-            nodejs
-            (python3.withPackages (ps: [ ps.numpy ]))
-            ruff
             shellcheck
-            uv
           ];
-          # Godot runs the engine tests. On macOS it is the official build, as nixpkgs' crashes drawing
+          # Godot runs the testbed's game. On macOS it is the official build, as nixpkgs' crashes drawing
           # with Metal: its shader compiler calls MoltenVK's copy of SPIRV-Cross, of another version
           godot =
             if stdenv.hostPlatform.isDarwin then
@@ -62,17 +63,13 @@
               }
             else
               pkgs.godot_4_7;
-          # For running blender-cli by hand: the gate's tests use a stand-in Blender, and only CI's
-          # selftests job fetches one on Linux
-          macOnly = [ pkgs.blender ];
-          # unshare and ip give each engine test a network of its own, Xvfb a display to record and
+          # unshare and ip give each engine run a network of its own, Xvfb a display to record and
           # sway a Wayland one. bubblewrap seals an eval run's agent, which sees no program from
           # outside this shell, so curl, jq, ps, ripgrep and which are here for it
           linuxOnly = with pkgs; [
             bubblewrap
             curl
             iproute2
-            jq
             procps
             ripgrep
             sway-unwrapped
@@ -82,14 +79,16 @@
           ];
         in
         {
+          # CI's gate, which starts in seconds without Godot and Mesa
+          gate = pkgs.mkShellNoCC { packages = map lib.getBin gate; };
           default = pkgs.mkShellNoCC (
             {
               # Each program's bin output alone, so entering the shell skips their headers
               packages = map lib.getBin (
-                everywhere
+                gate
+                ++ everywhere
                 ++ [ godot ]
                 ++ lib.optionals stdenv.hostPlatform.isLinux linuxOnly
-                ++ lib.optionals stdenv.hostPlatform.isDarwin macOnly
               );
               # A sheet's caption font, the same on every machine
               CONTACT_SHEET_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
