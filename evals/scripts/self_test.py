@@ -26,7 +26,7 @@ from typing import Any
 # Outcomes tested side by side, each in a clone of its own: some checks mostly wait on a clock.
 AT_ONCE = 4
 
-ASK_CHECKS = Path(__file__).parents[2] / "packages/evals/scripts/ask-checks.ts"
+HARNESS = Path(__file__).resolve().parents[2] / "node_modules/.bin/skill-evals"
 
 # Asks a fixture's asked checks about a worktree, and gives the results the harness would record.
 Asker = Callable[[Path, Path], list[dict[str, Any]]]
@@ -50,7 +50,7 @@ class Report:
 
 def ask_harness(fixture: Path, clone: Path) -> list[dict[str, Any]]:
     """Has the harness ask, with live calls."""
-    return json.loads(run("bun", ASK_CHECKS, fixture, clone))
+    return json.loads(run(HARNESS, "ask-checks", "--fixture", fixture, "--worktree", clone))
 
 
 def run(*command: str | Path) -> str:

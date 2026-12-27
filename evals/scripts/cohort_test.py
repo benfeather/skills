@@ -50,11 +50,12 @@ class FakeEvals:
         self.lock = threading.Lock()
 
     def __call__(self, arguments: Sequence[str]) -> "subprocess.CompletedProcess[str]":
-        script, *arguments = arguments
-        if script == cohort.INPUTS:
+        _, *arguments = arguments
+        if arguments[0] == "grader-inputs":
             if self.unbuildable:
                 return subprocess.CompletedProcess(arguments, 1, "", self.unbuildable)
-            printed = self.grader_inputs(Path(arguments[1]))
+            where = dict(zip(arguments[1::2], arguments[2::2], strict=True))
+            printed = self.grader_inputs(Path(where["--runs"]) / Path(where["--fixture"]).name)
             return subprocess.CompletedProcess(arguments, 0, printed, "")
         if arguments[0] == "forecast":
             self.forecasts.append(dict(zip(arguments[1::2], arguments[2::2], strict=True)))

@@ -1,13 +1,13 @@
-# benfeather-skills
+# skills
 
-My agent skills for engineering and game-dev work, packaged as a plugin for Claude Code and Codex. They build on [Matt Pocock's skills](https://github.com/mattpocock/skills) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted to my workflow.
+My agent skills for engineering and game-dev work, packaged as the `benfeather-skills` plugin for Claude Code and Codex. They build on [Matt Pocock's skills](https://github.com/mattpocock/skills) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted to my workflow. The tools they run, `godot-cli`, `blender-cli` and `skill-evals`, live in [benfeather/agent-tools](https://github.com/benfeather/agent-tools).
 
 ## Install
 
 **Claude Code**
 
 ```sh
-/plugin marketplace add benfeather/benfeather-skills
+/plugin marketplace add benfeather/skills
 /plugin install benfeather-skills@benfeather
 ```
 
@@ -30,20 +30,16 @@ Each skill is still the verbatim text of its source (see [Credits](#credits)), m
 
 ## Layout
 
-| Path                       | Holds                                                     |
-| -------------------------- | --------------------------------------------------------- |
-| `skills/<name>/SKILL.md`   | One skill per folder                                      |
-| `packages/skill-lint/`     | The skill checks `bun run skills` runs                    |
-| `packages/evals/`          | skill-evals, the eval harness                             |
-| `packages/blender-cli/`    | Headless Blender under the machine's engine controls      |
-| `packages/godot-cli/`      | godot-cli: Godot 4 projects' workflows, on engine-runtime |
-| `packages/engine-runtime/` | The engine controls godot-cli and blender-cli share       |
-| `packages/vitest-setup/`   | The test setup the engine packages share                  |
-| `LICENSES/`                | Licence texts and notices for the sources absorbed here   |
-| `plugin.json`              | Portable plugin manifest                                  |
-| `.claude-plugin/`          | Claude Code manifest and marketplace                      |
-| `.codex-plugin/`           | Codex manifest                                            |
-| `.agents/plugins/`         | Codex marketplace                                         |
+| Path                     | Holds                                                          |
+| ------------------------ | -------------------------------------------------------------- |
+| `skills/<name>/SKILL.md` | One skill per folder                                           |
+| `packages/skill-lint/`   | The skill checks `bun run skills` runs                         |
+| `evals/`                 | The fixtures that decide which skills stay, run by skill-evals |
+| `LICENSES/`              | Licence texts and notices for the sources absorbed here        |
+| `plugin.json`            | Portable plugin manifest                                       |
+| `.claude-plugin/`        | Claude Code manifest and marketplace                           |
+| `.codex-plugin/`         | Codex manifest                                                 |
+| `.agents/plugins/`       | Codex marketplace                                              |
 
 ## Development
 
@@ -58,17 +54,12 @@ bun run fmt:fix   # format in place
 1. `fmt`: oxfmt, in check mode.
 2. `lint`: oxlint.
 3. `typecheck`: tsc in every workspace package.
-4. `python`: ruff and basedpyright on blender-cli's Python, through `packages/blender-cli/scripts/check-python.sh`. A missing tool fails it with the command that installs it.
-5. `gdscript`: gdformat and gdlint on godot-cli's GDScript, through `packages/godot-cli/scripts/check-gdscript.sh`. A missing tool fails it with the command that gives it.
-6. `test`: Vitest in every workspace package, with coverage held at each package's thresholds. For the packages on [vitest-setup](packages/vitest-setup/README.md), coverage counts what their tests' Bun child processes run.
-7. `fallow`: dead code, complexity, duplication, and the import boundaries: engine-runtime imports none of this repo's packages, and blender-cli and godot-cli only engine-runtime's entry.
-8. `skills`: skill-lint, which runs `skills-ref validate` and the house rules on every skill, held to the ratchet allowlist. See [packages/skill-lint/README.md](packages/skill-lint/README.md).
-9. `release`: `scripts/release_test.sh`, which runs the release scripts against throwaway repositories.
-10. `tarball`: `scripts/pack-release.sh`, which packs every public package and runs its tarball test on the tarball it packed.
-
-### Releasing
-
-`scripts/release.sh <version>`, on an up-to-date and clean `master`, adds the commits since the previous tag to `CHANGELOG.md`, commits that, tags it `v<version>` and pushes both. The tag starts [`.github/workflows/release.yml`](.github/workflows/release.yml), which packs every package not marked `private` at that version, runs each one's tarball test, and publishes them to npm through trusted publishing, with provenance and no token. A version can be released once: a second run for it fails. Pull requests that change the release path, and manual runs of the workflow, dry-run the publish.
+4. `eval-fixtures`: ruff and basedpyright on the evals' Python, then the self-test of each fixture the branch changed. See [evals/README.md](evals/README.md).
+5. `test`: Vitest on skill-lint, with coverage held at its thresholds.
+6. `fallow`: dead code, complexity and duplication.
+7. `skills`: skill-lint, which runs `skills-ref validate` and the house rules on every skill, held to the ratchet allowlist. See [packages/skill-lint/README.md](packages/skill-lint/README.md).
+8. `land-test`: the `orchestrator` skill's `land.sh`, against throwaway repositories.
+9. `hooks`: `scripts/pre_commit_test.sh`, which runs the pre-commit hook in one.
 
 ## Credits
 
