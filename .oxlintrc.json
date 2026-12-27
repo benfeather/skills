@@ -16,56 +16,13 @@
     "typeAware": true,
     "typeCheck": true
   },
-  "overrides": [
-    {
-      "files": ["**/src/cli.ts"],
-      "rules": {
-        "eslint/no-console": "off",
-        "node/no-process-env": "off"
-      }
-    },
-    {
-      "files": ["**/*.config.ts", "**/*.config.js"],
-      "rules": {
-        "import/no-default-export": "off"
-      }
-    },
-    {
-      "files": ["**/*.test.ts", "**/*.test-d.ts"],
-      "rules": {
-        "eslint/max-lines": "off",
-        "eslint/max-lines-per-function": "off",
-        "eslint/max-nested-callbacks": "off",
-        "eslint/no-new-wrappers": "off",
-        "eslint/require-await": "off",
-        "typescript/explicit-module-boundary-types": "off",
-        "typescript/no-non-null-assertion": "off",
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-member-access": "off",
-        "typescript/require-await": "off",
-        "unicorn/consistent-function-scoping": "off",
-        "unicorn/new-for-builtins": "off",
-        "vitest/no-conditional-in-test": "off"
-      }
-    }
-  ],
   "jsPlugins": [
     {
       "name": "eslint-comments",
       "specifier": "@eslint-community/eslint-plugin-eslint-comments"
     }
   ],
-  "plugins": [
-    "eslint",
-    "import",
-    "jsdoc",
-    "node",
-    "oxc",
-    "promise",
-    "typescript",
-    "unicorn",
-    "vitest"
-  ],
+  "plugins": ["eslint", "import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
   "rules": {
     "eslint/guard-for-in": "error",
     "eslint/max-depth": [
@@ -138,23 +95,6 @@
     ],
     "unicorn/no-abusive-eslint-disable": "error",
     "unicorn/no-useless-undefined": "off",
-    "vitest/consistent-test-it": [
-      "error",
-      {
-        "fn": "it"
-      }
-    ],
-    "vitest/expect-expect": "error",
-    "vitest/no-disabled-tests": "error",
-    "vitest/no-focused-tests": "error",
-    "vitest/no-restricted-vi-methods": [
-      "error",
-      {
-        "resetModules": "Use freshLoad from @benfeather-skills/vitest-setup/fresh-load: Bun drops the coverage of a load nothing holds."
-      }
-    ],
-    "vitest/prefer-strict-boolean-matchers": "error",
-    "vitest/valid-title": "off",
     "import/max-dependencies": [
       "error",
       {
@@ -169,42 +109,6 @@
           "oxlint-disable-line",
           "oxlint-disable-next-line",
           "oxlint-enable"
-        ]
-      }
-    ],
-    "vitest/no-standalone-expect": [
-      "error",
-      {
-        "additionalTestBlockFunctions": [
-          "betweenNetworks",
-          "inIsolation",
-          "inPidNamespaces",
-          "likeLinux",
-          "onMac",
-          "onMacDesktop",
-          "withDrawing",
-          "withEngine",
-          "withGnuRm",
-          "withGodot",
-          "withMounts",
-          "withProcfs",
-          "withRecording",
-          "withReflinks",
-          "withSway",
-          "withXvfb",
-          "inIsolation.each",
-          "inPidNamespaces.each",
-          "likeLinux.each",
-          "withDrawing.each",
-          "withEngine.each",
-          "withGnuRm.each",
-          "withGodot.each",
-          "withMounts.each",
-          "withProcfs.each",
-          "withRecording.each",
-          "withReflinks.each",
-          "withSway.each",
-          "withXvfb.each"
         ]
       }
     ]

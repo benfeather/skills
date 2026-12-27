@@ -5,7 +5,7 @@
   "author": {
     "name": "Ben Feather"
   },
-  "repository": "https://github.com/benfeather/benfeather-skills",
+  "repository": "https://github.com/benfeather/skills",
   "license": "MIT",
   "keywords": ["skills", "workflow", "engineering", "game-dev"],
   "skills": "./skills/",
