@@ -5,4 +5,4 @@ description: 'Break a spec, plan or conversation into tickets: issues on the tra
 
 Write in each ticket:
 
-- **Try it by hand**: in every ticket that changes what a person sees or does, the steps to try it: where to start, what to do and what to see.
+- **Reasons**: beside every decision of the spec that shapes the ticket, the reason the spec gives for it.
