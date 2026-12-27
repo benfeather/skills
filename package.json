@@ -25,7 +25,7 @@
     "typecheck": "bun run --filter '*' typecheck"
   },
   "devDependencies": {
-    "@benfeather/skill-evals": "0.8.1",
+    "@benfeather/skill-evals": "0.9.0",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@types/bun": "catalog:",
     "fallow": "^3.54.0",
