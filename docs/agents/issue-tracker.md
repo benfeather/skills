@@ -14,7 +14,7 @@ Issues and specs for this repo live as GitHub issues on `benfeather/skills`, the
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: post the explanation with `gh issue comment <number> --body "..."`, then `gh issue close <number>`. On an already-closed issue, `gh issue close --comment` drops the comment and still exits 0.
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone. File an issue about `godot-cli`, `blender-cli` or `skill-evals` on [benfeather/agent-tools](https://github.com/benfeather/agent-tools), where they live. File nothing into `mattpocock/skills`, the repo the baseline skills come from.
+Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone. File an issue about `godot-cli`, `blender-cli`, `skill-evals` or `skill-lint` on [benfeather/agent-tools](https://github.com/benfeather/agent-tools), where they live. File nothing into `mattpocock/skills`, the repo the baseline skills come from.
 
 ## When a skill says "publish to the issue tracker"
 

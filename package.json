@@ -4,15 +4,11 @@
   "private": true,
   "description": "Ben Feather's agent skills, packaged as a Claude Code and Codex plugin.",
   "license": "MIT",
-  "workspaces": [
-    "packages/*"
-  ],
   "type": "module",
   "scripts": {
-    "check": "bun run fmt && bun run lint && bun run typecheck && bun run eval-fixtures && bun run test && bun run fallow && bun run skills && bun run land-test && bun run hooks",
+    "check": "bun run fmt && bun run lint && bun run eval-fixtures && bun run skills && bun run land-test && bun run hooks",
     "eval-fixtures": "evals/scripts/check.sh",
     "evals": "skill-evals",
-    "fallow": "bash scripts/fallow_audit_test.sh && scripts/merge-coverage.sh && scripts/fallow-audit.sh",
     "fmt": "oxfmt --check",
     "fmt:fix": "oxfmt",
     "hooks": "bash scripts/pre_commit_test.sh",
@@ -20,27 +16,16 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "prepare": "scripts/install-hooks.sh",
-    "skills": "bun packages/skill-lint/src/cli.ts",
-    "test": "bun run --sequential --filter '*' test",
-    "typecheck": "bun run --filter '*' typecheck"
+    "skills": "skill-lint"
   },
   "devDependencies": {
     "@benfeather/skill-evals": "0.9.0",
+    "@benfeather/skill-lint": "0.10.0",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
-    "@types/bun": "catalog:",
-    "fallow": "^3.54.0",
-    "oxfmt": "catalog:",
-    "oxlint": "^1.96.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "typescript": "catalog:"
-  },
-  "packageManager": "bun@1.4.4",
-  "catalog": {
     "@types/bun": "^1.4.5",
-    "@vitest/coverage-v8": "^5.1.2",
     "oxfmt": "^0.81.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2",
-    "zod": "^4.6.7"
-  }
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009"
+  },
+  "packageManager": "bun@1.4.4"
 }

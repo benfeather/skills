@@ -1,6 +1,6 @@
 # skills
 
-My agent skills for engineering and game-dev work, packaged as the `benfeather-skills` plugin for Claude Code and Codex. They build on [Matt Pocock's skills](https://github.com/mattpocock/skills) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted to my workflow. The tools they run, `godot-cli`, `blender-cli` and `skill-evals`, live in [benfeather/agent-tools](https://github.com/benfeather/agent-tools).
+My agent skills for engineering and game-dev work, packaged as the `benfeather-skills` plugin for Claude Code and Codex. They build on [Matt Pocock's skills](https://github.com/mattpocock/skills) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted to my workflow. The tools they run, `godot-cli`, `blender-cli`, `skill-evals` and `skill-lint`, live in [benfeather/agent-tools](https://github.com/benfeather/agent-tools).
 
 ## Install
 
@@ -30,16 +30,16 @@ Each skill is still the verbatim text of its source (see [Credits](#credits)), m
 
 ## Layout
 
-| Path                     | Holds                                                          |
-| ------------------------ | -------------------------------------------------------------- |
-| `skills/<name>/SKILL.md` | One skill per folder                                           |
-| `packages/skill-lint/`   | The skill checks `bun run skills` runs                         |
-| `evals/`                 | The fixtures that decide which skills stay, run by skill-evals |
-| `LICENSES/`              | Licence texts and notices for the sources absorbed here        |
-| `plugin.json`            | Portable plugin manifest                                       |
-| `.claude-plugin/`        | Claude Code manifest and marketplace                           |
-| `.codex-plugin/`         | Codex manifest                                                 |
-| `.agents/plugins/`       | Codex marketplace                                              |
+| Path                      | Holds                                                          |
+| ------------------------- | -------------------------------------------------------------- |
+| `skills/<name>/SKILL.md`  | One skill per folder                                           |
+| `skill-lint-ratchet.json` | The violations skill-lint allows                               |
+| `evals/`                  | The fixtures that decide which skills stay, run by skill-evals |
+| `LICENSES/`               | Licence texts and notices for the sources absorbed here        |
+| `plugin.json`             | Portable plugin manifest                                       |
+| `.claude-plugin/`         | Claude Code manifest and marketplace                           |
+| `.codex-plugin/`          | Codex manifest                                                 |
+| `.agents/plugins/`        | Codex marketplace                                              |
 
 ## Development
 
@@ -52,14 +52,11 @@ bun run fmt:fix   # format in place
 `bun run check` runs each step in order and stops at the first failure:
 
 1. `fmt`: oxfmt, in check mode.
-2. `lint`: oxlint.
-3. `typecheck`: tsc in every workspace package.
-4. `eval-fixtures`: ruff and basedpyright on the evals' Python, then the self-test of each fixture the branch changed. See [evals/README.md](evals/README.md).
-5. `test`: Vitest on skill-lint, with coverage held at its thresholds.
-6. `fallow`: dead code, complexity and duplication.
-7. `skills`: skill-lint, which runs `skills-ref validate` and the house rules on every skill, held to the ratchet allowlist. See [packages/skill-lint/README.md](packages/skill-lint/README.md).
-8. `land-test`: the `orchestrator` skill's `land.sh`, against throwaway repositories.
-9. `hooks`: `scripts/pre_commit_test.sh`, which runs the pre-commit hook in one.
+2. `lint`: oxlint, with type checks, on the fixtures' TypeScript.
+3. `eval-fixtures`: ruff and basedpyright on the evals' Python, then the self-test of each fixture the branch changed. See [evals/README.md](evals/README.md).
+4. `skills`: [skill-lint](https://github.com/benfeather/agent-tools/tree/master/packages/skill-lint), which runs `skills-ref validate` and the house rules on every skill, held to the allowlist in `skill-lint-ratchet.json`.
+5. `land-test`: the `orchestrator` skill's `land.sh`, against throwaway repositories.
+6. `hooks`: `scripts/pre_commit_test.sh`, which runs the pre-commit hook in one.
 
 ## Credits
 

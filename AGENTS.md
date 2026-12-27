@@ -3,7 +3,7 @@
 Ben's agent skills, shipped as one plugin, `benfeather-skills`, for Claude Code and Codex.
 Each skill lives at `skills/<name>/SKILL.md`, and the folder name is the skill's `name`.
 
-The tools the skills run (`godot-cli`, `blender-cli`, `skill-evals`) live in [benfeather/agent-tools](https://github.com/benfeather/agent-tools): change a tool there. A one-off script or a thin wrapper over a CLI such as `git` or `gh` belongs here, in its skill's `scripts/`.
+The tools the skills run (`godot-cli`, `blender-cli`, `skill-evals`, `skill-lint`) live in [benfeather/agent-tools](https://github.com/benfeather/agent-tools): change a tool there. A one-off script or a thin wrapper over a CLI such as `git` or `gh` belongs here, in its skill's `scripts/`.
 
 ## Agent skills
 
