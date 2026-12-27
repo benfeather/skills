@@ -26,7 +26,7 @@ skill-evals lives in [benfeather/agent-tools](https://github.com/benfeather/agen
 
 CI chooses a PR's fixtures the same way, and deals their outcomes over parallel jobs with `self_test.py --shard <n>/<of>`. A PR that changes none runs no self-test. Each job ends by naming its slowest outcomes.
 
-A self-test runs four outcomes at once, so a check has to pass on a busy machine: count events or compare processor time, not wall time.
+A self-test runs three outcomes at once, so a check has to pass on a busy machine: count events or compare processor time, not wall time.
 
 A check that asks a question (skill-evals' README, Asked checks) is left out, and the self-test says so. `--ask` has the harness ask about every outcome, with live calls and the grader's credential, and prints the cost: $0.05 for `false-premise` and $0.22 for `scene-bench-spec`. The gate never passes it, so run it yourself after changing a question or an outcome, before you commit.
 

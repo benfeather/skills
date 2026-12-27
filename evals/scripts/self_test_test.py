@@ -103,6 +103,12 @@ class AskedChecks(unittest.TestCase):
         (self.fixture / "fixture.json").write_text(json.dumps({**spec, "commit": "0" * 40}))
         self.assertIn("run build-repo.sh", "\n".join(self.report(None).problems))
 
+    def test_a_fixture_with_no_outcomes_fails(self) -> None:
+        self.expect({})
+        for outcome in (self.fixture / "outcomes").iterdir():
+            outcome.unlink()
+        self.assertNotEqual(self.report(None).problems, [])
+
     def test_shards_run_each_case_once_between_them(self) -> None:
         shards = [test_fixtures([self.fixture], None, Shard(number, 2)) for number in (1, 2)]
         ran = [

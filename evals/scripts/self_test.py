@@ -24,13 +24,14 @@ import sys
 import tempfile
 import time
 from collections.abc import Callable, Iterable
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-# Cases tested side by side, each outcome in a clone of its own: some checks mostly wait on a clock.
-AT_ONCE = 4
+# Outcomes tested side by side, each in a clone of its own. A check may start several engines, and
+# the testbed caps each of its game's tests at 5 s, so more than a 4-core runner bears fails it.
+AT_ONCE = 3
 # How many of the slowest cases the summary names.
 SLOWEST = 5
 
@@ -71,11 +72,15 @@ class Fixture:
         return {check["name"] for check in self.spec["checks"] if is_asked(check)}
 
     @property
-    def cases(self) -> list[Path]:
-        """The test files of its check scripts, then its outcomes."""
+    def tests(self) -> list[Path]:
+        """The test files of its check scripts."""
+        return sorted((self.folder / "tests").glob("*_test.py"))
+
+    @property
+    def outcomes(self) -> list[Path]:
+        """The outcomes `outcomes.json` lists that are there."""
         listed = [self.folder / "outcomes" / name for name in sorted(self.expected)]
-        tests = sorted((self.folder / "tests").glob("*_test.py"))
-        return tests + [outcome for outcome in listed if outcome.exists()]
+        return [outcome for outcome in listed if outcome.exists()]
 
 
 @dataclass(frozen=True)
@@ -204,19 +209,21 @@ def outcome_problems(fixture: Fixture, name: str, tested: Tested, was_asked: boo
     return [f"{name} should fail {sorted(due)}, but fails {list(tested.failed)}", *said]
 
 
-def judge(fixture: Fixture, case: Path, ask: Asker | None) -> Verdict:
-    """Runs one case: a test file, or an outcome."""
+def judge_test(test: Path) -> Verdict:
+    """Runs a test file of the check scripts."""
     began = time.monotonic()
-    if case.suffix == ".py":
-        ran = subprocess.run([sys.executable, case], capture_output=True, text=True)
-        problems = [f"{case.name} fails", ran.stdout + ran.stderr] if ran.returncode else []
-        cost = 0.0
-    else:
-        asker = ask if fixture.asked else None
-        tested = test_outcome(fixture, case, asker)
-        problems = outcome_problems(fixture, case.name, tested, asker is not None)
-        cost = tested.cost
-    return Verdict(case, problems, cost, time.monotonic() - began)
+    ran = subprocess.run([sys.executable, test], capture_output=True, text=True)
+    problems = [f"{test.name} fails", ran.stdout + ran.stderr] if ran.returncode else []
+    return Verdict(test, problems, 0, time.monotonic() - began)
+
+
+def judge_outcome(fixture: Fixture, outcome: Path, ask: Asker | None) -> Verdict:
+    """Runs the checks on an outcome, and compares those that fail with those listed."""
+    began = time.monotonic()
+    asker = ask if fixture.asked else None
+    tested = test_outcome(fixture, outcome, asker)
+    problems = outcome_problems(fixture, outcome.name, tested, asker is not None)
+    return Verdict(outcome, problems, tested.cost, time.monotonic() - began)
 
 
 def notes(fixture: Fixture, verdicts: list[Verdict], was_asked: bool) -> list[str]:
@@ -235,24 +242,35 @@ def test_fixtures(
 ) -> dict[str, Report]:
     """Tests a shard's share of the fixtures' cases, and reports by name on each it has some of."""
     fixtures = [Fixture.read(folder) for folder in folders]
-    mine = (shard or Shard()).share([(each, case) for each in fixtures for case in each.cases])
-    reports: dict[str, Report] = {}
+    # Dealt first, the test files, which run alone, are spread over the shards
+    cases = [(each, test) for each in fixtures for test in each.tests]
+    cases += [(each, outcome) for each in fixtures for outcome in each.outcomes]
+    mine = (shard or Shard()).share(cases)
+    # One with no outcome at all has no case to deal, so every shard reports it
+    owned = [each for each in fixtures if not each.outcomes or any(each is own for own, _ in mine)]
+    # No outcome can be tested without the commit it applies to
+    broken = {
+        fixture.folder.name: problems
+        for fixture in owned
+        if (problems := bundle_problems(fixture.folder, fixture.spec["commit"]))
+    }
+    sound = [(owner, case) for owner, case in mine if owner.folder.name not in broken]
+    # A test file starts as many engines as the machine bears, so it has the machine to itself
+    judged = [(owner, judge_test(case)) for owner, case in sound if case in owner.tests]
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        running: list[tuple[Fixture, list[str], list[Future[Verdict]]]] = []
-        for fixture in fixtures:
-            cases = [case for owner, case in mine if owner is fixture]
-            if not cases and fixture.cases:
-                continue
-            # No outcome can be tested without the commit it applies to
-            problems = bundle_problems(fixture.folder, fixture.spec["commit"])
-            judged = [] if problems else [pool.submit(judge, fixture, each, ask) for each in cases]
-            running.append((fixture, problems, judged))
-        for fixture, problems, judged in running:
-            verdicts = [each.result() for each in judged]
+        running = [
+            (owner, pool.submit(judge_outcome, owner, case, ask))
+            for owner, case in sound
+            if case not in owner.tests
+        ]
+        judged += [(owner, run.result()) for owner, run in running]
+    reports = {name: Report(problems, [], []) for name, problems in broken.items()}
+    for fixture in owned:
+        if fixture.folder.name not in broken:
+            verdicts = [verdict for owner, verdict in judged if owner is fixture]
             found = [problem for verdict in verdicts for problem in verdict.problems]
             said = notes(fixture, verdicts, ask is not None)
-            everything = problems or listing_problems(fixture) + found
-            reports[fixture.folder.name] = Report(everything, said, verdicts)
+            reports[fixture.folder.name] = Report(listing_problems(fixture) + found, said, verdicts)
     return reports
 
 
