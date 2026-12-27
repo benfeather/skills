@@ -1,5 +1,5 @@
 {
-  description = "skills: the dev shell holding every program the gate and the evals' fixtures run";
+  description = "skills: the dev shells holding every program the gate and the evals' fixtures run";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -18,24 +18,27 @@
         pkgs:
         let
           inherit (pkgs) lib stdenv;
-          # Bun runs the scripts (scripts/dev-shell-check.sh holds it to package.json's
-          # packageManager); uv runs skill-lint's skills-ref, and ruff and basedpyright check the
-          # evals' Python. The rest are what the fixtures' self-tests run, most through the godot-cli
-          # their repos install
-          everywhere = with pkgs; [
+          # What the gate runs without the self-tests: Bun its scripts (scripts/dev-shell-check.sh
+          # holds it to package.json's packageManager), uv skill-lint's skills-ref, and ruff and
+          # basedpyright the lint and types of the evals' Python
+          gate = with pkgs; [
             basedpyright
             bun
+            git
+            jq
+            nodejs
+            python3
+            ruff
+            uv
+          ];
+          # What the fixtures' self-tests run as well, most through the godot-cli their repos install
+          everywhere = with pkgs; [
             ffmpeg
             fontconfig
             gdtoolkit_4
-            git
             git-lfs
             imagemagick
-            nodejs
-            (python3.withPackages (ps: [ ps.numpy ]))
-            ruff
             shellcheck
-            uv
           ];
           # Godot runs the testbed's game. On macOS it is the official build, as nixpkgs' crashes drawing
           # with Metal: its shader compiler calls MoltenVK's copy of SPIRV-Cross, of another version
@@ -67,7 +70,6 @@
             bubblewrap
             curl
             iproute2
-            jq
             procps
             ripgrep
             sway-unwrapped
@@ -77,11 +79,14 @@
           ];
         in
         {
+          # CI's gate, which starts in seconds without Godot and Mesa
+          gate = pkgs.mkShellNoCC { packages = map lib.getBin gate; };
           default = pkgs.mkShellNoCC (
             {
               # Each program's bin output alone, so entering the shell skips their headers
               packages = map lib.getBin (
-                everywhere
+                gate
+                ++ everywhere
                 ++ [ godot ]
                 ++ lib.optionals stdenv.hostPlatform.isLinux linuxOnly
               );
