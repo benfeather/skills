@@ -9,7 +9,7 @@
 # before the harness starts. Otherwise the harness's own output and exit code pass through.
 set -euo pipefail
 
-version=0.9.0
+version=0.11.0
 package=@benfeather/skill-evals@$version
 
 if ! command -v bunx >/dev/null; then
