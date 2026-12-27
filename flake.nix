@@ -18,7 +18,7 @@
         pkgs:
         let
           inherit (pkgs) lib stdenv;
-          # Bun runs the workspace (scripts/dev-shell-check.sh holds it to package.json's
+          # Bun runs the scripts (scripts/dev-shell-check.sh holds it to package.json's
           # packageManager); uv runs skill-lint's skills-ref, and ruff and basedpyright check the
           # evals' Python. The rest are what the fixtures' self-tests run, most through the godot-cli
           # their repos install
