@@ -199,6 +199,21 @@
           "ticket": 345,
           "branch": "refactor/to-tickets-short",
           "commit": "8aecd2c04d0b2972bd2dd22f80e0e5a108e17a55"
+        },
+        "try-only": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "e4f93f5ed2ef92f4be00d141636c2f00e44ff818"
+        },
+        "reasons-only": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "ab7d9096edb6def9b0119b32498f63c5b7f9a81b"
+        },
+        "lean": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "ed592db869fa931d6c3ad2757fa74266ae8923fc"
         }
       }
     },
