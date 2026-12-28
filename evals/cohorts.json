@@ -199,6 +199,16 @@
           "ticket": 345,
           "branch": "refactor/to-tickets-short",
           "commit": "9d26eefb4c40865025eb71972e9cffc707ff32ad"
+        },
+        "given": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "1c1e1fff33dbcf80f2ac5cea1b643e97b54bbfd4"
+        },
+        "start": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "4632ebd27ab39f44c5c0392712d1b766d1078012"
         }
       }
     },
