@@ -3,6 +3,6 @@ name: testing
 description: Tests that catch bugs. Load before writing or changing a test.
 ---
 
-Write the tests once the code they test works.
+A test leaves free what the request leaves free, such as a message's wording.
 
-Assert what a caller relies on: results, state, exit codes and files.
+See [tests.md](references/tests.md) for examples and [mocking.md](references/mocking.md) for mocking guidelines.
