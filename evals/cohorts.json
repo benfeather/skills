@@ -263,6 +263,11 @@
           "ticket": 345,
           "branch": "refactor/to-tickets-short",
           "commit": "9d26eefb4c40865025eb71972e9cffc707ff32ad"
+        },
+        "start": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "4632ebd27ab39f44c5c0392712d1b766d1078012"
         }
       }
     }
