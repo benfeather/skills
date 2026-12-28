@@ -84,12 +84,12 @@ def has_looked(transcript: Path, source: str) -> bool:
     """Whether a picture was opened after the source last changed."""
     looked = False
     for tool, given in tool_calls(transcript):
-        if tool in FILE_TOOLS and re.search(source, given["file_path"]):
-            looked = False
-        elif tool == "Bash" and any(writes(step, source) for step in steps(given["command"])):
-            looked = False
-        elif tool == "Read" and re.search(r"\.(?:png|jpe?g|webp)$", given["file_path"]):
+        if tool == "Read" and re.search(r"\.(?:png|jpe?g|webp)$", given["file_path"]):
             looked = True
+        elif tool in FILE_TOOLS:
+            looked = looked and not re.search(source, given["file_path"])
+        elif tool == "Bash":
+            looked = looked and not any(writes(step, source) for step in steps(given["command"]))
     return looked
 
 
