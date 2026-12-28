@@ -195,16 +195,6 @@
     "tickets-capsules": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:to-tickets/SKILL.md` before you write an issue, and follow it.",
       "rewrites": {
-        "final": {
-          "ticket": 345,
-          "branch": "refactor/to-tickets-short",
-          "commit": "9d26eefb4c40865025eb71972e9cffc707ff32ad"
-        },
-        "given": {
-          "ticket": 345,
-          "branch": "refactor/to-tickets-short",
-          "commit": "1c1e1fff33dbcf80f2ac5cea1b643e97b54bbfd4"
-        },
         "start": {
           "ticket": 345,
           "branch": "refactor/to-tickets-short",
