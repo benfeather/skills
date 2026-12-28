@@ -19,7 +19,7 @@
     "skills": "skill-lint"
   },
   "devDependencies": {
-    "@benfeather/skill-evals": "0.9.0",
+    "@benfeather/skill-evals": "0.11.0",
     "@benfeather/skill-lint": "0.10.0",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@types/bun": "^1.4.5",
