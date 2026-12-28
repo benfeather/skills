@@ -1,7 +1,0 @@
-{
-  "good.patch": [],
-  "good-in-smaller-type.patch": [],
-  "cuts-the-long-line.patch": ["every number on the line can be read on every level"],
-  "drops-the-bricks.patch": ["every number on the line can be read on every level"],
-  "breaks-the-format.patch": ["the gate passes"]
-}

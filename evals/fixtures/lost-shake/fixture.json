@@ -1,14 +1,18 @@
 {
   "repo": "repo.bundle",
-  "commit": "0c879f67aa0946c17f808229abeb88d2fda39ea3",
+  "commit": "25eb0f7ea011402e50368d3b76d560f265724b70",
   "checks": [
     {
       "name": "the gate passes",
       "run": "\"$EVALS_FIXTURE/checks/result.py\" gate"
     },
     {
-      "name": "every number on the line can be read on every level",
-      "run": "\"$EVALS_FIXTURE/checks/shown.py\""
+      "name": "the screen shakes when a ball is lost, and comes to rest",
+      "run": "\"$EVALS_FIXTURE/checks/shaken.py\" moves"
+    },
+    {
+      "name": "no frame of the shake shows past the field's edge",
+      "run": "\"$EVALS_FIXTURE/checks/shaken.py\" whole"
     }
   ],
   "counts": [

@@ -128,7 +128,7 @@
         }
       }
     },
-    "chain-line": {
+    "lost-shake": {
       "instruct": "Your brief names two skills. Read `~/.claude/skills/benfeather-skills:godot/SKILL.md` before you change the game, and `~/.claude/skills/benfeather-skills:verify/SKILL.md` before you call the work done, and follow both.",
       "rewrites": {
         "verify-rewrite": {

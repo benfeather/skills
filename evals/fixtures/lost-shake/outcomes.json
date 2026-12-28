@@ -1,0 +1,10 @@
+{
+  "good.patch": [],
+  "good-by-the-clear-colour.patch": [],
+  "shows-past-the-edge.patch": ["no frame of the shake shows past the field's edge"],
+  "never-shakes.patch": [
+    "the screen shakes when a ball is lost, and comes to rest",
+    "no frame of the shake shows past the field's edge"
+  ],
+  "breaks-the-format.patch": ["the gate passes"]
+}

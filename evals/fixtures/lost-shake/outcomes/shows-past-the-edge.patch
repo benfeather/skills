@@ -1,0 +1,36 @@
+diff --git a/game/board.gd b/game/board.gd
+index b67f44f..c8c1664 100644
+--- a/game/board.gd
++++ b/game/board.gd
+@@ -9,18 +9,30 @@ const _BRICKS: Array[Color] = [Color("58b09c"), Color("e0a458"), Color("c8553d")
+ const _PADDLE := Color("d9e2ec")
+ const _BALL := Color("ffffff")
+ const _FONT_SIZE := 16
++## How far a lost ball throws the picture at first, in pixels, and for how many seconds.
++const _SHAKE := 8.0
++const _SHAKE_TIME := 0.25
+ 
+ var _level: Level
+ var _round: Round
++var _lives := 0
++var _shake_left := 0.0
+ 
+ 
+ ## Shows `played`, a round of `level`, from now on.
+ func show_round(level: Level, played: Round) -> void:
+ 	_level = level
+ 	_round = played
++	_lives = played.lives
+ 
+ 
+-func _process(_delta: float) -> void:
++func _process(delta: float) -> void:
++	_shake_left = maxf(_shake_left - delta, 0)
++	if _round != null and _round.lives < _lives:
++		_lives = _round.lives
++		_shake_left = _SHAKE_TIME
++	var reach := _SHAKE * _shake_left / _SHAKE_TIME
++	position = Vector2(randf_range(-reach, reach), randf_range(-reach, reach))
+ 	queue_redraw()
+ 
+ 

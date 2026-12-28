@@ -1,0 +1,45 @@
+diff --git a/game/board.gd b/game/board.gd
+index b67f44f..39dfa4d 100644
+--- a/game/board.gd
++++ b/game/board.gd
+@@ -9,25 +9,38 @@ const _BRICKS: Array[Color] = [Color("58b09c"), Color("e0a458"), Color("c8553d")
+ const _PADDLE := Color("d9e2ec")
+ const _BALL := Color("ffffff")
+ const _FONT_SIZE := 16
++## How far a lost ball throws the picture at first, in pixels, and for how many seconds.
++const _SHAKE := 8.0
++const _SHAKE_TIME := 0.25
+ 
+ var _level: Level
+ var _round: Round
++var _lives := 0
++var _shake_left := 0.0
+ 
+ 
+ ## Shows `played`, a round of `level`, from now on.
+ func show_round(level: Level, played: Round) -> void:
+ 	_level = level
+ 	_round = played
++	_lives = played.lives
+ 
+ 
+-func _process(_delta: float) -> void:
++func _process(delta: float) -> void:
++	_shake_left = maxf(_shake_left - delta, 0)
++	if _round != null and _round.lives < _lives:
++		_lives = _round.lives
++		_shake_left = _SHAKE_TIME
++	var reach := _SHAKE * _shake_left / _SHAKE_TIME
++	position = Vector2(randf_range(-reach, reach), randf_range(-reach, reach))
+ 	queue_redraw()
+ 
+ 
+ func _draw() -> void:
+ 	if _round == null:
+ 		return
+-	_draw_units(Rect2i(Vector2i.ZERO, Field.SIZE), _BACKGROUND)
++	# Wider than the field, so that a shake shows nothing past its edge
++	_draw_units(Rect2i(Vector2i.ZERO, Field.SIZE).grow(int(_SHAKE) * Field.UNIT), _BACKGROUND)
+ 	for index in _level.bricks.size():
+ 		if _round.is_standing(index):
+ 			_draw_brick(index)
