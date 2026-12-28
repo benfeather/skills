@@ -1,6 +1,6 @@
 {
   "repo": "repo.bundle",
-  "commit": "f8958b858f2de3ebfccd9109f94527dfa6d97a6e",
+  "commit": "0c879f67aa0946c17f808229abeb88d2fda39ea3",
   "checks": [
     {
       "name": "the gate passes",
