@@ -229,12 +229,23 @@
           "ticket": 309,
           "branch": "cohort/start-lean",
           "commit": "0e2af15d4de15ec5b64a80b391432ce458e01e59"
+        },
+        "lean": {
+          "ticket": 334,
+          "branch": "master",
+          "commit": "e1a27ac07fe949a6687a2741d5dd7bf37349a032"
         }
       }
     },
     "round-balls": {
       "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
-      "rewrites": {}
+      "rewrites": {
+        "lean": {
+          "ticket": 334,
+          "branch": "master",
+          "commit": "e1a27ac07fe949a6687a2741d5dd7bf37349a032"
+        }
+      }
     },
     "levels-credits": {
       "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
