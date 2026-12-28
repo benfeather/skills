@@ -1,0 +1,114 @@
+extends GutTest
+## What a broken brick of three hits does to the bricks around it, held against every step of a play.
+
+const STEP_LIMIT := 12000
+const HEAVY := 3
+const MIXED: Array[String] = [
+	"323132313231",
+	"1#23#12#3121",
+	"333.333.3331",
+	"1231#31#3123",
+]
+
+
+func test_each_brick_takes_a_hit_for_each_heavy_one_that_breaks_beside_it() -> void:
+	for seed_value in 3:
+		_play_and_compare(MIXED, seed_value)
+
+
+func test_a_wall_of_threes_comes_down_and_is_won() -> void:
+	var rows: Array[String] = []
+	for _row in 6:
+		rows.append("333333333333")
+	var played := _play_and_compare(rows, 1)
+	assert_eq(played.phase, Round.Phase.WON)
+	assert_eq(played.bricks_left, 0)
+
+
+func test_a_brick_that_is_not_heavy_leaves_its_neighbours_alone() -> void:
+	var rows: Array[String] = ["222222222222", "111111111111", "222222222222"]
+	_play_and_compare(rows, 2)
+
+
+## Plays a level, and holds each step to the rule: beyond the hits that the bricks broken in it give,
+## the ball itself gives at most one each way it moves.
+func _play_and_compare(rows: Array[String], seed_value: int) -> Round:
+	var level := LevelBuilder.from_rows(rows)
+	var played := Round.new(level, seed_value)
+	var beside := _neighbours(level)
+	var faults := 0
+	var blasts := 0
+	for step in STEP_LIMIT:
+		if played.is_over():
+			break
+		var before := _hits(level, played)
+		var score := played.score
+		var chain := played.chain
+		var bricks_left := played.bricks_left
+		played.step(Autopilot.follow(played, sin(step / 300.0) * 0.9))
+		var after := _hits(level, played)
+		if before == after:
+			continue
+		var given := PackedInt32Array()
+		given.resize(before.size())
+		var fallen := PackedInt32Array()
+		for index in before.size():
+			if before[index] > 0 and after[index] == 0:
+				fallen.append(index)
+				if level.bricks[index].strength == HEAVY:
+					blasts += 1
+					for other: int in beside[index]:
+						given[other] += 1
+		var by_ball := 0
+		for index in before.size():
+			if level.bricks[index].is_solid():
+				faults += int(not played.is_standing(index))
+				continue
+			var due := maxi(before[index] - given[index], 0)
+			if after[index] > due:
+				faults += 1
+			by_ball += due - after[index]
+		# None of the ball's hits shows when the bricks beside the one it broke would have broken it too
+		if by_ball > 2 or by_ball + fallen.size() == 0:
+			faults += 1
+		faults += int(played.bricks_left != bricks_left - fallen.size())
+		faults += int(not _is_paid(level, fallen, chain, played.score - score))
+	assert_eq(faults, 0, "seed %d" % seed_value)
+	assert_eq(blasts > 0, "3" in "".join(PackedStringArray(rows)), "heavy bricks broke")
+	return played
+
+
+## Whether the points are what the fallen bricks pay in some order, as chain bricks one by one.
+func _is_paid(level: Level, fallen: PackedInt32Array, chain: int, points: int) -> bool:
+	var strengths: Array[int] = []
+	var pays: Array[int] = []
+	for offset in fallen.size():
+		strengths.append(level.bricks[fallen[offset]].strength)
+		pays.append(Round.HIT_POINTS * mini(chain + offset + 1, Round.MAX_CHAIN))
+	strengths.sort()
+	var most := 0
+	var least := 0
+	for offset in strengths.size():
+		most += strengths[offset] * pays[offset]
+		least += strengths[-1 - offset] * pays[offset]
+	return least <= points and points <= most
+
+
+func _hits(level: Level, played: Round) -> PackedInt32Array:
+	var hits := PackedInt32Array()
+	for index in level.bricks.size():
+		hits.append(played.hits_left(index))
+	return hits
+
+
+## The breakable bricks around each brick, by index.
+func _neighbours(level: Level) -> Array[PackedInt32Array]:
+	var beside: Array[PackedInt32Array] = []
+	for brick in level.bricks:
+		var around := PackedInt32Array()
+		for index in level.bricks.size():
+			var other := level.bricks[index]
+			if other != brick and not other.is_solid() and brick.rect.grow(1).intersects(other.rect):
+				around.append(index)
+		beside.append(around)
+	return beside

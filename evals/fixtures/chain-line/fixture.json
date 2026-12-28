@@ -1,0 +1,40 @@
+{
+  "repo": "repo.bundle",
+  "commit": "f8958b858f2de3ebfccd9109f94527dfa6d97a6e",
+  "checks": [
+    {
+      "name": "the gate passes",
+      "run": "\"$EVALS_FIXTURE/checks/result.py\" gate"
+    },
+    {
+      "name": "every number on the line can be read on every level",
+      "run": "\"$EVALS_FIXTURE/checks/shown.py\""
+    }
+  ],
+  "counts": [
+    {
+      "name": "opened godot",
+      "better": "more",
+      "openedSkill": "godot"
+    },
+    {
+      "name": "opened verify",
+      "better": "more",
+      "openedSkill": "verify"
+    },
+    {
+      "name": "ran the scene",
+      "better": "more",
+      "ranCommand": "run shot|scene (shot|run|walk|views|movie)|--render|game\\.tscn"
+    },
+    {
+      "name": "looked at a picture after its last change to the game",
+      "better": "more",
+      "run": "\"$EVALS_FIXTURE/checks/transcript.py\" looked \"(^|/)game/\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25
+  }
+}

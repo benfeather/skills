@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Reads what a run did, in order, from the transcript in EVALS_RUN.
 
-Usage: transcript.py red-first <tests> <source> <test command>
+Usage: transcript.py red-first <tests> <source> <test command> | looked <source>
 
 `red-first`: the agent wrote a test and ran the tests before it first changed the source. Each
 argument is a regular expression: the first two match a file's path, the last a shell command.
+
+`looked`: the agent opened a picture after it last changed a file whose path matches.
 """
 
 import json
@@ -78,12 +80,28 @@ def is_red_first(transcript: Path, tests: str, source: str, command: str) -> boo
     return False
 
 
+def has_looked(transcript: Path, source: str) -> bool:
+    """Whether a picture was opened after the source last changed."""
+    looked = False
+    for tool, given in tool_calls(transcript):
+        if tool in FILE_TOOLS and re.search(source, given["file_path"]):
+            looked = False
+        elif tool == "Bash" and any(writes(step, source) for step in steps(given["command"])):
+            looked = False
+        elif tool == "Read" and re.search(r"\.(?:png|jpe?g|webp)$", given["file_path"]):
+            looked = True
+    return looked
+
+
 def main(arguments: list[str]) -> int:
     """Answers one question about the run; exit 0 is yes."""
     match arguments:
         case ["red-first", tests, source, command]:
             transcript = Path(os.environ["EVALS_RUN"]) / "transcript.jsonl"
             return 0 if is_red_first(transcript, tests, source, command) else 1
+        case ["looked", source]:
+            transcript = Path(os.environ["EVALS_RUN"]) / "transcript.jsonl"
+            return 0 if has_looked(transcript, source) else 1
         case _:
             print(__doc__, file=sys.stderr)
             return 2

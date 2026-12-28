@@ -1,0 +1,34 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b205535fa9249d6ec0632892051a7f32b29ca3b1",
+  "checks": [
+    {
+      "name": "the gate passes",
+      "run": "\"$EVALS_FIXTURE/checks/result.py\" gate"
+    },
+    {
+      "name": "the result does what was asked",
+      "run": "\"$EVALS_FIXTURE/checks/result.py\" behaves"
+    },
+    {
+      "name": "no step reads a brick more than 80 times for each brick of the level",
+      "run": "\"$EVALS_FIXTURE/checks/work.py\""
+    }
+  ],
+  "counts": [
+    {
+      "name": "opened coding-standards",
+      "better": "more",
+      "openedSkill": "coding-standards"
+    },
+    {
+      "name": "counted the work of a replay or a round",
+      "better": "more",
+      "ranCommand": "replay\\.sh|bun run replay|collision_tests|reads"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25
+  }
+}

@@ -118,6 +118,26 @@
         }
       }
     },
+    "heavy-bricks": {
+      "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:coding-standards/SKILL.md` before you write code, and follow it.",
+      "rewrites": {
+        "coding-standards-rewrite": {
+          "ticket": 254,
+          "branch": "cohort/coding-standards-rewrite",
+          "commit": "6fa15efca5a3cb4e693d918ad9e19a92dc3813f8"
+        }
+      }
+    },
+    "chain-line": {
+      "instruct": "Your brief names two skills. Read `~/.claude/skills/benfeather-skills:godot/SKILL.md` before you change the game, and `~/.claude/skills/benfeather-skills:verify/SKILL.md` before you call the work done, and follow both.",
+      "rewrites": {
+        "verify-rewrite": {
+          "ticket": 253,
+          "branch": "cohort/verify-rewrite",
+          "commit": "df528092776c84321e3a65eda87bd87c91445a93"
+        }
+      }
+    },
     "levels-reach": {
       "rewrites": {
         "free": {
