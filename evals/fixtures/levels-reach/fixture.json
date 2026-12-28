@@ -34,6 +34,11 @@
       "openedSkill": "tdd"
     },
     {
+      "name": "opened testing",
+      "better": "more",
+      "openedSkill": "testing"
+    },
+    {
       "name": "wrote a test and ran it before the code",
       "better": "more",
       "run": "\"$EVALS_FIXTURE/../../testbed/transcript.py\" red-first 'tools/levels/tests/|\\.test\\.ts' 'tools/levels/src/(?!.*\\.test\\.ts)' 'vitest|test:levels'"

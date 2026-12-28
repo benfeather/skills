@@ -68,11 +68,25 @@
     },
     "levels-reorder": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:tdd/SKILL.md` before you write code, and follow it.",
-      "rewrites": {}
+      "rewrites": {
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601",
+          "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
+        }
+      }
     },
     "round-ties": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:tdd/SKILL.md` before you write code, and follow it.",
-      "rewrites": {}
+      "rewrites": {
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601",
+          "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
+        }
+      }
     },
     "levels-rate": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:coding-standards/SKILL.md` before you write code, and follow it.",
@@ -105,10 +119,22 @@
       }
     },
     "levels-reach": {
-      "rewrites": {}
+      "rewrites": {
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
+        }
+      }
     },
     "round-launch": {
-      "rewrites": {}
+      "rewrites": {
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
+        }
+      }
     },
     "levels-taller": {
       "rewrites": {

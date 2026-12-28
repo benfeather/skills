@@ -65,12 +65,6 @@
   "prototype": {
     "unslop-33": ["→", "→", "→", "→", "etc.", "e.g.", "e.g.", "e.g.", "e.g.", "e.g.", "e.g."]
   },
-  "tdd": {
-    "harness-names": ["Skill tool"],
-    "unslop-13": ["-"],
-    "unslop-31": ["leverage"],
-    "unslop-33": ["→", "→", "→", "→", "etc."]
-  },
   "verify": {
     "unslop-26": [
       "harness",
