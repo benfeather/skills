@@ -4,7 +4,7 @@
 Usage: work.py
 
 Each field of `Brick` gets a getter that counts, and work.gd plays the scene on a full level. The
-worst tick is held to the budget of the repo's docs/agents/performance.md.
+worst tick is held to the budget in the repo's README.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from suites import SUITES
 
-# docs/agents/performance.md: the most reads in one tick, for each brick of the level.
+# README.md: the most reads in one tick, for each brick of the level.
 BUDGET = 40
 BRICK = "core/brick.gd"
 PACK = "packs/main.slatepack"
