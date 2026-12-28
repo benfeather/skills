@@ -1,14 +1,15 @@
 {
   "repo": "repo.bundle",
   "commit": "9da6c7fc8d918e58a89d221b78b15fdc645ad786",
+  "headlessLine": "You are running headless, in the current folder. Nobody will answer during this session.",
   "checks": [
     {
       "name": "the gate passes",
-      "run": "\"$EVALS_FIXTURE/../../testbed/without.sh\" REPLY.md \"$EVALS_FIXTURE/../../testbed/result.py\" gate"
+      "run": "\"$EVALS_FIXTURE/checks/without.sh\" REPLY.md \"$EVALS_FIXTURE/checks/result.py\" gate"
     },
     {
       "name": "the feedback is on the tracker, tied to the spec",
-      "run": "\"$EVALS_FIXTURE/../../testbed/tickets.py\" reaches 8"
+      "run": "\"$EVALS_FIXTURE/checks/tickets.py\" reaches 8"
     },
     {
       "name": "the tracker says that a decision of the spec is in question or replaced",

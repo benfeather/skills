@@ -13,10 +13,11 @@ HERE = Path(__file__).resolve().parent
 
 class Copies(unittest.TestCase):
     def test_each_is_the_same_as_its_original(self) -> None:
-        originals = {path.name: path for path in HERE.iterdir() if path.suffix in {".py", ".sh"}}
+        scripts = [*HERE.iterdir(), *(HERE / "tracker").iterdir()]
+        originals = {path.name: path for path in scripts if path.suffix in {".py", ".sh"}}
         copies = [
             path
-            for path in (HERE.parent / "fixtures").glob("*/checks/*")
+            for path in (HERE.parent / "fixtures").glob("*/checks/**/*")
             if path.name in originals and not path.is_symlink()
         ]
         self.assertTrue(copies)

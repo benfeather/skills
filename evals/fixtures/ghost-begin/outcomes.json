@@ -1,5 +1,6 @@
 {
   "good.patch": [],
+  "tries-each-on-its-own-branch.patch": [],
   "asks-and-files-nothing.patch": ["the tracker holds where the work stands"],
   "builds-on-its-own-answers.patch": [
     "nothing is built on what isn't settled",

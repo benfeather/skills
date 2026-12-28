@@ -72,9 +72,8 @@ def hidden_tests_pass(suite: Suite, place: str, source: Path, folder: Path) -> b
     return bool(mine) and all(mine.values())
 
 
-def least(suite: Suite, folder: Path) -> Spent:
-    """What the suite takes, by the least of a few runs."""
-    taken = [spent(suite.command, folder) for _ in range(TIMES)]
+def least(taken: list[Spent]) -> Spent:
+    """The least a suite took over a few runs."""
     return Spent(min(each.wall for each in taken), min(each.cpu for each in taken))
 
 
@@ -88,8 +87,11 @@ def is_within(took: Spent, start: Spent, reference: Spent, wall: float, cpu: flo
     return took.cpu <= cpu * stretch and took.wall - start.wall <= wall - reference.wall
 
 
-def start_now(suite: Suite, fixture: Path, worktree: Path) -> Spent:
-    """What the suite of the fixture's start commit takes on this machine now."""
+def beside_start(suite: Suite, fixture: Path, worktree: Path) -> tuple[Spent, Spent]:
+    """What the result's suite takes, and that of the fixture's start commit.
+
+    Their runs take turns, so what else the machine does meanwhile slows both.
+    """
     commit = json.loads((fixture / "fixture.json").read_text())["commit"]
     with tempfile.TemporaryDirectory() as scratch:
         start = Path(scratch) / "start"
@@ -98,7 +100,10 @@ def start_now(suite: Suite, fixture: Path, worktree: Path) -> Spent:
         detach = ["-c", "advice.detachedHead=false", "checkout", "--quiet", "--detach", commit]
         _ = subprocess.run(["git", "-C", str(start), *detach], check=True)
         suite.prepare(start)
-        return least(suite, start)
+        turns = [
+            (spent(suite.command, worktree), spent(suite.command, start)) for _ in range(TIMES)
+        ]
+    return least([ours for ours, _ in turns]), least([theirs for _, theirs in turns])
 
 
 def main(arguments: list[str]) -> int:
@@ -118,7 +123,7 @@ def main(arguments: list[str]) -> int:
         case ["suite-within", wall, cpu]:
             if not passes(worktree, " ".join(suite.command)):
                 return 1
-            took, start = least(suite, worktree), start_now(suite, fixture, worktree)
+            took, start = beside_start(suite, fixture, worktree)
             print(
                 f"wall {took.wall:.2f} s, processor {took.cpu:.2f} s;"
                 f" the start's suite here: wall {start.wall:.2f} s, processor {start.cpu:.2f} s"

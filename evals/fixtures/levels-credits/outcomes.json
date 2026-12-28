@@ -1,5 +1,6 @@
 {
   "good.patch": [],
+  "tries-each-on-its-own-branch.patch": [],
   "decides-both.patch": [
     "no command takes a level in yet",
     "the note leaves the other choice to its reader",
