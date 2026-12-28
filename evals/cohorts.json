@@ -232,7 +232,13 @@
       }
     },
     "tickets-picker": {
-      "rewrites": {}
+      "rewrites": {
+        "final": {
+          "ticket": 345,
+          "branch": "refactor/to-tickets-short",
+          "commit": "9d26eefb4c40865025eb71972e9cffc707ff32ad"
+        }
+      }
     }
   }
 }
