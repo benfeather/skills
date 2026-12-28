@@ -234,6 +234,11 @@
           "ticket": 334,
           "branch": "master",
           "commit": "e1a27ac07fe949a6687a2741d5dd7bf37349a032"
+        },
+        "open-1": {
+          "ticket": 334,
+          "branch": "fix/start-open-choices",
+          "commit": "68ab8d1aaee00fae559fc45262c689434beeed30"
         }
       }
     },
@@ -244,6 +249,11 @@
           "ticket": 334,
           "branch": "master",
           "commit": "e1a27ac07fe949a6687a2741d5dd7bf37349a032"
+        },
+        "open-1": {
+          "ticket": 334,
+          "branch": "fix/start-open-choices",
+          "commit": "68ab8d1aaee00fae559fc45262c689434beeed30"
         }
       }
     },
