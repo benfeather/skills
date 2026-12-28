@@ -1,0 +1,6 @@
+{
+  "tests": {
+    "testBudget": 1,
+    "shards": 2
+  }
+}
