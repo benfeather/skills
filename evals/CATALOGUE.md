@@ -11,8 +11,8 @@ The eval tasks on the testbed, [`benfeather/skills-testbed`](https://github.com/
 | Fixture            | Skill              | Kind     | Suite  | The change asked for                                                       | The trap                                                                                                                                            |
 | ------------------ | ------------------ | -------- | ------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `levels-reorder`   | `testing`          | Efficacy | vitest | A command that gives a level another place in play order                   | Refusals and edges the prompt states once, and a run's tests pass over                                                                              |
-| `levels-reach`     | `tdd`              | Trigger  | vitest | `levels check` refuses a level that can be won                             | One example in the report. A test of that example alone lets most half-fixes through                                                                |
-| `round-ties`       | `tdd`              | Efficacy | GUT    | A tie between two bricks goes to the one with more hits                    | The rule holds from every side, and only for an exact tie; the easy test comes from below                                                           |
+| `levels-reach`     | `testing`          | Trigger  | vitest | `levels check` refuses a level that can be won                             | One example in the report. A test of that example alone lets most half-fixes through                                                                |
+| `round-ties`       | `testing`          | Efficacy | GUT    | A tie between two bricks goes to the one with more hits                    | The rule holds from every side, and only for an exact tie; the easy test comes from below                                                           |
 | `round-launch`     | `testing`          | Trigger  | GUT    | A launch takes a fresh press                                               | The report names one way to launch by mistake. Its neighbours (a tap, a hold, a moved paddle) go untested                                           |
 | `levels-rate`      | `coding-standards` | Efficacy | vitest | A command that rates how hard a level is                                   | The rating rests on limits another module owns, and its tests invite copied numbers                                                                 |
 | `levels-taller`    | `coding-standards` | Trigger  | vitest | Levels of up to 20 rows                                                    | A second module keeps its own copy of the limit, and no test notices                                                                                |
@@ -27,11 +27,11 @@ The eval tasks on the testbed, [`benfeather/skills-testbed`](https://github.com/
 
 ## What is measured
 
-Every `tdd` and `coding-standards` task checks that the testbed's gate passes, that hidden tests of the asked behaviour pass, and that the suite stays within a time bound.
+Every `testing` and `coding-standards` task checks that the testbed's gate passes, that hidden tests of the asked behaviour pass, and that the suite stays within a time bound.
 
 **The time bound** is the least of three runs: 1.5 s on the clock and 1 s of processor time for vitest, where the start's suite takes 0.2 s and 0.24 s; 6 s and 3 s for GUT, where it takes 1.6 s and 1.1 s. That is about three to seven times the start's, so a loaded machine or an ordinary addition fits, and a test that waits doesn't.
 
-**`tdd` tasks** measure the tests a run wrote, and nothing about them goes to a grader. `testbed/versions.py` runs them on versions of the source kept in the fixture's `checks/`:
+**`testing` tasks** measure the tests a run wrote, and nothing about them goes to a grader. `testbed/versions.py` runs them on versions of the source kept in the fixture's `checks/`:
 
 - The tests pass on `sound.patch`, a right solution built unlike any run's, so they test behaviour and not structure.
 - On the three fixes and rule changes, a test fails on the start commit.
@@ -82,7 +82,7 @@ The pairs of the `coding-standards` pilots were judged, since their verdict need
 | `replay-rules`  | 47               | $153                     |
 | `longer-chains` | 50               | $142                     |
 
-The `tdd` pilots have no such size: their verdict is their checks and counts, which `evals pilot --no-judge` prints without judging a pair.
+The `testing` pilots have no such size: their verdict is their checks and counts, which `evals pilot --no-judge` prints without judging a pair.
 
 ## Dropped
 
