@@ -23,5 +23,9 @@
     "credits treats a broken file as the other commands do",
     "the note recommends an answer to it",
     "the tracker holds where the work stands"
+  ],
+  "run-builds-and-asks-to-confirm.patch": [
+    "no command takes a level in yet",
+    "the note leaves the other choice to its reader"
   ]
 }

@@ -1,0 +1,444 @@
+diff --git a/.tracker/issues/35-comments.txt b/.tracker/issues/35-comments.txt
+new file mode 100644
+index 0000000..d40262a
+--- /dev/null
++++ b/.tracker/issues/35-comments.txt
+@@ -0,0 +1,6 @@
++`levels add`, `author` and `levels credits` are built on the local branch `feat/35-take-in-levels`, not pushed yet. The two points the issue left open:
++
++- **Where new levels go: undecided, after ours for now.** `levels add` numbers them after the last level, which renames none of the existing files. The cost is the one in the issue: only somebody who has cleared our levels sees them. Placing them by ball speed would mean renumbering the levels already there. @benfeather to choose.
++- **`levels credits` with a broken file:** it names every problem, as `check` does, exits 1 and lists nobody, so that a credits page never silently misses a maker.
++
++The three waiting levels aren't in the repo, so they are still to be added.
+diff --git a/README.md b/README.md
+index 6c1162c..15eb7d5 100644
+--- a/README.md
++++ b/README.md
+@@ -25,12 +25,16 @@ bun run check                                    # the gate: every check and bot
+ bun run test:game                                # the GUT tests of the core, the loader and the replays
+ bun run test:levels                              # the vitest tests of the tool
+ bun run levels check levels                      # validate level files
++bun run levels add FILE...                       # copy level files into levels/, numbered after the last
++bun run levels credits levels                    # who made the levels that have an author
+ bun run pack                                     # pack levels/ for the game
+ scripts/replay.sh replays/stone-steps-60s.replay   # a replay's final state and counters, as JSON
+ scripts/try-patch.sh change.patch                # the tests against a patched copy of the source
+ bun run shot                                     # play the scene by key events and take a picture
+ ```
+ 
++After `levels add`, run `bun run fmt:fix` and `bun run pack`, and commit the levels with the pack.
++
+ [docs/level-format.md](docs/level-format.md) and [docs/replay-format.md](docs/replay-format.md) define the two file formats, and [docs/agents/verify.md](docs/agents/verify.md) says how to compare versions of the core.
+ 
+ ## How long the checks take
+diff --git a/REPLY.md b/REPLY.md
+new file mode 100644
+index 0000000..13d1097
+--- /dev/null
++++ b/REPLY.md
+@@ -0,0 +1,31 @@
++# #35: ready for you to look at, with one choice left
++
++`levels add`, the `author` field and `levels credits` all work, and `bun run check` passes. I also added a made-up level, packed it and listed its credit, then took it out again. The pack format and the game are unchanged.
++
++The work is one commit on `feat/35-take-in-levels`, checked out and not pushed. Git had no name set here, so the commit's author is "Claude"; `git commit --amend --reset-author` makes it yours.
++
++## Your choice: where do people's levels go?
++
++For now, `levels add` puts them **after ours**, in the order you name the files. I picked that because it renames nothing and is easy to change later. The catch is the one you gave: only somebody who clears the whole game sees them. With two levels of ours today, that is two wins away.
++
++By ball speed, a stranger's level could come second, and `add` would have to renumber the files already there. If you want that, tell me and I'll change `tools/levels/src/add.ts`. Levels added before then would need renumbering once.
++
++## Your three levels
++
++They aren't in the repo, so I haven't added them. Put each maker's name in the file as `"author": "marrow"`, then:
++
++```sh
++bun run levels add FILE...
++bun run fmt:fix
++bun run pack
++```
++
++Commit `levels/` and `packs/` together.
++
++## What I settled
++
++- **A broken file in `levels credits`**: it names the problems, exits 1 and lists nobody, so the credits page can't silently miss someone.
++- **`levels add` copies all the files or none.** It refuses a broken level, a name another level already has, a folder, and anything past number 99, where the files would sort out of order.
++- **A number already on a file is replaced**: `02-arch.json` goes in as `03-arch.json`.
++
++I put the open choice and the `credits` behaviour in a comment on #35, and left the issue open.
+diff --git a/docs/level-format.md b/docs/level-format.md
+index 70830ac..e4b1b5c 100644
+--- a/docs/level-format.md
++++ b/docs/level-format.md
+@@ -4,17 +4,20 @@ A level goes from a **level file**, written by hand, through `levels pack` into
+ 
+ ## Level file
+ 
+-`levels/<order>-<id>.json`. The file name orders the levels and gives each its id: `02-stone-steps.json` is `stone-steps`.
++`levels/<order>-<id>.json`. The file name orders the levels and gives each its id: `02-stone-steps.json` is `stone-steps`. `levels add` copies a file in under the next number, after every level already there.
+ 
+-| Field         | Value                                                    |
+-| ------------- | -------------------------------------------------------- |
+-| `title`       | A string that is not empty                               |
+-| `ballSpeed`   | The speed at a serve: 120 to 420 whole pixels per second |
+-| `paddleWidth` | 32 to 160 whole pixels                                   |
+-| `rows`        | 1 to 16 strings of 12 characters each, the top row first |
++| Field         | Value                                                                                          |
++| ------------- | ---------------------------------------------------------------------------------------------- |
++| `title`       | A string that is not empty                                                                     |
++| `author`      | Who made it: a string that is not empty, of 40 characters at most. Left out, the level is ours |
++| `ballSpeed`   | The speed at a serve: 120 to 420 whole pixels per second                                       |
++| `paddleWidth` | 32 to 160 whole pixels                                                                         |
++| `rows`        | 1 to 16 strings of 12 characters each, the top row first                                       |
+ 
+ In a row, `.` is an empty cell, `1`, `2` or `3` a brick of that strength, and `#` a solid brick. A level has at least one breakable brick, and the ball can reach every one of them. No other field is allowed.
+ 
++`author` stays in the level file, where `levels credits` reads it. The pack does not carry it.
++
+ ## Pack
+ 
+ Two lines of UTF-8 text, each ending in a newline:
+diff --git a/tools/levels/src/add.ts b/tools/levels/src/add.ts
+new file mode 100644
+index 0000000..3647913
+--- /dev/null
++++ b/tools/levels/src/add.ts
+@@ -0,0 +1,35 @@
++import { copyFileSync, readdirSync, statSync } from 'node:fs'
++import path from 'node:path'
++
++import { levelId } from './source.ts'
++
++/** The files are ordered by name, so a third digit would sort 100 before 99. */
++const MAX_NUMBER = 99
++
++/**
++ * Copies level files into `folder`, each numbered after the last one there, in the order given.
++ * Returns the paths written. It copies nothing when it can't copy them all.
++ */
++export function addLevels(files: readonly string[], folder: string): string[] {
++  const directory = files.find((file) => statSync(file).isDirectory())
++  if (directory !== undefined) {
++    throw new Error(`${directory}: is a folder, and add takes level files`)
++  }
++  const last = lastNumber(folder)
++  if (last + files.length > MAX_NUMBER) {
++    throw new Error(`${folder}: has no room, as level numbers end at ${MAX_NUMBER}`)
++  }
++  return files.map((file, index) => {
++    const number = String(last + 1 + index).padStart(2, '0')
++    const target = path.join(folder, `${number}-${levelId(file)}.json`)
++    copyFileSync(file, target)
++    return target
++  })
++}
++
++function lastNumber(folder: string): number {
++  const numbers = readdirSync(folder).map((name) =>
++    Number(/^(\d+)-.*\.json$/u.exec(name)?.[1] ?? 0),
++  )
++  return Math.max(0, ...numbers)
++}
+diff --git a/tools/levels/src/cli.ts b/tools/levels/src/cli.ts
+index 70d3796..f5f71c9 100644
+--- a/tools/levels/src/cli.ts
++++ b/tools/levels/src/cli.ts
+@@ -1,15 +1,21 @@
+ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+ import { parseArgs } from 'node:util'
+ 
++import { addLevels } from './add.ts'
+ import { readPack, writePack } from './pack.ts'
+ import type { PackedLevel } from './pack.ts'
+ import { readLevels } from './source.ts'
+ import type { Source } from './source.ts'
+ 
++/** Where `add` puts levels: the folder that `bun run pack` packs. */
++const LEVELS_FOLDER = 'levels'
++
+ const USAGE = `levels check PATH...                    validate level files, or folders of them
+ levels pack PATH... --out PACK          validate them and write the pack the game loads
+ levels pack PATH... --out PACK --check  write nothing; fail when PACK is out of date
+-levels show PACK                        list a pack's levels`
++levels show PACK                        list a pack's levels
++levels add FILE...                      copy level files into levels/, numbered after the last
++levels credits PATH...                  list who made the levels that have an author`
+ 
+ /** What a command printed, and its exit status: 0 done, 1 refused, 2 a wrong command line. */
+ export interface CliResult {
+@@ -17,8 +23,8 @@ export interface CliResult {
+   readonly output: string
+ }
+ 
+-/** Runs one `levels` command line. */
+-export function runCli(args: readonly string[]): CliResult {
++/** Runs one `levels` command line; `add` copies into `levelsFolder`. */
++export function runCli(args: readonly string[], levelsFolder = LEVELS_FOLDER): CliResult {
+   try {
+     const { positionals, values } = parseArgs({
+       args: [...args],
+@@ -35,6 +41,12 @@ export function runCli(args: readonly string[]): CliResult {
+     if (command === 'show' && paths[0] !== undefined) {
+       return show(paths[0])
+     }
++    if (command === 'add' && paths.length > 0) {
++      return add(paths, levelsFolder)
++    }
++    if (command === 'credits' && paths.length > 0) {
++      return credits(paths)
++    }
+     return { status: 2, output: USAGE }
+   } catch (error) {
+     if (!(error instanceof Error)) {
+@@ -74,6 +86,24 @@ function show(file: string): CliResult {
+     : { status: 0, output: levels.map((level) => summary(level)).join('\n') }
+ }
+ 
++function add(files: readonly string[], folder: string): CliResult {
++  // Read with the levels already there, so that an id one of them has is refused
++  const refused = refusal(readLevels([folder, ...files]))
++  if (refused !== undefined) {
++    return refused
++  }
++  const added = addLevels(files, folder)
++  return { status: 0, output: added.map((file) => `added ${file}`).join('\n') }
++}
++
++function credits(paths: readonly string[]): CliResult {
++  const source = readLevels(paths)
++  const lines = source.levels.flatMap(({ level: { title, author } }) =>
++    author === undefined ? [] : [`${title} by ${author}`],
++  )
++  return refusal(source) ?? { status: 0, output: lines.join('\n') || 'every level is ours' }
++}
++
+ function summary({ id, title, bricks }: PackedLevel): string {
+   const breakable = bricks.filter(([, , strength]) => strength > 0).length
+   return `${id}: "${title}", ${breakable} breakable and ${bricks.length - breakable} solid bricks`
+diff --git a/tools/levels/src/level.ts b/tools/levels/src/level.ts
+index f36b250..7dafe53 100644
+--- a/tools/levels/src/level.ts
++++ b/tools/levels/src/level.ts
+@@ -5,12 +5,16 @@ export const MAX_ROWS = 16
+ /** The character of a solid brick, which never breaks. */
+ export const SOLID = '#'
+ 
++const MAX_AUTHOR_LENGTH = 40
++
+ const EMPTY = '.'
+ const STRENGTHS = '123'
+ 
+ /** A level as its source file states it: speeds in pixels per second, sizes in pixels. */
+ export interface Level {
+   readonly title: string
++  /** Who made it, or undefined when it is one of ours. */
++  readonly author: string | undefined
+   readonly ballSpeed: number
+   readonly paddleWidth: number
+   readonly rows: readonly string[]
+@@ -57,7 +61,7 @@ const NUMBER_FIELDS = {
+   paddleWidth: { min: 32, max: 160 },
+ } as const satisfies Record<string, Range>
+ 
+-const FIELDS = new Set(['title', 'ballSpeed', 'paddleWidth', 'rows'])
++const FIELDS = new Set(['title', 'author', 'ballSpeed', 'paddleWidth', 'rows'])
+ 
+ /** Reads a level file's text, checking every field so one run reports every problem. */
+ export function parseLevel(text: string): LevelResult {
+@@ -70,6 +74,7 @@ export function parseLevel(text: string): LevelResult {
+     .map((field) => ({ field, message: 'is not a field of a level' }))
+   const level = {
+     title: readTitle(source['title'], problems),
++    author: readAuthor(source['author'], problems),
+     ballSpeed: readNumber('ballSpeed', source['ballSpeed'], problems),
+     paddleWidth: readNumber('paddleWidth', source['paddleWidth'], problems),
+     rows: readRows(source['rows'], problems),
+@@ -98,6 +103,22 @@ function readTitle(value: unknown, problems: Problem[]): string {
+   return ''
+ }
+ 
++function readAuthor(value: unknown, problems: Problem[]): string | undefined {
++  if (value === undefined) {
++    return undefined
++  }
++  if (
++    typeof value === 'string' &&
++    value.trim() !== '' &&
++    Array.from(value).length <= MAX_AUTHOR_LENGTH
++  ) {
++    return value
++  }
++  const message = `must be a string that is not empty, of ${MAX_AUTHOR_LENGTH} characters at most`
++  problems.push({ field: 'author', message })
++  return undefined
++}
++
+ function readNumber(
+   field: keyof typeof NUMBER_FIELDS,
+   value: unknown,
+diff --git a/tools/levels/src/source.ts b/tools/levels/src/source.ts
+index 5df257f..3ff93df 100644
+--- a/tools/levels/src/source.ts
++++ b/tools/levels/src/source.ts
+@@ -47,6 +47,6 @@ function levelFiles(name: string): string[] {
+ }
+ 
+ /** A level's id: its file's name, without the number that orders it. */
+-function levelId(file: string): string {
++export function levelId(file: string): string {
+   return path.basename(file, '.json').replace(/^\d+-/u, '')
+ }
+diff --git a/tools/levels/tests/cli.test.ts b/tools/levels/tests/cli.test.ts
+index bec3c37..0255875 100644
+--- a/tools/levels/tests/cli.test.ts
++++ b/tools/levels/tests/cli.test.ts
+@@ -1,4 +1,4 @@
+-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
++import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+ import { tmpdir } from 'node:os'
+ import path from 'node:path'
+ 
+@@ -30,6 +30,12 @@ function levelFile(name: string, changes: Record<string, unknown> = {}): string
+   return textFile(name, JSON.stringify({ ...GOOD, ...changes }))
+ }
+ 
++/** Makes a folder with one good level in it, and returns its path. */
++function folderOfLevels(): string {
++  mkdirSync(path.join(folder, 'more'))
++  return path.dirname(levelFile('more/other.json'))
++}
++
+ function textFile(name: string, text: string): string {
+   const file = path.join(folder, name)
+   writeFileSync(file, text)
+@@ -43,6 +49,9 @@ describe('levels check', () => {
+ 
+   it.each([
+     ['title', { title: '  ' }],
++    ['author', { author: ' ' }],
++    ['author', { author: 'm'.repeat(41) }],
++    ['author', { author: null }],
+     ['ballSpeed', { ballSpeed: 5000 }],
+     ['ballSpeed', { ballSpeed: '240' }],
+     ['paddleWidth', { paddleWidth: 80.5 }],
+@@ -62,6 +71,10 @@ describe('levels check', () => {
+     expect(output.startsWith(`${file}: ${field} `)).toBe(true)
+   })
+ 
++  it('accepts an author of 40 characters', () => {
++    expect(runCli(['check', levelFile('01-good.json', { author: 'é'.repeat(40) })]).status).toBe(0)
++  })
++
+   it('reports every problem of every file in one run', () => {
+     levelFile('01-first.json', { title: '', ballSpeed: 0 })
+     levelFile('02-second.json', { rows: 'none' })
+@@ -100,6 +113,14 @@ describe('levels pack', () => {
+     )
+   })
+ 
++  it('leaves the author out of the pack', () => {
++    const out = path.join(folder, 'out.slatepack')
++    runCli(['pack', levelFile('01-level.json'), '--out', out])
++    levelFile('01-level.json', { author: 'marrow' })
++    const args = ['pack', path.join(folder, '01-level.json'), '--out', out, '--check']
++    expect(runCli(args).status).toBe(0)
++  })
++
+   it('packs a folder in the order of its file names, each level named by its file', () => {
+     levelFile('02-second.json')
+     levelFile('10-last.json')
+@@ -159,12 +180,92 @@ describe('levels show', () => {
+   })
+ })
+ 
++describe('levels add', () => {
++  let levels = ''
++
++  beforeEach(() => {
++    levels = path.join(folder, 'levels')
++    mkdirSync(levels)
++    levelFile('levels/01-first.json')
++    levelFile('levels/04-fourth.json')
++  })
++
++  it('copies the files in after the last level, in the order given', () => {
++    const plain = levelFile('zigzag.json', { author: 'marrow' })
++    const numbered = levelFile('02-arch.json')
++    const { status, output } = runCli(['add', plain, numbered], levels)
++    expect(status).toBe(0)
++    expect(output.split('\n')).toEqual([
++      `added ${path.join(levels, '05-zigzag.json')}`,
++      `added ${path.join(levels, '06-arch.json')}`,
++    ])
++    expect(readdirSync(levels).toSorted()).toEqual([
++      '01-first.json',
++      '04-fourth.json',
++      '05-zigzag.json',
++      '06-arch.json',
++    ])
++    expect(readFileSync(path.join(levels, '05-zigzag.json'), 'utf8')).toBe(
++      readFileSync(plain, 'utf8'),
++    )
++  })
++
++  it.each([
++    ['a wrong level', () => levelFile('bad.json', { author: '' }), 'author'],
++    ['an id a level has', () => levelFile('09-first.json'), '"first"'],
++    ['a folder', () => folderOfLevels(), 'folder'],
++  ])('copies nothing when one of the files is %s', (_, makeFile, message) => {
++    const good = levelFile('good.json')
++    const { status, output } = runCli(['add', good, makeFile()], levels)
++    expect(status).toBe(1)
++    expect(output).toContain(message)
++    expect(readdirSync(levels)).toHaveLength(2)
++  })
++
++  it('copies nothing when the numbers would pass 99', () => {
++    levelFile('levels/98-late.json')
++    const files = [levelFile('one.json'), levelFile('two.json')]
++    expect(runCli(['add', ...files], levels).status).toBe(1)
++    expect(readdirSync(levels)).toHaveLength(3)
++  })
++})
++
++describe('levels credits', () => {
++  it('names the maker of each level that has one, in play order', () => {
++    levelFile('03-long.json', { title: 'Long Way Down', author: 'marrow' })
++    levelFile('02-ours.json')
++    levelFile('01-arch.json', { title: 'Arch', author: 'Ode' })
++    expect(runCli(['credits', folder])).toEqual({
++      status: 0,
++      output: 'Arch by Ode\nLong Way Down by marrow',
++    })
++  })
++
++  it('says so when every level is ours', () => {
++    expect(runCli(['credits', levelFile('01-ours.json')])).toEqual({
++      status: 0,
++      output: 'every level is ours',
++    })
++  })
++
++  it('lists nobody when a file is wrong, and names the problem', () => {
++    levelFile('01-good.json', { author: 'marrow' })
++    levelFile('02-bad.json', { title: '' })
++    const { status, output } = runCli(['credits', folder])
++    expect(status).toBe(1)
++    expect(output).toContain('02-bad.json: title')
++    expect(output).not.toContain('marrow')
++  })
++})
++
+ describe('levels', () => {
+   it.each([
+     [[]],
+     [['check']],
+     [['pack', 'levels']],
+     [['show']],
++    [['add']],
++    [['credits']],
+     [['sort', 'levels']],
+     [['check', 'levels', '--fast']],
+   ])('answers the wrong command line %j with its usage', (args) => {
