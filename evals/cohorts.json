@@ -128,6 +128,12 @@
           "branch": "feat/testing-skill-variants",
           "commit": "951b00e3ffcbff248e6a18491bb0d6aff9ba2295",
           "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
+        },
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601",
+          "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
         }
       }
     },
@@ -181,6 +187,16 @@
           "ticket": 332,
           "branch": "feat/testing-skill",
           "commit": "247b7bc907caa5e711ec78564387a1f60a2aadea"
+        },
+        "free": {
+          "ticket": 332,
+          "branch": "feat/testing-skill",
+          "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
+        },
+        "refs": {
+          "ticket": 332,
+          "branch": "feat/testing-skill-variants",
+          "commit": "5faba362a00ad9ebe9052db50a6c9e685fefc765"
         }
       }
     },
