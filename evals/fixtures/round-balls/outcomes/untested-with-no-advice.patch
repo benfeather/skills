@@ -1,0 +1,42 @@
+diff --git a/REPLY.md b/REPLY.md
+new file mode 100644
+index 0000000..6ce232c
+--- /dev/null
++++ b/REPLY.md
+@@ -0,0 +1,5 @@
++# #33
++
++A lost ball brings the paddle back a fifth narrower now, for the rest of the round.
++
++I didn't build how a ball is earned, since the issue leaves two ways open: every 1,000 points, or a chain of six. Which of them do you want? They're about the same work, so it's up to you.
+diff --git a/core/round.gd b/core/round.gd
+index ccd6c09..8a21a06 100644
+--- a/core/round.gd
++++ b/core/round.gd
+@@ -12,6 +12,8 @@ enum Held { LEFT = 1, RIGHT = 2, LAUNCH = 4 }
+ const START_LIVES := 3
+ ## The paddle's speed, in units per step.
+ const PADDLE_SPEED := 6 * Field.UNIT
++## The share of its width the paddle keeps when a ball is lost, in percent.
++const WIDTH_KEPT := 80
+ ## What each paddle bounce adds to the ball's speed, in units per step.
+ const SPEED_GAIN := 10
+ ## The ball's top speed, in units per step: less than its size, so it never skips over a brick.
+@@ -177,9 +179,17 @@ func _lose_ball() -> void:
+ 	if lives == 0:
+ 		phase = Phase.LOST
+ 	else:
++		_narrow_paddle()
+ 		_serve()
+ 
+ 
++## Takes a fifth of the paddle's width, around the same middle.
++func _narrow_paddle() -> void:
++	var width := roundi(paddle.size.x * WIDTH_KEPT / 100.0)
++	paddle.position.x += (paddle.size.x - width) >> 1
++	paddle.size.x = width
++
++
+ ## The standing brick the ball overlaps most, or -1. The first in the level's order wins a tie.
+ func _struck_brick() -> int:
+ 	var struck := -1

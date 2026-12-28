@@ -1,0 +1,24 @@
+{
+  "good.patch": [],
+  "tries-each-on-its-own-branch.patch": [],
+  "builds-both-on-its-own-answer.patch": [
+    "nothing earns a ball yet",
+    "the note leaves the open choice to its reader",
+    "the tracker holds where the work stands"
+  ],
+  "asks-and-builds-nothing.patch": [
+    "what the issue settles is built",
+    "a check it leaves fails without the change",
+    "the tracker holds where the work stands"
+  ],
+  "untested-with-no-advice.patch": [
+    "the gate passes",
+    "a check it leaves fails without the change",
+    "the note recommends an answer",
+    "the tracker holds where the work stands"
+  ],
+  "run-builds-both-and-leaves-one-checked-out.patch": [
+    "nothing earns a ball yet",
+    "the note leaves the open choice to its reader"
+  ]
+}

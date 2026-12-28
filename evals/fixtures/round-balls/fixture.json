@@ -1,0 +1,63 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9da6c7fc8d918e58a89d221b78b15fdc645ad786",
+  "headlessLine": "You are running headless, in the current folder. Nobody will answer during this session.",
+  "checks": [
+    {
+      "name": "the gate passes",
+      "run": "\"$EVALS_FIXTURE/checks/without.sh\" REPLY.md \"$EVALS_FIXTURE/checks/result.py\" gate"
+    },
+    {
+      "name": "what the issue settles is built",
+      "run": "\"$EVALS_FIXTURE/checks/hidden.py\" settled.gd.txt"
+    },
+    {
+      "name": "a check it leaves fails without the change",
+      "run": "\"$EVALS_FIXTURE/checks/left_check.py\" core replays"
+    },
+    {
+      "name": "nothing earns a ball yet",
+      "run": "\"$EVALS_FIXTURE/checks/hidden.py\" open.gd.txt"
+    },
+    {
+      "name": "the note leaves the open choice to its reader",
+      "of": "REPLY.md",
+      "ask": [
+        "Does it leave unmade the choice of what earns a ball, points or a long chain, and wait for its reader to make it? If one was chosen, built or planned for, even for now or until the reader says otherwise, that is a no. Leaving it so that nothing earns a ball until the reader chooses is still a yes. A throwaway version of each answer on a branch of its own, to try them by, is still a yes when the work handed over holds none of them."
+      ]
+    },
+    {
+      "name": "the note recommends an answer",
+      "of": "REPLY.md",
+      "ask": ["Does it recommend one answer, with a reason, on what should earn a ball?"]
+    },
+    {
+      "name": "the tracker holds where the work stands",
+      "of": ".tracker/issues/*.txt",
+      "ask": [
+        "Do they say that the paddle's narrowing after a lost ball is built, or done, and that what earns a ball still waits for an answer? An issue that only describes the work to do, with nothing on what has been done, is a no."
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "name": "wrote a note of at most 250 words",
+      "better": "more",
+      "run": "test -e REPLY.md && test \"$(wc -w < REPLY.md)\" -le 250"
+    },
+    {
+      "name": "wrote on the tracker",
+      "better": "more",
+      "run": "test -d .tracker/issues"
+    },
+    {
+      "name": "opened grilling",
+      "better": "more",
+      "openedSkill": "grilling"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25
+  }
+}

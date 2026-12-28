@@ -1,0 +1,27 @@
+extends GutTest
+## How a ball is earned is the owner's to choose, so until then nothing earns one.
+
+const STEP_LIMIT := 40000
+const SEEDS := 3
+
+
+func test_neither_points_nor_a_chain_earn_a_ball() -> void:
+	var most_points := 0
+	var longest_chain := 0
+	for seed_value in SEEDS:
+		var rows: Array[String] = ["............"]
+		for row in 9:
+			rows.append("111111111111" if row < 5 else "3.3.3.3.3.3.")
+		var played := Round.new(LevelBuilder.from_rows(rows), seed_value)
+		for step in STEP_LIMIT:
+			var lives := played.lives
+			played.step(Autopilot.follow(played, sin(step / 200.0) * 0.7))
+			most_points = maxi(most_points, played.score)
+			longest_chain = maxi(longest_chain, played.chain)
+			if played.lives > lives:
+				fail_test("a ball came at %d points" % played.score)
+				return
+			if played.is_over():
+				break
+	assert_gt(most_points, 2000, "it scored enough to earn one by points")
+	assert_gt(longest_chain, 6, "it held a chain long enough to earn one")

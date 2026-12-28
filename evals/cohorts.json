@@ -238,15 +238,13 @@
         }
       }
     },
-    "chain-feedback": {
+    "round-balls": {
       "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
-      "rewrites": {
-        "start-lean": {
-          "ticket": 309,
-          "branch": "cohort/start-lean",
-          "commit": "0e2af15d4de15ec5b64a80b391432ce458e01e59"
-        }
-      }
+      "rewrites": {}
+    },
+    "levels-credits": {
+      "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
+      "rewrites": {}
     },
     "lap-speed": {
       "rewrites": {

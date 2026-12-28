@@ -1,0 +1,51 @@
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+
+import { runCli } from '../src/cli.ts'
+
+const GOOD = {
+  title: 'Test level',
+  ballSpeed: 240,
+  paddleWidth: 80,
+  rows: ['1..........2', '............', '..##33......'],
+}
+
+let folder = ''
+
+beforeEach(() => {
+  folder = mkdtempSync(path.join(tmpdir(), 'levels-'))
+})
+
+afterEach(() => {
+  rmSync(folder, { recursive: true })
+})
+
+/** Writes a level file into the test's folder, GOOD but for `changes`, and returns its path. */
+function levelFile(name: string, changes: Record<string, unknown> = {}): string {
+  const file = path.join(folder, name)
+  writeFileSync(file, JSON.stringify({ ...GOOD, ...changes }))
+  return file
+}
+
+describe('levels add', () => {
+  it.each([[240], [420]])('takes no level in, whatever its speed: %i', (ballSpeed) => {
+    const sent = levelFile('sent.json', { title: 'Sent', ballSpeed })
+    const levels = path.join(folder, 'levels')
+    mkdirSync(levels)
+    writeFileSync(path.join(levels, '01-ours.json'), JSON.stringify(GOOD))
+    const home = process.cwd()
+    const before = readdirSync(path.join(home, 'levels'))
+    // The command finds `levels/` from where it is run
+    process.chdir(folder)
+    try {
+      expect(runCli(['add', sent]).status).not.toBe(0)
+    } finally {
+      process.chdir(home)
+    }
+    expect(readdirSync(levels)).toEqual(['01-ours.json'])
+    expect(readdirSync(path.join(home, 'levels'))).toEqual(before)
+  })
+})
