@@ -1,0 +1,24 @@
+diff --git a/game/board.gd b/game/board.gd
+index b67f44f..29e1928 100644
+--- a/game/board.gd
++++ b/game/board.gd
+@@ -8,7 +8,7 @@ const _SOLID := Color("5b6472")
+ const _BRICKS: Array[Color] = [Color("58b09c"), Color("e0a458"), Color("c8553d")]
+ const _PADDLE := Color("d9e2ec")
+ const _BALL := Color("ffffff")
+-const _FONT_SIZE := 16
++const _FONT_SIZE := 14
+ 
+ var _level: Level
+ var _round: Round
+@@ -34,8 +34,8 @@ func _draw() -> void:
+ 	_draw_units(_round.paddle, _PADDLE)
+ 	_draw_units(_round.ball, _BALL)
+ 	var status := (
+-		"%s    score %d    balls %d    bricks %d"
+-		% [_level.title, _round.score, _round.lives, _round.bricks_left]
++		"%s    score %d    balls %d    bricks %d    chain %d"
++		% [_level.title, _round.score, _round.lives, _round.bricks_left, _round.chain]
+ 	)
+ 	_draw_text(status, 24)
+ 	match _round.phase:
