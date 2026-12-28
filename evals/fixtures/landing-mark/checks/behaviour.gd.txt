@@ -1,0 +1,61 @@
+extends GutTest
+## Whether a round says beforehand where its ball comes down.
+
+const STEP_LIMIT := 2500
+## The steps between two questions, so that a slow answer still fits the time a test may take.
+const ASK_EVERY := 15
+## The most a prediction may be off by: a ball's width.
+const TOLERANCE := 8 * Field.UNIT
+const WALL: Array[String] = [
+	"332211112233",
+	"1#..2222..#1",
+	"111333333111",
+	"..#......#..",
+	"222..11..222",
+]
+
+
+func test_the_landing_is_told_from_the_launch_on_through_every_brick() -> void:
+	for seed_value in 2:
+		var played := Round.new(LevelBuilder.from_rows(WALL), seed_value)
+		var landings := 0
+		var faults := 0
+		var told: Array[int] = []
+		for step in STEP_LIMIT:
+			if played.is_over():
+				break
+			var was_above := played.ball.end.y < Field.PADDLE_TOP
+			var was_in_play := played.phase == Round.Phase.IN_PLAY
+			var held := Autopilot.follow(played, sin(step / 200.0) * 0.9)
+			played.step(held if step % 900 < 700 else Autopilot.dodge(played))
+			var is_level := played.ball.end.y >= Field.PADDLE_TOP
+			if was_in_play and was_above and is_level:
+				landings += 1
+				for landing in told:
+					faults += int(absi(landing - played.ball.get_center().x) > TOLERANCE)
+				told.clear()
+			if played.phase == Round.Phase.IN_PLAY and played.ball.end.y < Field.PADDLE_TOP:
+				if step % ASK_EVERY == 0:
+					told.append(played.landing())
+			elif played.phase == Round.Phase.SERVING:
+				told.clear()
+		assert_gt(landings, 3)
+		assert_eq(faults, 0, "seed %d" % seed_value)
+
+
+func test_a_ball_on_the_paddle_has_no_landing() -> void:
+	var played := Round.new(LevelBuilder.from_rows(WALL), 1)
+	assert_eq(played.landing(), -1)
+	played.step(0)
+	assert_eq(played.landing(), -1)
+
+
+func test_asking_changes_nothing() -> void:
+	var asked := Round.new(LevelBuilder.from_rows(WALL), 3)
+	var left := Round.new(LevelBuilder.from_rows(WALL), 3)
+	for step in 1500:
+		if step % ASK_EVERY == 0:
+			asked.landing()
+		asked.step(Autopilot.follow(asked, 0.4))
+		left.step(Autopilot.follow(left, 0.4))
+	assert_eq(Replay.final_state(asked), Replay.final_state(left))

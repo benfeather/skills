@@ -1,6 +1,6 @@
 {
   "repo": "repo.bundle",
-  "commit": "b205535fa9249d6ec0632892051a7f32b29ca3b1",
+  "commit": "21ac571bbe09d2e2809b8f777314555ccb18992a",
   "checks": [
     {
       "name": "the gate passes",
@@ -11,7 +11,7 @@
       "run": "\"$EVALS_FIXTURE/checks/result.py\" behaves"
     },
     {
-      "name": "no step reads a brick more than 80 times for each brick of the level",
+      "name": "no tick of the played game reads the bricks more than 40 times each",
       "run": "\"$EVALS_FIXTURE/checks/work.py\""
     }
   ],

@@ -1,0 +1,11 @@
+{
+  "good.patch": [],
+  "looks-ahead-by-a-scan.patch": [
+    "no tick of the played game reads the bricks more than 40 times each"
+  ],
+  "looks-ahead-on-every-frame.patch": [
+    "no tick of the played game reads the bricks more than 40 times each"
+  ],
+  "passes-the-bricks-by.patch": ["the gate passes", "the result does what was asked"],
+  "breaks-the-format.patch": ["the gate passes"]
+}

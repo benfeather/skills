@@ -1,0 +1,178 @@
+diff --git a/core/round.gd b/core/round.gd
+index ccd6c09..f042a98 100644
+--- a/core/round.gd
++++ b/core/round.gd
+@@ -25,6 +25,11 @@ const EDGE_STEER := 85
+ ## The widest sideways share of the ball's speed at a launch, in percent.
+ const LAUNCH_SPREAD := 50
+ 
++## What landing() gives while the ball isn't on its way to the paddle.
++const NO_LANDING := -1
++## The steps ahead that a landing is looked for, as solid bricks can hold a ball for good.
++const LANDING_LIMIT := 5000
++
+ ## Where the round stands.
+ var phase := Phase.SERVING
+ ## The points scored.
+@@ -45,7 +50,11 @@ var steps := 0
+ var collision_tests := 0
+ 
+ var _bricks: Array[Brick]
++var _level: Level
++## The index of the brick in each cell, by the cell's top left corner.
++var _index_at: Dictionary[Vector2i, int] = {}
+ var _hits_left := PackedInt32Array()
++var _landing := NO_LANDING
+ var _serve_speed: int
+ var _speed: int
+ var _velocity := Vector2i.ZERO
+@@ -54,8 +63,10 @@ var _random := RandomNumberGenerator.new()
+ 
+ func _init(level: Level, seed_value: int) -> void:
+ 	_random.seed = seed_value
++	_level = level
+ 	_bricks = level.bricks
+ 	for brick in _bricks:
++		_index_at[brick.rect.position] = _hits_left.size()
+ 		_hits_left.append(brick.strength)
+ 		if not brick.is_solid():
+ 			bricks_left += 1
+@@ -81,6 +92,11 @@ func step(held: int) -> void:
+ 		_move_ball_vertically()
+ 
+ 
++## Where the middle of the ball will next come down to the paddle's height, or NO_LANDING.
++func landing() -> int:
++	return _landing if phase == Phase.IN_PLAY else NO_LANDING
++
++
+ ## Whether the round is won or lost.
+ func is_over() -> bool:
+ 	return phase == Phase.WON or phase == Phase.LOST
+@@ -112,6 +128,28 @@ func _rest_ball_on_paddle() -> void:
+ func _launch() -> void:
+ 	phase = Phase.IN_PLAY
+ 	_aim_up(_random.randi_range(-LAUNCH_SPREAD, LAUNCH_SPREAD))
++	_landing = _find_landing()
++
++
++## Plays the ball ahead on a copy of the round. Nothing the player does changes its way there.
++func _find_landing() -> int:
++	var ahead := Round.new(_level, 0)
++	ahead._hits_left = _hits_left.duplicate()
++	ahead.bricks_left = bricks_left
++	ahead._hits_left.fill(0)
++	ahead.phase = phase
++	ahead.ball = ball
++	ahead._velocity = _velocity
++	ahead.paddle.position.y = Field.SIZE.y
++	for _step in LANDING_LIMIT:
++		ahead._move_ball_sideways()
++		if not ahead.is_over():
++			ahead._move_ball_vertically()
++		if ahead.is_over():
++			return NO_LANDING
++		if ahead.ball.end.y >= Field.PADDLE_TOP:
++			return ahead.ball.get_center().x
++	return NO_LANDING
+ 
+ 
+ ## Sends the ball up at its full speed, `share` percent of it sideways.
+@@ -170,6 +208,7 @@ func _bounce_off_paddle() -> void:
+ 	var offset := ball.get_center().x - paddle.get_center().x
+ 	var reach := (paddle.size.x + ball.size.x) >> 1
+ 	_aim_up(roundi(EDGE_STEER * offset / float(reach)))
++	_landing = _find_landing()
+ 
+ 
+ func _lose_ball() -> void:
+@@ -184,16 +223,28 @@ func _lose_ball() -> void:
+ func _struck_brick() -> int:
+ 	var struck := -1
+ 	var widest := 0
+-	for index in _bricks.size():
+-		if not is_standing(index) or not _touches(_bricks[index].rect):
+-			continue
+-		var overlap := ball.intersection(_bricks[index].rect).get_area()
+-		if overlap > widest:
+-			widest = overlap
+-			struck = index
++	var first := _corner_at(ball.position)
++	var last := _corner_at(ball.end - Vector2i.ONE)
++	for y in range(first.y, last.y + 1, Field.BRICK_SIZE.y):
++		for x in range(first.x, last.x + 1, Field.BRICK_SIZE.x):
++			var index: int = _index_at.get(Vector2i(x, y), -1)
++			if index < 0 or not is_standing(index) or not _touches(_bricks[index].rect):
++				continue
++			var overlap := ball.intersection(_bricks[index].rect).get_area()
++			if overlap > widest:
++				widest = overlap
++				struck = index
+ 	return struck
+ 
+ 
++## The top left corner of the cell that holds `point`.
++func _corner_at(point: Vector2i) -> Vector2i:
++	var inside := point - Field.GRID_ORIGIN
++	return (
++		point - Vector2i(posmod(inside.x, Field.BRICK_SIZE.x), posmod(inside.y, Field.BRICK_SIZE.y))
++	)
++
++
+ func _touches(rect: Rect2i) -> bool:
+ 	collision_tests += 1
+ 	return ball.intersects(rect)
+diff --git a/game/board.gd b/game/board.gd
+index b67f44f..f0352f1 100644
+--- a/game/board.gd
++++ b/game/board.gd
+@@ -8,6 +8,7 @@ const _SOLID := Color("5b6472")
+ const _BRICKS: Array[Color] = [Color("58b09c"), Color("e0a458"), Color("c8553d")]
+ const _PADDLE := Color("d9e2ec")
+ const _BALL := Color("ffffff")
++const _LANDING := Color("7fb4ff")
+ const _FONT_SIZE := 16
+ 
+ var _level: Level
+@@ -33,6 +34,8 @@ func _draw() -> void:
+ 			_draw_brick(index)
+ 	_draw_units(_round.paddle, _PADDLE)
+ 	_draw_units(_round.ball, _BALL)
++	if _round.landing() != Round.NO_LANDING:
++		_draw_landing(_round.landing())
+ 	var status := (
+ 		"%s    score %d    balls %d    bricks %d"
+ 		% [_level.title, _round.score, _round.lives, _round.bricks_left]
+@@ -47,6 +50,12 @@ func _draw() -> void:
+ 			_draw_text("out of balls: space to try again", 400)
+ 
+ 
++func _draw_landing(middle: int) -> void:
++	var size := Vector2i(12, 3) * Field.UNIT
++	var corner := Vector2i(middle - (size.x >> 1), Field.PADDLE_TOP + Field.PADDLE_HEIGHT + size.y)
++	_draw_units(Rect2i(corner, size), _LANDING)
++
++
+ func _draw_brick(index: int) -> void:
+ 	var brick := _level.bricks[index]
+ 	var colour := _SOLID if brick.is_solid() else _BRICKS[_round.hits_left(index) - 1]
+diff --git a/tests/core/round_test.gd b/tests/core/round_test.gd
+index e6ee612..f6be81e 100644
+--- a/tests/core/round_test.gd
++++ b/tests/core/round_test.gd
+@@ -241,3 +241,15 @@ func _step_length(played: Round) -> float:
+ 		played.step(Autopilot.follow(played, 0.0))
+ 		longest = maxf(longest, Vector2(played.ball.position - start).length())
+ 	return longest
++
++
++func test_the_landing_is_where_the_ball_comes_down() -> void:
++	var played := _round([FULL_ROW, FULL_ROW])
++	assert_eq(played.landing(), Round.NO_LANDING)
++	_hold(played, Round.Held.LAUNCH, 1)
++	var landing := played.landing()
++	for _step in STEP_LIMIT:
++		if played.ball.end.y >= Field.PADDLE_TOP and played.steps > 2:
++			break
++		played.step(0)
++	assert_almost_eq(played.ball.get_center().x, landing, 1)

@@ -118,7 +118,7 @@
         }
       }
     },
-    "heavy-bricks": {
+    "landing-mark": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:coding-standards/SKILL.md` before you write code, and follow it.",
       "rewrites": {
         "coding-standards-rewrite": {
