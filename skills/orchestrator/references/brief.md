@@ -56,4 +56,4 @@ A lookup's brief is the contract line, its questions, and one of these, which ca
 
 ## Our own tools and skills
 
-When a report, or your own run, shows one of our tools or skills misleading an agent, slowing it or making it script around it, file an issue where its fix lands (these skills, `godot-cli` and `blender-cli`: `benfeather/benfeather-skills`), naming what was run, what happened and what was expected. Search first and comment on a match.
+When a report, or your own run, shows one of our tools or skills misleading an agent, slowing it or making it script around it, file an issue where its fix lands (a skill: `benfeather/skills`; `godot-cli`, `blender-cli`, `skill-evals` or `skill-lint`: `benfeather/agent-tools`), naming what was run, what happened and what was expected. Search first and comment on a match.

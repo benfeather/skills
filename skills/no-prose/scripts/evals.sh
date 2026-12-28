@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# evals.sh: run the eval harness, @benfeather/skill-evals, at the version released with this skill,
+# evals.sh: run the eval harness, @benfeather/skill-evals, at the version this skill pins,
 # from any repository. Takes skill-evals' arguments (`evals.sh --help` lists them).
 #
 #   evals.sh run --fixture <dir> --condition <none|upstream|ours|dir> --harness <claude|codex> --runs <dir>
@@ -9,7 +9,7 @@
 # before the harness starts. Otherwise the harness's own output and exit code pass through.
 set -euo pipefail
 
-version=0.8.1 # scripts/release.sh stamps each release's version here
+version=0.11.0
 package=@benfeather/skill-evals@$version
 
 if ! command -v bunx >/dev/null; then

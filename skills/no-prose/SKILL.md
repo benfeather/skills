@@ -26,7 +26,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 ## 3. Run a blinded ablation eval on surviving prose
 
-Run every eval through [`scripts/evals.sh`](scripts/evals.sh), from any repository: it runs `@benfeather/skill-evals` at the version released with this skill, and `bash <this skill's directory>/scripts/evals.sh --help` lists its commands. Its [README](https://github.com/benfeather/benfeather-skills/blob/master/packages/evals/README.md) defines fixtures, conditions and the scorecard.
+Run every eval through [`scripts/evals.sh`](scripts/evals.sh), from any repository: it runs `@benfeather/skill-evals` at the version this skill pins, and `bash <this skill's directory>/scripts/evals.sh --help` lists its commands. Its [README](https://github.com/benfeather/agent-tools/blob/master/packages/evals/README.md) defines fixtures, conditions and the scorecard.
 
 1. Pick 1 or 2 representative real tasks from the repository, and write each as a fixture: the repository and commit, the prompt, an objective rubric, and checks that run automated stress or probe tests.
 2. Pre-register the prune rule as the fixture's `keep` rule before running any condition, with the smallest condition as its baseline. `skill-evals` refuses to grade runs made under another rubric, keep rule or checks.

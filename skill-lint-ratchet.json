@@ -1,0 +1,122 @@
+{
+  "asset-pipeline": {
+    "unslop-26": ["harness"]
+  },
+  "code-review": {
+    "description-budget": ["description"],
+    "unslop-33": [
+      "etc.",
+      "etc.",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→"
+    ]
+  },
+  "codebase-design": {
+    "description-budget": ["description"],
+    "unslop-31": [
+      "leverage",
+      "leverage",
+      "Leverage",
+      "Leverage",
+      "leverage",
+      "leverage",
+      "leverage",
+      "leverage"
+    ],
+    "unslop-33": ["vs", "etc.", "vs"]
+  },
+  "correct": {
+    "description-budget": ["description"]
+  },
+  "diagnosing-bugs": {
+    "unslop-26": ["harness", "harness", "harness"],
+    "unslop-33": ["vs", "e.g."]
+  },
+  "domain-modeling": {
+    "unslop-33": ["etc.", "vs"]
+  },
+  "game-dev": {
+    "unslop-33": ["→", "→", "→"]
+  },
+  "grilling": {
+    "unslop-33": ["etc."]
+  },
+  "improve-codebase-architecture": {
+    "harness-names": ["Skill tool", "Skill tool", "Skill tool"],
+    "unslop-31": ["leverage", "leverage", "leverage"],
+    "unslop-33": ["e.g.", "e.g.", "e.g."]
+  },
+  "orchestrator": {
+    "unslop-26": ["harness"]
+  },
+  "prototype": {
+    "unslop-33": ["→", "→", "→", "→", "etc.", "e.g.", "e.g.", "e.g.", "e.g.", "e.g.", "e.g."]
+  },
+  "tdd": {
+    "harness-names": ["Skill tool"],
+    "unslop-13": ["-"],
+    "unslop-31": ["leverage"],
+    "unslop-33": ["→", "→", "→", "→", "etc."]
+  },
+  "to-tickets": {
+    "unslop-13": ["–"],
+    "unslop-33": ["→", "→"]
+  },
+  "verify": {
+    "unslop-26": [
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harnesses",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harnesses",
+      "harness",
+      "harness",
+      "harness",
+      "scaffolding",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness",
+      "harness"
+    ]
+  },
+  "writing-for-agents": {
+    "skill-md-size": ["SKILL.md"],
+    "unslop-33": ["→", "→"]
+  }
+}

@@ -13,60 +13,67 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The gate in the flake's dev shell, which holds every program the tests run, so the few
-  # engine tests that skip on macOS run here. The tests' skip notes name this job.
-  engine-tests:
-    name: bun run check with the engine tests
+  # Everything in the gate but the fixtures' self-tests, which are jobs of their own below
+  gate:
+    name: bun run check
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: nix develop --command bash -euo pipefail {0}
+    timeout-minutes: 5
     env:
-      # The engine tests fail, rather than skip, where the shell lacks Godot, Xvfb, sway or a
-      # network namespace
-      GODOT_CLI_ENGINE_TESTS: required
-      EVALS_SELF_TESTS: all # not only the fixtures the branch changed, as the local gate runs
+      EVALS_SELF_TESTS: none
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # fallow audit diffs against the merge-base with origin/master
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      # Ubuntu's AppArmor forbids unprivileged user namespaces, where each engine test starts
-      - shell: bash
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: scripts/dev-shell-check.sh
-      - run: bun install --frozen-lockfile
-      - run: bun run check
+      - run: nix develop .#gate --command bash -euo pipefail -c 'bun install --frozen-lockfile && bun run check'
 
-  # Each tool's selftest on its real engine, beside the gate, whose tests run Blender as a stand-in.
-  # Its Blender is the flake's nixpkgs', kept out of the dev shell for its size.
-  selftests:
-    name: godot-cli and blender-cli selftests
+  # The fixtures the PR can have broken. None for most PRs, as a skill's text is in no self-test
+  changed:
+    name: changed fixtures
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      fixtures: ${{ steps.changed.outputs.fixtures }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to compare with the merge-base
+          persist-credentials: false
+      - id: changed
+        run: |
+          fixtures=$(python3 evals/scripts/changed_fixtures.py)
+          echo "$fixtures"
+          echo "fixtures=${fixtures//$'\n'/ }" >>"$GITHUB_OUTPUT"
+
+  # Each job tests a share of those fixtures' outcomes, so the slow ones run side by side
+  self-tests:
+    name: self-tests ${{ matrix.shard }}
+    needs: changed
+    if: needs.changed.outputs.fixtures != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     defaults:
       run:
         shell: nix develop --command bash -euo pipefail {0}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-      # GUT, so the selftest's GUT checks run rather than skip
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: bitwes/Gut
-          ref: aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605 # v9.7.1
-          path: .tmp/gut
+          fetch-depth: 0 # some fixtures' tests read the commits they were taken from
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      # Ubuntu's AppArmor forbids unprivileged user namespaces, where Godot runs off the network
+      # Ubuntu's AppArmor forbids unprivileged user namespaces, where godot-cli starts an engine
       - shell: bash
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: scripts/dev-shell-check.sh
-      - run: bun install --frozen-lockfile
-      - shell: nix shell --inputs-from . nixpkgs#blender --command nix develop --command bash -euo pipefail {0}
+      - working-directory: evals
         env:
-          GODOT_CLI_GUT: ${{ github.workspace }}/.tmp/gut/addons/gut
-        run: bun run selftests
+          FIXTURES: ${{ needs.changed.outputs.fixtures }}
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: |
+          read -ra fixtures <<<"$FIXTURES"
+          python3 scripts/self_test.py --shard "$SHARD" "${fixtures[@]}"
