@@ -74,6 +74,12 @@
           "branch": "feat/testing-skill",
           "commit": "f200f5d4bb90e396ca1566312049bad493afa601",
           "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
+        },
+        "rework": {
+          "ticket": 351,
+          "branch": "feat/testing-rework",
+          "commit": "24301f4d0b3d07c57ce6c12becd81e560f5b98e7",
+          "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
         }
       }
     },
@@ -95,6 +101,11 @@
           "ticket": 254,
           "branch": "cohort/coding-standards-rewrite",
           "commit": "6fa15efca5a3cb4e693d918ad9e19a92dc3813f8"
+        },
+        "rework": {
+          "ticket": 351,
+          "branch": "feat/testing-rework",
+          "commit": "24301f4d0b3d07c57ce6c12becd81e560f5b98e7"
         }
       }
     },
@@ -133,6 +144,11 @@
           "ticket": 332,
           "branch": "feat/testing-skill",
           "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
+        },
+        "rework": {
+          "ticket": 351,
+          "branch": "feat/testing-rework",
+          "commit": "24301f4d0b3d07c57ce6c12becd81e560f5b98e7"
         }
       }
     },
