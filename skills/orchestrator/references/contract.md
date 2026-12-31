@@ -15,10 +15,9 @@ T3 Code starts a worker in its own worktree, on a branch it named. Keep that nam
 
   ```sh
   find <worktree> -mmin -10 -not -path '*/.git/*' -print -quit
-  pgrep -af <worktree>
   ```
 
-  Output from either means it may be alive: change nothing and report `blocked: worktree in use`, with what you saw. Otherwise commit what is uncommitted there (`WIP: ` first in the message), `git reset --hard <its branch>` in your own worktree, and carry on from the last checkpoint's "Next". When that worktree is gone, reset onto its branch, or the remote copy when the branch is gone too.
+  A hit, or a build or render still running from there, means it may be alive: change nothing and report `blocked: worktree in use`, with what you saw. Otherwise commit what is uncommitted there (`WIP: ` first in the message), `git reset --hard <its branch>` in your own worktree, and carry on from the last checkpoint's "Next". When that worktree is gone, reset onto its branch, or the remote copy when the branch is gone too.
 
 - **After a compaction**: re-read the brief (your thread's first message: `t3_thread_read` on `$T3CODE_THREAD_ID` with `afterPosition: -1`, `limit: 1`, `maxCharsPerItem: 20000`), your last checkpoint and `git status`, and trust them over the summary.
 
