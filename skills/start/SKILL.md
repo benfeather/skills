@@ -6,35 +6,34 @@ disable-model-invocation: true
 
 # Start
 
-Find the step the task has reached, tell the user which step it is and what puts it there, then load that step's skill and follow it. Each skill names the one after it; use this list again when one ends without naming the next.
+Find the step the task has reached, tell the user which step it is and what puts it there, then load that step's skill and follow it. When the workflow continues past that skill, follow the order below.
 
 Judge the step from what exists (the conversation, the issue and its tickets, the branch), not from the verb in the request: a request to build something whose design still has an open decision the rest depends on is at step 2. Go only as far as the user asked: a request for a plan, a spec or tickets ends with that step, and a question about where the work stands gets an answer and no work.
 
-A change the user can state in one sentence skips the line: make it, then load the `verify` skill.
+A settled change the user can state in one sentence skips the planning and the tickets: make it, using any side path that applies, then load the `verify` skill.
 
 ## The workflow
 
-Each line is the state of the work, then the skill to load.
-
-1. A rough outline of an idea or feature: this skill.
+1. A rough outline of an idea or feature: you are here; continue at step 2.
 2. An idea, plan or decision is not settled: `grilling`.
 3. A design question that trying alternatives would settle: `prototype`, then back to the interview with the result.
 4. The design is agreed and not written down: `to-spec`.
 5. A spec has no tickets: `to-tickets`.
-6. Tickets are ready to build: build a single ticket that fits in context in this thread. For tickets that can run in parallel, or work that won't fit, `orchestrator`.
+6. Tickets are ready to build: build them in this thread, one after another, when they fit in its context. For tickets that can run in parallel, or work that won't fit, `orchestrator`.
 7. The work is built: `no-comments`, over the diff.
-8. Then `code-review`.
+8. The comments are audited, or the user asked only for a review: `code-review`.
 9. Then `retrospective`.
 10. Then `verify`, for the handoff.
 
 ## Side paths
-
-A task can also enter at one of these:
 
 - A bug, a failure or a slowdown: `diagnosing-bugs`.
 - Writing or changing a test: `testing`.
 - Code that is hard to change or test: `improve-codebase-architecture`.
 - Writing or editing a skill, `AGENTS.md`, `CLAUDE.md`, a prompt or a brief: `writing-for-agents`.
 - Auditing instruction text for rules a check could hold: `no-prose`.
-- An issue, a comment or a pull request on a GitHub repository, or a fault in a third-party dependency: `contribute`.
+- A domain term, the glossary or an ADR: `domain-modeling`.
+- A README or other document people consult: `writing-for-humans`.
+- Filing an issue, posting a comment or opening a pull request on GitHub, a fix sent upstream included: `contribute`.
+- An orchestrated run to resume: `orchestrator`.
 - An orchestrated run must pause at a session or usage limit: `wrap-up`.
