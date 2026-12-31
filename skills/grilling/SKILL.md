@@ -28,7 +28,7 @@ Ask the user only for decisions. Look facts up yourself, with a subagent for a l
 
 When running something would settle a fork, load the `prototype` skill and bring the result back.
 
-When the interview introduces or changes a domain term, or reaches a decision that is hard to reverse, load the `domain-modeling` skill.
+When the interview introduces or changes a domain term, or reaches a decision that is hard to reverse or changes an existing ADR, load the `domain-modeling` skill.
 
 ## Ending
 

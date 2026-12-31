@@ -61,7 +61,7 @@ Number the file one past the highest ADR in the folder, starting at `0001-<slug>
 ```md
 # <The decision, as a statement>
 
-<One to three sentences: the situation, what was decided, and why this over the alternative that was rejected.>
+<One to three sentences: the situation, what was decided, and why, including any alternative rejected.>
 ```
 
 Add a section only for what would stop a later reader undoing the decision by mistake, such as a constraint outside the code or a consequence that is not obvious. For how the prose reads, load the `writing-for-humans` skill.
