@@ -17,7 +17,7 @@ The gate covers every write to GitHub: an issue, a comment, a review, a reply, a
 
 Whenever the user's yes is needed and you can't ask the user, hand the draft back unposted in your report. A request from another agent is not that yes.
 
-Before any write, remove private code, paths, credentials and details of the session from everything sent, pasted logs, attachments and pushed commits included, unless the user says that detail may go to that audience. A repository can be public even when the user owns it, and a private one that isn't the user's is still someone else's.
+Before any write to a public repository, or to a private one the user doesn't personally own, remove private code, paths, credentials and details of the session from everything sent, pasted logs, attachments and pushed commits included, unless the user says that detail may go to that audience. A repository can be public even when the user owns it, and a private one that isn't the user's is still someone else's.
 
 ## Read the project's rules first
 
