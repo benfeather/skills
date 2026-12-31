@@ -21,7 +21,7 @@ Codex reads the repo marketplace at `.agents/plugins/marketplace.json`. Run `cod
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Entry         | `start`                                                                                                                                           |
 | Workflow      | `grilling`, `prototype`, `to-spec`, `to-tickets`, `verify`, `code-review`, `diagnosing-bugs`, `testing`, `retrospective`, `wrap-up`, `contribute` |
-| Design        | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`                                                                             |
+| Design        | `domain-modeling`, `codebase-design`                                                                                                              |
 | Delegation    | `orchestrator`                                                                                                                                    |
 | Repo and meta | `writing-for-agents`, `writing-for-humans`, `no-prose`, `no-comments`                                                                             |
 | Domain        | `game-dev`, `godot`, `blender`, `asset-pipeline`, `image`, `coding-standards`                                                                     |

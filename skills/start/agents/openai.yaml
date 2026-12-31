@@ -1,5 +1,5 @@
 interface:
   display_name: 'Start'
-  short_description: "Entry point to Ben's workflow"
+  short_description: 'Place a task on the workflow and name its next skill'
 policy:
   allow_implicit_invocation: false
