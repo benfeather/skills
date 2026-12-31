@@ -28,7 +28,7 @@ Before you patch, say what your suspected cause predicts and check it with a tar
 
 Fix the place where the system first went wrong, which is often not where the failure surfaced. When the bad state should never exist, a guard, a retry or a clamp at the symptom hides the bug and leaves the state for other code to meet. Search for the same fault elsewhere: fix the copies that are the same defect, and report the ones that would widen the change beyond the reported bug.
 
-Undo a fix that did not make the check pass before you try another, because stacked fixes hide which change mattered. When two fixes have failed and no experiment you can name would tell the next hypothesis from the last, or the evidence contradicts the report, stop and tell the user: the check, what you ruled out and how, and what you would look at next.
+Undo a fix that did not make the check pass before you try another, because stacked fixes hide which change mattered. When two fixes have failed and you cannot name an experiment that would narrow the cause, or the evidence contradicts the report, stop and tell the user: the check, what you ruled out and how, and what you would look at next.
 
 Give all temporary logs the same distinctive prefix, so a single search finds them all for removal.
 
