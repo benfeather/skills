@@ -6,7 +6,7 @@ How a ticket's work reaches `master`.
 
 `bun run check` is the gate: it runs every check (`package.json` lists them) and a change lands only when it exits 0. When it fails on formatting, `bun run fmt:fix` rewrites the files; rerun the gate after.
 
-Run it in the dev shell, `nix develop --command bun run check`, since outside it the fixtures' programs are missing. Run one gate at a time on a machine, and start it when the one-minute load is under 20 (`uptime`).
+Run it in the dev shell, `nix develop --command bun run check`, since outside it the fixtures' programs are missing. Run one gate at a time on a machine, under the lock every agent shares so gates queue: `flock /tmp/agent-gate.lock nix develop --command bun run check`. Start it when the one-minute load is under 20 (`uptime`).
 
 CI is the second gate: `.github/workflows/ci.yml` runs `bun run check` on Linux for every push to `master` and every PR, in the flake's `gate` shell, which leaves out Godot. On a PR, parallel jobs in the full dev shell self-test the fixtures it can have broken, chosen as the local gate chooses them. A PR that touches no eval code has none to test. `land.sh` runs the gate locally, then waits for every job of the PR's CI on the commit it lands and refuses a red one, so a red CI run means something differs between the two machines, not that the local gate can be skipped.
 
