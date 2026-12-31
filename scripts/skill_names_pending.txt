@@ -4,6 +4,5 @@
 no-comments
 
 
-start
 
 verify
