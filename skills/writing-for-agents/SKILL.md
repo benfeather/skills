@@ -7,7 +7,7 @@ description: Writes and edits the text agents take instructions from, such as sk
 
 Instruction text costs context on every run, and current models follow it more literally than its author expects. Write the least that changes what the agent does.
 
-When the document is a skill, also read [references/skills.md](references/skills.md) for frontmatter, descriptions, size limits and what differs between Claude Code and Codex. For a document people consult, such as a README or an ADR, load the `writing-for-humans` skill instead.
+When the document is a skill, also read [references/skills.md](references/skills.md) for frontmatter, descriptions, size limits and what differs between Claude Code and Codex. For a document people consult, such as a README, load the `writing-for-humans` skill instead.
 
 ## Ask first whether a check can hold it
 

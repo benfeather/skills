@@ -3,48 +3,10 @@
     "unslop-26": ["harness"]
   },
   "codebase-design": {
-    "description-budget": ["description"],
-    "unslop-31": [
-      "leverage",
-      "leverage",
-      "Leverage",
-      "Leverage",
-      "leverage",
-      "leverage",
-      "leverage",
-      "leverage"
-    ],
-    "unslop-33": ["vs", "etc.", "vs"]
-  },
-  "diagnosing-bugs": {
-    "unslop-26": ["harness", "harness", "harness"],
-    "unslop-33": ["vs", "e.g."]
-  },
-  "domain-modeling": {
-    "unslop-33": ["etc.", "vs"]
+    "unslop-31": ["leverage"]
   },
   "game-dev": {
     "unslop-33": ["\u2192", "\u2192", "\u2192"]
-  },
-  "improve-codebase-architecture": {
-    "harness-names": ["Skill tool", "Skill tool", "Skill tool"],
-    "unslop-31": ["leverage", "leverage", "leverage"],
-    "unslop-33": ["e.g.", "e.g.", "e.g."]
-  },
-  "prototype": {
-    "unslop-33": [
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "etc.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g."
-    ]
   },
   "verify": {
     "unslop-26": [
@@ -55,28 +17,10 @@
       "harness",
       "harness",
       "harness",
-      "harnesses",
       "harness",
       "harness",
       "harness",
       "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harnesses",
-      "harness",
-      "harness",
-      "harness",
-      "scaffolding",
       "harness",
       "harness",
       "harness",
