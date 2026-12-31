@@ -1,10 +1,35 @@
 ---
 name: to-tickets
-description: Break a spec or plan into tickets on the tracker. Use when asked to split work into tickets or issues.
+description: Splits a spec or an agreed plan into tickets on the project's tracker, each recording what blocks it. Use when the user asks to break work into tickets, issues or tasks, or when a spec is ready to build.
 ---
 
-Write in each ticket:
+Cut the spec into tickets on the project's tracker. Each ticket is a brief: its builder starts from it without this conversation and with nobody to ask.
 
-- **Reasons**: where the spec gives a reason for a decision that shapes the ticket, that reason beside the decision.
-- **Where to start**: the files and functions of the existing code where the work begins.
-- **Try it by hand**: in every ticket that changes what a person sees or does, the steps to try it: where to start, what to do and what to see.
+Each ticket is a vertical slice: one change through every layer it needs, which can land and be observed by itself. Keep related changes together while one builder can implement and verify them in one fresh context, and split where pieces can be built and landed apart, not by layer or by file. Put the riskiest unknown in the earliest ticket and block the work that assumes its answer on that ticket, so that little is built on it if it fails.
+
+Each ticket carries:
+
+- **The claims it delivers**, from the spec, each with how it is observed. The ticket is done when they are.
+- **The reason beside each decision** that shapes the ticket, copied from the spec, so the builder can judge a case the decision didn't foresee.
+- **Where the work starts**: the files and functions, the existing code to reuse, and each pitfall the spec names that bears on this ticket.
+- **Its bounds**: the spec's constraints that apply, each action that waits for the user, and the skills to load, by name.
+- **How to try it by hand**, when a person can see the change: where to start, what to do and what to see.
+
+A question the spec leaves open gets a ticket of its own for the user, holding the question, the recommended answer and what would settle it. Block each ticket that waits on the answer on it, so nothing is built on a decision nobody made. It is not a builder's ticket: label it as the tracker marks work for a person.
+
+## Blocking edges
+
+Record what blocks each ticket as the tracker's native dependency, and each ticket as a child of the spec. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. Two tickets that would rewrite the same code can't run at once: join them, or put an edge between them.
+
+The project's instructions name the tracker and how it records parents and blocking. With none, it is GitHub issues through `gh` 2.94 or later:
+
+```sh
+gh issue create --parent <spec> --blocked-by <n>,<n> --title "..." --body-file <file>
+gh issue edit <n> --add-blocked-by <m>
+```
+
+Where the tracker has no dependencies, start the ticket's body with `Blocked by: #<n>, #<n>`.
+
+## Hand over
+
+Give the user the tickets' links in the order they can be built, with what blocks each. When the user asked only for tickets, stop there. When they asked for the work to be built, continue: with two or more tickets that can run at once, or work that won't fit one context, load the `orchestrator` skill; otherwise build the tickets in this thread, in order.

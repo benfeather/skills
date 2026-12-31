@@ -2,28 +2,6 @@
   "asset-pipeline": {
     "unslop-26": ["harness"]
   },
-  "code-review": {
-    "description-budget": ["description"],
-    "unslop-33": [
-      "etc.",
-      "etc.",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192"
-    ]
-  },
   "codebase-design": {
     "description-budget": ["description"],
     "unslop-31": [
@@ -50,9 +28,6 @@
   },
   "game-dev": {
     "unslop-33": ["\u2192", "\u2192", "\u2192"]
-  },
-  "grilling": {
-    "unslop-33": ["etc."]
   },
   "improve-codebase-architecture": {
     "harness-names": ["Skill tool", "Skill tool", "Skill tool"],
