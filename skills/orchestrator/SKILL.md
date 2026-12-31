@@ -78,6 +78,6 @@ When a spec's last task has landed:
 
 1. Load `no-comments` over the spec's diff.
 2. Brief a fresh reviewer to run `code-review` against the spec's recorded start, so one review sees the whole diff. The loop is bounded: one review, each finding fixed or dismissed with its disproof, then one check of the fixes. A finding left after that becomes a ticket, not another round.
-3. Load `correct` for the retrospective, then `verify` for the handoff.
+3. Load `retrospective`, then `verify` for the handoff.
 
 Before you call the run done, list what is left: the open tickets under the spec, `git worktree list`, and `git branch --no-merged <base>`. The run is done when each has landed or is recorded as waiting on the user. Report what landed, what is open, each environment issue with the fix you propose, and what the user must do.
