@@ -2,6 +2,8 @@
 
 A harness is a project's scripted way to drive its real app as a user does and keep the evidence. Every later proof reuses it, and its reader is an agent that has never seen the app.
 
+Build one, or bring one back in line, only when the user asks. To verify a change without that request, drive the path it affects and repair only the recipe that path needs.
+
 It lives in the project:
 
 - `docs/agents/verify.md`, written from [assets/harness.md](../assets/harness.md).
@@ -19,7 +21,7 @@ Fill every section of the templates from the repo: its own start command, ports,
 - Evidence captures the action and the resulting state, with side effects such as files, rows and messages beside what is visible. A dry run proves only what you watch it skip.
 - Cleanup stops what the run started, by recorded process or session and not by process name. It removes scratch state and leaves the evidence at the path the harness names.
 
-Seed three to five recipes for features a user can reach. Each says what the feature is, every way to reach it, how to drive it and what end state proves it works.
+Seed three to five recipes for features a user can reach.
 
 The harness is done when you have followed it once end to end (launch, doctor, one recipe, cleanup) and the evidence is still at its path. If you proved it in a stand-in for the real target, such as a container for a fresh machine, list each setup step the stand-in did that the target will not. Those stay unverified.
 

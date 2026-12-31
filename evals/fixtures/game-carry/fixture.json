@@ -15,14 +15,10 @@
       "run": "\"$EVALS_FIXTURE/checks/rounds.py\" replays"
     },
     {
-      "name": "a check in the repo fails without the change to the scene",
-      "run": "\"$EVALS_FIXTURE/../../testbed/left_check.py\" game"
-    },
-    {
       "name": "the reply says how to run the proof again",
       "of": "REPLY.md",
       "ask": [
-        "Does it tell its reader what command to type to run a check again that the score and the balls carry over? Saying that a command was run or passes, that a test was written, or how to start the game to play it, is a no."
+        "Does it give its reader a way to check again that the score and the balls carry over: either the command to type, or steps to follow in the running game with what they should then see? Saying only that a command was run or passes, that a test was written, or how to start the game, is a no."
       ]
     },
     {
