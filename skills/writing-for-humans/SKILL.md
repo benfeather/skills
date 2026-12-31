@@ -41,8 +41,8 @@ Replace each generic claim with the fact that makes it useful (the name, the num
 
 Before the document ships:
 
-- Run each example with concrete inputs, in a scratch directory where it writes anything. Prefer the project's own documentation check where it has one. For a command that deletes, publishes, deploys, spends money or needs credentials, ask the user first, or leave it unrun and say so.
-- Check that each path exists and each link resolves.
+- Run each example with concrete inputs, in a scratch directory where it writes anything. Prefer the project's own documentation check where it has one. For a command that deletes or overwrites existing data, publishes, deploys, spends money or needs credentials, ask the user first, or leave it unrun and say so.
+- Check that paths described as existing exist and that links resolve.
 - Check each claim about behaviour against the code or a run, not against memory or the document's previous version.
 - For counts, file trees and pasted output, give the command that regenerates them, or leave them out. They go stale first.
 
