@@ -16,9 +16,6 @@
     ],
     "unslop-33": ["vs", "etc.", "vs"]
   },
-  "correct": {
-    "description-budget": ["description"]
-  },
   "domain-modeling": {
     "unslop-33": ["etc.", "vs"]
   },
