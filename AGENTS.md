@@ -46,7 +46,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`to-tickets`](skills/to-tickets/SKILL.md)                                       | Split the agreed design into tracked tickets with explicit blockers.                                                                                                |
 | [`verify`](skills/verify/SKILL.md)                                               | Demonstrate that each claim about the finished work holds with repeatable checks.                                                                                   |
 | [`wrap-up`](skills/wrap-up/SKILL.md)                                             | Pause an orchestrated run at a session or usage limit and checkpoint each worker’s progress so the run can resume.                                                  |
-| [`writing-for-agents`](skills/writing-for-agents/SKILL.md)                       | Write skills, `AGENTS.md`, `CLAUDE.md` and documents agents reach through those files.                                                                              |
+| [`writing-for-agents`](skills/writing-for-agents/SKILL.md)                       | Write skills, `AGENTS.md`, `CLAUDE.md`, documents agents reach through those files, and prompts and briefs for other agents.                                        |
 | [`writing-for-humans`](skills/writing-for-humans/SKILL.md)                       | Write READMEs, ADRs and other documents people consult to answer a question.                                                                                        |
 
 ## Modifying skills

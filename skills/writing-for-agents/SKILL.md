@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writes and edits the text agents take instructions from, such as skills, AGENTS.md, CLAUDE.md and the documents they point to. Use when creating, editing, shortening or reviewing a skill or an agent instruction file.
+description: Writes and edits the text agents take instructions from, such as skills, AGENTS.md, CLAUDE.md, prompts and briefs for subagents. Use when creating, editing, shortening or reviewing a skill, an instruction file, a prompt or a brief.
 ---
 
 # Writing for agents
@@ -55,6 +55,10 @@ These load in every session, so each line taxes every task. They hold what every
 Push the rest into documents the file links to. The link's wording decides whether the agent opens the target, so state the condition: "Read `docs/schema.md` before changing a table". Leave out a summary of the target, because the agent works from the summary and skips the file.
 
 Keep one source: a `CLAUDE.md` that contains only `@AGENTS.md`. Codex stops reading the `AGENTS.md` chain at 32 KiB by default.
+
+## Prompts and briefs
+
+A prompt or a brief for a subagent is read by an agent that has none of your conversation, so it carries what a skill can leave to context: the goal and what it serves, what done looks like in a form the agent can check, the constraints (the files it may change, the actions that wait for the user), and what to send back. Leave out how to do the work. Name the skills to load and the files to read by path.
 
 ## Test the text
 
