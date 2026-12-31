@@ -29,7 +29,7 @@ policy:
   allow_implicit_invocation: false
 ```
 
-The cost: no other skill and no subagent can load it. Put what they need from it in a reference file and point them to that.
+The cost: no other skill and no subagent can invoke it. Put what they need from it in a reference file and point them to that.
 
 ## Size and layout
 
