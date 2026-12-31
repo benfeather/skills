@@ -45,7 +45,7 @@ Shorter has measured better. One team cut its agent instructions by about 60% an
 - Give one default and one way out, not a menu.
 - Use plain words and one term per thing. An established term of art can replace a paragraph, and a coined one must be defined. Agents copy the document's style into what they write for the user.
 - Use an example for output whose format must be exact, and say whether it is strict. A single example gets copied in length and tone, so for anything else give several or none.
-- In text that ships to other people, say "the user" and name no model or model tier: names go stale and other people run other models. Where the text must pick a model, give the order: the user's stated choice, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well. Who the user is, their repositories and where their issues go belong in the user's own instruction file.
+- In text that ships to other people, say "the user" and name no model and no tier of models: names go stale and other people run other models. Where the text must pick a model, give the order: the user's stated choice, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well. Who the user is, their repositories and where their issues go belong in the user's own instruction file.
 - Where the work continues in another skill, name it: "then load the `verify` skill". Agents rarely load a skill unprompted.
 
 ## AGENTS.md and CLAUDE.md
