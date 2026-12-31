@@ -13,7 +13,7 @@ A grilling session ends on a destination, claims and constraints the user confir
 
 The user will not have said everything. What you supply depends on whose decision it is:
 
-- **Yours**: how a claim is observed where the user gave no way, and a detail that follows from what was agreed and changes nothing the user would notice. Decide it and list it among your choices.
+- **Yours**: how a claim is observed where the user gave no way, and a detail that follows from what was agreed and changes no behaviour the user asked for. Decide it and list it among your choices.
 - **The user's**: a product decision the conversation never reached, such as what a person sees, what data is kept or deleted, or what is in scope. Keep it open, with your recommended answer, what waits on it and what would settle it.
 
 **Fog** is a question the conversation itself raised and ended without settling. Keep each one open in the same way. A conversation that settled everything leaves no fog, and the spec then has no list of it. A doubt of your own about how to build it is not fog: settle it among your choices.
