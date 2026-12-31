@@ -1,30 +1,41 @@
 ---
 name: no-comments
-description: "Strip a change's comments through a comment auditor delegate, fix what it flags, and encode the constraints comments claim. Use at a spec's end before code-review, or to clean up comments. Load when your brief makes you the comment auditor."
+description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to clean up, trim or audit comments.
 ---
 
 # No comments
 
-When your brief makes you the **comment auditor**, follow [references/comment-auditor.md](references/comment-auditor.md) and nothing below.
-
-Otherwise you run the pass: the comment auditor judges every comment with fresh eyes, and you check its verdicts and fix the code it flags.
+Audit a finished change's comments against the rule the `coding-standards` skill gives for writing one: a comment states only a constraint the code can't show.
 
 ## Scope
 
-The caller's files or diff. Otherwise the diff from the default branch, working tree included. At a spec's end, the integration branch against its base.
+The diff or files the user names. Otherwise the branch's changes since its merge base with the default branch, uncommitted work included.
 
-## Steps
+Judge the comments the diff adds or edits, and the existing comments beside code it changed, since the change may have made them false. Leave every other comment as it is.
 
-1. **Audit.** Commit the work in scope, so the auditor's edits are the only uncommitted diff. Start the comment auditor with `delegate_task` (role `review`, shared checkout) at the fast tier and high effort, its brief's first line loading the `no-comments` skill as the comment auditor, then the scope. Its rules live in its reference, so the brief carries the scope alone. Follow its `next` until it reports.
-2. **Check.** Read its report and `git diff`. Reject edits to anything but comments, edits outside the scope, a deletion an exception protects, a `MUST KILL` whose reason misstates the code, and a flag against code kept on purpose. A reshape flag on a surprise in our own code stays actionable, and its comment stays deleted.
-   - A keep survives only with proof that it is about something we cannot change.
-   - Find the scoped lint and type suppressions it missed. One guarding correctness or safety is a `MUST KILL`.
-   - Restore a deletion only when an exception fits exactly and its proof sits in scope.
-   - Before accepting a thin `IMPORTANT` or `do not remove` kill or keep, trace its symbol's history with `git log -L :<symbol>:<file>` and `git log -S '<text>'`, and read the commits they name. An ambiguous kill stays deleted; a refuted or still-ambiguous keep is deleted.
-   - A rejected report: revert its edits with `git restore`, and rerun the auditor once with the failure named. A second rejection is reported open and fails the pass.
-3. **Shape.** Fix trivial accepted flags directly: delete a dead path, drop a parameter, use the real API. When a fix needs a new shape, design it once for the whole accepted set and the code around it, in the `codebase-design` skill's vocabulary, and stop at the sketch.
-4. **Fix.** Implement the smallest root-cause fix in scope, removing every workaround the auditor named. When the root cause lies outside the scope, land the smallest in-scope fix and report the rest open.
-5. **Encode.** A constraint comment says `do not remove`, `do not change wording` or `talk to X before changing`. Keep one about something we cannot change. For the rest, offer the cheapest in-scope encoding: a type, a runtime check, a test or a lint. Wait for approval; an unattended run needs the caller's approval in its brief. Approved, encode it and delete the comment. Otherwise delete the comment, report the constraint open, and sketch the out-of-scope work.
-6. **Report.** Commit the pass on its own. Report the deletion count, restored comments, reruns, the design sketch, fixes, encoding offers and encodings, unenforced constraints, and other open work.
+Not this skill's to remove: licence headers, generated-file markers, lint and type directives, and doc comments on a public API.
 
-The pass is done when every accepted flag is fixed, encoded or reported open, and the repo's gate is green.
+## Remove
+
+- **Redundant**: it restates the code, narrates the change or its history, or is commented-out code.
+- **Stale or misleading**: it says something the code doesn't do. First find which of the two is wrong. When the comment is right, the code has a bug: keep the comment and report it.
+
+## Keep
+
+Keep a comment when someone would likely break something without it: an invariant another file relies on, a race or an ordering requirement, a security check, a quirk of a platform, vendor or protocol. Trim it to the constraint and its reason.
+
+When you can't tell from the surrounding code whether a comment's claim is true, read the commit that introduced it before you decide: `git log -S '<comment text>'`, or `git log -L :<symbol>:<file>` for the code it sits on. If it is still unclear, keep the comment and list it in the report, because a deleted constraint costs more than a spare line.
+
+## Encode
+
+Where a kept comment states a constraint a check could hold (a type, an assertion, a lint, a test), write the check and delete the comment. Do this when the check fits in the files the change already touches and leaves the behaviour of working code as it is. Otherwise keep the comment and propose the check in the report.
+
+An audit doesn't stop the same comments coming back. When the diff shows a kind of comment the project's linter could reject, propose that rule in the report too.
+
+## Finish
+
+Change only comments and the checks that replace them, then run the project's checks.
+
+Report each comment kept in doubt, each comment that contradicted its code, each check added and each check proposed.
+
+When this audit is a step in a ticket's or a spec's workflow, then load the `code-review` skill. When the user asked only for the comments, stop at the report.
