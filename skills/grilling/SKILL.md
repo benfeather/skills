@@ -37,4 +37,4 @@ The interview is done when every fact is looked up and no decision is open excep
 - **Constraints**: what the user ruled in or out, beside the claim it limits.
 - **Fog**: each question raised and not settled, the deferred ones included.
 
-Wait for that yes before implementing the agreed design; a prototype during the interview is not that. After it, give the record to the skill that called this one, or with no caller, then load the `to-spec` skill.
+Wait for that yes before implementing the agreed design; a prototype during the interview is not that. After confirmation, give the record to the skill that called this one, or with no caller, then load the `to-spec` skill.
