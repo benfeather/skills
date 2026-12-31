@@ -1,34 +1,42 @@
 ---
 name: code-review
 description: Reviews the diff from a fixed baseline against the repository's standards, Fowler's code smells and the issue or spec it implements. Use when asked to review a branch, a PR, uncommitted work or the changes since a commit.
+compatibility: Requires Git.
 ---
 
 # Code review
 
 The reviewer reports and changes no files: whoever wrote the change fixes it.
 
-An author defends its own work. If you wrote the change, hand the review to a fresh agent, on another model family when one is available. Its brief names this skill to load, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say so in the report.
+If you wrote the change, hand the review to a fresh agent. Pick its model in this order: the user's stated choice, the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, on another model family than yours when one is available. Its brief names this skill to load, the target, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say so in the report.
 
 ## The diff
 
-The baseline is the commit, branch or tag you were given. With none, use the default branch and say so in the report.
+Settle two things before reading anything: the **target**, the change under review, and the **baseline** it is compared with.
 
-```sh
-git rev-parse --verify <baseline>
-git diff --merge-base <baseline>
-git ls-files --others --exclude-standard
-git rev-parse HEAD
-```
+- **A branch, PR or commit.** The baseline is the one you were given, or else the default branch; say which in the report. Resolve both to commits and diff them, whichever branch is checked out:
 
-`git diff` leaves out untracked files, so read each one the third command lists. The last command gives the commit reviewed, which the report records so the check of the fixes can start from it.
+  ```sh
+  git rev-parse --verify <baseline> <target>
+  git diff <baseline>...<target>
+  ```
+
+- **Uncommitted work.** The baseline is the one you were given, or else `HEAD`. `git diff` leaves out untracked files, so read each one the second command lists:
+
+  ```sh
+  git diff <baseline>
+  git ls-files --others --exclude-standard
+  ```
+
+The report records the baseline and the target as commit ids. Uncommitted work has no id, so record the diff you read, by saving `git diff <baseline>` to a file outside the repository and naming its path.
 
 ## Two axes
 
 Review each axis on its own, because a change can pass one and fail the other.
 
-**Standards.** Load the `coding-standards` skill and read the standards the repository documents. Check the diff against those, then against Fowler's code smells (_Refactoring_, chapter 3). A documented standard overrides a smell. A smell is a judgement call: report one only where you can say what it costs in this change, and label it a judgement. Leave out what the project's formatter, linter or type checker enforces, since the gate reports those.
+**Standards.** Load the `coding-standards` skill and read the standards the repository documents. Check the diff against those, then against the smells in [references/smells.md](references/smells.md), which you read for this axis. A documented standard overrides a smell. Leave out what the project's formatter, linter or type checker enforces, since the gate reports those.
 
-**Spec.** Use the issue or spec you were given, or else the issues the commit messages reference (`git log <baseline>..HEAD`), read from the tracker. Look for requirements that are missing or partly met, requirements implemented wrongly, and behaviour nobody asked for. With no spec to be found, skip this axis and say so in the report.
+**Spec.** Use the issue or spec you were given. With none, use a spec in the repository that plainly matches the change, or the issues its commit messages reference, read from the tracker; ask only when plausible sources conflict. Account for each claim or requirement in turn, whatever the standards axis found: met, partly met, missing, or implemented wrongly, and then any behaviour nobody asked for. With no spec to be found, skip this axis and say so in the report.
 
 ## Findings
 
@@ -36,15 +44,15 @@ A finding needs evidence: the line, quoted with its `file:line`, or a command yo
 
 - **Severity.** Rank the findings in one list across both axes, so the worst is read first: _blocker_ for wrong behaviour, data loss, a security hole or an unmet requirement, _should fix_ for what will cost the next change, _minor_ for what is safe to leave.
 - **Style.** Skip formatting, layout and matters of taste unless the choice hides a bug.
-- **Out of scope.** A defect in code the change did not touch, or an improvement the spec did not ask for, goes under its own heading and is not this change's to fix. Fixing those is how a review grows the diff it was meant to check.
+- **Out of scope.** A defect in code the change did not touch, or an improvement the spec did not ask for, goes under its own heading for information. It is not this change's to fix, and nobody need answer it.
 - **Fix.** Give each finding its axis and the smallest fix that resolves it.
 
-The report opens with the baseline and the commit reviewed, and ends with a verdict for each axis and what you could not check.
+The report opens with the baseline and the target, and ends with a verdict for each axis and what you could not check.
 
 ## One review, one check
 
-The author fixes each finding or dismisses it with a reason. Then check the fixes once, reading only what changed since the commit reviewed. Say whether each finding is resolved, whether each dismissal holds, and whether a fix introduced an error. Raise nothing new in code the fixes did not touch.
+The author fixes each in-scope finding or dismisses it with a reason. Then the fixes are checked once, by a reviewer given the first report and told this is the only check. It reads what changed since the recorded target: the new commits, or for uncommitted work the difference from the saved diff. It says whether each finding is resolved, whether each dismissal holds, and whether a fix introduced an error, and raises nothing new in code the fixes did not touch.
 
-The review ends there. A finding that still stands goes to the user as an open item, not into another round: each further round finds something, and the change grows without converging.
+The review ends there. A finding that still stands goes to the user as an open item, not into another round.
 
-Then load the `verify` skill.
+The reviewer stops after reporting. Verifying the finished work is the author's next step, with the `verify` skill.
