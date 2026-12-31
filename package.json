@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "bun run fmt && bun run lint && bun run eval-fixtures && bun run skills && bun run land-test && bun run hooks",
+    "check": "bun run fmt && bun run lint && bun run eval-fixtures && bun run skills && bun run skill-names && bun run land-test && bun run hooks",
     "eval-fixtures": "evals/scripts/check.sh",
     "evals": "skill-evals",
     "fmt": "oxfmt --check",
@@ -16,6 +16,7 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "prepare": "scripts/install-hooks.sh",
+    "skill-names": "python3 scripts/skill_names_test.py --quiet && python3 scripts/skill_names.py",
     "skills": "skill-lint"
   },
   "devDependencies": {

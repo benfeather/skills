@@ -1,0 +1,10 @@
+# Skills that scripts/skill_names.py skips until their rewrite. A rewrite deletes its skill's line.
+# Leave the blank lines: git merges two branches' deletions only when a line between them stays.
+
+no-comments
+
+orchestrator
+
+start
+
+verify

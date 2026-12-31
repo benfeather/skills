@@ -68,3 +68,4 @@ Develop shared tools such as `godot-cli`, `blender-cli`, `skill-evals` and `skil
 - **[Triage labels](docs/agents/triage-labels.md)** — Use the five default labels, each named for its role.
 - **[Domain docs](docs/agents/domain.md)** — This repository has one domain context. Keep `GLOSSARY.md` and `docs/adr/` at the root.
 - **[Landing](docs/agents/landing.md)** — Open one PR per ticket from a worker’s T3 Code worktree to `master`. Merge when the gate is green.
+- **[Model preferences](docs/agents/models.md)** — Pick the model and effort for a task. The user’s stated choice wins.
