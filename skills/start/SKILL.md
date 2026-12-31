@@ -19,7 +19,7 @@ A settled change the user can state in one sentence skips the planning and the t
 3. A design question that trying alternatives would settle: `prototype`, then back to the interview with the result.
 4. The design is agreed and not written down: `to-spec`.
 5. A spec has no tickets: `to-tickets`.
-6. Tickets are ready to build: build them in this thread, one after another, when they fit in its context. For tickets that can run in parallel, or work that won't fit, `orchestrator`.
+6. Tickets are ready to build: build sequential tickets in this thread, one after another, when they fit in its context. For tickets that can run in parallel, or work that won't fit, `orchestrator`.
 7. The work is built: `no-comments`, over the diff.
 8. The comments are audited, or the user asked only for a review: `code-review`.
 9. Then `retrospective`.
