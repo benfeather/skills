@@ -3,23 +3,21 @@ name: to-spec
 description: Writes the spec for a settled design and publishes it as one issue on the project's tracker, without a new interview. Use when the user asks for a spec, a PRD or a write-up of what was agreed, or when grilling has ended.
 ---
 
-Write the spec for what this conversation settled and publish it as one issue on the project's tracker. Ask the user nothing: the design is agreed, and what it left open has a place below.
+Write the spec for what this conversation settled and publish it as one issue on the project's tracker. Do not reopen the design interview: what the conversation left open stays open in the spec.
 
-The spec is a brief. Tickets are cut from it, and each builder starts from it without this conversation and with nobody to ask. From the spec alone, a builder can:
+The spec is a brief. Tickets are cut from it, and each builder starts from it without this conversation and with nobody to ask. So from the spec alone a builder can tell what is true when the work is done and what that serves. They can tell when it is done: each claim is a sentence the user would recognise, with how to observe it and what result shows it, and the work is done when every claim is observed. They can stay in bounds, from the constraints the user set, what must keep working, what is out of scope, and each action that waits for the user. They can judge a case nobody foresaw, because each decision has its reason beside it. And they can tell what the user agreed apart from the choices that are yours, so the user can overrule yours at a glance.
 
-- **Name the destination**: what is true when the work is done, in a sentence or two, and what it serves.
-- **Tell when it is done**: each claim is a sentence the user would recognise, with how it will be observed on the running result, such as a command and its output, a test, a measurement, or the steps a person takes and what they see. The work is done when every claim is observed, and the spec says so.
-- **Stay in bounds**: what must keep working, what is out of scope, and each action that waits for the user.
-- **Judge a case nobody foresaw**: each decision has its reason beside it, in a clause.
-- **Tell whose each decision is**: what the user agreed, apart from the choices that are yours, so the user can overrule yours at a glance.
-- **See what is unsettled**: the fog.
+Carry over what the conversation learned that a builder would otherwise rediscover: known pitfalls, the files where the work starts, and the skills to load, each by name. Beyond that, leave how to build it to the builder, except where the conversation decided it. The spec's form, order and length are your judgement.
 
-These are what the spec must carry, not its headings: its form, order and length are your judgement. Leave how to build it to the builder, except where the conversation decided that.
+A grilling session ends on a destination, claims and constraints the user confirmed, and on its fog. Carry those in as confirmed. Otherwise draw them from what the user agreed in the conversation.
 
-A grilling session ends on a destination and claims the user confirmed, and on its fog. Carry those in as confirmed. Otherwise draw them from what the user agreed in the conversation. Where a claim came with no way to observe it, or the conversation left a detail unsaid, decide it and list it among your choices.
+The user will not have said everything. What you supply depends on whose decision it is:
 
-**Fog** is a question the conversation itself raised and ended without settling. Keep each one open, with what waits on it and what would settle it. A conversation that settled everything leaves no fog, and the spec then has no list of it. A doubt or a finding of your own is not fog: settle it among your choices.
+- **Yours**: how a claim is observed where the user gave no way, and a detail that follows from what was agreed and changes nothing the user would notice. Decide it and list it among your choices.
+- **The user's**: a product decision the conversation never reached, such as what a person sees, what data is kept or deleted, or what is in scope. Keep it open, with your recommended answer, what waits on it and what would settle it.
 
-The conversation or the project's `docs/agents/` names the tracker and its labels; with neither, it is GitHub issues through `gh`, labelled `ready-for-agent` where that label exists.
+**Fog** is a question the conversation itself raised and ended without settling. Keep each one open in the same way. A conversation that settled everything leaves no fog, and the spec then has no list of it. A doubt of your own about how to build it is not fog: settle it among your choices.
 
-Give the user the issue's link with your choices and the fog, the parts they may want to change. Then load the `to-tickets` skill to cut tickets from the spec, unless the user asked for the spec alone.
+The conversation or the project's instructions name the tracker and its labels; with neither, it is GitHub issues through `gh`, labelled `ready-for-agent` where that label exists.
+
+Give the user the issue's link with your choices and what is still open, the parts they may want to change. Then load the `to-tickets` skill to cut tickets from the spec, unless the user asked for the spec alone.
