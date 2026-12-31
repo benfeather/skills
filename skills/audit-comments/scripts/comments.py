@@ -16,7 +16,7 @@ comment that spans lines, or a run of line comments, is joined on its first line
 that stands alone as a statement counts as a comment. A shebang does not. The text starts with
 [licence], [generated] or [directive] when the comment is one of those.
 Standard error: "skipped: path: reason" for each text file that could not be read for comments.
-Binary files are left out.
+Binary and empty files are left out.
 Exit status: 0 on success, 2 on bad usage or when git or ast-grep fails.
 
 Needs git and ast-grep. GDScript also needs its tree-sitter parser, a shared library named by
@@ -389,7 +389,7 @@ def readable(paths: Iterable[Path]) -> list[tuple[Path, Language, Source]]:
         except OSError as error:
             skip(path, error.strerror or "unreadable")
             continue
-        if b"\0" in data:
+        if b"\0" in data or not data.strip():
             continue
         language = language_of(path, data)
         if language is None:

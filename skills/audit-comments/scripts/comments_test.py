@@ -153,6 +153,7 @@ class CommentsTest(unittest.TestCase):
         self.write("notes.md", "# Title\n")
         self.write("latin.py", b"# caf\xe9\n")
         self.write("image.png", b"\x89PNG\0\0")
+        self.write("empty.py", "")
         self.write("a.gd", "# note\n")
         result = self.run_script(".", env={"TREE_SITTER_GDSCRIPT": ""})
         self.assertEqual((result.returncode, result.stdout), (0, ""))
