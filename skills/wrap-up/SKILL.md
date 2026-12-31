@@ -8,12 +8,12 @@ compatibility: Requires T3 Code for its thread tools (`t3_thread_send`), and a r
 
 You are done when an agent with none of this thread could resume the run from its record. Launch nothing more and start no landing.
 
-**Write the record first**, because a limit can cut you off before a worker answers. Add what only this thread holds: each report you haven't acted on, a landing under way and the step it reached, each decision and open question, and what waits on the user.
+**Write the record first**, because a limit can cut you off before a worker answers. Add what only this thread holds: each report you haven't acted on, each decision and open question, and what waits on the user. For a review or a landing under way, record its PR, what is outstanding and how to check the last step took effect.
 
-**Leave a worker `running`** when only your own session or usage limit is ending: the agent that resumes settles its row.
+**Ask each working worker to checkpoint and stop**, since one left running spends the user's usage and reports to a thread nobody reads. Message its thread with `t3_thread_send` and `mode: "steer"`, which reaches only a turn in progress: stop at the next safe point, commit partial work with `WIP: ` first in the message, checkpoint, skip the gate and report. Leave alone a worker that T3 Code has queued to resume after its own usage limit.
 
-**Ask a worker to stop** only when the user asked for that, or the machine it runs on is going away. Message its thread (`t3_thread_send`): finish the step you are on, commit it with `WIP: ` first in the message when it is half-done, checkpoint, skip the gate and report. Mark its task `stopped` when the report arrives.
+**Update the record as the replies arrive.** Mark `stopped` only a worker that confirmed its pause, with the next action for whoever resumes it. A `done` or `blocked` report keeps its meaning, recorded for the resume to act on.
 
-Cancelling loses what a worker hasn't committed. Cancel one that hasn't answered only when the user asked for it to stop, and say in its row that its worktree may hold uncommitted work.
+Use `task_cancel` only when the user asked for work to be cancelled, not paused. It also stops that worker's delegates and PR watches, so say in its row that the task was cancelled, what its worktree may hold uncommitted and which watches stopped.
 
-Before you go, check each row's status against T3 Code's thread list. Then tell the user which workers still run, what stopped and why, what waits on them, and that "resume run `<slug>`" continues the run with the `orchestrator` skill.
+Before you go, reconcile the record with the reports and landings still outstanding. Then tell the user what stopped and why, what didn't answer, what waits on them, and that "resume run `<slug>`" continues the run with the `orchestrator` skill.
