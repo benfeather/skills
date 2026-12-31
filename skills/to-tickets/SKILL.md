@@ -5,16 +5,17 @@ description: Splits a spec or an agreed plan into tickets on the project's track
 
 Cut the spec into tickets on the project's tracker. Each ticket is a brief: its builder starts from it without this conversation and with nobody to ask.
 
-Each ticket is a vertical slice: one change through every layer it needs, which can land and be observed by itself. Make as few as the work has, split where pieces can be built and landed apart, not by layer or by file. Put the riskiest unknown in the earliest ticket, so that little is built on it if it fails.
+Each ticket is a vertical slice: one change through every layer it needs, which can land and be observed by itself. Keep related changes together while one builder can implement and verify them in one fresh context, and split where pieces can be built and landed apart, not by layer or by file. Put the riskiest unknown in the earliest ticket and block the work that assumes its answer on that ticket, so that little is built on it if it fails.
 
-Beyond what you would write anyway, each ticket carries:
+Each ticket carries:
 
-- **The claims it delivers**, from the spec, each with how it is observed. They are the ticket's done criterion.
+- **The claims it delivers**, from the spec, each with how it is observed. The ticket is done when they are.
 - **The reason beside each decision** that shapes the ticket, copied from the spec, so the builder can judge a case the decision didn't foresee.
 - **Where the work starts**: the files and functions, the existing code to reuse, and each pitfall the spec names that bears on this ticket.
+- **Its bounds**: the spec's constraints that apply, each action that waits for the user, and the skills to load, by name.
 - **How to try it by hand**, when a person can see the change: where to start, what to do and what to see.
 
-Where a ticket waits on a question the spec leaves open, name the question at its top.
+A question the spec leaves open gets a ticket of its own for the user, holding the question, the recommended answer and what would settle it. Block each ticket that waits on the answer on it, so nothing is built on a decision nobody made. It is not a builder's ticket: label it as the tracker marks work for a person.
 
 ## Blocking edges
 
@@ -31,4 +32,4 @@ Where the tracker has no dependencies, start the ticket's body with `Blocked by:
 
 ## Hand over
 
-Give the user the tickets' links in the order they can be built, with what blocks each. Unless the user asked for the tickets alone, the work continues: when two or more tickets can run at once, or the work won't fit one context, load the `orchestrator` skill; otherwise build the tickets in this thread, in order.
+Give the user the tickets' links in the order they can be built, with what blocks each. When the user asked only for tickets, stop there. When they asked for the work to be built, continue: with two or more tickets that can run at once, or work that won't fit one context, load the `orchestrator` skill; otherwise build the tickets in this thread, in order.
