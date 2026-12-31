@@ -1,46 +1,49 @@
 ---
 name: no-prose
-description: 'Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.'
+description: Audits existing agent instructions. Moves rules a check can enforce into code, types, lints or tests, and tests blind which other passages can go. Use when asked to audit, prune or shrink AGENTS.md, CLAUDE.md, skills or rules.
+compatibility: The comparison needs Bun, to run `@benfeather/skill-evals`, and a credential for each agent CLI it drives.
 ---
 
 # No prose
 
-Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
+Audit the instruction text the user names, or else the repository's `AGENTS.md`, `CLAUDE.md`, skills and rules. Asked only to audit, report how each passage sorts and change nothing.
 
-Scope defaults to the repository root, or to the directories and files the caller names.
+A passage stays because removing it measurably hurts, not because it sounds useful. In a blinded eval, overspecified rules scored below no text at all, so deletion is a real candidate for every passage.
 
-## 1. Inventory and classify
+## Sort each passage
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+- **It restates** what the code, the config or an existing check already shows. Delete it.
+- **A check could enforce it.** Build the strongest check that fits, in the order the `writing-for-agents` skill gives. Show the check fail on a violation, then delete the line in the same change. A check you only sketched, or one for code outside your scope, deletes nothing: propose it in your report.
+- **It asks for judgement** no check can make. Compare it, as below.
 
-## 2. Enforce first and delete dead prose
+## Name the case before cutting
 
-Apply the `retrospective` skill's ladder (architecture, then types, then a lint, then a test) before ablating any prose.
+Text that no case covers is untested, not dead: one project cut instructions no eval case exercised and lost the behaviour they carried. So a judgement passage, above all one guarding a rare or costly failure, stays until a case that exercises it passes without it.
 
-1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
-2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
-3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
-4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
+## Compare two arms
 
-If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
+The arms differ only in the passage: the text as it is, and the text without it.
 
-## 3. Run a blinded ablation eval on surviving prose
+- **A case is one decision**: a short situation where the passage should change the agent's next move, capped at about ten model calls, with a check on that move. Add cases that pass without the passage, to catch one that does harm.
+- **Checks decide.** Use a blind judge only where no deterministic check can tell, such as the quality of a spec.
+- **Two runs of each case per arm**, a third only where the two disagree, and one pooled verdict over the cases.
+- **Register the keep rule and the stopping rule before any run**, so neither can be tuned to the results.
+- **Run on the model and effort the text ships to.** One rule passed every run on one model and none on a smaller one.
 
-Run every eval through [`scripts/evals.sh`](scripts/evals.sh), from any repository: it runs `@benfeather/skill-evals` at the version this skill pins, and `bash <this skill's directory>/scripts/evals.sh --help` lists its commands. Its [README](https://github.com/benfeather/agent-tools/blob/master/packages/evals/README.md) defines fixtures, conditions and the scorecard.
+Run it with `skill-evals` through [`scripts/evals.sh`](scripts/evals.sh), from any repository: `--help` lists its commands, `scorecard --pool` gives the pooled verdict, and the tool's [README](https://github.com/benfeather/agent-tools/blob/master/packages/evals/README.md) defines fixtures, conditions and the `keep` rule. Where the installed version cannot do one of the points above, tell the user what the comparison uses in its place before running it.
 
-1. Pick 1 or 2 representative real tasks from the repository, and write each as a fixture: the repository and commit, the prompt, an objective rubric, and checks that run automated stress or probe tests.
-2. Pre-register the prune rule as the fixture's `keep` rule before running any condition, with the smallest condition as its baseline. `skill-evals` refuses to grade runs made under another rubric, keep rule or checks.
-3. Build three condition folders that differ only in the text under test:
-   - Condition A has the full current instructions and skills.
-   - Condition B has domain-only instructions.
-   - Condition C has minimal root instructions only, with zero skills and zero extra docs.
-4. Run each condition 3 times: `evals.sh run --fixture <fixture> --condition <folder> --harness <claude|codex> --runs <runs>`.
-5. Audit every run folder: `activation.json` lists the files the agent actually opened, and `transcript.jsonl` shows any cross-condition read of git history, sibling branches, or other runs. Count a run with a leak as a blinding defect.
-6. Grade with `evals.sh scorecard --fixture <fixture> --runs <runs>`: it replays the checks on each run's diff and has the other vendor's model judge each pair of blinded diffs in both orders.
+The judge never learns which arm had the passage: `scorecard` shows it the two results as A and B, with condition, skill and model names stripped and the sides alternated. Judging any other way, do the same.
 
-## 4. Report, prune by the rule, and encode failures
+A run tested nothing when the arm with the passage never opened its file (`activation.json` lists the skill files opened), or when `run.json` says it was unsealed and its transcript shows a look at the other arm.
 
-1. Report `scorecard.md` across Conditions A, B, and C (medians, spreads, check pass rates and keep verdicts), with byte sizes before and after.
-2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.
-3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
-4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.
+## The cost is the user's
+
+Before running, tell the user the comparison's size: cases, arms, runs of each, and judgements. `forecast` prices it once the fixture has recorded runs. One run of one case, to prove the case and its check work, needs no approval. Anything larger waits for the user's yes to that size.
+
+## Act on the verdict
+
+Apply the registered rule as written: delete each passage whose removal did not hurt. No verdict is not a keep: the user chooses between more runs and leaving the passage untested.
+
+Report each new check with its failing output, each verdict with the model and effort it ran on, and each passage left untested with the case it lacks.
+
+When the audit changed files, then load the `verify` skill before calling the work done.
