@@ -73,10 +73,9 @@ class CochangeTest(unittest.TestCase):
         self.assertEqual(self.repo.cochange(), ["2\tsrc/a.py\tsrc/b.py"])
 
     def test_run_from_a_subdirectory_it_still_pairs_the_files(self) -> None:
-        self.repo.commit("src/a.py", "src/b.py")
-        self.repo.commit("src/a.py", "src/b.py")
-        self.assertEqual(self.repo.cochange(), self.repo.cochange(folder="src"))
-        self.assertTrue(self.repo.cochange(folder="src"))
+        self.repo.commit("src/a.py", "lib/b.py")
+        self.repo.commit("src/a.py", "lib/b.py")
+        self.assertEqual(self.repo.cochange(folder="src"), ["2\tlib/b.py\tsrc/a.py"])
 
     def test_a_large_commit_is_skipped_when_paths_are_given(self) -> None:
         wide = ("src/a.py", "src/b.py", "docs/one.md", "docs/two.md")
