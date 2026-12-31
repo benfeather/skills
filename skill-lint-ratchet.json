@@ -16,13 +16,6 @@
     ],
     "unslop-33": ["vs", "etc.", "vs"]
   },
-  "correct": {
-    "description-budget": ["description"]
-  },
-  "diagnosing-bugs": {
-    "unslop-26": ["harness", "harness", "harness"],
-    "unslop-33": ["vs", "e.g."]
-  },
   "domain-modeling": {
     "unslop-33": ["etc.", "vs"]
   },
