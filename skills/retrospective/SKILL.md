@@ -44,4 +44,6 @@ A tracker may be public even when the user owns it. Before anything goes to a pu
 
 Give the ranked list: each item with its evidence, its mechanism, and its issue's link, a note that it waits for the user's yes, or "no fix proposed" with the reason.
 
+End by asking which of the listed issues the user wants worked on now, and start none of them before the answer.
+
 When a workflow run continues from here, then load the `verify` skill for the handoff.
