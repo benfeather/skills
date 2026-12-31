@@ -14,7 +14,11 @@ Where the project's own orchestration or landing doc differs from this skill, fo
 
 A run resumes from its **record**, so write each launch, report, decision, landing and question to it as it happens. Read [references/record.md](references/record.md) for where it lives and its format before you start or resume a run.
 
-After a compaction, a usage-limit reset or a restart, re-read the record and `git worktree list` before acting, and trust them over your memory. A task the record shows running whose delegate is gone has crashed.
+After a compaction, a usage-limit reset or a restart, re-read the record and `git worktree list` before acting, and trust them over your memory. Then settle each `running` row against the reports already in your thread and T3 Code's thread list (`t3_thread_list` with `includeSubagents`) before you replace anyone:
+
+- **Reported**: handle the report.
+- **Running, waiting or queued**, a resume queued after a usage limit included: leave it alone. Its report wakes you, and T3 Code forbids polling a running delegate.
+- **Failed or interrupted, with no report and no queued resume**: [confirm the crash](#a-crash), then replace it.
 
 ## Plan
 
@@ -26,16 +30,16 @@ Record the base's tip when a spec's first task launches. The final review diffs 
 
 ## Launch
 
-Run as many workers as the machine can carry. Read its cores, load and free memory (`nproc`, `uptime`, `free -g`, and `nvidia-smi` when tasks use the GPU), and estimate what each task needs: editing text costs almost nothing locally, while a gate run, an engine or a render is heavy. A limit the user states wins. Two limits come from a real resource:
+Run as many workers as the machine can carry. Read its cores, load and free memory (`nproc`, `uptime`, `free -g`), and estimate what each task needs: editing text costs almost nothing locally, while a gate run, an engine or a render is heavy. A limit the user states wins. Two limits come from a real resource:
 
-- One full gate runs at a time on a machine, because timing tests fail under load on any commit.
-- Checks that draw on the GPU share its memory: run at most two such tasks at once unless `nvidia-smi` shows room for more.
+- One full gate runs at a time on a machine, because timing tests fail under load on any commit. Every gate runs under one lock, by the contract and the landing reference, so gates queue themselves.
+- Checks that draw on the GPU share its memory: launch such a task when its estimated peak fits in what is free (`nvidia-smi --query-gpu=memory.free --format=csv`).
 
 `godot-cli` and `blender-cli` queue their own engine work, so don't ration the tasks that use them.
 
 T3 Code branches a worker's worktree from your checkout's commit. Before each launch, fetch and move your checkout to the base's tip: `git merge --ff-only <remote>/<base>` on the base, or `git checkout --detach <remote>/<base>` in a checkout of your own. The main checkout stays on its base, where the user works, and the base moves only by a landing.
 
-Write the brief by [references/brief.md](references/brief.md), which also covers lookups, another machine and another repository. Record the launch with the task id and thread it returned.
+Before your first launch, read [references/contract.md](references/contract.md), which every brief binds its delegate to. Write each brief by [references/brief.md](references/brief.md), which also covers lookups, another machine and another repository. Record the launch as [references/record.md](references/record.md) says, branch included: a worker can die before its first checkpoint.
 
 **Model.** The user's stated choice wins, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, keeping the strongest model for the hardest work. A reviewer runs on a different model family from the author when one is available, because the same family shares the author's blind spots.
 
@@ -43,23 +47,38 @@ Write the brief by [references/brief.md](references/brief.md), which also covers
 
 ## When a worker reports
 
-- **Done**: read its diff against the done criterion. Its checks cover the mechanics, and you cover the wiring across tasks and whether it is the simplest change that works. Fix a defect of a few lines yourself in the task's worktree, and send a larger one to a fresh worker. Then land it by [references/landing.md](references/landing.md).
-- **Blocked**: settle the blocker, then launch a fresh worker on the old branch. When the evidence contradicts the ticket's premise, the ticket goes back to `to-tickets`, or the spec's decision to the user. Work already done is no reason to push on.
+- **Done**: read its diff against the done criterion. Its checks cover the mechanics, and you cover the wiring across tasks and whether it is the simplest change that works. Then land it by [references/landing.md](references/landing.md). Afterwards remove the large disposable outputs the task created outside its worktree (renders, builds, logs), once the evidence that must be kept is saved.
+- **Blocked**: settle the blocker, then launch a fresh worker on the old branch. When the evidence contradicts the ticket's premise, the ticket goes back to `to-tickets`, or the spec's decision to the user.
 - **An environment issue** (the tooling, not the work): every later agent hits it again, so file it now with the command, its output, the cause and the workaround, or comment on an open match. One tagged `upstream?` also goes to the `contribute` skill.
 - **Usage limit**: the notice arrives as `[failed]` with "rate limit". Read the delegate's `task_status`: `hasPendingChildRuns: true` means T3 Code has queued its resume for the reset, so wait for its report and launch nothing in its place.
-- **Crash or cancel**: run the liveness check of [references/contract.md](references/contract.md) on its worktree, then launch a fresh worker with the old branch and worktree as its predecessor.
-- **Another version of the same work** (a failed check or review, "still looks wrong"): count it in the record's [attempt ledger](references/record.md#attempts) before relaunching. The ledger says when an approach stops.
+- **Crash** (it failed or vanished unasked): [confirm it](#a-crash), then launch a fresh worker with the old branch as its predecessor.
+- **Cancel** (you or the user stopped it): record the task as `stopped` with the reason, and launch nothing in its place.
+- **Another version of the same work** (a failed check or review, "still looks wrong"): count it in the record's [attempt ledger](references/record.md#attempts) before relaunching: the ledger says when an approach stops.
 
 A decision with a default in the project's docs or the record takes that default, recorded. A call that is the user's (taste, scope, money, or an action that can't be undone or that leaves the machine) goes to them as one standalone question with your recommendation, while the work it doesn't block continues. When the user isn't in your thread, put it on the ticket labelled `ready-for-human`.
 
 When your own session must end or your usage limit is near, load the `wrap-up` skill.
+
+### A crash
+
+T3 Code can mark a delegate failed while it still writes, and a replacement would then overwrite its work. Before you replace one, run the **liveness check** on its worktree:
+
+```sh
+find <worktree> -mmin -10 -not -path '*/.git/*' -print -quit
+```
+
+- A build, a test run or a render still running from there (`ps`, your own shell aside): it is alive, so wait for its report.
+- No such process and no hit: it crashed.
+- A hit alone decides nothing, since a crashed worker also wrote just before it died. Run the check again with `-mmin -5` once five minutes have passed: a hit is alive, none is crashed.
+
+For a crash, read its last checkpoint and `git -C <worktree> status`, then brief the replacement from the original brief. On another machine, where you can't read the worktree, go by the thread's state and the branch's last push.
 
 ## Finish
 
 When a spec's last task has landed:
 
 1. Load `no-comments` over the spec's diff.
-2. Brief a fresh reviewer on a different model family to run `code-review` against the spec's recorded start, so one review sees the whole diff. The loop is bounded: one review, each finding fixed or dismissed with its disproof, then one check of the fixes. A finding left after that becomes a ticket, not another round.
+2. Brief a fresh reviewer to run `code-review` against the spec's recorded start, so one review sees the whole diff. The loop is bounded: one review, each finding fixed or dismissed with its disproof, then one check of the fixes. A finding left after that becomes a ticket, not another round.
 3. Load `correct` for the retrospective, then `verify` for the handoff.
 
 Before you call the run done, list what is left: the open tickets under the spec, `git worktree list`, and `git branch --no-merged <base>`. The run is done when each has landed or is recorded as waiting on the user. Report what landed, what is open, each environment issue with the fix you propose, and what the user must do.

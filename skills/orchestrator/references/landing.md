@@ -6,24 +6,31 @@ Land one task at a time by running [scripts/land.sh](../scripts/land.sh), from a
 land.sh <branch> --into <base> --title <title> --body-file <file> --closes <n> --check '<command>'
 ```
 
-The script holds the steps that must not be skipped: it brings the base in, runs the check, opens the pull request, waits for every CI check, and lands the exact commit they judged. Use it in place of doing those steps by hand. Read its header before your first landing for each option and variable.
+Use the script in place of its steps by hand: it lands the exact commit that the check and CI judged, which a hand-run sequence doesn't guarantee. Read its header before your first landing for its steps, options and variables.
 
-A refusal prints `land: <CODE>: <what to do>` and has changed nothing past the step it names. Do what it says, then run the script again. The same refusal twice from a branch or base that moved during the check is a blocker to record, not a third run.
+After a refusal, do what its message says, then run the script again. The same refusal twice from a branch or base that moved during the check is a blocker to record, not a third run.
 
 - **Title**: include the ticket number, which T3's branch name lacks. Write the body with the `contribute` skill.
-- **Check**: the project's gate, as its doc runs it. A project with a dev shell runs it inside (`--check 'nix develop --command <gate>'`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`.
-- **Dependencies**: the script's installs skip lifecycle scripts, so a check that needs a build step from `prepare` runs that step itself.
+- **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`.
+- **Dependencies**: a check that needs a build step from `prepare` runs that step itself, since the script's installs skip lifecycle scripts.
+- **`NO_WORKTREE`**: the script needs the branch checked out in a worktree, and T3 removed it, or the branch came from another machine and a fetch gave you neither. Make one, which the script removes after the landing, then land again:
+
+  ```sh
+  git worktree add <path> <branch>                         # the local branch exists
+  git worktree add -b <branch> <path> <remote>/<branch>    # only the fetched one does
+  ```
+
 - **Default branch**: landing on the default branch pushes it, and the script refuses without `--allow-default`. Pass it only with the user's consent for that push.
 - **After `LOCAL_SYNC_FAILED`** the work is on the remote, so don't run the script again. Fix the base's checkout by hand.
 - **A gate that fails in tests the diff doesn't reach**: read `uptime`. Above the project's load ceiling (where it names none, the core count), timing tests fail on any commit. Wait for the load to fall, then land again.
-- **Leftover processes**: a gate run can leave an engine or a server behind, and a removed worktree's keep running. Stop by pid the ones whose command line names that worktree.
+- **Leftover processes**: a removed worktree's engine or server keeps running. Stop by pid the ones whose command line names that worktree.
 
 ## Godot projects
 
 `godot-cli merge check` runs the gate, the GUT tests and the scenarios the diff reaches (add `--sweeps`, or `--suite <name>` for a base's always-run set). Stop the worktree's editor before removal, and refresh the base's editor after the landing:
 
 ```sh
-land.sh <branch> --into <base> … --check 'bunx --no-install godot-cli merge check "$LAND_BRANCH" --into "$LAND_BASE"' \
+land.sh <branch> --into <base> … --check 'flock /tmp/agent-gate.lock bunx --no-install godot-cli merge check "$LAND_BRANCH" --into "$LAND_BASE"' \
   --before-cleanup 'bunx --no-install godot-cli editor stop' \
   --after-land 'bunx --no-install godot-cli editor refresh --since "$LAND_FROM" || bunx --no-install godot-cli import'
 ```

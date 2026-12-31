@@ -5,7 +5,7 @@
 The run's tracker is the one `docs/agents/issue-tracker.md` names, or GitHub issues through `gh` where that file is missing. A repository with neither the file nor a GitHub remote has no tracker.
 
 - **With a tracker**: the run is a parent issue (the spec), and each task is a ticket under it. The parent's body holds the head line and the task table, and its comments hold the rest. Each worker checkpoints in comments on its own ticket.
-- **Without one**: the run is `.agents/worklogs/<run-slug>.md` in the main checkout. Only you write it. Commit it at each landing with `git commit -- <paths>`, so none of the user's staged files go with it. Each worker checkpoints in `.agents/worklogs/<task-slug>.md` on its own branch, so the log lands with its work.
+- **Without one**: the run is `.agents/worklogs/<run-slug>.md` in the main checkout. Only you write it, and it stays uncommitted: a commit there would move the base outside a landing, and the next landing's fast-forward would refuse. Keep it out of the user's `git status` with a line for that one file in `.git/info/exclude`. Each worker checkpoints in `.agents/worklogs/<task-slug>.md` on its own branch, so the log lands with its work.
 
 Name a task's slug after its ticket (`42-save-format`), and give the user the run's slug, so they can say "resume run `<slug>`".
 
@@ -16,11 +16,11 @@ A head line and the task table. The `wrap-up` skill, a resuming agent and the us
 ```markdown
 Goal: <one line>. Base: <branch> in <main checkout's absolute path>.
 
-| Task | Status | Delegate | Worktree | Depends on | Seams | Done when |
-| ---- | ------ | -------- | -------- | ---------- | ----- | --------- |
+| Task | Status | Delegate | Branch | Worktree | Depends on | Seams | Done when |
+| ---- | ------ | -------- | ------ | -------- | ---------- | ----- | --------- |
 ```
 
-A status is `planned`, `running`, `stopped`, `blocked` or `landed`. A `stopped` or `blocked` row says why and what comes next. **Delegate** is the task id and thread, with the `environmentId` for one on another machine.
+A status is `planned`, `running`, `stopped`, `blocked` or `landed`. A `stopped` or `blocked` row says why and what comes next. **Delegate** is the task id and thread, with the `environmentId` for one on another machine. The thread's first message is the original brief, which a replacement is briefed from. Fill **Branch** and **Worktree** at launch (`t3_worktree_list` with the delegate's thread).
 
 Below the table, each written as it happens: **decisions** (the decision, why, and `default` or `user`), a limit the user set on how many workers run, **open questions**, **environment issues** and the attempt ledger.
 
@@ -28,7 +28,7 @@ Read a task's checkpoints only to resume it or to settle a blocker. Its report i
 
 ## Attempts
 
-Each fresh worker counts its attempts from one, so a loop of small fixes never looks stuck. The **attempt ledger** counts across workers, one line per version of a fix, an asset or a look:
+The **attempt ledger** counts across workers, so a loop of small fixes by one fresh worker after another still shows as stuck. It holds one line per version of a fix, an asset or a look:
 
 ```
 <what> v<n>: <what changed>, <verdict>
