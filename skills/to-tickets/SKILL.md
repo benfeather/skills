@@ -14,11 +14,11 @@ Beyond what you would write anyway, each ticket carries:
 - **Where the work starts**: the files and functions, the existing code to reuse, and each pitfall the spec names that bears on this ticket.
 - **How to try it by hand**, when a person can see the change: where to start, what to do and what to see.
 
-A question the spec leaves open stays open: name it at the top of each ticket that waits on it.
+Where a ticket waits on a question the spec leaves open, name the question at its top.
 
 ## Blocking edges
 
-Record what blocks each ticket as the tracker's native dependency, and each ticket as a child of the spec. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. One ticket blocks another when the second builds on its code or needs its answer. Two tickets that would rewrite the same code can't run at once either: join them, or put an edge between them.
+Record what blocks each ticket as the tracker's native dependency, and each ticket as a child of the spec. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. Two tickets that would rewrite the same code can't run at once: join them, or put an edge between them.
 
 The project's instructions name the tracker and how it records parents and blocking. With none, it is GitHub issues through `gh` 2.94 or later:
 
