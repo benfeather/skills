@@ -16,7 +16,18 @@ A rule a tool can check goes in that tool's config, with an error that names the
 Baseline: the `coding-standards` skill. These rules are this project's own, and win where they differ.
 ```
 
-Set the size limits from the skill's Limits section in the linter. In oxlint they are `eslint/max-lines` and `eslint/max-lines-per-function` (both with `skipBlankLines` and `skipComments`), `eslint/max-params`, `eslint/max-depth`, `eslint/max-nested-callbacks` and `import/max-dependencies`.
+Size limits are lint rules too. In oxlint, with its `import` plugin on:
+
+```json
+"eslint/max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }],
+"eslint/max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }],
+"eslint/max-params": ["error", { "max": 4 }],
+"eslint/max-depth": ["error", { "max": 3 }],
+"eslint/max-nested-callbacks": ["error", { "max": 3 }],
+"import/max-dependencies": ["error", { "max": 10 }]
+```
+
+Another linter gets the same values in the rules it has. A limit it has no rule for is not held by hand.
 
 ## Suppressions
 

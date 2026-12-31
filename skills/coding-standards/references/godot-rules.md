@@ -20,10 +20,6 @@ Godot 4, statically typed. The formatter, gdlint and the untyped-declaration err
 - gdlint orders the members above the methods. Order the methods yourself: static methods, built-in virtuals (`_init`, `_ready`, `_process`, …), overrides, public methods, private methods, then inner classes.
 - A class that other scripts use lives in its own file, not as an inner class.
 
-## Limits
-
-gdlint checks file length, parameters and public methods. It has no check for function length, nesting depth or preloads per file, so hold those three to the skill's Limits section by hand.
-
 ## Comments
 
 A `##` comment is what the editor shows as documentation. Put there what a class requires of its users and the code can't show: what a subclass sets and overrides, and what its scene must provide.
