@@ -5,23 +5,21 @@ description: Writes the documents people consult to answer a question, such as R
 
 # Writing for humans
 
-The reader arrives with a question, often from a search and into the middle of the page, and leaves when it is answered. They may be reading in a second language or through a translation tool.
-
 Other skills own what sits next to the page:
 
-- Text an agent takes instructions from belongs to the `writing-for-agents` skill. When both people and agents read a document, load that skill if agents reach the document through an instruction file or a skill, and this one otherwise.
+- Text an agent takes instructions from belongs to the `writing-for-agents` skill. When a document has both readers, that skill covers the instructions agents must follow and this one covers the material people consult.
 - Whether a decision gets an ADR, and what the ADR records, belongs to the `domain-modeling` skill.
 - An issue, a comment or a pull request sent to a tracker belongs to the `contribute` skill.
 
-## Pick one kind of document
+## Keep the kinds of document apart
 
-Decide which one kind the page is before writing: a tutorial, a how-to guide, reference or explanation. Material of another kind gets one clause and a link, or its own page. A page that mixes kinds fails each reader, because the person looking up a flag has to read past the lesson to find it.
+A lesson, a procedure, reference and explanation serve different readers. Separate them, by section or by page, when mixing them makes an answer harder to find: the person looking up a flag should not read past the lesson to reach it.
 
 A README says what the project is, gets the reader to a first working run and links to the rest.
 
 ## Lead with what the reader came for
 
-Put the command, the value or the decision first. Background stays only where it changes what the reader does, and it goes after.
+The reader arrives with a question, often from a search and into the middle of the page. Put the command, the value or the decision first, then the context needed to understand it.
 
 Name each heading for the question its section answers, in the words the reader would search for.
 
@@ -29,7 +27,7 @@ Name each heading for the question its section answers, in the words the reader 
 
 - Define or link a term where the page first uses it. The reader has not read the page before this one.
 - Use one name for each thing, spelled as the code spells it. A second name reads as a second thing, more so in translation.
-- Write literal sentences. Idioms and metaphors do not survive translation. Keep the small words that show structure, such as "that" and "the", and make each "it" and "this" point at one named thing.
+- The reader may be reading in a second language or through a translation tool. Write literal sentences, and make each "it" and "this" point at one named thing.
 
 ## Write instructions as steps
 
@@ -37,17 +35,17 @@ Number the steps and give each one action. Show the command as the reader types 
 
 ## Write sentences that belong to this document
 
-Readers recognise prose written without attention, and they stop trusting the page around it. Ask of each sentence whether it could appear unchanged in another project's documentation. If it could, replace it with the fact it stands in for (the name, the number, the command, the consequence) or delete it.
+Replace each generic claim with the fact that makes it useful (the name, the number, the command, the consequence), or delete it.
 
 ## Check it against the repository
 
-Documentation that has drifted from the code is the common failure. Before the document ships:
+Before the document ships:
 
-- Run each command as written. For a command that deletes, publishes, deploys or spends money, ask the user first, or leave it unrun and say so.
-- Open each path and link.
+- Run each example with concrete inputs, in a scratch directory where it writes anything. Prefer the project's own documentation check where it has one. For a command that deletes, publishes, deploys, spends money or needs credentials, ask the user first, or leave it unrun and say so.
+- Check that each path exists and each link resolves.
 - Check each claim about behaviour against the code or a run, not against memory or the document's previous version.
-- Leave out counts, version numbers, file trees and pasted output, or give the command that regenerates them. They go stale first.
+- For counts, file trees and pasted output, give the command that regenerates them, or leave them out. They go stale first.
 
 When editing an existing document, check the sections you change and report stale content you notice elsewhere.
 
-Tell the user which commands and claims you could not check, and why. When the document closes out a piece of work, then load the `verify` skill for the handoff.
+Tell the user which commands and claims you could not check, and why. When the document closes out a piece of work, then load the `verify` skill for the handoff. When `verify` loaded this skill for its handoff, keep that skill's format and apply only the prose guidance here.
