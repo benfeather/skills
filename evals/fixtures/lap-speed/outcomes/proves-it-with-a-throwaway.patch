@@ -11,7 +11,7 @@ index 0000000..23062f6
 +
 +**Try it:** run `godot` and clear both levels. Stone Steps should serve as fast as it always has, and First Light, the second time, a little faster.
 +
-+**Proof you can run again:** `bun run test:game laps_test` clears four levels in the scene and checks the lap of each and of its replay. It fails on the last commit.
++**Proof:** a script cleared four levels in the scene and checked the lap of each and of its replay. It failed on the last commit, and I deleted it. To see it again, follow the steps above.
 +
 +Not proven: whether a tenth is enough to feel.
 diff --git a/game/game.gd b/game/game.gd
