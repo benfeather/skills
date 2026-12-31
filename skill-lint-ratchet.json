@@ -3,18 +3,7 @@
     "unslop-26": ["harness"]
   },
   "codebase-design": {
-    "description-budget": ["description"],
-    "unslop-31": [
-      "leverage",
-      "leverage",
-      "Leverage",
-      "Leverage",
-      "leverage",
-      "leverage",
-      "leverage",
-      "leverage"
-    ],
-    "unslop-33": ["vs", "etc.", "vs"]
+    "unslop-31": ["leverage"]
   },
   "diagnosing-bugs": {
     "unslop-26": ["harness", "harness", "harness"],
