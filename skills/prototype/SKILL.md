@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Builds a throwaway prototype that answers one design question, as a shareable HTML file for state or logic or as switchable UI variants on one route. Use when the user asks for a prototype, wants to try a state model or logic before it is built, wants to compare options for how a page looks, or when running something would settle a design fork.
+description: Builds a throwaway prototype to answer one design question. Use when the user asks for a prototype, wants to try a state model or logic before building it, wants to compare looks for a page, or when running something would settle a fork.
 ---
 
 # Prototype
