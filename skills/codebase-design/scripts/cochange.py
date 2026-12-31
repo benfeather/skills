@@ -41,7 +41,7 @@ def commits(since: str) -> list[list[str]]:
 
 def tracked(paths: list[str]) -> set[str]:
     """Return the files git tracks now, limited to the paths when any are given."""
-    return {name for name in git("ls-files", "-z", "--", *paths).split("\0") if name}
+    return {name for name in git("ls-files", "--full-name", "-z", "--", *paths).split("\0") if name}
 
 
 def cochanges(history: list[list[str]], keep: set[str], max_files: int) -> Counter[tuple[str, str]]:

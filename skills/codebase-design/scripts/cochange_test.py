@@ -49,10 +49,10 @@ class Repo:
         self.git("rm", "--quiet", name)
         self.git("commit", "--quiet", "--message", f"remove {name}")
 
-    def cochange(self, *arguments: str) -> list[str]:
+    def cochange(self, *arguments: str, folder: str = ".") -> list[str]:
         result = subprocess.run(
             [sys.executable, str(SCRIPT), *arguments],
-            cwd=self.root,
+            cwd=self.root / folder,
             env=GIT_ENV,
             check=True,
             capture_output=True,
@@ -71,6 +71,12 @@ class CochangeTest(unittest.TestCase):
         self.repo.commit("src/a.py", "src/b.py")
         self.repo.commit("src/a.py", "src/b.py")
         self.assertEqual(self.repo.cochange(), ["2\tsrc/a.py\tsrc/b.py"])
+
+    def test_run_from_a_subdirectory_it_still_pairs_the_files(self) -> None:
+        self.repo.commit("src/a.py", "src/b.py")
+        self.repo.commit("src/a.py", "src/b.py")
+        self.assertEqual(self.repo.cochange(), self.repo.cochange(folder="src"))
+        self.assertTrue(self.repo.cochange(folder="src"))
 
     def test_a_large_commit_is_skipped_when_paths_are_given(self) -> None:
         wide = ("src/a.py", "src/b.py", "docs/one.md", "docs/two.md")

@@ -5,7 +5,7 @@ description: Defines deep modules, interfaces and seams, and finds and fixes des
 
 # Codebase design
 
-Design deep modules: a lot of behaviour behind a small interface, tested through that interface.
+Design deep modules and test them through their interface.
 
 ## Terms
 
@@ -20,7 +20,7 @@ Design deep modules: a lot of behaviour behind a small interface, tested through
 
 ## Calls that go wrong
 
-- **A seam with one adapter is hypothetical.** A port introduced for variation nobody asked for costs every reader. Two adapters that exist, commonly production and a stand-in a test needs, make the seam real.
+- **Avoid ports for variation nobody asked for.** Each one costs every reader. Two adapters that exist, commonly production and a stand-in a test needs, make the seam real.
 - **Split by what is hidden, not by step in time.** When several steps need the same decision, give one module ownership of it.
 - **The interface is the test surface.** When a test is hard to write, exporting an internal, adding a test-only parameter or exposing state widens what every caller must learn and ties the test to the implementation. If a required observable outcome is hard to exercise, reconsider the interface or the dependency seam.
 - **Replace tests, don't layer them.** When shallow modules merge into a deep one, move regression coverage to the new interface, then remove the tests it supersedes.
@@ -40,11 +40,11 @@ When the interface is contested or the user asks for alternatives, explore subst
 
 ## Improving existing code
 
-When the user asks to improve a codebase's design, or your own work meets a design fault (one decision that takes edits in many files, callers reaching past an interface, tests that must mock internals, the same workaround at unrelated call sites, types that need casts or other escape hatches), find candidates by evidence and name the files. Run `scripts/cochange.py` to list the files that change together. An impression of messiness is not a candidate.
+When the user asks to improve a codebase's design, or work you are building meets a design fault, find candidates by evidence and name the files. The leads: one decision that takes edits in many files (`scripts/cochange.py` lists the files that change together), callers reaching past an interface, tests that must mock internals, the same workaround at unrelated call sites, and types that need casts or other escape hatches. A lead becomes a candidate once you can name the decision that leaked, since a source file and its test change together for good reason, and so does a conversion at a boundary.
 
-Rank by what the deepening buys and fix the best first, without asking: the job is the improvement, not a list of options. A small fix inside files the task already changes goes in that change. A larger one is its own change on its own branch, with behaviour unchanged and tests moved to the new interface first, so the task's diff still matches what was asked.
+Rank by what the deepening buys and fix the best first, without asking. Every such fix keeps observable behaviour and callers' contracts as they are. A fix goes in the task's change only when the task needs it, it stays inside the implementation the task already changes and no other caller has to migrate. Any other is its own change: a branch cut from the task's base, with tests moved to the new interface first, verified on its own and handed over with its branch and commit through the project's usual review, so the task's diff still matches what was asked.
 
-Two kinds of fix wait for the user's answer: one that changes behaviour the user would notice, and one that changes an interface other projects or people depend on.
+A fix that would change behaviour the user would notice, or an interface other projects or people depend on, waits for the user's answer. A delegate fixes only the faults within its brief and reports the rest to its orchestrator.
 
 Report each improvement made with its evidence, and each one found and left.
 
