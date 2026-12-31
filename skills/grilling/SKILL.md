@@ -28,6 +28,8 @@ Ask the user only for decisions. Look facts up yourself, with a subagent for a l
 
 When running something would settle a fork, load the `prototype` skill and bring the result back.
 
+When the interview introduces or changes a domain term, load the `domain-modeling` skill.
+
 ## Ending
 
 The interview is done when every fact is looked up and no decision is open except those the user deferred. Put the record to the user, worded so "yes" confirms it:
