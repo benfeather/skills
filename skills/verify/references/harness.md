@@ -2,8 +2,6 @@
 
 A harness is a project's scripted way to drive its real app as a user does and keep the evidence. Every later proof reuses it, and its reader is an agent that has never seen the app.
 
-Build one, or bring one back in line, only when the user asks. To verify a change without that request, drive the path it affects and repair only the recipe that path needs.
-
 It lives in the project:
 
 - `docs/agents/verify.md`, written from [assets/harness.md](../assets/harness.md).
