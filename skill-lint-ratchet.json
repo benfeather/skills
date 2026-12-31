@@ -8,21 +8,6 @@
   "game-dev": {
     "unslop-33": ["\u2192", "\u2192", "\u2192"]
   },
-  "prototype": {
-    "unslop-33": [
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "etc.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g."
-    ]
-  },
   "verify": {
     "unslop-26": [
       "harness",
@@ -32,28 +17,10 @@
       "harness",
       "harness",
       "harness",
-      "harnesses",
       "harness",
       "harness",
       "harness",
       "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harness",
-      "harnesses",
-      "harness",
-      "harness",
-      "harness",
-      "scaffolding",
       "harness",
       "harness",
       "harness",
