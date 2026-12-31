@@ -20,7 +20,7 @@ Read the glossary before naming anything, then test the terms the conversation a
 
 Before a definition is written, test it against the boundary cases that could plausibly break it, such as a partial one, an empty one, one that two concepts could each claim, or one after the thing has ended. Where the definition gives no answer, or one the user may not accept, put the case to the user and word the definition from their answer.
 
-Each of these is the user's to settle. Say what you found, citing file and line where it is in code, and recommend an answer. During a `grilling` interview, ask it as a question in that interview's rounds. With nobody to ask, keep the glossary's term and report the disagreement.
+Each of these is the user's to settle. Say what you found, citing file and line where it is in code, and recommend an answer. During an `interview` session, ask it as a question in that session's rounds. With nobody to ask, keep the glossary's term and report the disagreement.
 
 A code name that disagrees with the glossary is a finding, reported with the places it occurs. Renaming it across the codebase is a change the user asks for, not part of recording a term.
 

@@ -1,9 +1,9 @@
 ---
-name: grilling
-description: Interviews the user about a plan, design or decision until every open decision is settled. Use when the user asks to be grilled, wants a plan stress-tested, or brings an idea that is not yet settled.
+name: interview
+description: Interviews the user about a plan, design or decision until every open decision is settled. Use when the user says "grill me" or "stress-test this plan", asks to be interviewed, or brings an idea that is not yet settled.
 ---
 
-# Grilling
+# Interview
 
 Get what the user knows and wants into a record a spec can be written from. Their thoughts may arrive scattered and leave out what matters, such as how a result is verified. Raise that yourself, so the outcome does not depend on what they remember to say.
 

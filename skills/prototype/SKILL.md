@@ -41,4 +41,4 @@ Run the prototype yourself first, so the user is not handed something broken. Fo
 
 The result names the question and where the prototype is. Record a design decision only when the evidence or the user's answer settles it, and neither is a go-ahead to build.
 
-When a `grilling` interview sent the fork here, resume it with the result against the original question, keeping the interview's caller. When the workflow continues and no interview is under way, then load the `grilling` skill with the result. For a standalone request, give the user the result and stop.
+When an `interview` session sent the fork here, resume it with the result against the original question, keeping the interview's caller. When the workflow continues and no interview is under way, then load the `interview` skill with the result. For a standalone request, give the user the result and stop.

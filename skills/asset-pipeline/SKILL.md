@@ -1,6 +1,6 @@
 ---
 name: asset-pipeline
-description: 'Takes a new 3D model from idea to in game: grilling, concept art, turnaround, Tripo or modelling, Blender, rigging. Use when the user wants a new model for a game, or a turnaround for Tripo.'
+description: 'Takes a new 3D model from idea to in game: interview, concept art, turnaround, Tripo or modelling, Blender, rigging. Use when the user wants a new model for a game, or a turnaround for Tripo.'
 ---
 
 # Asset pipeline
@@ -9,7 +9,7 @@ One model, from the user's idea to a playable asset. Each stage ends on the user
 
 ## Stages
 
-1. **Grill.** Read the design doc for the asset and the mechanics it serves, and look at the approved assets it must sit beside (the same family, the same set). Then grill the user with the `grilling` skill on silhouette, anatomy or layout (limb count, moving parts), what it does in play, and what it must not look like. Done when every answer is written into the asset's design doc.
+1. **Grill.** Read the design doc for the asset and the mechanics it serves, and look at the approved assets it must sit beside (the same family, the same set). Then grill the user with the `interview` skill on silhouette, anatomy or layout (limb count, moving parts), what it does in play, and what it must not look like. Done when every answer is written into the asset's design doc.
 2. **Concepts.** Broad first: 3–4 distinct directions with the `image` skill, then variations of the one the user picks. Count the limbs, parts and details in every image against the design doc before showing it; image models get counts and attachments wrong. Done when the user approves one image.
 3. **Turnaround.** [references/turnaround.md](references/turnaround.md). Done when the user approves the views.
 4. **Choose the path** by the [split](#the-split), before spending credits.

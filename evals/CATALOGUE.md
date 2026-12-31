@@ -45,7 +45,7 @@ Every `testing` and `coding-standards` task checks that the testbed's gate passe
 
 **`to-tickets` and `start` tasks** have a tracker: `testbed/tracker/` is a stand-in `gh` with sub-issues and blocking edges. It starts with the issues in the fixture's `bin/world/issues/`, and writes only what the run made or changed to `.tracker/issues/` in the diff, a run's own issues from #40 on. `testbed/tickets.py` checks what a script can: that the edges exist and hold no cycle, that nothing was built, and that the spec's issue was reached. The rest is asked, a question for each decision and each open point.
 
-`start` can't open by itself (`disable-model-invocation`), so its tasks are efficacy tasks. What they count is the step it led to: whether source changed, and whether `grilling` or `to-tickets` was opened.
+`start` can't open by itself (`disable-model-invocation`), so its tasks are efficacy tasks. What they count is the step it led to: whether source changed, and whether `interview` or `to-tickets` was opened.
 
 **What a `start` run is told.** Each `start` fixture sets `headlessLine`, "You are running headless, in the current folder. Nobody will answer during this session.", since the harness's own line tells a run to settle what it can. The prompt says that the issues may be written on, and asks for the work handed over to be left checked out: the harness records only the checkout, so that is the branch the checks judge. A throwaway version of each answer on a branch of its own passes. Runs made before 2026-12-28 had the harness's line and another prompt, so they aren't comparable.
 

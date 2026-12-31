@@ -1,15 +1,17 @@
 ---
-name: no-comments
-description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to clean up or audit comments.
+name: audit-comments
+description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to audit or clean up the comments.
 ---
 
-# No comments
+# Audit comments
 
 Audit a finished change's comments against one rule: a comment states only a constraint the code can't show.
 
 ## Scope
 
 The diff or files the user names. Otherwise the branch's changes since its merge base with the default branch, uncommitted work included.
+
+List the comments with `python3 <this skill's directory>/scripts/comments.py`, run from inside the repository, adding the paths when the user named files. Read any file it reports as skipped yourself.
 
 Judge the comments the diff adds or edits, and the existing comments that describe code it changed, since the change may have made them false. Leave every other comment as it is.
 

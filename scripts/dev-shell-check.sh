@@ -7,7 +7,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-programs=(bun node git git-lfs python3 ffmpeg ffprobe magick fc-match gdformat gdlint ruff basedpyright shellcheck uv godot)
+programs=(bun node git git-lfs python3 ffmpeg ffprobe magick fc-match gdformat gdlint ruff basedpyright ast-grep shellcheck uv godot)
 [[ $(uname -s) == Linux ]] && programs+=(Xvfb sway unshare ip bwrap curl jq ps rg which)
 
 failed=0
@@ -23,7 +23,7 @@ if [[ $(bun --version) != "$pinned" ]]; then
   failed=1
 fi
 
-files=(CONTACT_SHEET_FONT)
+files=(CONTACT_SHEET_FONT TREE_SITTER_GDSCRIPT)
 [[ $(uname -s) == Linux ]] && files+=(GODOT_CLI_VULKAN_SOFTWARE)
 for name in "${files[@]}"; do
   [[ -f ${!name:-} ]] && continue

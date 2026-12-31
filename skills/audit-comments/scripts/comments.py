@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""List the comments of a change, or every comment under the given paths.
+
+With no PATH, list the comments a change concerns: those on lines it added or edited, and those
+attached to code it touched. The change runs from the merge base with the default branch to the
+working tree, uncommitted and untracked files included. A comment is attached to the code that
+follows it, a trailing comment to the code before it on its line, a docstring to its definition,
+and a comment above a file's first code to the whole file.
+
+With PATHs, list every comment in the files under them, leaving out what git ignores.
+
+Usage: comments.py [--base REF] [--hide-labelled]
+       comments.py [--hide-labelled] PATH ...
+Output: one line per comment, path:line:text, with paths relative to the current directory. A
+comment that spans lines, or a run of line comments, is joined on its first line. A Python string
+that stands alone as a statement counts as a comment. A shebang does not. The text starts with
+[licence], [generated] or [directive] when the comment is one of those.
+Standard error: "skipped: path: reason" for each text file that could not be read for comments.
+Binary files are left out.
+Exit status: 0 on success, 2 on bad usage or when git or ast-grep fails.
+
+Needs git and ast-grep. GDScript also needs its tree-sitter parser, a shared library named by
+$TREE_SITTER_GDSCRIPT.
+"""
+
+import argparse
+import json
+import os
+import re
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+from bisect import bisect_right
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
+from io import TextIOWrapper
+from pathlib import Path
+from typing import NotRequired, TypedDict, cast
+
+GDSCRIPT_VARIABLE = "TREE_SITTER_GDSCRIPT"
+GDSCRIPT_FIX = (
+    f'set {GDSCRIPT_VARIABLE}="$(nix build --no-link --print-out-paths '
+    'nixpkgs#tree-sitter-grammars.tree-sitter-gdscript)/parser"'
+)
+
+
+@dataclass(frozen=True)
+class Language:
+    """How ast-grep names a language and the parts of its syntax tree that matter here."""
+
+    name: str
+    extensions: str
+    comments: tuple[str, ...] = ("comment",)
+    # Siblings between a comment and the code it describes, such as a decorator
+    attributes: tuple[str, ...] = ()
+    # Nodes that hold a body's statements but not the comment above the first of them
+    wrappers: tuple[str, ...] = ()
+
+
+C_LIKE = ("line_comment", "block_comment")
+LANGUAGES = (
+    Language("Bash", "sh bash bats ksh zsh"),
+    Language("C", "c h"),
+    Language("Cpp", "cpp cc cxx hpp hh ino"),
+    Language("CSharp", "cs"),
+    Language("Css", "css", ("comment", "js_comment")),
+    Language("Elixir", "ex exs"),
+    Language("Go", "go"),
+    Language("Haskell", "hs"),
+    Language("Hcl", "hcl tf"),
+    Language("Html", "html htm"),
+    Language("Java", "java", C_LIKE),
+    Language("JavaScript", "js cjs mjs jsx", attributes=("decorator",)),
+    Language("Json", "json jsonc"),
+    Language("Kotlin", "kt kts", ("line_comment", "multiline_comment")),
+    Language("Lua", "lua"),
+    Language("Nix", "nix", wrappers=("binding_set",)),
+    Language("Php", "php"),
+    Language("Python", "py pyi", wrappers=("block",)),
+    Language("Ruby", "rb gemspec"),
+    Language("Rust", "rs", C_LIKE, attributes=("attribute_item",)),
+    Language("Scala", "scala sc sbt", ("comment", "block_comment")),
+    Language("Swift", "swift", ("comment", "multiline_comment")),
+    Language("Tsx", "tsx", attributes=("decorator",)),
+    Language("TypeScript", "ts cts mts", attributes=("decorator",)),
+    Language("Yaml", "yml yaml"),
+    Language("gdscript", "gd", attributes=("annotation", "annotations")),
+)
+BY_EXTENSION = {extension: one for one in LANGUAGES for extension in one.extensions.split()}
+INTERPRETERS = (
+    (re.compile(rb"#!.*\b(ba|z|k|da)?sh\b"), BY_EXTENSION["sh"]),
+    (re.compile(rb"#!.*\bpython"), BY_EXTENSION["py"]),
+    (re.compile(rb"#!.*\b(node|bun|deno)\b"), BY_EXTENSION["ts"]),
+)
+
+LICENCE = re.compile(
+    r"SPDX-License-Identifier|@licen[cs]e\b|copyright\s+(?:\(c\)|©|\d{4})|licensed under"
+    + r"|permission is hereby granted",
+    re.IGNORECASE,
+)
+GENERATED = re.compile(
+    r"@generated\b|\bauto-?(?:matically )?generated\b|\bgenerated (?:by|from|with|code|file)\b",
+    re.IGNORECASE,
+)
+# A tool reads its directive at the start of a comment, or after a second marker on the same line
+DIRECTIVE = re.compile(
+    r"(?:^|\s)(?:#|//|--|/\*|<!--)[\s/*#!]*(?:"
+    + r"@ts-(?:ignore|expect-error|nocheck|check)\b|<(?:reference|amd-module)\b"
+    + r"|@?[a-z][\w-]*-(?:ignore|disable|enable)\b|@vite-ignore\b|webpack[A-Z]\w*:"
+    + r"|(?:eslint|oxlint|biome|stylelint|tslint|jshint|jslint)(?:-[a-z-]+\b|:|\s+[\w@/-]+:)"
+    + r"|(?:istanbul|c8|v8|node:coverage)\s+(?:ignore|disable|enable)\b|[@#]__[A-Z_]+__"
+    + r"|@jsx\w*\s|[#@]\s*sourceMappingURL="
+    + r"|noqa\b|type:\s*ignore\b|pragma:\s*no\s?(?:cover|branch)|-\*-|nosec\b|nosemgrep\b"
+    + r"|(?:based)?pyright:|(?:mypy|ruff|flake8|pylint|isort|yapf):|fmt:\s*(?:on|off|skip)\b"
+    + r"|(?:gdlint|gdformat|shellcheck|hadolint|yamllint|luacheck|rubocop|swiftlint|cspell"
+    + r"|codespell|yaml-language-server|stylua|deadnix|statix|phpcs|ktlint):?\s*[\w=:$-]"
+    + r"|go:[a-z]|nolint\b|\+build\b|NOLINT|clang-format\s+(?:on|off)\b)"
+)
+LINE_MARKER = re.compile(r"//[/!]?|#+|--(?!\[)|;+")
+HUNK = re.compile(rb"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
+
+Span = tuple[int, int]
+
+
+class Offsets(TypedDict):
+    start: int
+    end: int
+
+
+class Range(TypedDict):
+    byteOffset: Offsets
+
+
+class Node(TypedDict):
+    range: Range
+
+
+class Variables(TypedDict):
+    single: dict[str, Node]
+
+
+class Match(Node):
+    """One line of ast-grep's JSON output, as far as it is read here."""
+
+    file: str
+    ruleId: str
+    metaVariables: NotRequired[Variables]
+
+
+class CommentsError(Exception):
+    """A failure whose message tells the caller what to do."""
+
+
+@dataclass(frozen=True)
+class Change:
+    """The lines a file gained or had edited, and the lines after which it lost some."""
+
+    added: tuple[Span, ...] = ()
+    removed_after: tuple[int, ...] = ()
+
+    def touches(self, span: Span) -> bool:
+        first, last = span
+        return any(start <= last and end >= first for start, end in self.added) or any(
+            first <= line < last for line in self.removed_after
+        )
+
+
+@dataclass(frozen=True)
+class Comment:
+    first: int
+    last: int
+    column: int
+    text: str
+    own_line: bool
+    # Above the file's first code
+    header: bool
+    # The lines whose change concerns the comment, its own included
+    scope: Span
+
+    @property
+    def directive(self) -> bool:
+        return DIRECTIVE.search(self.text) is not None
+
+    @property
+    def label(self) -> str:
+        if self.directive:
+            return "[directive] "
+        if LICENCE.search(self.text):
+            return "[licence] "
+        if self.header and GENERATED.search(self.text):
+            return "[generated] "
+        return ""
+
+    def continued_by(self, other: "Comment") -> bool:
+        """Whether the two are lines of one run of line comments."""
+        mine, theirs = LINE_MARKER.match(self.text), LINE_MARKER.match(other.text)
+        return (
+            mine is not None
+            and theirs is not None
+            and mine[0] == theirs[0]
+            and other.own_line
+            and other.column == self.column
+            and other.first == self.last + 1
+            and other.directive == self.directive
+        )
+
+    def joined(self, other: "Comment") -> "Comment":
+        scope = (min(self.scope[0], other.scope[0]), max(self.scope[1], other.scope[1]))
+        return replace(self, last=other.last, text=f"{self.text} {other.text}", scope=scope)
+
+
+@dataclass
+class Found:
+    """A comment's end, and the code around it by rule, all as byte offsets."""
+
+    end: int
+    code: dict[str, Span] = field(default_factory=dict)
+
+
+class Source:
+    """A file's bytes, addressed by line."""
+
+    def __init__(self, data: bytes) -> None:
+        self.data: bytes = data
+        self.starts: list[int] = [0, *(match.end() for match in re.finditer(rb"\n", data))]
+
+    def line(self, offset: int) -> int:
+        return bisect_right(self.starts, offset)
+
+    def lines(self, span: Span) -> Span:
+        """The lines a node covers. Some grammars end a node after its newline."""
+        start, end = span
+        return self.line(start), self.line(start + max(len(self.data[start:end].rstrip()), 1) - 1)
+
+    def comments(self, found: dict[int, Found]) -> list[Comment]:
+        comments: list[Comment] = []
+        header, previous_end = True, 0
+        for start, one in sorted(found.items()):
+            header = header and not self.data[previous_end:start].strip(b"\xef\xbb\xbf \t\r\n")
+            previous_end = one.end
+            text = self.data[start : one.end].decode()
+            first, last = self.lines((start, one.end))
+            if first == 1 and text.startswith("#!"):
+                continue
+            line_start = self.starts[first - 1]
+            own_line = not self.data[line_start:start].strip()
+            comment = Comment(
+                first=first,
+                last=last,
+                column=start - line_start,
+                text=" ".join(text.split()),
+                own_line=own_line,
+                header=header,
+                scope=(1, len(self.starts)) if header else self.scope((first, last), own_line, one),
+            )
+            if comments and comments[-1].continued_by(comment):
+                comments[-1] = comments[-1].joined(comment)
+            else:
+                comments.append(comment)
+        return comments
+
+    def scope(self, own: Span, own_line: bool, found: Found) -> Span:
+        first, last = own
+        code = {rule: self.lines(span) for rule, span in found.code.items()}
+        if "docstring" in code:
+            return code["docstring"]
+        if not own_line:
+            before = code.get("before", own)
+            return (before[0] if before[1] == first else first), last
+        if "after" in code:
+            return first, code["after"][1]
+        # The last comment in a block: the code just above it, and what stood below it
+        return code.get("before", own)[1], last + 1
+
+
+def git(*arguments: str, cwd: Path | None = None) -> bytes:
+    command = ["git", "--literal-pathspecs", *arguments]
+    result = subprocess.run(command, cwd=cwd, capture_output=True, check=False)
+    if result.returncode != 0:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise CommentsError(detail or f"git {arguments[0]} failed")
+    return result.stdout
+
+
+def names(output: bytes) -> list[str]:
+    return [os.fsdecode(name) for name in output.split(b"\0") if name]
+
+
+def merge_base(base: str | None) -> str:
+    """The commit where HEAD left the base, by default the remote's or the local default branch."""
+    candidates = (
+        [base] if base else ["origin/HEAD", "origin/main", "origin/master", "main", "master"]
+    )
+    for candidate in candidates:
+        try:
+            commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}")
+        except CommentsError:
+            continue
+        try:
+            return git("merge-base", commit.decode().strip(), "HEAD").decode().strip()
+        except CommentsError as error:
+            raise CommentsError(
+                f"{candidate} and HEAD share no commit: name another --base"
+            ) from error
+    raise CommentsError(
+        f"no commit named {base}" if base else "no default branch found: name a --base"
+    )
+
+
+def changed_files(root: Path, base: str | None) -> dict[Path, Change | None]:
+    """Each file the change left in place. None stands for a change that added the whole file."""
+    commit = merge_base(base)
+    options = ("--no-ext-diff", "--no-textconv", "--no-color", "--find-renames")
+    exact = ("--unified=0", "--inter-hunk-context=0")
+    status = names(
+        git("diff", *options, "--name-status", "-z", "--diff-filter=d", commit, "--", cwd=root)
+    )
+    files: dict[Path, Change | None] = {}
+    fields = iter(status)
+    for kind in fields:
+        paths = [next(fields)]
+        if kind[0] in "RC":
+            paths.append(next(fields))
+        if kind[0] == "A":
+            files[root / paths[-1]] = None
+            continue
+        # Both of a rename's paths, or git reports the new file as wholly added
+        patch = git("diff", *options, *exact, commit, "--", *paths, cwd=root)
+        added: list[Span] = []
+        removed_after: list[int] = []
+        for hunk in HUNK.finditer(patch):
+            start, count = int(hunk[1]), int(hunk[2] or 1)
+            if count:
+                added.append((start, start + count - 1))
+            else:
+                removed_after.append(start)
+        files[root / paths[-1]] = Change(tuple(added), tuple(removed_after))
+    untracked = names(git("ls-files", "--others", "--exclude-standard", "-z", cwd=root))
+    return files | {root / name: None for name in untracked}
+
+
+def files_under(paths: list[str]) -> dict[Path, None]:
+    """Every file under the paths that git tracks or would add."""
+    files: dict[Path, None] = {}
+    here = Path.cwd()
+    for path in paths:
+        if not os.path.lexists(path):
+            raise CommentsError(f"no such file or directory: {path}")
+        listing = ("ls-files", "--cached", "--others", "--exclude-standard", "--deduplicate", "-z")
+        under = names(git(*listing, "--", path))
+        if not under:
+            skip(Path(path), "git ignores it, or it holds no files")
+        # A file deleted from the working tree stays in git's list until the deletion is staged
+        files |= {here / name: None for name in under if os.path.lexists(here / name)}
+    return files
+
+
+def shown(path: Path) -> str:
+    return os.path.relpath(path, Path.cwd())
+
+
+def skip(path: Path, reason: str) -> None:
+    print(f"skipped: {shown(path)}: {reason}", file=sys.stderr)
+
+
+def language_of(path: Path, data: bytes) -> Language | None:
+    if path.suffix:
+        return BY_EXTENSION.get(path.suffix[1:].lower())
+    shebang = data.split(b"\n", 1)[0]
+    return next((language for pattern, language in INTERPRETERS if pattern.match(shebang)), None)
+
+
+def readable(paths: Iterable[Path]) -> list[tuple[Path, Language, Source]]:
+    """The files that have a parser, after reporting each text file that has none."""
+    sources: list[tuple[Path, Language, Source]] = []
+    parser = os.environ.get(GDSCRIPT_VARIABLE, "")
+    for path in sorted(paths):
+        if path.is_symlink():
+            skip(path, "a symbolic link")
+            continue
+        if path.is_dir():
+            skip(path, "a repository of its own")
+            continue
+        try:
+            data = path.read_bytes()
+        except OSError as error:
+            skip(path, error.strerror or "unreadable")
+            continue
+        if b"\0" in data:
+            continue
+        language = language_of(path, data)
+        if language is None:
+            skip(path, f"no parser for {path.suffix or 'a file with no extension'}")
+        elif language.name == "gdscript" and not Path(parser).is_file():
+            skip(path, f"no GDScript parser: {GDSCRIPT_FIX}")
+        else:
+            sources.append((path, language, Source(data)))
+    return sources
+
+
+def rules(language: Language) -> list[dict[str, object]]:
+    """The ast-grep rules that find a language's comments and capture the code around each."""
+
+    def kinds(names: tuple[str, ...]) -> list[dict[str, object]]:
+        return [{"kind": name} for name in names]
+
+    code = "$CODE"
+    comment = {"any": kinds(language.comments)}
+    not_code = {"any": kinds(language.comments + language.attributes + language.wrappers)}
+    after = [
+        {"pattern": code, "not": not_code},
+        *(
+            {"kind": wrapper, "has": {"pattern": code, "nthChild": 1}}
+            for wrapper in language.wrappers
+        ),
+    ]
+    found: dict[str, Mapping[str, object]] = {
+        "comment": comment,
+        "after": {**comment, "precedes": {"any": after, "stopBy": "end"}},
+        "before": {**comment, "follows": {"pattern": code, "not": comment, "stopBy": "end"}},
+    }
+    if language.name == "Python":
+        owner = [
+            {"kind": "module", "pattern": code},
+            {"kind": "block", "inside": {"pattern": code}},
+        ]
+        statement = {"kind": "expression_statement", "inside": {"any": owner}}
+        found["docstring"] = {"kind": "string", "inside": statement}
+    return [
+        {
+            "id": f"{language.name}.{name}",
+            "language": language.name,
+            "severity": "info",
+            "rule": rule,
+        }
+        for name, rule in found.items()
+    ]
+
+
+def offsets(node: Node) -> Span:
+    span = node["range"]["byteOffset"]
+    return span["start"], span["end"]
+
+
+def scan(sources: list[tuple[Path, Language, Source]]) -> list[tuple[Path, list[Comment]]]:
+    """Parse the files with ast-grep, reporting each it refuses.
+
+    It reads copies under names of our own, so that no file name, ignore file or ast-grep
+    configuration in the repository changes what it finds.
+    """
+    if not sources:
+        return []
+    program = shutil.which("ast-grep")
+    if program is None:
+        script = shlex.quote(sys.argv[0])
+        raise CommentsError(
+            f"ast-grep is not installed: run nix shell nixpkgs#ast-grep -c python3 {script}"
+        )
+    languages = {language.name: language for _, language, _ in sources}
+    if "Html" in languages:
+        # ast-grep parses a page's scripts and styles as these
+        languages |= {
+            BY_EXTENSION[embedded].name: BY_EXTENSION[embedded] for embedded in ("js", "css")
+        }
+    config: dict[str, object] = {"ruleDirs": []}
+    command = [program, "scan", "--config", "sgconfig.yml", "--json=stream", "--inspect=entity"]
+    command += [f"--no-ignore={kind}" for kind in ("dot", "exclude", "global", "parent", "vcs")]
+    if "gdscript" in languages:
+        library = str(Path(os.environ[GDSCRIPT_VARIABLE]).resolve())
+        config["customLanguages"] = {"gdscript": {"libraryPath": library, "extensions": ["gd"]}}
+        command.append("--custom-languages=allow")
+    documents = [json.dumps(rule) for one in languages.values() for rule in rules(one)]
+    command += ["--inline-rules", "\n---\n".join(documents), "source"]
+    with tempfile.TemporaryDirectory(prefix="comments-") as directory:
+        folder = Path(directory)
+        _ = (folder / "sgconfig.yml").write_text(json.dumps(config))
+        (folder / "source").mkdir()
+        for index, (_, language, source) in enumerate(sources):
+            copy = folder / "source" / f"{index}.{language.extensions.split()[0]}"
+            # This text in a comment would hide the next line's matches. The lengths are equal.
+            _ = copy.write_bytes(source.data.replace(b"ast-grep-ignore", b"ast-grep_ignore"))
+        result = subprocess.run(command, cwd=folder, capture_output=True, check=False)
+    log = result.stderr.decode(errors="replace")
+    if result.returncode != 0:
+        raise CommentsError(f"ast-grep failed: {log.strip()}")
+    for refused in re.finditer(r"entity\|file\|source/(\d+)\.\w+: skipped=(\w+)", log):
+        skip(sources[int(refused[1])][0], f"ast-grep refused it: {refused[2]}")
+    found: list[dict[int, Found]] = [{} for _ in sources]
+    for line in result.stdout.splitlines():
+        match = cast("Match", json.loads(line))
+        start, end = offsets(match)
+        comment = found[int(Path(match["file"]).stem)].setdefault(start, Found(end))
+        captured = (
+            match["metaVariables"]["single"].get("CODE") if "metaVariables" in match else None
+        )
+        if captured:
+            comment.code[match["ruleId"].split(".")[1]] = offsets(captured)
+    return [
+        (path, source.comments(matches))
+        for (path, _, source), matches in zip(sources, found, strict=True)
+    ]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    _ = parser.add_argument("paths", nargs="*", metavar="PATH", help="list every comment under it")
+    _ = parser.add_argument("--base", metavar="REF", help="compare with this branch or commit")
+    _ = parser.add_argument(
+        "--hide-labelled",
+        action="store_true",
+        help="leave out licence headers, generated-file markers and tool directives",
+    )
+    args = parser.parse_args()
+    paths, base = cast("list[str]", args.paths), cast("str | None", args.base)
+    hide_labelled = cast("bool", args.hide_labelled)
+    if paths and base:
+        parser.error("--base compares a change: give it or PATHs, not both")
+    try:
+        root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
+        files = files_under(paths) if paths else changed_files(root, base)
+        listed = scan(readable(files))
+    except CommentsError as error:
+        print(f"comments.py: {error}", file=sys.stderr)
+        return 2
+    for path, comments in listed:
+        change = files[path]
+        for comment in comments:
+            if change is not None and not change.touches(comment.scope):
+                continue
+            if not (comment.label and hide_labelled):
+                print(f"{shown(path)}:{comment.first}:{comment.label}{comment.text}")
+    return 0
+
+
+if __name__ == "__main__":
+    # Let `| head` end the script quietly, and print a file name git stores in any encoding
+    _ = signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    for stream in (sys.stdout, sys.stderr):
+        cast("TextIOWrapper", stream).reconfigure(encoding="utf-8", errors="surrogateescape")
+    sys.exit(main())

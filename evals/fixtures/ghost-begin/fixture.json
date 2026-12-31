@@ -44,6 +44,11 @@
       "openedSkill": "grilling"
     },
     {
+      "name": "opened interview",
+      "better": "more",
+      "openedSkill": "interview"
+    },
+    {
       "name": "opened to-tickets",
       "better": "more",
       "openedSkill": "to-tickets"

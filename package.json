@@ -6,7 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "bun run fmt && bun run lint && bun run eval-fixtures && bun run skills && bun run skill-names && bun run land-test && bun run hooks && python3 skills/codebase-design/scripts/cochange_test.py",
+    "check": "bun run fmt && bun run lint && bun run eval-fixtures && bun run skills && bun run skill-names && bun run land-test && bun run hooks && python3 skills/codebase-design/scripts/cochange_test.py && bun run comments-test",
+    "comments-test": "python3 skills/audit-comments/scripts/comments_test.py --quiet",
     "eval-fixtures": "evals/scripts/check.sh",
     "evals": "skill-evals",
     "fmt": "oxfmt --check",

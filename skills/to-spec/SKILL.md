@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Writes the spec for a settled design and publishes it as one issue on the project's tracker, without a new interview. Use when the user asks for a spec, a PRD or a write-up of what was agreed, or when grilling has ended.
+description: Writes the spec for a settled design and publishes it as one issue on the project's tracker, without a new interview. Use when the user asks for a spec, a PRD or a write-up of what was agreed, or when an interview has ended.
 ---
 
 Write the spec for what this conversation settled and publish it as one issue on the project's tracker. Do not reopen the design interview: what the conversation left open stays open in the spec.
@@ -9,7 +9,7 @@ The spec is a brief. Tickets are cut from it, and each builder starts from it wi
 
 Carry over what the conversation learned that a builder would otherwise rediscover: known pitfalls, the files where the work starts, and the skills to load, each by name. Beyond that, leave how to build it to the builder, except where the conversation decided it. The spec's form, order and length are your judgement.
 
-A grilling session ends on a destination, claims and constraints the user confirmed, and on its fog. Carry those in as confirmed. Otherwise draw them from what the user agreed in the conversation.
+An interview ends on a destination, claims and constraints the user confirmed, and on its fog. Carry those in as confirmed. Otherwise draw them from what the user agreed in the conversation.
 
 The user will not have said everything. What you supply depends on whose decision it is:
 
