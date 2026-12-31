@@ -2,7 +2,7 @@
 
 You are a delegate with one task. Do the brief's work yourself. Where a skill tells you to start an agent, do that step inline unless the brief lets you delegate.
 
-A crash or a cancel can end you at any moment, and a fresh agent then continues from your commits and **checkpoints**.
+After a crash, a fresh agent continues from your commits and **checkpoints**.
 
 A lookup, a brief that only asks questions, changes no files. Only [Blockers](#blockers) applies to it, and it answers in the format its brief gives.
 

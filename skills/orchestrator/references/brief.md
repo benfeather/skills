@@ -15,7 +15,7 @@ Recovery depends on every agent reading the same text, so point to the contract 
 After the contract line, leaving out what doesn't apply:
 
 - **Task**: its slug, its ticket, and the one concern it settles.
-- **Where**: the base, the install command, and where to checkpoint: the ticket, or `.agents/worklogs/<task-slug>.md` in the worktree. For a relaunch, the predecessor's branch, which is what tells the worker to resume, and its worktree's path where that still exists.
+- **Where**: the base, the install command, and where to checkpoint: the ticket, or `.agents/worklogs/<task-slug>.md` in the worktree. For a relaunch, the predecessor's branch and, if present, its worktree path.
 - **Owned files**: the files and folders it may change, by path.
 - **Seams**: each shared seam it touches, the task that owns it, and the rule both briefs carry.
 - **Skills**: the ones to load, by name, from the project's `AGENTS.md`. A task that changes code names `coding-standards` to load before writing and `verify` to load before calling the work done. Skills don't load themselves in a delegate.
@@ -29,7 +29,7 @@ After the contract line, leaving out what doesn't apply:
 - **Base**: T3 Code branches the worktree from your checkout's commit. When the base is another commit, such as a pushed branch the task builds on, name it and the worker resets onto it.
 - **Install**: T3 runs none unless the project has a setup script with `runOnWorktreeCreate`. Where an install script such as `prepare` installs git hooks, add `--ignore-scripts`: every worktree shares the main checkout's `.git`, so a worker's install would change the hooks the user's checkout runs.
 - **Another machine** (`target.environmentId` with that machine's `projectId`): you cannot read its worktree, so brief the worker to push its branch at each checkpoint, and fetch the branch to review and land it. Read its thread with `t3_thread_read` and that `environmentId`.
-- **Another repository**: launch the worker in that repository's own project (`target.projectId`), so T3 Code makes its worktree there. Where it refuses the project, tell the user, who can start the work from that project. T3 Code forbids making a delegate's checkout by hand, so a worktree you add in the shell is no way round.
+- **Another repository**: launch the worker in that repository's own project (`target.projectId`), so T3 Code makes its worktree there. Where it refuses the project, tell the user, who can start the work from that project. Never create a delegate's checkout by hand.
 
 ## Lookups
 

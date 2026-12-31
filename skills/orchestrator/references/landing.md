@@ -11,9 +11,9 @@ Use the script in place of its steps by hand: it lands the exact commit that the
 After a refusal, do what its message says, then run the script again. The same refusal twice from a branch or base that moved during the check is a blocker to record, not a third run.
 
 - **Title**: include the ticket number, which T3's branch name lacks. Write the body with the `contribute` skill.
-- **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`.
+- **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`; the hook takes the same lock.
 - **Dependencies**: a check that needs a build step from `prepare` runs that step itself, since the script's installs skip lifecycle scripts.
-- **`NO_WORKTREE`**: the script needs the branch checked out in a worktree, and T3 removed it, or the branch came from another machine and a fetch gave you neither. Make one, which the script removes after the landing, then land again:
+- **`USAGE: no branch <branch>` or `NO_WORKTREE`**: the script needs the branch checked out in a worktree, and T3 removed it, or the branch came from another machine and a fetch gave you neither. Make one, which the script removes after the landing, then land again:
 
   ```sh
   git worktree add <path> <branch>                         # the local branch exists

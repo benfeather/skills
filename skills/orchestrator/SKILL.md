@@ -17,7 +17,7 @@ A run resumes from its **record**, so write each launch, report, decision, landi
 After a compaction, a usage-limit reset or a restart, re-read the record and `git worktree list` before acting, and trust them over your memory. Then settle each `running` row against the reports already in your thread and T3 Code's thread list (`t3_thread_list` with `includeSubagents`) before you replace anyone:
 
 - **Reported**: handle the report.
-- **Running, waiting or queued**, a resume queued after a usage limit included: leave it alone. Its report wakes you, and T3 Code forbids polling a running delegate.
+- **Running, waiting or queued**, including usage-limit resumes: leave it alone. Its report wakes you, and T3 Code forbids polling a running delegate.
 - **Failed or interrupted, with no report and no queued resume**: [confirm the crash](#a-crash), then replace it.
 
 ## Plan
@@ -32,7 +32,7 @@ Record the base's tip when a spec's first task launches. The final review diffs 
 
 Run as many workers as the machine can carry. Read its cores, load and free memory (`nproc`, `uptime`, `free -g`), and estimate what each task needs: editing text costs almost nothing locally, while a gate run, an engine or a render is heavy. A limit the user states wins. Two limits come from a real resource:
 
-- One full gate runs at a time on a machine, because timing tests fail under load on any commit. Every gate runs under one lock, by the contract and the landing reference, so gates queue themselves.
+- One full gate runs at a time on a machine, because timing tests fail under load on any commit. Workers and landings share one gate lock.
 - Checks that draw on the GPU share its memory: launch such a task when its estimated peak fits in what is free (`nvidia-smi --query-gpu=memory.free --format=csv`).
 
 `godot-cli` and `blender-cli` queue their own engine work, so don't ration the tasks that use them.
@@ -67,9 +67,8 @@ T3 Code can mark a delegate failed while it still writes, and a replacement woul
 find <worktree> -mmin -10 -not -path '*/.git/*' -print -quit
 ```
 
-- A build, a test run or a render still running from there (`ps`, your own shell aside): it is alive, so wait for its report.
-- No such process and no hit: it crashed.
-- A hit alone decides nothing, since a crashed worker also wrote just before it died. Run the check again with `-mmin -5` once five minutes have passed: a hit is alive, none is crashed.
+- No hit, and no build, test run or render still running from there (`ps`, your own shell aside): it crashed.
+- Writes continue: defer the replacement and identify the writer, since an orphaned build or render can outlive its delegate. Once the worktree is quiet and the delegate has failed with no resume queued, it crashed.
 
 For a crash, read its last checkpoint and `git -C <worktree> status`, then brief the replacement from the original brief. On another machine, where you can't read the worktree, go by the thread's state and the branch's last push.
 
