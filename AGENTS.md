@@ -29,7 +29,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`coding-standards`](skills/coding-standards/SKILL.md)                           | Apply general coding practices and load language-specific guidance on demand.                                                                                       |
 | [`contribute`](skills/contribute/SKILL.md)                                       | Report bugs in third-party dependencies and contribute upstream fixes that respect maintainers’ time.                                                               |
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)                             | Reproduce a bug or performance regression with a failing check. Minimise the case, form a hypothesis, instrument the code, fix the cause and add a regression test. |
-| [`domain-modeling`](skills/domain-modeling/SKILL.md)                             | Test domain terms against the glossary and edge cases. Update `GLOSSARY.md` and architecture decision records (ADRs) as decisions emerge.                           |
+| [`domain-modeling`](skills/domain-modeling/SKILL.md)                             | Test domain terms against the glossary and edge cases. Update `GLOSSARY.md` as terms are settled.                                                                   |
 | [`game-dev`](skills/game-dev/SKILL.md)                                           | Design and evaluate game systems, levels, game feel and accessibility across engines.                                                                               |
 | [`godot`](skills/godot/SKILL.md)                                                 | Load before working in a Godot 4 project to edit GDScript, scenes and resources, run the game or export builds.                                                     |
 | [`grilling`](skills/grilling/SKILL.md)                                           | Interview Ben about a plan or design until every branch of the decision tree is resolved.                                                                           |
@@ -47,7 +47,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`verify`](skills/verify/SKILL.md)                                               | Demonstrate that each claim about the finished work holds with repeatable checks.                                                                                   |
 | [`wrap-up`](skills/wrap-up/SKILL.md)                                             | Pause an orchestrated run at a session or usage limit and checkpoint each worker’s progress so the run can resume.                                                  |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md)                       | Write skills, `AGENTS.md`, `CLAUDE.md`, documents agents reach through those files, and prompts and briefs for other agents.                                        |
-| [`writing-for-humans`](skills/writing-for-humans/SKILL.md)                       | Write READMEs, ADRs and other documents people consult to answer a question.                                                                                        |
+| [`writing-for-humans`](skills/writing-for-humans/SKILL.md)                       | Write READMEs and other documents people consult to answer a question.                                                                                              |
 
 ## Modifying skills
 
@@ -66,6 +66,6 @@ Develop shared tools such as `godot-cli`, `blender-cli`, `skill-evals` and `skil
 
 - **[Issue tracker](docs/agents/issue-tracker.md)** — Manage GitHub issues on `benfeather/skills` through `gh`.
 - **[Triage labels](docs/agents/triage-labels.md)** — Use the five default labels, each named for its role.
-- **[Domain docs](docs/agents/domain.md)** — This repository has one domain context. Keep `GLOSSARY.md` and `docs/adr/` at the root.
+- **[Domain docs](docs/agents/domain.md)** — This repository has one domain context. Keep `GLOSSARY.md` at the root.
 - **[Landing](docs/agents/landing.md)** — Open one PR per ticket from a worker’s T3 Code worktree to `master`. Merge when the gate is green.
 - **[Model preferences](docs/agents/models.md)** — Pick the model and effort for a task. The user’s stated choice wins.
