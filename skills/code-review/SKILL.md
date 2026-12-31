@@ -17,7 +17,8 @@ Settle two things before reading anything: the **target**, the change under revi
 - **A branch, PR or commit.** The baseline is the one you were given, or else the default branch; say which in the report. Resolve both to commits and diff them, whichever branch is checked out:
 
   ```sh
-  git rev-parse --verify <baseline> <target>
+  git rev-parse --verify '<baseline>^{commit}'
+  git rev-parse --verify '<target>^{commit}'
   git diff <baseline>...<target>
   ```
 
@@ -28,7 +29,7 @@ Settle two things before reading anything: the **target**, the change under revi
   git ls-files --others --exclude-standard
   ```
 
-The report records the baseline and the target as commit ids. Uncommitted work has no id, so record the diff you read, by saving `git diff <baseline>` to a file outside the repository and naming its path.
+The report records the baseline and the target as commit ids. Uncommitted work has no id, so record what you read: save `git diff <baseline>` and a copy of each untracked file to a folder outside the repository, and name its path.
 
 ## Two axes
 
@@ -51,7 +52,7 @@ The report opens with the baseline and the target, and ends with a verdict for e
 
 ## One review, one check
 
-The author fixes each in-scope finding or dismisses it with a reason. Then the fixes are checked once, by a reviewer given the first report and told this is the only check. It reads what changed since the recorded target: the new commits, or for uncommitted work the difference from the saved diff. It says whether each finding is resolved, whether each dismissal holds, and whether a fix introduced an error, and raises nothing new in code the fixes did not touch.
+The author fixes each in-scope finding or dismisses it with a reason. Then the fixes are checked once, by a reviewer given the first report and told this is the only check. It reads what changed since the recorded target: the new commits, or for uncommitted work the difference from the saved copy. It says whether each finding is resolved, whether each dismissal holds, and whether a fix introduced an error, and raises nothing new in code the fixes did not touch.
 
 The review ends there. A finding that still stands goes to the user as an open item, not into another round.
 
