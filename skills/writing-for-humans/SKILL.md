@@ -1,69 +1,53 @@
 ---
 name: writing-for-humans
-description: 'Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /writing-for-humans or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.'
+description: Writes the documents people consult to answer a question, such as READMEs, ADRs, guides and reference pages. Use when writing, editing or reviewing documentation that a person will read.
 ---
 
-# Technical writing
+# Writing for humans
 
-Write so a tired engineer understands on the first read.
+The reader arrives with a question, often from a search and into the middle of the page, and leaves when it is answered. They may be reading in a second language or through a translation tool.
 
-- Cut every word that does no work.
-- Use the short, everyday word: "use", not "utilize".
-- When a rule makes a sentence worse, fix the sentence another way or leave it alone.
-- Write the real symbol, file, flag, or command name, not a synonym or a description of it.
-- Don't invent jargon. Use the words a developer would say out loud. Say what a named pattern means the first time.
+Other skills own what sits next to the page:
 
-## Vary the rhythm
+- Text an agent takes instructions from belongs to the `writing-for-agents` skill. When both people and agents read a document, load that skill if agents reach the document through an instruction file or a skill, and this one otherwise.
+- Whether a decision gets an ADR, and what the ADR records, belongs to the `domain-modeling` skill.
+- An issue, a comment or a pull request sent to a tracker belongs to the `contribute` skill.
 
-- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one.
-- Have a view in explanation. Keep reference dry.
-- Be specific. Not "schema changes can cause issues" but "a column rename fails the build".
+## Pick one kind of document
 
-## Pick the mode first (Diátaxis)
+Decide which one kind the page is before writing: a tutorial, a how-to guide, reference or explanation. Material of another kind gets one clause and a link, or its own page. A page that mixes kinds fails each reader, because the person looking up a flag has to read past the lesson to find it.
 
-One document, one mode. Don't mix modes. Split and link instead.
+A README says what the project is, gets the reader to a first working run and links to the rest.
 
-- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
-- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
-- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
-- **Explanation: understanding and why.** One bounded topic. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
+## Lead with what the reader came for
 
-## Write sentences to the reader (Google developer style)
+Put the command, the value or the decision first. Background stays only where it changes what the reader does, and it goes after.
 
-- Talk to the reader as "you", in the present tense.
-- Say who does what. Passive is fine only when the actor is unknown or beside the point.
-- Write instructions as commands. Put the condition before the instruction and the common case first.
-- No buzzwords, no figurative language, no "please", and never "simply", "easy", or "quickly" in a procedure.
-- Don't pre-announce, and don't start consecutive sentences with the same phrase.
-- Link with words that say where the link goes.
-- Headings carry the point, in sentence case. One h1 per page, no skipped levels.
-- Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
-- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
+Name each heading for the question its section answers, in the words the reader would search for.
 
-## Make statements load one at a time (STE rules)
+## Write for a reader who arrives cold
 
-- One instruction per sentence. One thought per sentence everywhere else.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
-- Put the warning or condition before the step it guards.
-- Keep "the" and "a".
-- Give each word one meaning, and pick one word per action.
-- Write procedures as direct commands, never as narration and never in the passive.
-- Avoid "-ing" words where you can.
+- Define or link a term where the page first uses it. The reader has not read the page before this one.
+- Use one name for each thing, spelled as the code spells it. A second name reads as a second thing, more so in translation.
+- Write literal sentences. Idioms and metaphors do not survive translation. Keep the small words that show structure, such as "that" and "the", and make each "it" and "this" point at one named thing.
 
-## Leave no sentence open to two readings (Global English)
+## Write instructions as steps
 
-- Keep words like "only" and "not" next to the word they change.
-- Break up long noun strings.
-- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
-- Don't drop verbs, or the small words that show structure, such as "that".
-- Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
-- Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
-- Call each thing by one name, everywhere.
-- Skip idioms, colloquialisms, Latin abbreviations, and metaphors.
+Number the steps and give each one action. Show the command as the reader types it and mark every part they must replace. After it, say what they should see, so they know the step worked. Put a condition or a warning before the step it guards, because the reader acts as they read.
 
-## Voice and repo specifics
+## Write sentences that belong to this document
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-- Product UI strings are not documentation. Use your product's copy guidelines for those.
-- Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+Readers recognise prose written without attention, and they stop trusting the page around it. Ask of each sentence whether it could appear unchanged in another project's documentation. If it could, replace it with the fact it stands in for (the name, the number, the command, the consequence) or delete it.
+
+## Check it against the repository
+
+Documentation that has drifted from the code is the common failure. Before the document ships:
+
+- Run each command as written. For a command that deletes, publishes, deploys or spends money, ask the user first, or leave it unrun and say so.
+- Open each path and link.
+- Check each claim about behaviour against the code or a run, not against memory or the document's previous version.
+- Leave out counts, version numbers, file trees and pasted output, or give the command that regenerates them. They go stale first.
+
+When editing an existing document, check the sections you change and report stale content you notice elsewhere.
+
+Tell the user which commands and claims you could not check, and why. When the document closes out a piece of work, then load the `verify` skill for the handoff.
