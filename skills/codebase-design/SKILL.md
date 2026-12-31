@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Defines deep and shallow modules, interfaces, seams and adapters, and the calls that decide a module's design. Use when designing or reshaping a module's interface, placing a seam, making code easier to test, or when another skill uses these terms.
+description: Defines deep modules, interfaces and seams, and finds and fixes design faults in existing code. Use when designing a module's interface, placing a seam, improving the architecture, making code more testable, or when code is hard to change.
 ---
 
 # Codebase design
@@ -36,7 +36,17 @@ Prefer a controllable real dependency in tests. Otherwise:
 
 ## Design it twice
 
-When the interface is contested or the user asks for alternatives, explore substantially different interfaces under different constraints. Give parallel agents the same caller requirements, dependencies and project glossary, this skill, and a different design constraint each. Compare by depth, locality and where the seam sits, and recommend one or a hybrid. The user picks.
+When the interface is contested or the user asks for alternatives, explore substantially different interfaces under different constraints. Give parallel agents the same caller requirements, dependencies and project glossary, this skill, and a different design constraint each. Compare by depth, locality and where the seam sits, and recommend one or a hybrid. The user picks. If building the chosen design shows the sketch was wrong, redo the design instead of patching it.
+
+## Improving existing code
+
+When the user asks to improve a codebase's design, or your own work meets a design fault (one decision that takes edits in many files, callers reaching past an interface, tests that must mock internals, the same workaround at unrelated call sites, types that need casts or other escape hatches), find candidates by evidence and name the files. Run `scripts/cochange.py` to list the files that change together. An impression of messiness is not a candidate.
+
+Rank by what the deepening buys and fix the best first, without asking: the job is the improvement, not a list of options. A small fix inside files the task already changes goes in that change. A larger one is its own change on its own branch, with behaviour unchanged and tests moved to the new interface first, so the task's diff still matches what was asked.
+
+Two kinds of fix wait for the user's answer: one that changes behaviour the user would notice, and one that changes an interface other projects or people depend on.
+
+Report each improvement made with its evidence, and each one found and left.
 
 ## The design
 
@@ -47,4 +57,4 @@ When asked for a design, give the user:
 - where the seam is and which adapters fill it, or that it needs none
 - how its behaviour is tested through that interface, given its dependencies
 
-A request to design is not a request to build. When the user asks for the build, load the `coding-standards` skill, and load the `testing` skill before writing its tests.
+A request for a design gets the design, not the build. When building, load the `coding-standards` skill, and load the `testing` skill before writing its tests.

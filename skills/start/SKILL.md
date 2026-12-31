@@ -40,7 +40,7 @@ Every skill assumes GitHub issues through `gh`, the labels `needs-triage`, `need
 ## Side paths
 
 - A bug, a failure or a slowdown: **diagnosing-bugs**. Tests for a feature or a fix: **testing**.
-- Code that's hard to change or test: **improve-codebase-architecture**.
+- Code that's hard to change or test: **codebase-design**.
 - Editing a skill, `AGENTS.md` or `CLAUDE.md`: **writing-for-agents**. Auditing agent-facing prose: **no-prose**.
 - An issue, a comment or a pull request on a GitHub repo, or a failure in a third-party tool or package: **contribute**.
 - A session must end or a usage limit is near: **wrap-up**.
