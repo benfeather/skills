@@ -1,6 +1,6 @@
 ---
 name: writing-for-humans
-description: Writes the documents people consult to answer a question, such as READMEs, ADRs, guides and reference pages. Use when writing, editing or reviewing documentation that a person will read.
+description: Writes the documents people consult to answer a question, such as READMEs, guides and reference pages. Use when writing, editing or reviewing documentation that a person will read.
 ---
 
 # Writing for humans
@@ -8,7 +8,6 @@ description: Writes the documents people consult to answer a question, such as R
 Other skills own what sits next to the page:
 
 - Text an agent takes instructions from belongs to the `writing-for-agents` skill. When a document has both readers, that skill covers the instructions agents must follow and this one covers the material people consult.
-- Whether a decision gets an ADR, and what the ADR records, belongs to the `domain-modeling` skill.
 - An issue, a comment or a pull request sent to a tracker belongs to the `contribute` skill.
 
 ## Keep the kinds of document apart
