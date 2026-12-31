@@ -1,19 +1,19 @@
 ---
 name: no-comments
-description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to clean up, trim or audit comments.
+description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to clean up or audit comments.
 ---
 
 # No comments
 
-Audit a finished change's comments against the rule the `coding-standards` skill gives for writing one: a comment states only a constraint the code can't show.
+Audit a finished change's comments against one rule: a comment states only a constraint the code can't show.
 
 ## Scope
 
 The diff or files the user names. Otherwise the branch's changes since its merge base with the default branch, uncommitted work included.
 
-Judge the comments the diff adds or edits, and the existing comments beside code it changed, since the change may have made them false. Leave every other comment as it is.
+Judge the comments the diff adds or edits, and the existing comments that describe code it changed, since the change may have made them false. Leave every other comment as it is.
 
-Not this skill's to remove: licence headers, generated-file markers, lint and type directives, and doc comments on a public API.
+Not this skill's to remove: licence headers, generated-file markers, tool directives (lint, type, formatter, coverage), and the documentation the project requires on a public API. Where the project doesn't require it, a doc comment is judged like any other.
 
 ## Remove
 
@@ -26,11 +26,13 @@ Keep a comment when someone would likely break something without it: an invarian
 
 When you can't tell from the surrounding code whether a comment's claim is true, read the commit that introduced it before you decide: `git log -S '<comment text>'`, or `git log -L :<symbol>:<file>` for the code it sits on. If it is still unclear, keep the comment and list it in the report, because a deleted constraint costs more than a spare line.
 
+A comment that only points at an issue or says "temporary" gets the same treatment: read the issue. When it is resolved, remove the comment and report the workaround it marked. When it is open, rewrite the comment to state the constraint itself, with the reference after it.
+
 ## Encode
 
-Where a kept comment states a constraint a check could hold (a type, an assertion, a lint, a test), write the check and delete the comment. Do this when the check fits in the files the change already touches and leaves the behaviour of working code as it is. Otherwise keep the comment and propose the check in the report.
+Where a kept comment states a constraint a check could hold (a type, a lint, a test), write the smallest check that holds it when the check fits in the files the change already touches and changes no runtime behaviour. Show the check fails when the constraint is broken, then cut the comment down to the reason the check can't carry, or delete it when the check says everything. Otherwise keep the comment and propose the check in the report.
 
-An audit doesn't stop the same comments coming back. When the diff shows a kind of comment the project's linter could reject, propose that rule in the report too.
+When the diff shows a kind of comment the project's linter could reject, propose that rule in the report too.
 
 ## Finish
 
@@ -38,4 +40,4 @@ Change only comments and the checks that replace them, then run the project's ch
 
 Report each comment kept in doubt, each comment that contradicted its code, each check added and each check proposed.
 
-When this audit is a step in a ticket's or a spec's workflow, then load the `code-review` skill. When the user asked only for the comments, stop at the report.
+When this audit is a step in a ticket's or a spec's workflow, then load the `code-review` skill, unless the workflow assigns that review to another agent. When the user asked only for the comments, stop at the report.
