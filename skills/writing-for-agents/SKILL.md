@@ -11,7 +11,7 @@ When the document is a skill, also read [references/skills.md](references/skills
 
 ## Ask first whether a check can hold it
 
-Before you write a rule, try to hold it somewhere stronger, in this order: the shape of the code, so the wrong thing is hard to do, then a type, a lint whose error names the fix, a test, a script. Build the check and leave the rule out. A check allows or blocks, while an instruction fades: teams that measured it found prose rules changed nothing until a check enforced them. Prose is for judgement that no check can make.
+Before you write a rule, try to hold it somewhere stronger, in this order: the shape of the code, so the wrong thing is hard to do, then a type, a lint whose error names the fix, a test, a script. Build the check and leave the rule out. A check allows or blocks every time, while an instruction can be forgotten or misapplied. Prose is for judgement that no check can make.
 
 Treat a correction from one session the same way. Agents apply a written correction as a hard rule far beyond its case, so write one down only for a failure that came back.
 
@@ -35,18 +35,18 @@ Not worth it:
 - A numeric cap on output. Word and item caps made reviewers drop real findings.
 - A rule stated twice. When two texts disagree, the model tends to follow the more cautious one.
 
-Shorter has measured better. One team cut its agent instructions by about 60% and went from 66 to 84 passing cases out of 85. The exception is text that guards an irreversible action: keep it until a test case shows the cut is safe.
+The exception is text that guards an irreversible action: keep it until a test case shows the cut is safe.
 
 ## Wording
 
-- Write calm, scoped sentences. A model applies "never" everywhere and treats capitals as a reason to over-apply. Write "ask before deleting files", not "never delete files", and say how far a rule reaches.
+- Write calm, scoped sentences. A model can apply "never" everywhere and treat capitals as a reason to over-apply. Write "ask before deleting files", not "never delete files", and say how far a rule reaches.
 - Give a one-clause reason where the reader must judge a case the rule did not foresee. In a 180-run blinded eval, rules that banned specific shapes scored below no text at all, 190 of 216 against 196, and the same rules rewritten as reasoning scored 201.
-- Say what to do. Naming a behaviour to forbid it makes it more likely. Keep a prohibition for a real constraint, with its reason.
+- Say what to do. Naming a behaviour to forbid it can make it more likely. Keep a prohibition for a real constraint, with its reason.
 - Give one default and one way out, not a menu.
 - Use plain words and one term per thing. An established term of art can replace a paragraph, and a coined one must be defined. Agents copy the document's style into what they write for the user.
 - Use an example for output whose format must be exact, and say whether it is strict. A single example gets copied in length and tone, so for anything else give several or none.
 - In text that ships to other people, say "the user" and name no model and no tier of models: names go stale and other people run other models. Where the text must pick a model, give the order: the user's stated choice, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well. Who the user is, their repositories and where their issues go belong in the user's own instruction file.
-- Where the work continues in another skill, name it: "then load the `verify` skill". Agents rarely load a skill unprompted.
+- Where the work continues in another skill, name it: "then load the `verify` skill".
 
 ## AGENTS.md and CLAUDE.md
 
@@ -60,7 +60,7 @@ Keep one source: a `CLAUDE.md` that contains only `@AGENTS.md`. Codex stops read
 
 Test when a passage was written after a failure, or when cutting it is contested:
 
-1. Write a case from the real failure. It must fail on the old text and pass on the new.
+1. Write the case. For a fix, take it from the real failure: it fails on the old text and passes on the new. For a cut, pick a situation that exercises the decision the passage protects: it passes with the passage and must still pass without it.
 2. Add controls, cases where the right action is ordinary work. They catch a fix that overcorrects.
 3. Run every case several times, each in a fresh context on the same model, against the previous text and against no text at all. A difference inside run-to-run noise is no difference.
 4. Repeat for each product and model family the text ships to.

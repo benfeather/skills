@@ -2,8 +2,8 @@
 
 ## Frontmatter
 
-- `name`: up to 64 characters of lowercase letters, digits and hyphens, equal to the folder name. Codex shows the model only names and paths by default, so the name should say the task.
-- `description`: up to 1,024 characters. Say what the skill does, then "Use when" followed by the request in the user's words. Name kinds of request, not a list of synonyms. Leave the method to the body. Add an exclusion only against misrouting you have seen.
+- `name`: up to 64 characters of lowercase letters, digits and hyphens, equal to the folder name, with no hyphen first, last or doubled. Codex shows the model only names and paths by default, so the name should say the task.
+- `description`: up to 1,024 characters, or the project lint's budget where that is tighter. Say what the skill does, then "Use when" followed by the request in the user's words. Name kinds of request, not a list of synonyms. Leave the method to the body. Add an exclusion only against misrouting you have seen.
 - `compatibility`: declare each hard dependency, such as a CLI or an agent product. Public tools may be named in the body.
 
 Other fields and substitutions are product-specific. `${CLAUDE_SKILL_DIR}`, `$ARGUMENTS` and `!` command injection work only in Claude Code.
@@ -29,10 +29,11 @@ policy:
   allow_implicit_invocation: false
 ```
 
-The cost: no other skill and no subagent can load it by name. Give them the path to its file.
+The cost: no other skill and no subagent can load it. Put what they need from it in a reference file and point them to that.
 
 ## Size and layout
 
+- A rewrite accounts for the skill's whole folder: keep scripts and assets that work, and rewrite or delete each reference file.
 - Keep `SKILL.md` under 500 lines and 5,000 tokens, with the most important text first. After a compaction Claude Code restores only the first 5,000 tokens of a skill.
 - Move what only some tasks need into `references/`. Link each file from `SKILL.md` itself, by a path relative to the skill's folder, in a sentence that says when to read it. A file reached through another reference may be read only in part.
 - Refer to another skill by name, not by a link into its files.
