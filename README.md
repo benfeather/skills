@@ -55,8 +55,9 @@ bun run fmt:fix   # format in place
 2. `lint`: oxlint, with type checks, on the fixtures' TypeScript.
 3. `eval-fixtures`: ruff and basedpyright on the evals' Python, then the self-test of each fixture the branch changed. See [evals/README.md](evals/README.md).
 4. `skills`: [skill-lint](https://github.com/benfeather/agent-tools/tree/master/packages/skill-lint), which runs `skills-ref validate` and the house rules on every skill, held to the allowlist in `skill-lint-ratchet.json`.
-5. `land-test`: the `orchestrator` skill's `land.sh`, against throwaway repositories.
-6. `hooks`: `scripts/pre_commit_test.sh`, which runs the pre-commit hook in one.
+5. `skill-names`: `scripts/skill_names.py`, which refuses a skill that names Ben, a model or a tier.
+6. `land-test`: the `orchestrator` skill's `land.sh`, against throwaway repositories.
+7. `hooks`: `scripts/pre_commit_test.sh`, which runs the pre-commit hook in one.
 
 ## Credits
 
