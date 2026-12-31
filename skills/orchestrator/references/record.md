@@ -28,7 +28,7 @@ Read a task's checkpoints only to resume it or to settle a blocker. Its report i
 
 ## Attempts
 
-The **attempt ledger** counts across workers, so a loop of small fixes by one fresh worker after another still shows as stuck. It holds one line per version of a fix, an asset or a look:
+The **attempt ledger** counts across workers, one line per version of a fix, an asset or a look:
 
 ```
 <what> v<n>: <what changed>, <verdict>
