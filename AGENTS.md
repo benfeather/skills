@@ -15,7 +15,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 6. **Implement** a single ticket in this thread if it fits in context. Use `orchestrator` for parallel tickets or larger work. Each worker must verify its ticket before handing it back for review.
 7. **Audit comments** with `no-comments`. Trim comments in the diff to what future readers need.
 8. **Review** the diff in a fresh context with `code-review`. Check it against the spec, tickets and coding standards.
-9. **Run a retrospective** on the thread. File follow-up issues for obstacles that slowed agents down.
+9. **Run a retrospective** on the thread with `retrospective`. File follow-up issues for obstacles that slowed agents down.
 10. **Hand off** with `verify`. Show Ben the evidence for each claim and how to test the result.
 
 ## Skill references
@@ -28,7 +28,6 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`codebase-design`](skills/codebase-design/SKILL.md)                             | Design deep modules that hide substantial behaviour behind a small, testable interface at a clean boundary.                                                         |
 | [`coding-standards`](skills/coding-standards/SKILL.md)                           | Apply general coding practices and load language-specific guidance on demand.                                                                                       |
 | [`contribute`](skills/contribute/SKILL.md)                                       | Report bugs in third-party dependencies and contribute upstream fixes that respect maintainers’ time.                                                               |
-| [`correct`](skills/correct/SKILL.md)                                             | After a session, rank improvements to navigation, automated checks, coding standards, agent instructions and tooling by severity.                                   |
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)                             | Reproduce a bug or performance regression with a failing check. Minimise the case, form a hypothesis, instrument the code, fix the cause and add a regression test. |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md)                             | Test domain terms against the glossary and edge cases. Update `GLOSSARY.md` and architecture decision records (ADRs) as decisions emerge.                           |
 | [`game-dev`](skills/game-dev/SKILL.md)                                           | Design and evaluate game systems, levels, game feel and accessibility across engines.                                                                               |
@@ -40,6 +39,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`no-prose`](skills/no-prose/SKILL.md)                                           | Replace enforceable agent instructions with code, types, lints or tests. Use blinded comparisons to test which remaining passages can be removed.                   |
 | [`orchestrator`](skills/orchestrator/SKILL.md)                                   | Assign tickets to subagents, define each worker’s responsibilities and land the work through pull requests.                                                         |
 | [`prototype`](skills/prototype/SKILL.md)                                         | Answer a design question with a throwaway prototype. Use a shareable HTML file for state or logic, or switch between distinct UI variants on one route.             |
+| [`retrospective`](skills/retrospective/SKILL.md)                                 | After a session, rank improvements to navigation, automated checks, coding standards, agent instructions and tooling by severity.                                   |
 | [`start`](skills/start/SKILL.md)                                                 | Find the right entry point in the [workflow](#workflow).                                                                                                            |
 | [`testing`](skills/testing/SKILL.md)                                             | Write tests that catch real failures and keep CI fast.                                                                                                              |
 | [`to-spec`](skills/to-spec/SKILL.md)                                             | Turn the existing conversation into a spec and publish it to the issue tracker without another interview.                                                           |
