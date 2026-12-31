@@ -20,7 +20,7 @@ The failing test or script that proved a fix has done its job once it passes. Co
 
 Test new behaviour through the interface its callers use, once that interface has settled. If the test needs a new seam in production code that the task doesn't cover, ask the user or report it as a blocker; load the `codebase-design` skill to choose the seam.
 
-Derive the expected result independently of the code, from the contract, so the test cannot repeat the implementation's mistake. Use a reviewed golden file where the whole output matters, and a property test for an invariant.
+Derive the expected result independently of the code, from the contract. Use a reviewed golden file where the whole output matters, and a property test for an invariant.
 
 Extend an existing table of cases before adding a test. Cover each regression once, at the cheapest layer that exposes it. Fake only a boundary the test cannot control, and where a fake reproduces behaviour, check it against the real implementation.
 
@@ -32,6 +32,6 @@ Measure the affected suite before and after your change. Wait on an event or adv
 
 When you configure test runs, cap the workers and set time budgets that a check enforces, for tests and their setup, for hooks and for CI. Where that configuration is outside the task, report the limits that are missing.
 
-Find why a test is slow before changing a limit. Raising a limit, skipping a test or adding a retry weakens the suite, so each waits for the user's yes.
+Where the suite is slow, read the runner's own report of its slowest tests and remove the wasted work before changing a limit. Raising a limit, skipping a test or adding a retry weakens the suite, so each waits for the user's yes.
 
 Before calling the work done, load the `verify` skill.
