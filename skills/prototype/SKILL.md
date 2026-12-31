@@ -1,26 +1,46 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: Builds a throwaway prototype that answers one design question, as a shareable HTML file for state or logic or as switchable UI variants on one route. Use when the user asks for a prototype, wants to try a state model or logic before it is built, wants to compare options for how a page looks, or when running something would settle a design fork.
 ---
 
 # Prototype
 
-A prototype is **throwaway code that answers a question**. The question decides the shape.
+A prototype settles one design question by putting something that runs in front of the user, for when reacting to it is quicker than agreeing on a description. It is thrown away: only the answer is kept.
 
-## Pick a branch
+## The question first
 
-Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
+Before building, tell the user:
 
-- **"Does this logic / state model feel right?"** → read [LOGIC.md](references/LOGIC.md).
-- **"What should this look like?"** → read [UI.md](references/UI.md).
+```
+Question: <the one decision this prototype settles>
+Settled when: <what will be seen, and by whom, that decides it>
+```
 
-The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+Take the question from the conversation. Ask the user only when you can't tell which decision the prototype serves. A second question that turns up is a second prototype: name it and leave it out of this one.
 
-## Rules that apply to both
+Who observes depends on the question. How something feels, looks or sounds is the user's to judge, so put the variants in front of them without picking one. A fact, such as whether a state model allows a sequence, you can observe by running the prototype yourself, and you report it with what you saw.
 
-1. **Throwaway from day one, and clearly marked as such.** Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
-2. **Trivial to run.** A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. A logic demo is a single HTML file the user double-clicks. Either way, no thinking required to start it.
-3. **No persistence by default.** State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE, wipe me" name.
-4. **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
-5. **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
-6. **Capture it when done.** Fold any validated decision into the real code, then capture the prototype itself as a **primary source**: commit it to a throwaway branch, out of main, and leave a context pointer to that branch on the implementation issue. Capture the answer too (the verdict and the question it settled) in the issue or a commit. The main branch keeps only the validated decision.
+## Build the least that answers it
+
+Build only what the observation needs: no tests, no error handling beyond what makes it run, and state in memory unless persistence is the question. Stub anything that would write to real data or reach a real service.
+
+- When the question is about state, logic or the shape of data, read [references/html-file.md](references/html-file.md) and build that.
+- When the question is how a page or component should look or be laid out, read [references/ui-variants.md](references/ui-variants.md) and build that.
+- When neither fits, build the smallest runnable thing in the project's own stack that shows the observation.
+
+## Keep it from landing
+
+Prototype code skips what production code needs, so it lives where it can't be merged by accident:
+
+- An HTML file goes outside the repository's tracked files, in a directory the project ignores or the system's temporary directory, with `prototype` in its name.
+- Anything that needs the project's source goes on a branch of its own, `prototype/<question>`, cut from the current one, and only the prototype's files are committed there. Use a separate worktree when the working tree holds uncommitted work.
+
+The branch is not merged and no pull request is opened from it. When the question is answered, stop what you started to serve the prototype, return to the branch you came from, and leave the prototype in place as the record of what the user saw. Deleting it is the user's call. Whoever builds the chosen design writes it again to the project's standards.
+
+## Show it and take the answer back
+
+Run it once yourself, so the user is not handed something broken. Then give the user the question, how to open it (the file's path, or the URL for each variant) and what to watch for, and wait for their reaction.
+
+Record the question, the user's answer in their words, and where the prototype is. An answer that mixes variants, or picks none, is still the answer. It is a decision about the design and not a go-ahead to build it.
+
+When the `grilling` skill sent you here, the record goes back to the interview: then load the `grilling` skill. Otherwise give the record to the user and stop there.

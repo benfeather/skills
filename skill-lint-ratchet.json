@@ -34,21 +34,6 @@
     "unslop-31": ["leverage", "leverage", "leverage"],
     "unslop-33": ["e.g.", "e.g.", "e.g."]
   },
-  "prototype": {
-    "unslop-33": [
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "\u2192",
-      "etc.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g.",
-      "e.g."
-    ]
-  },
   "verify": {
     "unslop-26": [
       "harness",
