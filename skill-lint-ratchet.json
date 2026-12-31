@@ -20,9 +20,6 @@
     "unslop-26": ["harness", "harness", "harness"],
     "unslop-33": ["vs", "e.g."]
   },
-  "domain-modeling": {
-    "unslop-33": ["etc.", "vs"]
-  },
   "game-dev": {
     "unslop-33": ["\u2192", "\u2192", "\u2192"]
   },

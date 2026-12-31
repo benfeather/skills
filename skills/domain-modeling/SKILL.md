@@ -1,74 +1,69 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Tests domain terms against the glossary and edge cases, and records settled terms and hard-to-reverse decisions. Use when a term is vague, overloaded or disagrees with the glossary or the code, or when a decision needs an ADR or changes one.
 ---
 
-# Domain Modeling
+# Domain modeling
 
-Actively build and sharpen the project's domain model as you design. This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely _reading_ `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+A project's glossary gives each domain concept one name, and its architecture decision records (ADRs) keep the reasons the code can't show. Write both in the same change as the work that settled them: a later pass records what the code ended up doing, not what was agreed.
 
-## File structure
+The project's instructions say where they live. Where they say nothing, the glossary is `GLOSSARY.md` and the ADRs are in `docs/adr/`, both at the repository root. Create each when it first has something to hold.
 
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+## Terms
 
+Read the glossary before naming anything, then test the terms the conversation and the code use:
+
+- **Two words for one thing.** One becomes the term and the others are listed as avoided.
+- **One word for two things.** Split it. A generic noun such as action, event, status or type that would mean two things in one glossary takes the concept that owns it: `Message Action` and `Billing Action`, not `Action`.
+- **A use that disagrees with the glossary's definition**, in what the user says or in a name in the code.
+- **A statement the code contradicts.** When the user says how something works, check that the code agrees.
+
+Before a definition is written, test it against cases that would break it: one that is partial, one that is empty, one that two concepts could each claim, one after the thing has ended. Where the definition gives no answer, or one the user may not accept, put the case to the user and word the definition from their answer.
+
+Each of these is the user's to settle. Say what you found, citing file and line where it is in code, and recommend an answer. During a `grilling` interview, ask it as a question in that interview's rounds. With nobody to ask, keep the glossary's term and report the disagreement.
+
+A code name that disagrees with the glossary is a finding, reported with the places it occurs. Renaming it across the codebase is a change the user asks for, not part of recording a term.
+
+## The glossary
+
+Add or change an entry once the user has settled the term, and not before: every later reader takes a term in the glossary as agreed.
+
+Follow the format the glossary already has. In a new one, each entry is exactly:
+
+```md
+**<Term>**:
+<What it is, in one or two sentences.>
+_Avoid_: <the words rejected for it>
 ```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
+
+- Define what the thing is, not how it is built. File names, types and mechanisms belong to the code and go stale here.
+- Enter only terms particular to this project. A general programming term needs no entry however often the project uses it.
+- A project with one glossary per bounded context can give a word a different meaning in each. Put an entry in the glossary of the context it describes.
+
+## ADRs
+
+Write an ADR for a decision that is all three:
+
+1. **Hard to reverse**: changing it later costs real work.
+2. **Surprising**: someone reading the code would assume the opposite, or wonder why.
+3. **A real trade-off**: an alternative was considered and rejected for a reason.
+
+With any one missing, write none: a cheap choice gets reversed, an unsurprising one needs no explanation, and without an alternative there is nothing to record. A decision that passes all three gets its ADR in the same change, whether or not anyone asked for one.
+
+An ADR records a decision the user made. A choice of your own that passes all three is theirs to make: put it to them before building on it.
+
+Name the file by the folder's numbering, or `0001-<slug>.md` in a new folder. It needs only this:
+
+```md
+# <The decision, as a statement>
+
+<One to three sentences: the situation, what was decided, and why this over the alternative that was rejected.>
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+Add a section only for what would stop a later reader undoing the decision by mistake, such as a constraint outside the code or a consequence that is not obvious. For how the prose reads, load the `writing-for-humans` skill.
 
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
+An ADR records what was decided at the time, and other documents cite it by number. Correct a typo or a link in place. When the decision itself changes, write a new ADR that names the one it replaces and says what changed, and add one line under the old one's title: `Superseded by [<number>](<file>).` Leave the rest of the old one as it was.
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+## Hand back
 
-## During the session
-
-### Challenge against the glossary
-
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
-
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update GLOSSARY.md inline
-
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](references/GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](references/ADR-FORMAT.md).
+Tell the user each glossary entry and ADR you wrote, by path, and each finding still open. Then return to the skill that loaded this one.
