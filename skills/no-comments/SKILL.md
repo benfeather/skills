@@ -26,7 +26,7 @@ Keep a comment when someone would likely break something without it: an invarian
 
 When you can't tell from the surrounding code whether a comment's claim is true, read the commit that introduced it before you decide: `git log -S '<comment text>'`, or `git log -L :<symbol>:<file>` for the code it sits on. If it is still unclear, keep the comment and list it in the report, because a deleted constraint costs more than a spare line.
 
-A comment that only points at an issue or says "temporary" gets the same treatment: read the issue. When it is resolved, remove the comment and report the workaround it marked. When it is open, rewrite the comment to state the constraint itself, with the reference after it.
+When a comment only points at an issue, or says "temporary" with an issue reference, read the issue. When it is resolved, remove the comment and report the workaround it marked. When it is open, rewrite the comment to state the constraint itself, with the reference after it.
 
 ## Encode
 
