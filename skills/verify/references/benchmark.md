@@ -1,28 +1,23 @@
 # Vet a performance number
 
-Use this for every performance number you report or act on: a before and after, a regression, a hillclimb's harness, a choice between libraries or settings. Answer each question with evidence from a run, not a reading of the code.
+Answer each question from a run, not from reading the code, before you report a performance number or act on one. For a ballpark the user asked for, one run is enough: answer questions 4 and 7 and say it was one run. A choice between options is not a ballpark.
 
-For a quick ballpark Ben asked for, one run is enough: still answer questions 4 and 7, and say it was one run. A choice between options is never a ballpark.
+First write the claim in the words you would ship, such as "export is 30% faster at p50 on the 60k-row dataset", and read what the measurement script times, counts and ignores. Check the machine's load with `uptime`: other agents may share it, so interleave the sides when you cannot quiet it.
 
-## Before the first run
+1. **Why not twice as fast?** Name the limiter from a profile, taken in a run you don't report because profilers slow the work. When the load generator saturates first, you measured the load generator.
+2. **Was each side tuned?** Run each side as production runs it: release build, production flags, the same batching, pools, caches, versions and data. A side on defaults compares configurations, not code.
+3. **Did it break a limit?** Check the result against disk and network bandwidth, cores times cost per operation, and the share of the run the changed piece took: removing 10% of a run makes it at most about 11% faster. A result past a limit measured a cache, a no-op or a bug.
+4. **Did anything fail?** Count failures and check that outputs are correct, not only present. Rejections are fast and retries are slow.
+5. **Does it reproduce?** Run each side at least five times, alternating. Run `python3 scripts/ab.py` from this skill's folder (`--help` gives its options): it interleaves two commands and reports each side's median and range. A gap inside the run-to-run spread is no measurable difference.
+6. **Does it matter?** Beside a micro result, measure the end-to-end path a user waits on, at realistic sizes, and give the micro result as a share of it.
+7. **Did the work happen?** Confirm the work ran inside the timed region: rows written, the result used. An iterator nobody reads, a promise nobody awaits and a timeout all give numbers for work that never ran.
 
-- Write the claim you expect to make, in the words you would ship: "export is 30% faster at p50 on the 60k-row dataset". The questions test that sentence.
-- Read the measurement script, and note what it times, what it counts and what it ignores.
-- Check the machine's load (`uptime`) and its cores (`nproc`, or `sysctl -n hw.ncpu` on macOS). Other agents share it: when you cannot quiet it, interleave the sides so both see the same noise, and say so.
+Report the verdict first (faster, slower, no measurable difference or inconclusive), then the number with its unit, run count, range and limiter: "p50 41 ms → 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core". It is inconclusive when you cannot name the limiter, a side ran untuned, or question 4 or 7 has no answer.
 
-## The questions
+## Moving a number over repeated attempts
 
-1. **Why not twice as fast?** Name the limiter. Profile in a run you don't report, since profilers slow the work: CPU per process, a runtime profiler, I/O wait, syscall counts. Map the hot spot to source. When the load generator saturates first, you measured the load generator. When a change did not move the number, the limiter says why.
-2. **Was each side tuned?** Run every side as production runs it: release builds, production flags and environment, the same batching, pools, caches, versions and data. A side on defaults means you compared configurations, not code. A limiter that is a setting (a commit per row, a debug build, a missing index) means that side is untuned: tune it and measure again before naming a winner.
-3. **Did it break a limit?** Do the arithmetic against disk and network bandwidth, against cores times cost per operation, and against the share of the run the changed piece took. Removing 10% of a run makes it at most about 11% faster. A result past a limit measured a cache, a no-op or a bug.
-4. **Did anything fail?** Count failures and non-success responses, and check that outputs are correct, not only present. Rejections are fast and retries are slow. When the script counts no errors, add the count.
-5. **Does it reproduce?** Run each side at least 5 times, alternating, so warm-up and drift favour neither: `python3 scripts/ab.py` in this skill does it and reports each side's median and range. A gap inside the run-to-run spread is no measurable difference.
-6. **Does it matter?** Beside any micro result, measure the end-to-end path a user waits on, at realistic sizes and concurrency, and give the micro result as a share of it.
-7. **Did the work happen?** Confirm it ran inside the timed region: the request arrived, the rows were written, the result was used. Lazy code (an iterator nobody reads, a promise nobody awaits, a result the compiler drops) and timeouts produce numbers for work that never ran.
-
-## Report
-
-- Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
-- Give the number with its unit, the run count, the range and the limiter: "p50 41 ms → 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core."
-- Call it inconclusive when you cannot name the limiter, when a side ran untuned, or when questions 4 and 7 went unanswered, and name the gap.
-- Put one number in a PR body, and the runs, range and limiter evidence in a linked file.
+- Agree with the user one metric, its direction and a stop rule that pairs a target with a floor on attempts, so that a lucky early run cannot end the work.
+- Build the measurement as one command that prints the metric, its error count and a count of the work done. Check that it shows the user's complaint, vet it with the questions above, commit it, and leave it unchanged for the rest of the run.
+- Make one change per attempt, each from a named mechanism such as "move X off the boot path, because it blocks the first frame". Keep a change only when the metric moves past the noise and the tests still pass. Otherwise revert it whole, including a change that might help.
+- Log every attempt, kept or reverted, with its hypothesis and its before and after, and read the log before the next one.
+- Report baseline to final, each kept change in a line, the measurement command and the best idea left untried.

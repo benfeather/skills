@@ -1,63 +1,56 @@
 ---
 name: verify
-description: "Proves work on the real artifact with checks that rerun without an agent, and ends at the ready-to-test handoff. Use before calling any task done, or to build a repo's verification harness, benchmark, formal check or hillclimb."
+description: Proves each claim about finished work on the real artifact and writes the handoff the user tests from. Use before calling work done, when asked to prove something works, to vet a performance number, or to build a project's verification harness.
+compatibility: scripts/ab.py needs Python 3.10 or later.
 ---
 
 # Verify
 
-Done means ready for Ben to test. Prove every claim on the real artifact, leave a script that reruns each proof without an agent, and hand off with the questions only Ben's senses can answer.
+Work is done when each claim about it has been observed to hold, and the user can test the result from your handoff.
 
-## Prove it on the real artifact
+## Claims
 
-- **The real thing.** Run the feature through the path a user takes, read the actual value, inspect the diff. In a game that means the drawn frame on the real render path and the real input. After a deploy, it means the client a user loads. A proxy proves nothing: "it compiles", "it boots", a test that never reaches the changed path, a file's mtime, cached output, a delegate's report.
-- **Red before green.** A check you have never seen fail is a check you cannot trust. Make it go _red_ on the bug or on a deliberately broken variant, then _green_ on the change.
-- **Suspect the observation first.** When a check surprises you, rule out a stale build, the wrong instance and the wrong file before you doubt the system.
-- **Engine rules win.** In a Godot project follow the `godot` skill's `references/verify.md`, and in Blender the `blender` skill's. This skill adds the lever and the handoff around them.
+A claim is one thing the change promises, in a sentence the user would recognise. Take the claims from the spec or ticket, which say how each is observed and what result shows it. Where there is none, write one for each behaviour the request asked for.
 
-## Build the lever
+## Evidence
 
-Do non-trivial work, and every proof, through a tool you can rerun: a codemod, a generator, a script, a test. The bar is triviality, not repetition: skip the tool only for a couple of obvious edits.
+Evidence is what you observed yourself, in this session, on the real artifact, through the path a user takes: the page in a browser, the drawn frame of the running game, the installed command, the client a user loads after a deploy. A passing build, a test that never reaches the changed path, cached output and another agent's report are not evidence that the behaviour holds.
 
-- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
-- Put each check where it reruns without you, in this order: a test in the project's suite, a script in the project's `scripts/` beside the code it checks, a recipe in the project's harness. Commit it.
-- Build the smallest tool that does or proves the job, never a framework.
-- Prefer a deterministic tool to fanning out to delegates. When you do fan out, give every delegate the same recipe, the same pass condition and the same fences, written once.
-- The lever is a file in the diff. No script, test, codemod or recipe in the diff means you proved nothing that reruns.
+- **See the check fail.** Run it on the base, or on a deliberately broken variant, and watch it fail before it passes on the change. A check that has never failed may be unable to.
+- **Make it rerun without an agent.** A proof is one command, or steps a person can follow, that gives the same observation again.
+- **Doubt the observation first.** When a result surprises you, rule out a stale build, the wrong instance and the wrong file before you doubt the code.
+- **Leave judgement to the user.** Feel, look, sound and pacing are theirs to judge. Measure what can be measured and ask the rest in the handoff.
 
-## Steps
+If the project has `docs/agents/verify.md`, read it before driving the app: it is the project's harness, with how to launch, check, drive and clean up the app and a recipe per feature. In a Godot or Blender project, load the `godot` or `blender` skill as well: its verification rules come first.
 
-1. **List the claims.** Write each thing the change promises as a sentence Ben would recognise. Done when every acceptance criterion and every behaviour a user can see has a claim.
-2. **Find the harness.** Read the project's `docs/agents/verify.md`: how to launch, check, drive and clean up the app, and one recipe per feature. When a claim needs the running app and the file is missing, build it with [references/harness.md](references/harness.md). When a recipe fails because the app moved on, repair it with [references/harness-upkeep.md](references/harness-upkeep.md).
-3. **Prove each claim.** Run its check red, then green, and keep the evidence: the observed value, a log line, a screenshot path. Load the reference a claim calls for:
-   - A performance number: [references/benchmark.md](references/benchmark.md).
-   - A promise tests reach poorly (event order, retries, state machines, parsers, unsafe code): [references/formal.md](references/formal.md).
-   - Repeated attempts to move one metric toward a target: [references/hillclimb.md](references/hillclimb.md).
+Read a reference when a claim calls for it:
 
-   Done when each claim has a committed command that reruns its check, is marked as a question for Ben's senses, or is marked unverified with the reason.
+- [references/harness.md](references/harness.md): a claim needs the running app and the project has no harness, or a recipe fails because the app moved on.
+- [references/benchmark.md](references/benchmark.md): a claim is a performance number, or the task is to move one number over repeated attempts.
+- [references/formal.md](references/formal.md): a claim is a promise that tests reach poorly, such as event order, retries, a state machine, a parser or unsafe code.
 
-4. **Hand off.** End every task, however small, on the ready-to-test handoff below, under its four headings. It is the last thing you give Ben.
+## What to commit
 
-## The ready-to-test handoff
+A proof is not a permanent test, and a suite that keeps every proof fills with one-off guards. Commit a test only when it clears the keep bar in the `testing` skill: breaking the behaviour fails it, and changing internals does not. A helper that later proofs will reuse goes in the project's harness. Delete every other repro and probe script once the handoff holds what you observed and how to see it again.
 
-Ben reads it to test the change straight away. Write it for a person (the `writing-for-humans` skill), in this shape:
+## The handoff
+
+End on the handoff. It is the last thing the user reads, and they test from it, so keep these parts in this order: each claim's evidence is then in the same place every time. A one-claim change is a few lines, and a part with nothing in it is left out.
 
 ```markdown
-**Run it:** `<command>`, or the steps: which scene or page, what to press, where to look.
+**Try it:** <the command or steps from a clean checkout to the change: what to open, what to press, where to look>
 
-**What changed:** <one to three sentences on what Ben will see or can now do>
+**Claims:**
 
-**Verified:**
-
-- <claim>: <evidence>. Rerun: `<committed script or test command>`
+- <claim>: <what you observed>. Rerun: `<command>`, or <steps>.
 - Not verified: <claim>, because <reason>.
 
-**For your senses:**
+**Yours to judge:**
 
 - <question>, at <where to look>, compared with <what to compare it to>.
 ```
 
-- **Run it** gets Ben from a clean checkout to the change in as few steps as the project allows.
-- **What changed** speaks in what Ben sees and does, never in files or functions.
-- **Verified** lists only claims whose rerun command is committed. A claim without one moves to "Not verified".
-- **For your senses** asks what only a person can judge: feel, look, sound, pacing, how readable a screen is. Ask it as a question pinned to a place, such as "Does the jump hang too long at its peak on the third platform?", never as a claim that it feels right. A question you could settle by measuring belongs under **Verified**, measured.
-- When your reader is an orchestrator, not Ben, put the **Verified** lines in your report. The agent that ends the run writes the handoff.
+- Word each claim as what the user sees or can do, not as files and functions.
+- A rerun command works from the checkout as you leave it. Where the proof was a script you deleted, give the steps.
+- Ask what is the user's to judge as a question pinned to a place: "Does the jump hang too long at its peak on the third platform?"
+- When you report to an orchestrator and not to the user, put the claim lines in your report. The agent that ends the run writes the handoff.

@@ -1,45 +1,32 @@
-# Build a verification harness
+# A project's verification harness
 
-A **verification harness** is a project's scripted way to drive its real app the way a user does and capture evidence: launch it, check it is worth driving, exercise one feature, keep the proof, clean up. Every later proof reuses it. Write it for an agent reading it cold, mid-task, that has never seen the app.
+A harness is a project's scripted way to drive its real app as a user does and keep the evidence. Every later proof reuses it, and its reader is an agent that has never seen the app.
 
-It lives in the project, so it serves every agent and every harness:
+It lives in the project:
 
-- `docs/agents/verify.md`: the harness, from [`assets/harness.md`](../assets/harness.md).
-- `docs/agents/verify/<feature>.md`: one recipe per feature, from [`assets/feature.md`](../assets/feature.md).
-- `scripts/verify/`: the helpers both call.
-- A pointer in the project's `AGENTS.md`, under `## Agent skills`: `### Verification`, one line on what the harness drives, then `See docs/agents/verify.md.`
+- `docs/agents/verify.md`, written from [assets/harness.md](../assets/harness.md).
+- `docs/agents/verify/<feature>.md`, one recipe per feature, written from [assets/feature.md](../assets/feature.md).
+- `scripts/verify/`, the helpers both call. Prefer a helper with `--help` and errors that say what to do over prose that explains a sequence.
+- A line in the project's `AGENTS.md` that says what the harness drives and points to `docs/agents/verify.md`.
 
-## 1. Read the repo
+## Build it
 
-Answer from the code. Ask Ben only what the repo cannot tell you.
+Fill every section of the templates from the repo: its own start command, ports, seed data and auth, and the way it can already be driven, such as end-to-end specs, a debug port, an endpoint or the engine's runner (`godot-cli`, `blender-cli`). Ask the user only what the repo cannot tell you. When the checkout does not build or start, fix that first or report it: a harness written against a broken base teaches wrong steps.
 
-- **Surface:** what a user touches: a web UI, a CLI or TUI, a desktop app, a game, an API, a library. Pick the main one and name the rest.
-- **Run:** the repo's own start command (package scripts, a Makefile, the README), with its ports, environment variables, seed data and auth.
-- **Drive:** existing harnesses first: end-to-end specs, expect scripts, a debug port, an endpoint `curl` can reach, the engine's own runner (`godot-cli`, `blender-cli`). Otherwise a generic recipe: a browser over CDP for web and Electron, `tmux` or a PTY for a CLI or TUI, plain HTTP for a service.
-- **Observe:** what evidence exists: screenshots, terminal transcripts, response bodies, logs, exit codes, stored state.
-- **Isolate:** whether two instances can run side by side (ports, data directories, profiles). If they cannot, the harness says so and refuses to drive an instance it did not start.
+- Launch reaches a usable state, which is stricter than a process that answers: a database's health check can pass while its init scripts still run.
+- When two instances cannot run side by side, the harness says so and refuses to drive an instance it did not start.
+- Drive through stable handles (ARIA names, data attributes, prompts, routes, node paths) and the real user path, not an internal setter or a test-only endpoint.
+- Evidence captures the action and the resulting state, with side effects such as files, rows and messages beside what is visible. A dry run proves only what you watch it skip.
+- Cleanup stops what the run started, by recorded process or session and not by process name. It removes scratch state and leaves the evidence at the path the harness names.
 
-When the checkout does not build or start as it stands, fix that first or report it exactly: a harness written against a broken base teaches wrong steps. When an unrelated missing file blocks startup, the harness may create it, marked as verification scaffolding, and remove it in cleanup.
+Seed three to five recipes for features a user can reach. Each says what the feature is, every way to reach it, how to drive it and what end state proves it works.
 
-## 2. Write the harness
+The harness is done when you have followed it once end to end (launch, doctor, one recipe, cleanup) and the evidence is still at its path. If you proved it in a stand-in for the real target, such as a container for a fresh machine, list each setup step the stand-in did that the target will not. Those stay unverified.
 
-Fill every section of the template with this repo's real commands, selectors and paths, and leave no placeholder.
+## Keep it current
 
-- **Launch** reaches a usable state from an empty data directory, migrations and seed data included. Usable is stricter than "the process answers": a database's health check can pass while its init scripts still run. For a short-lived CLI, launch builds once and each drive runs in its own fresh session.
-- **Doctor** is one read-only command that says whether this instance is worth driving: the process is up, the build is the one you just made, the port is yours, auth is valid. Run it before the first drive and after anything surprising.
-- **Drive** uses stable handles (ARIA names, data attributes, prompt strings, routes, node paths) over coordinates and tab order.
-- **Evidence** takes the real user path, never an internal setter or a test-only endpoint. It captures the action and the resulting state, checks side effects (files, rows, messages) beside what is visible, and mocks only where a production boundary already isolates the outside system. A dry run proves only what you watch it skip: some still touch the network.
-- **Cleanup** stops only what the run started, never by process name, and removes scratch state but never the evidence, which stays at a path the harness names.
-- **Helpers** in `scripts/verify/` are executable, and the harness shows how each is called.
+A recipe goes stale when the app changes. To bring the harness back in line, read each recipe against the source and then drive every feature live, even where the source looks unchanged. Run doctor before the first drive and after each failed one.
 
-## 3. Seed the feature map
+Edit only the harness files. A recipe that no longer matches the app is drift, which you fix in the recipe, or a product bug, which you report to the user and leave out of the commit. Working behaviour the harness cannot drive is a gap in the harness: fix it there. Drive each fix again before you commit it.
 
-Write one recipe per feature a user can reach, three to five to start, found from routes, commands, menus, scenes and docs. Each says, from the user's side, what the feature is, how to reach it, how to drive it and what end state proves it works. When the seed data lacks a precondition a recipe needs, the recipe fails and says why under `Gotchas`. Keep the recipe as strict as the feature: a proof through one convenient entry point is incomplete when the map lists others.
-
-## 4. Prove the harness
-
-Follow it end to end once: launch, doctor, drive one mapped feature, capture its evidence, clean up. Then confirm the evidence is still at its named path: a cleanup that eats the proof fails. Fix each failure and run cleanup after every failed attempt, so no attempt strands a process or a port. A harness that never ran is a draft.
-
-When you proved it in a stand-in for the real target (a container for a fresh machine, a local stack for a remote one), list every setup step the stand-in did that the target will not. Those steps stay unverified until a run on the real target covers them.
-
-Done when the harness has run end to end and its evidence survived cleanup. Keep it honest as the app changes with [harness-upkeep.md](harness-upkeep.md).
+End with one outcome and say which: clean, changed (one commit of proven fixes), or blocked with what stopped it. A feature counts as unreachable only with the missing prerequisite and the route you tried named.

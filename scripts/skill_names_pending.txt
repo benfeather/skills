@@ -7,4 +7,3 @@ orchestrator
 
 start
 
-verify
