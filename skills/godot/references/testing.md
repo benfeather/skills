@@ -1,6 +1,6 @@
 # Testing
 
-Godot work is checked at three levels. What a test asserts, how it's named and whether it earns its place are `coding-standards`' rules. This doc covers the engine mechanics.
+Godot work is checked at three levels. What a test asserts and whether it earns its place are the `testing` skill's rules, and how it's named and what is in scope are `coding-standards`'. This doc covers the engine mechanics.
 
 | Level                | Covers                                                                                 | Runs                                            |
 | -------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------- |
