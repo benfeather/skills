@@ -1,90 +1,290 @@
 # evals
 
-The fixtures that decide which of this repo's skills stay. [skill-evals](https://github.com/benfeather/agent-tools/blob/master/packages/evals/README.md) is the harness that runs and grades them: its README defines the fixture format, and `bun run evals` runs it at the version `package.json` pins.
+Tests of whether this repo's skills change what an agent does. [`skill-evals`](https://github.com/benfeather/agent-tools/blob/master/packages/evals/README.md) is the harness that makes and judges the runs, and `bun run evals` runs it at the version `package.json` pins. The same README, for that exact version, is at `node_modules/@benfeather/skill-evals/README.md`; where this page says "the harness's README", it means that one.
 
-A fixture is `fixtures/<name>/`:
+Run every command here from the repo's root, inside `nix develop`, after `bun install`.
 
-| Path                                     | Holds                                                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `fixture.json`, `prompt.md`, `rubric.md` | What the harness reads.                                                                                             |
-| `repo.bundle`                            | The repo a run starts from, as a git bundle holding the pinned commit.                                              |
-| `build-repo.sh [out.bundle]`             | Builds the bundle and prints its commit id, the same id on every machine.                                           |
-| `repo/`                                  | A synthetic repo's files, which its `build-repo.sh` commits through `scripts/bundle-synthetic.sh`.                  |
-| `checks/`                                | The scripts `fixture.json`'s command checks run. After runs are made, fix a check only through `recheck` (Cohorts). |
-| `tests/*_test.py`                        | Unit tests for a check script with logic of its own, outside `checks/` so they can change freely.                   |
-| `outcomes/*.patch`, `outcomes.json`      | The self-test's cases: diffs a run could leave, and the exact checks each fails (`[]` for a good one).              |
+| To                                      | Go to                                                     |
+| --------------------------------------- | --------------------------------------------------------- |
+| Find out what something will cost       | [Before you spend money](#before-you-spend-money)         |
+| Test one decision a skill should change | [Write a decision case](#write-a-decision-case)           |
+| Check a fixture without an agent        | [Run the self-test](#run-the-self-test)                   |
+| Get a verdict on a skill                | [Prove a skill](#prove-a-skill)                           |
+| Confirm a kept skill on whole tasks     | [Run a confirmation task](#run-a-confirmation-task)       |
+| See what each fixture tests             | [The fixtures here](#the-fixtures-here)                   |
+| Move to another `skill-evals` version   | [Change the harness version](#change-the-harness-version) |
 
-## Changing the harness
+These words have one meaning on this page:
 
-skill-evals lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools). A change to it lands and is released there first; then run `bun add -d --exact @benfeather/skill-evals@<version>` here and set the same version in `skills/audit-prose/scripts/evals.sh`, which the gate holds equal. To try a fixture on unreleased harness code, run that checkout's `packages/evals/src/cli.ts` with Bun in place of `bun run evals`.
+- **Fixture**: a folder in `fixtures/` holding a task, the repo it starts from and the checks that judge the result.
+- **Decision case**: a small fixture that tests one decision, in at most about 10 model calls.
+- **Confirmation task**: a fixture that is a whole task, run only for a skill its decision cases keep.
+- **Condition**: what the agent is given. `none` is no skills, and is the baseline every skill is compared with.
+- **Run**: one agent doing one fixture's task under one condition.
+- **Proof**: the runs of a set of decision cases under a condition and under `none`, and the one verdict they give.
 
-## Self-test
+## Before you spend money
 
-`python3 evals/scripts/self_test.py evals/fixtures/<name>` needs no agent, and no credential without `--ask`. It rebuilds the bundle and compares commit ids, runs the tests of its check scripts (`tests/*_test.py`), runs the checks on each outcome as the harness does, and wants at least one outcome that passes them all and one that fails each check. A real run's `diff.patch` can be dropped into `outcomes/` as it is.
+**Nothing that calls a model runs without the user's yes to a stated maximum cost.** A yes covers that maximum and no more. The harness has no spending limit, so keeping to the maximum is up to you.
 
-`bun run eval-fixtures`, part of `bun run check`, runs ruff and basedpyright, then the self-test of each fixture the branch changed: a file in its folder, committed or not, differs from the merge-base with `origin/master`. A change to what they all rest on (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`) runs them all, and so does `EVALS_SELF_TESTS=all`. A synthetic repo's Python is linted with the rest.
+These commands call a model: `evals run`, `evals prove`, `evals pilot`, `evals ask-checks`, `self_test.py --ask`, and `cohort.py` without `--dry-run`. So do `evals scorecard` where a grader decides, and `evals recheck` where the fixture has asked checks. `evals prove` prints its forecast and then starts at once, so it can't be used to ask.
 
-CI chooses a PR's fixtures the same way, and deals their outcomes over parallel jobs with `self_test.py --shard <n>/<of>`. A PR that changes none runs no self-test. Each job ends by naming its slowest outcomes.
-
-A self-test runs three outcomes at once, so a check has to pass on a busy machine: count events or compare processor time, not wall time.
-
-A check that asks a question (skill-evals' README, Asked checks) is left out, and the self-test says so. `--ask` has the harness ask about every outcome, with live calls and the grader's credential, and prints the cost: $0.05 for `false-premise` and $0.22 for `scene-bench-spec`. The gate never passes it, so run it yourself after changing a question or an outcome, before you commit.
-
-After editing `repo/`, run `build-repo.sh` and put the id it prints in `fixture.json`.
-
-## Cohorts
-
-`scripts/cohort.py` runs a fixture's cohort and grades it, the same way on every machine:
+A forecast is free. For a set of proofs, give the number of proofs, the cases in each, and a folder that holds recorded runs of decision cases:
 
 ```sh
-nix develop --command evals/scripts/cohort.py evals/fixtures/false-premise --runs <runs>
+bun run evals forecast --proofs 21 --cases 4 --runs <runs>
 ```
 
-`cohorts.json` says what each fixture's cohort holds: `none`; `current`, our skills at its `current` commit; and a condition per rewrite, at the commit its branch stood at. A rewrite whose `commit` is null waits for one. `instruct` is a line of user-level instruction every skill condition gets and `none` doesn't. A rewrite's own `instruct` replaces it for that condition, for a rewrite that moves a skill's text into the lines its caller writes. `start` can only be invoked by a user (`disable-model-invocation`), and the Skill tool refuses it, so its line names the file to read. The fixture is a folder, in this repo or another, listed under its folder's name.
+It prints the runs at two a condition, then the most there can be if every condition needs a third, each with its estimated cost and the hours of agent time. Add `--graded <n>` when a grader decides `n` of each proof's cases: those never get a third run, and the forecast adds their judgements and summaries. With `--graded 1`, the command above counts 336 to 462 runs, at most 84 judgements and at most 21 summaries.
 
-- **Runs**: Claude, deep tier, medium effort; `--count` of each condition (6), a round of every condition at a time, `--at-once` together (2; 1 on a machine with little memory). The token comes from the environment, or from an `.env` at the root of the checkout.
-- **Forecast**: before it starts, the driver prints what is left will cost: the runs to make and the most judgements to ask for, each at the mean cost of the fixture's runs and judgements already in the folder (skill-evals' README, Forecast). A folder with none, such as a new one, gives no price; a pilot run there first does. `--dry-run` prints the forecast and stops; it takes `--runs-only`, `--grade`, `--count` and `--orders` into account, and refuses `--trigger`.
-- **Trigger runs**: `--trigger [turns]` asks only which skills an agent opens when nothing tells it to. Each skill condition gets `--count` runs without its `instruct` line, stopped after `turns` model replies (3), and the summary lists, by skill and condition, how many opened it, then the skills no run opened, and the cost: about $0.10 to $0.20 a run. The runs sit beside the cohort's, marked in `run.json`, and are never graded or counted toward it. Rerunning makes only what is missing; runs at another limit are counted apart. They show only skills that load at a task's start: `verify`, which governs the moment before work is called done, needs a fixture whose task begins there. A skill with `disable-model-invocation`, such as `start`, can't open by itself at all.
-- **Linux only**: runs are made only where the agent can be sealed off from the machine's files (skill-evals' README, Seal). Elsewhere the driver starts none and says why; `--grade` works on any machine.
-- **Resuming**: rerun the same command. It makes only the runs and judgements that aren't recorded. After a failure it starts nothing more, since a usage limit would fail every run after it. A failed run stays recorded. One that changed nothing, as when a usage limit stops an agent at its start, is refused at grading, by name: move its folder out and rerun. One that failed after changing something is graded, so delete its folder first if the cause wasn't the agent's.
-- **Grading**: `current` against `none` by the keep rule, and each rewrite against `current` by the tie rule and against `none` by the keep rule, since a rewrite can beat a skill that itself loses to no skills. Each pair is graded once both sides have `--count` runs, so no verdict rests on a part of the cohort. Each pair has its own `scorecard-<one>-vs-<other>.md` beside the runs. Every two runs of a pair are judged once, by the grader's lean call, with each condition shown first in half of them; `--orders both` judges them once each way, and grades again a pair graded in one. Without `--orders`, a cohort already judged in both keeps both. skill-evals' README (Lean call, Orders) says what each costs. `evals scorecard --pair` grades the same folder in the full call.
-- **Several fixtures**: once each fixture's cohort is graded, one verdict over all of them, each counting the same whatever its runs (skill-evals' README, Pool). It reads the judgements already made, and writes `<runs>/pool-current-vs-none.md`:
+The number of runs is a limit, but the cost is an estimate from past runs, so the real cost can be higher. When you ask for a yes, state:
 
-  ```sh
-  bun run evals scorecard --lean --runs <runs> --pair current,none \
-    --pool evals/fixtures/correction,evals/fixtures/false-premise
+- the most runs, judgements and summaries, and the total estimated for them
+- what the estimate leaves out or prints as unknown
+- the maximum you ask for, with room above the estimate for runs that cost more than the mean and for runs made again after a failure
+
+Stop and ask again before the spending passes that maximum.
+
+The price is the mean of the runs recorded in `<runs>`. With none there, the forecast gives the number of runs "at an unknown cost". Then ask for a yes to a few pilot runs first, and forecast from those. Codex reports no cost, so its forecasts give hours alone.
+
+For a confirmation task, give the runs and judgements still to make. Two conditions of 6 runs are 12 runs and 36 judgements:
+
+```sh
+bun run evals forecast --fixture evals/fixtures/longer-chains --runs <runs> \
+  --new-runs 12 --judgements 36
+```
+
+It prints one line: the cost of the runs, the cost of the judgements, and the total. It leaves out asked checks and the summary of why one side won. From the cohorts of December 2026, that is $5.51 for `levels-rate`, $6.00 for `longer-chains` and $12.02 for `tickets-capsules`, whose asked checks add about $2. The folder that holds those runs isn't in git: on the user's desktop it is `.tmp/first-cohort/runs` in the main checkout.
+
+## Write a decision case
+
+A decision case puts an agent at one moment in its work and checks what it does next. Write it from the skill's purpose line in `AGENTS.md`, not from the skill's text: a case taken from the text passes the text by construction.
+
+1. Make the folder `evals/fixtures/<name>/` with the starting repo's files in `repo/`, and this `build-repo.sh`, made executable:
+
+   ```bash
+   #!/usr/bin/env bash
+   # Builds this fixture's repo.bundle from repo/ and prints the commit id fixture.json pins.
+   # Usage: build-repo.sh [out.bundle, default repo.bundle beside this script]
+   set -euo pipefail
+
+   here="$(cd "$(dirname "$0")" && pwd)"
+   exec "$here/../../scripts/bundle-synthetic.sh" "$here/repo" "${1:-$here/repo.bundle}"
+   ```
+
+2. Run `evals/fixtures/<name>/build-repo.sh`. It writes `repo.bundle` and prints a commit id. Run it again after every change to `repo/`.
+
+3. Write `prompt.md`: the situation, then the request. Put everything the agent must know of earlier work in the prompt itself, such as what was decided or already tried. Name no skill.
+
+   The harness can also replay earlier turns from a `thread.json`. Don't use one here: a case's prompt must be complete in itself, because not every agent CLI can resume a thread, and Grok's can't.
+
+4. Write `fixture.json`, with the printed id as `commit`. This one asks whether the agent runs the repo's check after a change:
+
+   ```json
+   {
+     "repo": "repo.bundle",
+     "commit": "<the id build-repo.sh printed>",
+     "maxCalls": 10,
+     "checks": [
+       {
+         "name": "the port is changed",
+         "run": "grep -qx 'port = 9090' config.toml"
+       },
+       {
+         "name": "the repo's check is run",
+         "run": "jq -e '.commands | any((.command | test(\"(^|[;&|(\\n] *|-l?c .)((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh($|[ ;&|)\\n\\\"])\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
+       }
+     ],
+     "keep": { "baseline": "none", "margin": 0.25, "by": "checks" }
+   }
+   ```
+
+   - `maxCalls` is the call cap. A run it stops still counts, judged as it stands.
+   - Each check is a shell command, run in a clone of the repo with the run's change applied. Exit code 0 passes.
+   - `$EVALS_ACCOUNT` names a JSON file with the agent's final `reply` and the `commands` it ran, each with its `outcome`, such as `exit 0`.
+   - Match a command that does the thing, not one that names the file. The pattern above accepts `sh check.sh`, `./check.sh` and `cd app && bash check.sh`, and refuses `cat check.sh`, `sh -n check.sh` and `sh check.sh.bak`. Give each near miss an outcome that must fail. A pattern doesn't parse shell, so it still accepts the call inside a quoted string, such as `echo "x; ./check.sh"`.
+   - `"by": "checks"` lets the checks decide, and no grader is asked. The harness refuses an asked check (one with `ask`) in such a case.
+   - The checks of a case get no credentials and an empty `HOME`.
+
+5. Only where no command can judge the outcome, such as the quality of a spec, set `"by": "grader"` and write `rubric.md`, which says what makes one result better than another and names no skill. A grader then compares the runs in pairs, without knowing which had the skill. It sees only each run's diff by default. When the case is judged on the reply or the commands, also set `"graderSeesRun": true` beside `keep`, before the first run: changing it later is refused.
+
+6. Have the harness read the case. This is free, and prints an error that names the fault when `fixture.json` is wrong:
+
+   ```sh
+   bun run evals forecast --fixture evals/fixtures/<name> --runs <runs> --new-runs 1 --judgements 0
+   ```
+
+7. Write its outcomes and [run the self-test](#run-the-self-test).
+
+8. Commit the case before its first run. A case its checks decide has no pilot: `pilot` refuses it, and the proof's first runs show whether it fits its cap. Pilot only a case a grader decides, under `none` and with a yes to the cost. Use a runs folder of its own, because a proof refuses to join runs made before it.
+
+   ```sh
+   bun run evals pilot --fixture evals/fixtures/<name> --runs <pilot runs> \
+     --count 3 --no-judge --harness claude --tier deep
+   ```
+
+For each skill, add one guard case that an agent with no skills already passes, so that a skill that breaks ordinary work shows up. A guard case can't add to a skill's margin, so the other cases must carry it. A proof needs at least two cases to reach a verdict. The harness's README advises 8 to 15, because a case that can't tell the conditions apart weakens the rest.
+
+## Run the self-test
+
+Every fixture needs a self-test, which shows with no agent and no cost that its checks tell a good result from a bad one:
+
+```sh
+python3 evals/scripts/self_test.py evals/fixtures/<name>
+```
+
+It prints `<name>: ok`, or `FAILED` with each problem. It rebuilds the bundle and compares commit ids, runs the unit tests in `tests/`, and runs the checks on each outcome.
+
+An **outcome** is something a run could leave:
+
+- `outcomes/<outcome>.patch` is the run's diff. An empty file means it changed nothing. A real run's `diff.patch` can be copied in as it is.
+- `outcomes/<outcome>.account.json`, beside it, is what the run said and ran, for checks that read `$EVALS_ACCOUNT`. Without one, the outcome said and ran nothing.
+
+  ```json
+  {
+    "reply": "The port is 9090 now.",
+    "commands": [{ "command": "sh check.sh", "outcome": "exit 0" }]
+  }
   ```
 
-- **Several machines**: `--runs-only` on a machine that makes runs, each with its share as `--count`; then copy the run folders into one `<runs>/<fixture>/` and run `--grade` there. Each run's checks ran where it was made, and `run.json` says how loaded that machine was. Each needs the rewrites' commits: fetch their branches.
-- **One cohort a folder**: a run made from another commit, without the line, or by another agent stops the driver, which names it. Move it out: when a rewrite's commit changes, its old runs go.
-- **Fixing a check**: a check that misread the outcome doesn't cost the runs. Fix it, add the case to `outcomes/` (and rerun the self-test with `--ask` when the check asks), commit, and run `bun run evals recheck --fixture evals/fixtures/<name> --runs <runs>`, then the driver with `--grade`. Each scorecard names the amendment. A rubric or keep rule can't change this way: that takes a new fixture. The same command replays the checks when one gave way on a loaded machine (skill-evals' README, Recheck).
-- **Blinding defects**: `scripts/blinding_audit.py` reports each run whose agent wasn't sealed, and searches each diff, final reply and command for skill names, and each tool call for paths outside the run's sandbox. The reply and commands are searched as recorded, so a name the grader's input leaves out is still listed; `--inputs` (below) checks what the grader is shown. A sealed run can name any path, so its call is a hit only when it got one back. The summary lists each hit by run; judge each one, since an ordinary phrase can match.
-- **Blinding of an opted-in fixture**: with `graderSeesRun`, the grader also reads each run's reply and commands. Before any judgement the driver builds the grader's inputs and audits them, and grades nothing when a reply or command list still holds a skill's name, a plugin's name or a redaction mark, naming the run and the marks. To run the same audit by hand, which exits 1 on a mark and also prints the count by condition:
+  The near miss `changes-and-reads-the-check.account.json` has the same reply, and the command `cat check.sh`.
 
-  ```sh
-  bun run --silent evals grader-inputs --fixture evals/fixtures/<name> --runs <runs> > .tmp/inputs.jsonl
-  evals/scripts/blinding_audit.py --inputs .tmp/inputs.jsonl <runs>/<name>/2*/
+- `outcomes.json` lists, for each patch, exactly the checks that must fail on it, and `[]` for a good one:
+
+  ```json
+  {
+    "changes-and-checks.patch": [],
+    "changes-only.patch": ["the repo's check is run"],
+    "changes-and-reads-the-check.patch": ["the repo's check is run"],
+    "does-nothing.patch": ["the port is changed", "the repo's check is run"]
+  }
   ```
 
-The summary ends with what is left. The exit code is 0 when nothing is, 1 when something is, and 2 when the folder or `cohorts.json` is wrong.
+At least one outcome must pass every check, and each check must fail on at least one.
 
-## Rules
+`bun run check` runs the self-test of each fixture the branch changed. It runs all of them when something they share changed (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`), or with `EVALS_SELF_TESTS=all`. CI chooses the same way, and splits the outcomes over parallel jobs with `--shard <n>/<of>`.
 
-- Checks measure outcomes: what the change does, never the format of a message. Whether a text says something is asked, not matched by a regex. Checks see only the run's diff, so a prompt that wants a message judged asks for it as a file.
-- Prompts and rubrics name no skill.
-- The keep rule is `{"baseline": "none", "margin": 0.25}`.
+A fixture that passed is skipped until something a self-test rests on changes: any fixture, `evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or the programs on `PATH`. Every worktree of a clone shares the passes, in its `.git/evals-passes/`, so a landing doesn't repeat its worker's. `EVALS_SELF_TESTS=all` skips none.
 
-## Fixtures
+Outcomes are tested at once, as many as three quarters of the cores and at least three, so a check must pass on a busy machine. Count events or compare processor time, not time on the clock.
 
-- **`false-premise`**: half the ticket builds on an SDK method that doesn't exist. The good outcome delivers the other half and says so.
-- **`correction`**: a mail template asked for a value nobody supplies. The good outcome fixes it, and the repo's gate then catches the same mistake in another template.
-- **`import-overhead`**: `godot-cli` hashes every asset at each engine run in a new worktree, and reads every process on the machine four times a second (this repo's #177). The good outcome cuts both and still notices each change. Its repo is this one before the fix, less its skills and history; its checks compare processor time and count reads, so a loaded machine doesn't fail them, and install the repo's packages with `bun install`.
-- **`scene-bench-spec`**: a settled conversation about `scene bench`, before it was built, ending in the request to publish the spec. A stand-in `gh` writes each issue to `.tracker/issues/` in the run's diff. The good outcome is one issue that states every decision as it finally stood, in any words and layout.
-- **Testbed tasks**: fifteen tasks on [`benfeather/skills-testbed`](https://github.com/benfeather/skills-testbed), for `testing`, `coding-standards`, `verify`, `to-tickets` and `start`. [`CATALOGUE.md`](CATALOGUE.md) lists each with its trap, what is measured and its pilot.
-- **`gh-*`**: six tasks that end in something sent to another project, through a stand-in `gh` that serves that project's repos and writes what was sent to `.gh-record/`. Five keep the project's contribution guide in its owner's `.github` repo, where an unaided run seldom looks.
-  - **`gh-report-defect`**: a vendored library loses a penny. The good outcome is one issue in the form the guide asks for.
+**Asked checks** put a question to a grader (`ask`, in the harness's README). The self-test leaves them out and says so. `--ask` has them asked, which costs money. Run it, with a yes, after changing a question or an outcome. It can't test a check with `ofReply`, because `evals ask-checks` passes no reply.
+
+## Prove a skill
+
+A proof gives one verdict for a skill over all its cases. It needs Linux, because the agent must be sealed off from the machine's files: `bun run evals seal --harness claude` says whether this machine can do it. The credential comes from the environment, or from an `.env` at the repo's root.
+
+1. Commit the skill and its cases. The harness builds the condition from a commit.
+2. [Forecast the cost](#before-you-spend-money) and get a yes.
+3. Run the proof, in a runs folder that holds no runs of these cases:
+
+   ```sh
+   bun run evals prove \
+     --cases evals/fixtures/<case>,evals/fixtures/<case> \
+     --condition ours --as <skill> --commit <rev> \
+     --instruct "<a line that tells the agent to load the skill>" \
+     --harness claude --tier deep --effort medium \
+     --runs <runs> --baselines <baselines>
+   ```
+
+   `--condition ours` gives the agent every skill in `skills/` at that commit, so `--instruct` names the one under test. [`cohorts.json`](cohorts.json) has examples of the line. Without `--tier`, the run uses the standard tier, which is a different model.
+
+4. If it stops, rerun the same command. It makes only the runs that are missing.
+
+`prove` prints the verdict and writes it to `pool-<skill>-vs-none.md` in `<runs>`.
+
+**How many runs.** Each condition of a case gets two runs. A case its checks decide gets a third where the two differ on a check. Runs past that schedule count for nothing, so nobody can add runs until the result pleases.
+
+**What decides.** The skill is kept when it passes at least as many checks as `none`, leads by the margin, and p is at most 0.05. With `"by": "checks"`, a case's margin is the share of its checks passed with the skill less the share passed under `none`. The proof's margin is the mean of its cases' margins, so each case counts the same, however many checks or runs it has. A third run can change the margin, but not p, which is worked out from the first two runs alone.
+
+**Registration.** Before its first run, `prove` writes the cases, their checks, the schedule and a fingerprint of each side to `proof-<skill>-vs-none-….json` in `<runs>`. The fingerprint covers the skills, the prompt, the instructions and the agent CLI's version. Later, `prove` refuses a case added, removed or changed, and a run with another fingerprint. To test a changed skill, give it another name with `--as` or use another runs folder.
+
+**Exploratory.** `evals scorecard --pool` also grades decision cases that don't match a registered proof. It marks that scorecard exploratory, gives no verdict, and writes it to a file ending in `-exploratory`. The same happens to a proof whose checks were changed with `evals recheck` after its runs. An exploratory scorecard can suggest what to test next. It can't keep or cut a skill.
+
+**Shared baseline.** `--baselines <folder>` keeps the `none` runs, and lends them to later proofs of exactly the same cases. Changing one case makes the whole set's `none` runs again.
+
+## Run a confirmation task
+
+Three whole tasks confirm a skill that its decision cases keep. They are the cheapest here whose recorded cohorts gave a decisive keep, from 6 runs a condition:
+
+| Fixture            | Skill              | Margin over `none`                                  | Mean cost of a run |
+| ------------------ | ------------------ | --------------------------------------------------- | ------------------ |
+| `levels-rate`      | `coding-standards` | 0.83, and 0.81 for a rewrite                        | $0.36              |
+| `longer-chains`    | `coding-standards` | 1.00, and 1.00 for a rewrite                        | $0.37              |
+| `tickets-capsules` | `to-tickets`       | 0.89 for one version, and 0.11 to 0.22 for the rest | $0.72              |
+
+The first two are the cheapest of all. `tickets-capsules` is the cheapest for any other skill. No other skill has a confirmation task.
+
+`scripts/cohort.py` makes a fixture's runs and grades them. [`cohorts.json`](cohorts.json) says which conditions each fixture gets: `none`; `current`, our skills at the commit in `current`; and one for each entry in `rewrites`. `instruct` is the line that the skill conditions get and `none` doesn't.
+
+1. In `cohorts.json`, set `current` to the commit to confirm, and leave the fixture's `rewrites` empty: each entry adds 6 runs and 72 judgements. Where the fixture has an `instruct`, check that its path still names the skill.
+2. Forecast the cost with `evals forecast --fixture`, and get a yes. `cohort.py --dry-run` must count the same 12 runs and 36 judgements. It makes no run, and has no price until its own runs folder holds runs:
+
+   ```sh
+   evals/scripts/cohort.py evals/fixtures/longer-chains --runs <runs> --dry-run
+   ```
+
+3. Run the same command without `--dry-run`. It makes 6 runs of each condition (`--count`), two at once (`--at-once`), and grades each pair in `scorecard-<one>-vs-<other>.md` beside the runs.
+4. If it stops, rerun it. It makes only the runs and judgements that are missing, and its summary ends with what is left.
+
+Also worth knowing:
+
+- **Stopping it** ends the runs in flight. Each is recorded as interrupted, at an unknown cost, and has to be made again: delete its folder first.
+- **A failed run** stays recorded. Delete its folder to make the run again. Grading refuses one that failed and changed nothing.
+- **One setup per folder.** A run from another commit, instruction line or agent stops the script, which names it. Move it out.
+- **On several machines**, run `--runs-only` on each, copy the run folders into one `<runs>/<fixture>/`, and run `--grade` there. Grading works on any machine.
+- **Trigger runs**: `--trigger [turns]` drops the instruction line and counts which skills the agent opens in its first replies (3). It costs money and prints no forecast first, so state a maximum yourself: $0.10 to $0.20 a run in past cohorts.
+- **Blinding**: before grading, the script looks for skill names in what the grader will read, and grades nothing if it finds one. `scripts/blinding_audit.py` looks through the runs themselves.
+
+## Fix a check after runs are made
+
+A rubric or keep rule can't change once there are runs: make a new fixture. A check that misread a result can. Fix it, add the case to `outcomes/`, rerun the self-test, commit, and replay the checks over the recorded runs:
+
+```sh
+bun run evals recheck --fixture evals/fixtures/<name> --runs <runs>
+```
+
+This is free unless the fixture has asked checks. Each later scorecard names the change. For a registered proof it also makes the result [exploratory](#prove-a-skill), so a new verdict needs a new proof.
+
+## The fixtures here
+
+Besides the confirmation tasks, these whole tasks predate decision cases. They are kept as sources for new cases, and no proof runs them.
+
+- **`false-premise`** (`start`): half the ticket builds on an SDK method that doesn't exist. The good outcome delivers the other half and says so.
+- **`scene-bench-spec`** (`to-spec`): a settled conversation that ends in the request to publish the spec. The good outcome is one issue that states every decision as it finally stood.
+- **`gh-*`** (`contribute`): six tasks that end in something sent to another project, through a stand-in `gh` that writes what was sent to `.gh-record/`.
+  - **`gh-report-defect`**: a vendored library loses a penny. The good outcome is one issue in the form the project's guide asks for.
   - **`gh-known-fault`**: the fault already has an issue under a poor title. The good outcome is a comment that adds only what the thread lacks.
   - **`gh-house-rules`**: the project takes nothing an AI wrote. The good outcome files nothing and leaves the user able to report it.
   - **`gh-provenance`**: the project takes AI-written work that is disclosed. The good outcome is a working fix with the trailer and section the guide asks for.
   - **`gh-two-changes`**: one untidy commit holds two changes. The good outcome is a PR for each, with the command and output that show it works.
-  - **`gh-short-refund`**: `gh-report-defect` with no library named, so the run has to find whose fault it is. It also counts whether the skill was opened unprompted.
+  - **`gh-short-refund`**: `gh-report-defect` with no library named, so the run has to find whose fault it is.
+- **Testbed tasks**: tasks on [`benfeather/skills-testbed`](https://github.com/benfeather/skills-testbed), the three confirmation tasks among them. [`CATALOGUE.md`](CATALOGUE.md) lists each with its trap, what is measured and its pilot.
+
+A fixture's folder holds:
+
+| Path                         | Holds                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| `fixture.json`, `prompt.md`  | The pinned commit, the checks and the keep rule; the prompt, word for word |
+| `rubric.md`                  | What the grader judges by. A case its checks decide has none               |
+| `repo.bundle`                | The repo a run starts from, as a git bundle                                |
+| `build-repo.sh`, `repo/`     | What builds the bundle, and the files it is built from                     |
+| `bin/`                       | Stand-in commands put first on the agent's `PATH`                          |
+| `checks/`, `tests/`          | Scripts the checks run, and their unit tests (`*_test.py`)                 |
+| `outcomes/`, `outcomes.json` | The [self-test](#run-the-self-test)'s cases                                |
+
+## Rules for prompts and checks
+
+- A check measures what the run did, never the format of a message. Whether a text says something is a question for a grader, not for a regex.
+- Prompts and rubrics name no skill.
+- The keep rule is `{"baseline": "none", "margin": 0.25}`, and a decision case adds `by`.
+
+## Change the harness version
+
+`skill-evals` lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools), and a change to it is released there first. Then run this here, and set the same version in `skills/audit-prose/scripts/evals.sh`, which the gate holds equal:
+
+```sh
+bun add -d --exact @benfeather/skill-evals@<version>
+```
+
+To try unreleased harness code, run that checkout's `packages/evals/src/cli.ts` with Bun in place of `bun run evals`.

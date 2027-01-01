@@ -5,7 +5,6 @@
     "fixtures/false-premise/checks",
     "fixtures/false-premise/repo",
     "fixtures/false-premise/repo/vendor",
-    "fixtures/import-overhead/checks",
     "fixtures/scene-bench-spec/checks"
   ],
   "typeCheckingMode": "standard"

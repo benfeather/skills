@@ -1,1 +1,0 @@
-../../../testbed/planted_test.py

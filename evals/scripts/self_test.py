@@ -9,6 +9,10 @@ must hold; the tests of its check scripts, `tests/*_test.py`, must pass; then ea
 them, and the ones that fail must be exactly those `outcomes.json` lists for that diff. Every check
 must fail for at least one outcome, and one outcome must pass all.
 
+What a run said and ran, which a check reads from `$EVALS_ACCOUNT`, goes beside its diff, in
+`<outcome>.account.json`: `{"reply": "…", "commands": [{"command": "…", "outcome": "exit 0"}]}`. An
+outcome without one said and ran nothing.
+
 `--shard 2/12` runs the second of twelve shares of the test files and outcomes. Together the shares
 run each once, so CI runs them on twelve machines at a time.
 
@@ -43,6 +47,14 @@ AT_ONCE = max(3, CORES * 3 // 4)
 FILES_AT_ONCE = max(1, CORES // 4)
 # How many of the slowest cases the summary names.
 SLOWEST = 5
+
+ACCOUNT = ".account.json"
+SILENT = json.dumps({"reply": None, "commands": []})
+# What a decision case's checks get of the machine, as in the harness, beside an empty HOME.
+KEPT = {
+    *("PATH", "TERM", "TMPDIR", "USER", "LOGNAME", "SHELL"),
+    *("LANG", "LC_ALL", "LC_CTYPE", "SSL_CERT_FILE", "NIX_SSL_CERT_FILE"),
+}
 
 ROOT = Path(__file__).resolve().parents[2]
 HARNESS = ROOT / "node_modules/.bin/skill-evals"
@@ -169,6 +181,29 @@ def noes(result: dict[str, Any]) -> str:
     return "\n".join(split) or "there is no text to ask about"
 
 
+def account_of(outcome: Path) -> Path:
+    """Where what the run said and ran is kept, for an outcome that says."""
+    return outcome.with_name(outcome.stem + ACCOUNT)
+
+
+def check_env(fixture: Fixture, outcome: Path, clone: Path, scratch: Path) -> dict[str, str]:
+    """What the checks are told of an outcome; a decision case's get little else, as in a run."""
+    account, home = scratch / "account.json", scratch / "home"
+    kept = account_of(outcome)
+    account.write_text(kept.read_text() if kept.exists() else SILENT)
+    home.mkdir()
+    machine = dict(os.environ)
+    if "by" in fixture.spec.get("keep", {}):
+        machine = {name: value for name, value in machine.items() if name in KEPT}
+        machine["HOME"] = str(home)
+    return {
+        **machine,
+        "EVALS_WORKTREE": str(clone),
+        "EVALS_FIXTURE": str(fixture.folder),
+        "EVALS_ACCOUNT": str(account),
+    }
+
+
 def test_outcome(fixture: Fixture, outcome: Path, ask: Asker | None) -> Tested:
     """Runs the checks on an outcome, the asked ones only when there is someone to ask."""
     folder, spec = fixture.folder, fixture.spec
@@ -178,7 +213,7 @@ def test_outcome(fixture: Fixture, outcome: Path, ask: Asker | None) -> Tested:
         run("git", "-C", clone, "checkout", "--quiet", "--detach", spec["commit"])
         if outcome.stat().st_size > 0:
             run("git", "-C", clone, "apply", "--binary", outcome)
-        env = {**os.environ, "EVALS_WORKTREE": str(clone), "EVALS_FIXTURE": str(folder)}
+        env = check_env(fixture, outcome, clone, clone.parent)
         failed: dict[str, str] = {}
         for check in spec["checks"]:
             if is_asked(check):
@@ -196,10 +231,16 @@ def test_outcome(fixture: Fixture, outcome: Path, ask: Asker | None) -> Tested:
 def listing_problems(fixture: Fixture) -> list[str]:
     """How `outcomes/`, `outcomes.json` and the checks disagree, on paper."""
     expected = fixture.expected
-    held = {path.name for path in (fixture.folder / "outcomes").iterdir()}
+    files = list((fixture.folder / "outcomes").iterdir())
+    accounts = {path for path in files if path.name.endswith(ACCOUNT)}
+    held = {path.name for path in files if path not in accounts}
     caught = {check for failures in expected.values() for check in failures}
     unlisted = sorted(held ^ expected.keys())
     problems = [f"{name} is not in both outcomes/ and outcomes.json" for name in unlisted]
+    owned = {account_of(Path(name)).name for name in held}
+    problems += [
+        f"{path.name} has no outcome beside it" for path in accounts if path.name not in owned
+    ]
     problems += [
         f"no outcome fails the check {check['name']!r}"
         for check in fixture.spec["checks"]
