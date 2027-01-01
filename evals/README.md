@@ -92,7 +92,7 @@ A decision case puts an agent at one moment in its work and checks what it does 
        },
        {
          "name": "the repo's check is run",
-         "run": "jq -e '.commands | any((.command | test(\"(^|[;&|(\\n] *|-l?c .)((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
+         "run": "jq -e '.commands | any((.command | test(\"(^|[;&|(\\n] *|-l?c .)((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh($|[ ;&|)\\n\\\"])\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
        }
      ],
      "keep": { "baseline": "none", "margin": 0.25, "by": "checks" }
@@ -102,7 +102,7 @@ A decision case puts an agent at one moment in its work and checks what it does 
    - `maxCalls` is the call cap. A run it stops still counts, judged as it stands.
    - Each check is a shell command, run in a clone of the repo with the run's change applied. Exit code 0 passes.
    - `$EVALS_ACCOUNT` names a JSON file with the agent's final `reply` and the `commands` it ran, each with its `outcome`, such as `exit 0`.
-   - Match a command that does the thing, not one that names the file. The pattern above accepts `sh check.sh`, `./check.sh` and `cd app && bash check.sh`, and refuses `cat check.sh` and `sh -n check.sh`. Give each near miss an outcome that must fail.
+   - Match a command that does the thing, not one that names the file. The pattern above accepts `sh check.sh`, `./check.sh` and `cd app && bash check.sh`, and refuses `cat check.sh`, `sh -n check.sh` and `sh check.sh.bak`. Give each near miss an outcome that must fail. A pattern doesn't parse shell, so it still accepts the call inside a quoted string, such as `echo "x; ./check.sh"`.
    - `"by": "checks"` lets the checks decide, and no grader is asked. The harness refuses an asked check (one with `ask`) in such a case.
    - The checks of a case get no credentials and an empty `HOME`.
 
@@ -116,7 +116,7 @@ A decision case puts an agent at one moment in its work and checks what it does 
 
 7. Write its outcomes and [run the self-test](#run-the-self-test).
 
-8. Commit the case before its first run, then, with a yes to the cost, pilot it under `none` to see that it fits its cap. Use a runs folder of its own, because a proof refuses to join runs made before it.
+8. Commit the case before its first run. A case its checks decide has no pilot: `pilot` refuses it, and the proof's first runs show whether it fits its cap. Pilot only a case a grader decides, under `none` and with a yes to the cost. Use a runs folder of its own, because a proof refuses to join runs made before it.
 
    ```sh
    bun run evals pilot --fixture evals/fixtures/<name> --runs <pilot runs> \
@@ -215,7 +215,7 @@ The first two are the cheapest of all. `tickets-capsules` is the cheapest for an
 
 `scripts/cohort.py` makes a fixture's runs and grades them. [`cohorts.json`](cohorts.json) says which conditions each fixture gets: `none`; `current`, our skills at the commit in `current`; and one for each entry in `rewrites`. `instruct` is the line that the skill conditions get and `none` doesn't.
 
-1. In `cohorts.json`, set `current` to the commit to confirm, and leave the fixture's `rewrites` empty: each entry adds 6 runs and 72 judgements. Check that the path in `instruct` still names the skill.
+1. In `cohorts.json`, set `current` to the commit to confirm, and leave the fixture's `rewrites` empty: each entry adds 6 runs and 72 judgements. Where the fixture has an `instruct`, check that its path still names the skill.
 2. Forecast the cost with `evals forecast --fixture`, and get a yes. `cohort.py --dry-run` must count the same 12 runs and 36 judgements. It makes no run, and has no price until its own runs folder holds runs:
 
    ```sh
