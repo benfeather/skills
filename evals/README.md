@@ -16,7 +16,7 @@ A fixture is `fixtures/<name>/`:
 
 ## Changing the harness
 
-skill-evals lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools). A change to it lands and is released there first; then run `bun add -d --exact @benfeather/skill-evals@<version>` here and set the same version in `skills/no-prose/scripts/evals.sh`, which the gate holds equal. To try a fixture on unreleased harness code, run that checkout's `packages/evals/src/cli.ts` with Bun in place of `bun run evals`.
+skill-evals lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools). A change to it lands and is released there first; then run `bun add -d --exact @benfeather/skill-evals@<version>` here and set the same version in `skills/audit-prose/scripts/evals.sh`, which the gate holds equal. To try a fixture on unreleased harness code, run that checkout's `packages/evals/src/cli.ts` with Bun in place of `bun run evals`.
 
 ## Self-test
 
