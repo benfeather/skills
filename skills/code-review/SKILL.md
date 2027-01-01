@@ -45,7 +45,7 @@ Review each axis on its own, because a change can pass one and fail the other.
 
 A finding needs evidence: the line, quoted with its `file:line`, or a command you ran with its output. A spec finding also quotes the spec's line. Where running the code or a test would settle a doubt, run it. Leave out what you can't back this way. No findings is a valid result.
 
-- **Severity.** Rank the findings in one list across both axes, so the worst is read first: _blocker_ for wrong behaviour, data loss, a security hole or an unmet requirement, _should fix_ for what will cost the next change, _minor_ for what is safe to leave.
+- **Severity.** Rank the findings in one list across both axes, so the worst is read first: _blocker_ for wrong behaviour, data loss, a security hole or an unmet requirement, _should fix_ for what will cost the next change, _minor_ for what is safe to leave. Only a blocker makes a change not ready to merge: a missing test or an unstated assumption is one only when it lets through wrong behaviour that a user of this change can reach.
 - **Style.** Skip formatting, layout and matters of taste unless the choice hides a bug.
 - **Out of scope.** A defect in code the change did not touch, or an improvement the spec did not ask for, goes under its own heading for information. It is not this change's to fix, and nobody need answer it.
 - **Fix.** Give each finding its axis and the smallest fix that resolves it.

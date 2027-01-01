@@ -65,7 +65,7 @@ def definition(source: str, name: str) -> str | None:
 
 
 def recoded() -> list[str]:
-    """The files whose change is more than comments. A test that holds a comment's claim may come."""
+    """The files whose change is more than comments. A test may come to hold a claim."""
     changed = git("status", "--porcelain", "--untracked-files=all").splitlines()
     return [
         line
