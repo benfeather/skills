@@ -3,6 +3,12 @@
 Ben’s custom agent skills ship as one plugin, `benfeather-skills`, for Claude Code and Codex.
 Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the skill’s `name`.
 
+## What a skill holds
+
+These skills hold Ben’s workflow and his preferences, never general knowledge an agent already has. The workflow takes a messy idea, makes it measurable, turns it into a plan, builds it and proves with evidence that the work is done.
+
+Before adding or keeping a passage, ask whether a current model would do this unprompted. If it would, leave the passage out: proofs of each skill against no skills showed general advice changes nothing and costs context on every run. A preference stays, with the reason behind it, because no model can guess it.
+
 ## Workflow
 
 Enter the workflow at the step the work has reached, judged from what exists, and go only as far as the user asked. `/start` is the user's way in, and agents can't invoke it: follow this list. A change the user can state in one sentence can go straight to implementation and verification.
