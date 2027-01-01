@@ -25,6 +25,7 @@ Worth its place:
 - The exact command or script for fragile work, where only one sequence is safe.
 - A gate on a named irreversible action, such as deleting data, publishing or force-pushing.
 - What done looks like, in a form the agent can check.
+- The step that opens a file whose rules the agent must follow and would otherwise act without.
 
 Not worth it:
 
@@ -40,7 +41,7 @@ The exception is text that guards an irreversible action: keep it until a test c
 ## Wording
 
 - Write calm, scoped sentences. A model can apply "never" everywhere and treat capitals as a reason to over-apply. Write "ask before deleting files", not "never delete files", and say how far a rule reaches.
-- Give a one-clause reason where the reader must judge a case the rule did not foresee. In a 180-run blinded eval, rules that banned specific shapes scored below no text at all, 190 of 216 against 196, and the same rules rewritten as reasoning scored 201.
+- Give a one-clause reason where the reader must judge a case the rule did not foresee.
 - Say what to do. Naming a behaviour to forbid it can make it more likely. Keep a prohibition for a real constraint, with its reason.
 - Give one default and one way out, not a menu.
 - Use plain words and one term per thing. An established term of art can replace a paragraph, and a coined one must be defined. Agents copy the document's style into what they write for the user.

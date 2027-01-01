@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Writes and changes tests so that they catch real failures and the suite stays fast. Use when writing, changing, reviewing or deleting a test, deciding whether a test is worth keeping, or when a test run or CI is slow.
+description: Writes and changes tests so that they catch real failures and the suite stays fast. Use when writing, changing, reviewing or deleting a test, deciding whether a test is worth keeping, or when the test suite or CI is slow.
 ---
 
 # Testing
@@ -14,11 +14,11 @@ Commit a test only when it clears the keep bar: **breaking the behaviour fails i
 
 To decide, name a realistic regression that types, lint and the existing tests would miss, and what it would cost a caller. A test with no such regression stays out.
 
-The failing test or script that proved a fix has done its job once it passes. Commit it if it clears the bar; otherwise delete it and report what it showed.
+The failing test or script that reproduced a bug or proved a fix has done its job once it passes. Commit it if it clears the bar; otherwise delete it and report what it showed.
 
 ## Writing a test
 
-Test new behaviour through the interface its callers use, once that interface has settled. If the test needs a new seam in production code that the task doesn't cover, ask the user or report it as a blocker; load the `codebase-design` skill to choose the seam.
+Test new behaviour through the interface its callers use, once that interface has settled. If the test needs a new seam in production code, load the `codebase-design` skill and add it. Ask the user first only where the seam would change a published interface or behaviour they would notice.
 
 Derive the expected result independently of the code, from the contract. Use a reviewed golden file where the whole output matters, and a property test for an invariant.
 

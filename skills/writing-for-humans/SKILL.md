@@ -42,9 +42,9 @@ Before the document ships:
 
 - Run each example with concrete inputs, in a scratch directory where it writes anything. Prefer the project's own documentation check where it has one. For a command that deletes or overwrites existing data, publishes, deploys, spends money or needs credentials, ask the user first, or leave it unrun and say so.
 - Check that paths described as existing exist and that links resolve.
-- Check each claim about behaviour against the code or a run, not against memory or the document's previous version.
+- Check each claim about behaviour, or about what the repository contains, against the code, the tree or a run, not against memory or the document's previous version.
 - For counts, file trees and pasted output, give the command that regenerates them, or leave them out. They go stale first.
 
 When editing an existing document, check the sections you change and report stale content you notice elsewhere.
 
-Tell the user which commands and claims you could not check, and why. When the document closes out a piece of work, then load the `verify` skill for the handoff. When `verify` loaded this skill for its handoff, keep that skill's format and apply only the prose guidance here.
+Tell the user which commands and claims you could not check, and why. When the document is the last part of a code or skill change, then load the `verify` skill for the handoff.
