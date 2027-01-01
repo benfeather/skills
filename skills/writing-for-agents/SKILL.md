@@ -62,4 +62,4 @@ A prompt or a brief for a subagent is read by an agent that has none of your con
 
 ## Test the text
 
-Test a passage that was written after a failure, or whose cut is contested, with `skill-evals` where the project has it: a case taken from the real failure, controls where the right action is ordinary work, and several runs in fresh contexts against the previous text and against no text. To cut or prune existing instruction text, load the `audit-prose` skill and use its comparison.
+Test a passage that was written after a failure with `skill-evals` where the project has it: a case taken from the real failure, controls where the right action is ordinary work, and several runs in fresh contexts against the previous text and against no text. To cut or prune existing instruction text, load the `audit-prose` skill and use its comparison.

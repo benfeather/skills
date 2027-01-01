@@ -5,7 +5,7 @@ The target for a new repo's checks, and for a change the user asked for to an ex
 ## The gate
 
 - One gate command runs every check in order (format, lint, typecheck, test, dead code), stops at the first failure and exits non-zero. A pre-commit hook runs its fast part.
-- The gate's test step runs only the tests the change affects. The full suite runs in CI or before a merge. Load the `testing` skill for the worker cap and the time budgets of a test run.
+- The gate's test step runs only the tests the change affects. The full suite runs in CI or before a merge. Load the `testing` skill for worker limits and CI configuration.
 - Check output is short and structured, so an agent reads a failure without scrolling a log.
 
 ## Rules live in config

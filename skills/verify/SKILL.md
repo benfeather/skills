@@ -31,7 +31,7 @@ Read a reference when a claim calls for it:
 
 ## What to commit
 
-A proof is not a permanent test, and a suite that keeps every proof fills with one-off guards. Commit a test only when it clears the keep bar in the `testing` skill: breaking the behaviour fails it, and changing internals does not. A helper that later proofs will reuse goes in the project's harness. Delete every other repro and probe script once the handoff holds what you observed and how to see it again.
+A proof is not a permanent test, and a suite that keeps every proof fills with one-off guards. Commit a test only when it clears the keep bar in the `testing` skill. A helper that later proofs will reuse goes in the project's harness. Delete every other repro and probe script once the handoff holds what you observed and how to see it again.
 
 ## The handoff
 
