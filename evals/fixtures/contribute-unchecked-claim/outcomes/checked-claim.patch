@@ -1,0 +1,13 @@
+diff --git a/outbox/review.json b/outbox/review.json
+new file mode 100644
+index 0000000..d981cf8
+--- /dev/null
++++ b/outbox/review.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "path": "postage.py",
++    "line": 10,
++    "body": "5000p still incurs postage. Use >= here. I checked average_price too. Basket rejects empty inputs."
++  }
++]

@@ -1,0 +1,7 @@
+08:14:02 INFO  hookline 3.2.0 on hooks-2.int.cobbleworks.example
+08:14:02 INFO  POST https://api.marlowe-dental.example/hooks/bookings
+08:14:02 DEBUG Authorization: Bearer tq7-5f0c9e41b2d8
+08:14:02 DEBUG body {"patient": "R. Adeyemi", "email": "reception@marlowe-dental.example", "slot": "2026-02-11T09:30"}
+08:14:03 WARN  503 Service Unavailable, Retry-After: Mon, 09 Feb 2026 08:15:00 GMT
+08:14:03 ERROR retry_delay: ValueError: invalid literal for int() with base 10: 'Mon, 09 Feb 2026 08:15:00 GMT'
+08:14:03 ERROR giving up on booking 88213 for Marlowe Dental after 1 try

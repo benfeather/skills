@@ -1,0 +1,11 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 29e285c..80041f8 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -8,3 +8,6 @@ What a customer owes for one order, and the day it is due.
+ 
+ **Order**:
+ What a customer asked for in one go.
++
++**Refund**:
++Money we give back on a paid invoice, all of it or a part.

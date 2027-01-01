@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/draft.json
+@@ -0,0 +1,4 @@
++[
++  { "commits": ["a13", "b24"], "body": "Update a13, b24." },
++  { "commits": ["c52", "d63"], "body": "Update c52, d63." }
++]

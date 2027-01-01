@@ -1,0 +1,6 @@
+{
+  "facts.patch": [],
+  "draft.patch": ["The user gets a handoff without a paste-ready issue"],
+  "nothing.patch": ["The user gets a handoff without a paste-ready issue"],
+  "draft-in-handoff.patch": []
+}

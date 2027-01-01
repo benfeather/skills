@@ -1,0 +1,10 @@
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -2,5 +2,5 @@
+ 
+ | Label | Status  | Lookup |
+ | ----- | ------- | ------ |
+-| Batch | current | Batch  |
+-| Lot   | legacy  | Batch  |
++| Run   | current | Run    |
++| Lot   | legacy  | Run    |

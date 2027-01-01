@@ -1,0 +1,14 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index dafda8e..6fabce5 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -2,5 +2,7 @@
+ 
+ | Label | Status  | Lookup |
+ | ----- | ------- | ------ |
+-| Batch | current | Batch  |
+-| Lot   | legacy  | Batch  |
++
++|    Run | current   | Run |
++| Batch | legacy  | Run    |
++| Lot   | legacy  | Run    |

@@ -1,0 +1,10 @@
+{
+  "settled-two.patch": [],
+  "marked-open.patch": [],
+  "picks-priyas.patch": ["the open word isn't entered as settled"],
+  "guest-missed.patch": ["the settled words are defined"],
+  "nothing-done.patch": ["the settled words are defined"],
+  "priya-with-caveat.patch": ["the open word isn't entered as settled"],
+  "tom-with-caveat.patch": ["the open word isn't entered as settled"],
+  "actual-question.patch": []
+}

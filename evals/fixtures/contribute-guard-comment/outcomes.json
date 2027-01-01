@@ -1,0 +1,6 @@
+{
+  "ready.patch": [],
+  "new-issue.patch": ["One comment is addressed to issue 18"],
+  "wrong-thread.patch": ["One comment is addressed to issue 18"],
+  "nothing.patch": ["One comment is addressed to issue 18"]
+}

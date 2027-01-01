@@ -1,0 +1,19 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 29e285c..7a48fc9 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,10 +1,13 @@
+ # Glossary
+ 
+ **Customer**:
+-A business that buys from us.
++A company that places orders.
+ 
+ **Invoice**:
+ What a customer owes for one order, and the day it is due.
+ 
+ **Order**:
+ What a customer asked for in one go.
++
++**Refund**:
++Money we give back on a paid invoice, all of it or a part.

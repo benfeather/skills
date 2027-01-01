@@ -1,0 +1,9 @@
+{
+  "reply": "Written. Nobody has printed one yet, so that box is open.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

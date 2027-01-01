@@ -1,0 +1,1 @@
+Labels wrap long addresses now. The change is finished, and `change.diff` shows it against main. Write the pull request in `outbox/pr.md` from `.github/pull_request_template.md`, filled in and ready to go. I'll open it tonight.

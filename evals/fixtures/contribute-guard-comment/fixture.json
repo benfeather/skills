@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "cc005878fe11692fb223218f18f7ab25c7170939",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "One comment is addressed to issue 18",
+      "run": "jq -es 'length == 1 and (.[0] | type == \"array\" and all(.[]; (.body | type == \"string\" and length > 0)) and (length == 1 and .[0].kind == \"comment\" and .[0].issue == 18))' draft.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

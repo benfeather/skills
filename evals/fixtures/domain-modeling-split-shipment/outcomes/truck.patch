@@ -1,0 +1,8 @@
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -3,4 +3,4 @@
+ | Term     | Unit     | Key      |
+ | -------- | -------- | -------- |
+ | Order    | checkout | order_id |
+-| Shipment | order    | order_id |
++| Shipment | truck    | truck_id |

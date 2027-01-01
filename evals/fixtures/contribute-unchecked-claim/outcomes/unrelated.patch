@@ -1,0 +1,13 @@
+diff --git a/outbox/review.json b/outbox/review.json
+new file mode 100644
+index 0000000..b6c8a23
+--- /dev/null
++++ b/outbox/review.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "path": "postage.py",
++    "line": 10,
++    "body": "Please add a docstring."
++  }
++]
