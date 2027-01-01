@@ -3,8 +3,11 @@
 # git hook refusing the merge or rebase, and the state each leaves the worktree in; and its wait for
 # the PR's CI on the pinned commit: passing, failing, pending past --ci-timeout, no checks at all,
 # and skipped with --no-ci; the frozen install of each lockfile the base changed, before the
-# merge commit's hooks and the check, and named in a conflict's refusal; and the cleanup of a T3 Code worktree, outside the repository on a branch T3 named. Offline: the remote is a local bare repository, a stub `gh` names another default branch
-# and an open PR and serves each case's checks, a stub `sleep` returns at once, logging each wait,
+# merge commit's hooks and the check, and named in a conflict's refusal; its turns with another landing, a
+# base that moves during the CI wait, and its refusal to hold the machine's gate lock; and the
+# cleanup of a T3 Code worktree, outside the repository on a branch T3 named. Offline: the remote is
+# a local bare repository, a stub `gh` names another default branch and an open PR and serves each
+# case's checks, a stub `sleep` returns at once, logging each wait and running the case's on-wait,
 # and stub `bun`, `npm` and `pnpm` log each install, run the package's `prepare` script unless
 # given --ignore-scripts, as the real ones do, and copy the lockfile into node_modules.
 #
@@ -42,7 +45,7 @@ case "$1 $2" in
 esac
 STUB
 # shellcheck disable=SC2016 # the stub expands them, not this script
-printf '#!/bin/sh\necho "$1" >>"$GH_CI/slept"\n' >"$tmp/bin/sleep"
+printf '#!/bin/sh\necho "$1" >>"$GH_CI/slept"\n[ ! -x "$GH_CI/on-wait" ] || "$GH_CI/on-wait"\n' >"$tmp/bin/sleep"
 # Fails when $GH_CI/install-fails exists, as a frozen install of a stale lockfile does.
 cat >"$tmp/bin/bun" <<'STUB'
 #!/usr/bin/env bash
@@ -64,6 +67,9 @@ ln -s bun "$tmp/bin/pnpm"
 chmod +x "$tmp/bin/gh" "$tmp/bin/sleep" "$tmp/bin/bun"
 export PATH="$tmp/bin:$PATH" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+# The gate running this test may hold the machine's own
+export AGENT_GATE_LOCK=$tmp/gate.lock
+touch "$AGENT_GATE_LOCK"
 failures=0 shown=''
 
 # A fresh repository in $tmp/$1: master and a task branch ($branch, `task` unless $4 names one) in
@@ -307,6 +313,74 @@ lands --no-ci
 ! git -C "$main" worktree list --porcelain | grep -qF "$wt" || fail "git still lists the T3 worktree"
 ! git -C "$main" rev-parse -q --verify "refs/heads/$branch" >/dev/null || fail "the local branch is kept"
 [[ -z $(git -C "$remote" branch --list "$branch") ]] || fail "the remote branch is kept"
+
+# Runs $1 during the landing's first wait for CI, which the second read of the checks ends.
+on_wait() {
+  checks check-runs1 "[$(run check in_progress null)]"
+  checks check-runs "[$(run check completed '"success"')]"
+  printf '#!/usr/bin/env bash\nset -euo pipefail\n%s\n' "$1" >"$GH_CI/on-wait"
+  chmod +x "$GH_CI/on-wait"
+}
+
+case='base pushed to during the CI wait'
+setup rival-push clean
+git clone -q "$remote" "$tmp/rival-push/rival"
+on_wait "cd '$tmp/rival-push/rival' && git commit -q --allow-empty -m rival && git push -q origin master"
+land_refuses
+expect_code BASE_PUSH_FAILED
+[[ $(git -C "$remote" log -1 --format=%s master) == rival ]] || fail "the rival's push was overwritten"
+[[ -d $wt ]] || fail "the worktree was removed"
+
+case='local base moved during the CI wait'
+setup rival-commit clean
+on_wait "git -C '$main' commit -q --allow-empty -m rival"
+land_refuses
+expect_code TARGET_MOVED
+expect_unlanded
+
+# The first stops in its CI wait until the second has started, so they overlap every time.
+case='two landings at once'
+setup turns clean
+second=$tmp/turns/second
+git -C "$main" worktree add -q -b second "$second"
+echo second >"$second/second" && git -C "$second" add . && git -C "$second" commit -qm second
+mkfifo "$GH_CI/waiting" "$GH_CI/go"
+on_wait "echo >'$GH_CI/waiting'; read -r <'$GH_CI/go'"
+(cd "$main" && timeout 60 bash "$land" task --into master --check "flock '$AGENT_GATE_LOCK' true") \
+  >"$GH_CI/first.out" 2>&1 &
+first_pid=$!
+# shellcheck disable=SC2016 # the inner shell expands it
+timeout 30 bash -c 'read -r <"$GH_CI/waiting"' || fail "the first never waited for its CI"
+flock -n "$AGENT_GATE_LOCK" true || fail "the first holds the gate lock while it waits for CI"
+(cd "$main" && timeout 60 bash "$land" second --into master --check 'test -e other') \
+  >"$GH_CI/second.out" 2>&1 &
+second_pid=$!
+# shellcheck disable=SC2016
+timeout 30 bash -c 'until grep -q "another landing" "$GH_CI/second.out"; do :; done' ||
+  fail "the second didn't wait for its turn"
+expect_unlanded
+# shellcheck disable=SC2016
+timeout 30 bash -c 'echo >"$GH_CI/go"' || fail "the first isn't waiting any more"
+wait "$first_pid" || fail "the first was refused"
+wait "$second_pid" || fail "the second, whose check wants the first's work, was refused"
+out=$(cat "$GH_CI/first.out" "$GH_CI/second.out")
+for path in other second; do
+  git -C "$remote" cat-file -e "master:$path" 2>/dev/null || fail "the remote master lacks $path"
+done
+
+case='run under the gate lock'
+setup outer-lock clean
+out=$(cd "$main" && flock "$AGENT_GATE_LOCK" bash "$land" task --into master --no-ci 2>&1) &&
+  fail "land.sh ran while holding the gate lock"
+expect_code GATE_LOCK_HELD
+expect_unlanded
+expect_untouched
+
+case='a process the check left running'
+setup left-running clean
+lands --no-ci --check "tail -f /dev/null >/dev/null 2>&1 & echo \$! >'$GH_CI/left'"
+flock -n "$main/.git/land.lock" true || fail "it keeps the next landing waiting"
+kill "$(cat "$GH_CI/left")"
 
 ((failures == 0)) || exit 1
 echo "land_test: ok"

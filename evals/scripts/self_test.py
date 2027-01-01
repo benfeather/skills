@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests fixtures against prepared outcomes, with no agent.
 
-Usage: self_test.py [--ask] [--shard <n>/<of>] <fixture folder>...
+Usage: self_test.py [--ask] [--shard <n>/<of>] [--reuse] <fixture folder>...
 
 For each fixture: `build-repo.sh` must rebuild the commit `fixture.json` pins, which `repo.bundle`
 must hold; the tests of its check scripts, `tests/*_test.py`, must pass; then each diff in
@@ -11,6 +11,9 @@ must fail for at least one outcome, and one outcome must pass all.
 
 `--shard 2/12` runs the second of twelve shares of the test files and outcomes. Together the shares
 run each once, so CI runs them on twelve machines at a time.
+
+A fixture that passes whole is remembered (passes.py). `--reuse` leaves out each that passed before
+on the same files and programs, and says so.
 
 A check that asks a grader costs money and needs its credential, so it is left out, and said to be,
 unless `--ask` is given. With it, the harness asks as it does for a run, and the cost is printed.
@@ -29,13 +32,20 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from passes import Passes
+
+CORES = os.cpu_count() or 1
 # Outcomes tested side by side, each in a clone of its own. A check may start several engines, and
-# the testbed caps each of its game's tests at 5 s, so more than a 4-core runner bears fails it.
-AT_ONCE = 3
+# the testbed caps each of its game's tests at 5 s, so more than the cores bear fails it: three on
+# a 4-core runner.
+AT_ONCE = max(3, CORES * 3 // 4)
+# Test files run side by side, each of which starts as many engines as 4 cores bear.
+FILES_AT_ONCE = max(1, CORES // 4)
 # How many of the slowest cases the summary names.
 SLOWEST = 5
 
-HARNESS = Path(__file__).resolve().parents[2] / "node_modules/.bin/skill-evals"
+ROOT = Path(__file__).resolve().parents[2]
+HARNESS = ROOT / "node_modules/.bin/skill-evals"
 
 # Asks a fixture's asked checks about a worktree, and gives the results the harness would record.
 Asker = Callable[[Path, Path], list[dict[str, Any]]]
@@ -255,8 +265,10 @@ def test_fixtures(
         if (problems := bundle_problems(fixture.folder, fixture.spec["commit"]))
     }
     sound = [(owner, case) for owner, case in mine if owner.folder.name not in broken]
-    # A test file starts as many engines as the machine bears, so it has the machine to itself
-    judged = [(owner, judge_test(case)) for owner, case in sound if case in owner.tests]
+    files = [(owner, case) for owner, case in sound if case in owner.tests]
+    with ThreadPoolExecutor(FILES_AT_ONCE) as pool:
+        verdicts = pool.map(judge_test, [case for _, case in files])
+        judged = [(owner, each) for (owner, _), each in zip(files, verdicts, strict=True)]
     with ThreadPoolExecutor(AT_ONCE) as pool:
         running = [
             (owner, pool.submit(judge_outcome, owner, case, ask))
@@ -282,10 +294,19 @@ def main() -> int:
     )
     parser.add_argument("--ask", action="store_true")
     parser.add_argument("--shard", type=Shard.parse, default=Shard(), metavar="<n>/<of>")
+    parser.add_argument("--reuse", action="store_true")
     parser.add_argument("fixtures", nargs="+", type=Path, metavar="<fixture folder>")
     given = parser.parse_args()
     folders = [folder.resolve() for folder in given.fixtures]
+    passes = Passes(ROOT)
+    if given.reuse:
+        reused = [folder for folder in folders if passes.holds(folder.name)]
+        folders = [folder for folder in folders if folder not in reused]
+        for folder in reused:
+            print(f"{folder.name}: passed before on the same files")
     reports = test_fixtures(folders, ask_harness if given.ask else None, given.shard)
+    if given.shard.of == 1:
+        passes.record(name for name, report in reports.items() if not report.problems)
     for name, report in reports.items():
         print(f"{name}: {'FAILED' if report.problems else 'ok'}")
         for line in report.problems + report.notes:

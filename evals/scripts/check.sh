@@ -2,7 +2,7 @@
 # The evals' part of the gate: ruff's format and lint, basedpyright's types and the scripts' own
 # tests; that audit-prose pins the same harness; then the self-test of each fixture the branch can have
 # broken (changed_fixtures.py). No agent runs and no credential is read. The root `eval-fixtures`
-# script runs it; EVALS_SELF_TESTS=all self-tests every fixture, and `none` none.
+# script runs it; EVALS_SELF_TESTS=all self-tests every fixture, remembered or not, and `none` none.
 set -euo pipefail
 shopt -s nullglob
 
@@ -24,4 +24,8 @@ fi
 chosen=$(python3 scripts/changed_fixtures.py)
 [[ -n $chosen ]] || exit 0
 mapfile -t fixtures <<<"$chosen"
-python3 scripts/self_test.py "${fixtures[@]}"
+# `all` asks to see every one pass; otherwise a pass on these same files, such as the worker's gate
+# before a landing's, stands (passes.py)
+reuse=(--reuse)
+[[ ${EVALS_SELF_TESTS:-} != all ]] || reuse=()
+python3 scripts/self_test.py "${reuse[@]}" "${fixtures[@]}"

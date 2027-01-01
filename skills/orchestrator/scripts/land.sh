@@ -15,10 +15,15 @@
 # each --closes issue when the base isn't the default branch; then run --before-cleanup in the
 # worktree and remove the worktree and the branch, locally and on the remote. Each command runs in
 # bash with LAND_BRANCH, LAND_BASE, LAND_COMMIT (the pinned commit) and LAND_FROM (the base's tip
-# before the landing) set. A check that prints a `Checked: <sha>` line names the commit it judged,
+# before the landing) set. Landings of one repository take turns, each holding land.lock in its .git
+# from start to end, since the second to push would be refused and have to start again. The machine's
+# gate lock belongs in --check alone (`--check 'flock /tmp/agent-gate.lock <gate>'`): held around
+# the whole script, it would keep every other gate waiting on this landing's CI, so that is refused.
+# A check that prints a `Checked: <sha>` line names the commit it judged,
 # which must be the pinned one. A refusal prints `land: <CODE>: <what to do>` and exits 1, having
 # changed nothing past the step it names. A success ends with one `landed ...` line.
 set -euo pipefail
+arguments=("$@")
 
 die() {
   echo "land: $1: $2" >&2
@@ -71,6 +76,23 @@ done
 
 common=$(git rev-parse --path-format=absolute --git-common-dir) || die USAGE "not in a git repository"
 main=$(dirname "$common")
+
+# ---- One landing of a repository at a time, without the machine's gate lock ----
+
+# An outer `flock <file> land.sh` leaves the file it locked open here.
+gate_lock=${AGENT_GATE_LOCK:-/tmp/agent-gate.lock}
+for fd in "/proc/$$/fd/"*; do # none on macOS, which has no /proc
+  if [[ $fd -ef $gate_lock ]]; then
+    die GATE_LOCK_HELD "run without the outer flock: it would hold $gate_lock while CI runs. Put it in the check: --check 'flock $gate_lock <gate>'"
+  fi
+done
+# flock holds the lock, closed to this script (-o), so nothing the check leaves running keeps it.
+# Where there is no flock, the leased pushes below still refuse the later of two landings.
+if [[ ${LAND_TURN:-} != "$common" ]] && command -v flock >/dev/null; then
+  flock -n "$common/land.lock" true || say "another landing of this repository is running: waiting for it"
+  LAND_TURN=$common exec flock -o "$common/land.lock" bash "$0" "${arguments[@]}"
+fi
+unset LAND_TURN
 
 # The checkout that has a branch checked out, or nothing.
 checkout_of() {
