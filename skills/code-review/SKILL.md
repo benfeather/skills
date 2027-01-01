@@ -8,7 +8,7 @@ compatibility: Requires Git.
 
 The reviewer reports and changes no files: whoever wrote the change fixes it.
 
-If you wrote the change, hand the review to a fresh agent. A workflow's review step is that agent's, so an author who reaches it hands over and does not review their own change. Pick its model in this order: the user's stated choice, the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, on another model family than yours when one is available. Its brief names this skill to load, the target, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say so in the report.
+If you wrote the change, hand the review to a fresh agent, at a workflow's review step too. Pick its model in this order: the user's stated choice, the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, on another model family than yours when one is available. Its brief names this skill to load, the target, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say in the report that no independent review was available.
 
 ## The diff
 

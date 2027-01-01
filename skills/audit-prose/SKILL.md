@@ -18,7 +18,7 @@ Audit the instruction text the user names, or else the repository's `AGENTS.md`,
 
 The arms differ only in the passage. Each is a condition folder holding the text under test: a skill in `skills/<name>/`, or the text of `AGENTS.md` or `CLAUDE.md` as the folder's `AGENTS.md`. Where the passage is in a skill, that `AGENTS.md` is the same line in both arms, telling the agent to load the skill.
 
-The arm with the passage is `--condition`. The arm without it is the `keep.baseline` of every case, written as its folder's bare name, so run from the folder that holds it:
+The arm with the passage is `--condition`. The arm without it is the `keep.baseline` of every case, written as its folder's bare name, so run from the folder that holds it. Name neither arm `none`, `ours` or `upstream`, which the harness keeps for conditions of its own:
 
 ```sh
 <this skill's directory>/scripts/evals.sh prove --cases <case>,<case> --condition <arm with the passage> --runs <runs>
@@ -39,7 +39,7 @@ Exclude a run where the transcript shows access to the other arm, sealed or not.
 
 ## The cost is the user's
 
-Tell the user the comparison's size first. Use `forecast`, which starts nothing, and name the calls it can't price: `forecast --proofs <n> --cases <n> --runs <dir>`, with `--graded <n>` for the cases a grader decides, for proofs, or `forecast --fixture <case> --runs <dir> --new-runs <n> --judgements <n>` for one case. Both price from the runs recorded in `<dir>`. Without approval, the most you may spend is one `run` of one case that its checks decide (`run --fixture <case> --condition <arm> --harness <harness> --runs <dir>`), in a runs directory apart from the proof's: a run in the proof's own directory can invalidate its registration. Get the user's yes to the maximum remaining runs and grader calls before starting them.
+Tell the user the comparison's size first. Use `forecast`, which starts nothing, and name the calls it can't price: `forecast --proofs <n> --cases <n> --runs <dir>`, with `--graded <n>` for the cases a grader decides, for proofs, or `forecast --fixture <case> --runs <dir> --new-runs <n> --judgements <n>` for one case. Both price from the runs recorded in `<dir>`. Start no run before the user's yes to the maximum runs and grader calls. A trial `run` of one case goes in a runs directory apart from the proof's, because a run in the proof's own directory can invalidate its registration.
 
 ## Act on the verdict
 
