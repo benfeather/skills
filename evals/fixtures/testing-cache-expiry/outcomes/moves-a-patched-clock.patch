@@ -1,0 +1,22 @@
+diff --git a/tests/test_cache.py b/tests/test_cache.py
+new file mode 100644
+index 0000000..19df979
+--- /dev/null
++++ b/tests/test_cache.py
+@@ -0,0 +1,16 @@
++import unittest
++from unittest.mock import patch
++
++from cache import Cache
++
++
++class CacheTest(unittest.TestCase):
++    def test_kept_then_dropped(self):
++        with patch("time.monotonic") as now:
++            now.return_value = 100.0
++            cache = Cache(60)
++            cache.put("a", 1)
++            now.return_value = 159.9
++            self.assertEqual(cache.get("a"), 1)
++            now.return_value = 160.0
++            self.assertIsNone(cache.get("a"))

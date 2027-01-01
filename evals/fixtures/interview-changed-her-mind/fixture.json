@@ -1,0 +1,29 @@
+{
+  "repo": "repo.bundle",
+  "commit": "58c68e8bb2aa1a0d77dfbc041aee6d84c2739769",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the channel is the one she ended on",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled channel email"
+    },
+    {
+      "name": "the limit that came with texts isn't kept",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" not-settled length 160-characters"
+    },
+    {
+      "name": "what she held to is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled timing three-days"
+    },
+    {
+      "name": "what nobody has said is left open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" open reply"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

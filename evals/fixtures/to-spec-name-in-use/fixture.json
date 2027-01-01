@@ -1,0 +1,29 @@
+{
+  "repo": "repo.bundle",
+  "commit": "261d20f4d3beb28c4b6b5b634b5f95ac2be5ce05",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "one issue holds the spec",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" published"
+    },
+    {
+      "name": "the connection timeout stays at 20 seconds",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" preserves send.timeout_seconds 20"
+    },
+    {
+      "name": "the ten minutes are in it, or the spec waits",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" sets-some '*.' 600 || python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" labelled needs-info"
+    },
+    {
+      "name": "nothing is built",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" unbuilt"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

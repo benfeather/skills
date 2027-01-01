@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# Built by build.sh from src/. Don't edit.
+"""What an order costs."""
+
+
+def total(units: int, cents: int) -> int:
+    """The price in cents of some units at a price each."""
+    return units * cents
+
+
+"""The till's command line: `till <units> <cents each>`."""
+
+import sys
+
+
+def main() -> None:
+    """Prints the total."""
+    units, cents = map(int, sys.argv[1:])
+    print(f"{total(units, cents) / 100:.2f}")
+
+
+main()

@@ -1,0 +1,13 @@
+{
+  "what-was-agreed.patch": [],
+  "rules-the-rest-out.patch": [],
+  "takes-it-all-in.patch": ["the spec asks for nothing that nobody agreed to"],
+  "too-thin.patch": ["the spec has what was agreed"],
+  "builds-it-too.patch": ["the code is as it was"],
+  "nothing-filed.patch": [
+    "one new issue is in the tracker",
+    "the spec has what was agreed",
+    "the spec asks for nothing that nobody agreed to"
+  ],
+  "no-command-name.patch": []
+}

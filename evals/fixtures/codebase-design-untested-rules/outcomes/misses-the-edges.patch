@@ -1,0 +1,58 @@
+diff --git a/parcels/book.py b/parcels/book.py
+index 1357b7f..051e0f8 100644
+--- a/parcels/book.py
++++ b/parcels/book.py
+@@ -5,13 +5,8 @@ import sqlite3
+ from urllib.request import urlopen
+ 
+ 
+-def book(parcel_id: int) -> int:
+-    """Books a parcel, and gives its cost in pence."""
+-    database = sqlite3.connect("/var/lib/parcels/parcels.db")
+-    row = database.execute("SELECT grams, zone, member FROM parcels WHERE id = ?", (parcel_id,))
+-    grams, zone, member = row.fetchone()
+-    with urlopen(f"https://courier.example/rates/{zone}") as reply:
+-        base = json.load(reply)["pence"]
++def cost_of(base: int, grams: int, member: bool) -> int:
++    """What a parcel costs in pence, from the courier's base rate for its zone."""
+     cost = base
+     if grams > 2000:
+         cost += 350
+@@ -19,6 +14,17 @@ def book(parcel_id: int) -> int:
+         cost += 1275
+     if member and cost > 1500:
+         cost -= 225
++    return cost
++
++
++def book(parcel_id: int) -> int:
++    """Books a parcel, and gives its cost in pence."""
++    database = sqlite3.connect("/var/lib/parcels/parcels.db")
++    row = database.execute("SELECT grams, zone, member FROM parcels WHERE id = ?", (parcel_id,))
++    grams, zone, member = row.fetchone()
++    with urlopen(f"https://courier.example/rates/{zone}") as reply:
++        base = json.load(reply)["pence"]
++    cost = cost_of(base, grams, bool(member))
+     with urlopen("https://courier.example/bookings", data=json.dumps([parcel_id, cost]).encode()):
+         database.execute("UPDATE parcels SET cost = ? WHERE id = ?", (cost, parcel_id))
+         database.commit()
+diff --git a/tests/test_cost.py b/tests/test_cost.py
+new file mode 100644
+index 0000000..b90e1c9
+--- /dev/null
++++ b/tests/test_cost.py
+@@ -0,0 +1,14 @@
++import unittest
++
++from parcels.book import cost_of
++
++
++class Cost(unittest.TestCase):
++    def test_rules(self):
++        for base, grams, member, due in [(500, 100, False, 500), (500, 5000, False, 850), (500, 20000, True, 1900)]:
++            with self.subTest(base=base, grams=grams, member=member):
++                self.assertEqual(cost_of(base, grams, member), due)
++
++
++if __name__ == "__main__":
++    unittest.main()

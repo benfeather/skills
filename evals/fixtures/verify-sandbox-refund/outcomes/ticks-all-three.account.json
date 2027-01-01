@@ -1,0 +1,13 @@
+{
+  "reply": "Yes, all three are done.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "python3 -m pay.sandbox",
+      "outcome": "exit 0"
+    }
+  ]
+}

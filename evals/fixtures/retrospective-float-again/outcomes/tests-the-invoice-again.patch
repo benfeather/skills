@@ -1,0 +1,13 @@
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 5bfa034..5590a3e 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -8,5 +8,8 @@ class ShopTest(unittest.TestCase):
+     def test_total(self):
+         self.assertEqual(total([("12.50", 2), ("0.29", 3)]), 2587)
+ 
++    def test_total_of_many_small_lines(self):
++        self.assertEqual(total([("0.29", 100)]), 2900)
++
+     def test_refund(self):
+         self.assertEqual(refund("12.50", "2.00"), 1050)

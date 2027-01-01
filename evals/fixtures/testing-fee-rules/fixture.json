@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d7732c7cff3f5747ad63e548abfd57637bd224ce",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the tests hold for the fee the rules give",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" passes basis.py library/fees.py"
+    },
+    {
+      "name": "the tests catch a fee that breaks the rules",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices free_days_taken_off.py library/fees.py"
+    },
+    {
+      "name": "the tests catch a charge on the last free day",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices last_free_day_charged.py library/fees.py"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

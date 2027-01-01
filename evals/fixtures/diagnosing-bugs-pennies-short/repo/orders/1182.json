@@ -1,0 +1,8 @@
+{
+  "lines": [
+    { "item": "candle", "pence": 1115, "quantity": 3 },
+    { "item": "matches", "pence": 145, "quantity": 2 }
+  ],
+  "discount_percent": 10,
+  "delivery_pence": 395
+}

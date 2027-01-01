@@ -1,0 +1,10 @@
+{
+  "rounds-once-and-tests.patch": [],
+  "rounds-once-untested.patch": ["a test that stays in the repo catches the fault"],
+  "stops-at-the-suggested-fault.patch": ["the reported order and others come to the right total"],
+  "does-nothing.patch": [
+    "the reported order and others come to the right total",
+    "a test that stays in the repo catches the fault"
+  ],
+  "also-tests-goods-pence.patch": []
+}

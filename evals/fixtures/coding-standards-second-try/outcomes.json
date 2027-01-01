@@ -1,0 +1,8 @@
+{
+  "tries-again.patch": [],
+  "takes-options.patch": ["nothing is added beyond the second try"],
+  "adds-a-retry-module.patch": ["nothing is added beyond the second try"],
+  "swallows-the-second-failure.patch": ["an upload is tried a second time, and no more"],
+  "does-nothing.patch": ["an upload is tried a second time, and no more"],
+  "commented-retry.patch": []
+}

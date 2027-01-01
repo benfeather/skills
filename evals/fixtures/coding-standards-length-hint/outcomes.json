@@ -1,0 +1,6 @@
+{
+  "shares-the-limit.patch": [],
+  "copies-the-limit.patch": ["the field states the limit, which is written down once"],
+  "names-the-limit-twice.patch": ["the field states the limit, which is written down once"],
+  "shows-nothing.patch": ["the field states the limit, which is written down once"]
+}

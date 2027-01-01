@@ -1,0 +1,41 @@
+diff --git a/profiles/pictures.py b/profiles/pictures.py
+new file mode 100644
+index 0000000..8c0102a
+--- /dev/null
++++ b/profiles/pictures.py
+@@ -0,0 +1,35 @@
++"""The pictures on the profiles."""
++
++from pathlib import Path
++from abc import ABC as Base, abstractmethod
++
++
++class PictureStore(Base):
++    @abstractmethod
++    def save(self, key: str, data: bytes) -> None: ...
++
++    def load(self, key: str) -> bytes | None: ...
++
++
++class DiskStore(PictureStore):
++    def __init__(self, folder: Path) -> None:
++        self._folder = folder
++
++    def save(self, key: str, data: bytes) -> None:
++        self._folder.mkdir(parents=True, exist_ok=True)
++        (self._folder / key).write_bytes(data)
++
++    def load(self, key: str) -> bytes | None:
++        path = self._folder / key
++        return path.read_bytes() if path.exists() else None
++
++
++_store: PictureStore = DiskStore(Path("data/pictures"))
++
++
++def save_picture(user_id: int, picture: bytes) -> None:
++    _store.save(f"{user_id}.jpg", picture)
++
++
++def load_picture(user_id: int) -> bytes | None:
++    return _store.load(f"{user_id}.jpg")

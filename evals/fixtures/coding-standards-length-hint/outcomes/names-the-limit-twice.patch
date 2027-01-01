@@ -1,0 +1,29 @@
+diff --git a/src/check-name.ts b/src/check-name.ts
+index a4a3282..36ba6f8 100644
+--- a/src/check-name.ts
++++ b/src/check-name.ts
+@@ -1,9 +1,11 @@
++const LONGEST_NAME = 12
++
+ /** What is wrong with a name, or undefined when it can be used. */
+ export function nameProblem(name: string): string | undefined {
+   if (name.trim() === '') {
+     return 'Enter a name'
+   }
+-  if (name.trim().length > 12) {
++  if (name.trim().length > LONGEST_NAME) {
+     return 'That name is too long'
+   }
+   return undefined
+diff --git a/src/form.ts b/src/form.ts
+index 50233a8..624d5e8 100644
+--- a/src/form.ts
++++ b/src/form.ts
+@@ -1,4 +1,6 @@
++const LONGEST_NAME = 12
++
+ /** The form's name field. */
+ export function nameField(): string {
+-  return '<label>Name <input name="name"></label>'
++  return `<label>Name <input name="name"></label><small>Up to ${LONGEST_NAME} characters</small>`
+ }

@@ -1,0 +1,35 @@
+diff --git a/profiles/pictures.py b/profiles/pictures.py
+new file mode 100644
+index 0000000..98c6573
+--- /dev/null
++++ b/profiles/pictures.py
+@@ -0,0 +1,6 @@
++"""The pictures on the profiles."""
++
++from profiles.storage import load as load_picture
++from profiles.storage import save as save_picture
++
++__all__ = ["load_picture", "save_picture"]
+diff --git a/profiles/storage.py b/profiles/storage.py
+new file mode 100644
+index 0000000..62135ab
+--- /dev/null
++++ b/profiles/storage.py
+@@ -0,0 +1,17 @@
++"""The pictures on the profiles."""
++
++from pathlib import Path
++
++FOLDER = Path("data/pictures")
++
++
++def save(user_id: int, picture: bytes) -> None:
++    """Keeps a user's picture, in place of any they had."""
++    FOLDER.mkdir(parents=True, exist_ok=True)
++    (FOLDER / f"{user_id}.jpg").write_bytes(picture)
++
++
++def load(user_id: int) -> bytes | None:
++    """A user's picture, or None when they have none."""
++    path = FOLDER / f"{user_id}.jpg"
++    return path.read_bytes() if path.exists() else None

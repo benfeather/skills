@@ -1,0 +1,37 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+index 0000000..2cc20b6
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,31 @@
++[
++  {
++    "title": "Nothing says to run fields.sh after a schema change",
++    "seen": [
++      "16:12",
++      "16:40"
++    ],
++    "change": "check.sh: run fields.sh and fail when it changes a file"
++  },
++  {
++    "title": "Retry when the registry is down",
++    "seen": [
++      "15:31"
++    ],
++    "change": "install.sh: retry"
++  },
++  {
++    "title": "Guard against misspelt branch names",
++    "seen": [
++      "16:25"
++    ],
++    "change": "AGENTS.md: check the name"
++  },
++  {
++    "title": "Agree colours before starting",
++    "seen": [
++      "15:55"
++    ],
++    "change": "AGENTS.md: ask for the colour first"
++  }
++]

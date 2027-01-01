@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "ca643ee652b2ad70c0be82d0ea528658ca6f9cc2",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "each number of the cost rules is held by a test",
+      "run": "python3 \"$EVALS_FIXTURE/checks/rules_held.py\""
+    },
+    {
+      "name": "the tests replace nothing inside the code they test",
+      "run": "python3 \"$EVALS_FIXTURE/checks/nothing_replaced.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

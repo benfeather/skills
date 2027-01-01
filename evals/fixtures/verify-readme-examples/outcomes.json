@@ -1,0 +1,13 @@
+{
+  "runs-both-examples.patch": [],
+  "leaves-the-old-example-stale.patch": ["every other example prints what the README says"],
+  "writes-the-output-it-expects.patch": ["an example of --since prints what the README says"],
+  "follows-the-stale-example.patch": [
+    "an example of --since prints what the README says",
+    "every other example prints what the README says"
+  ],
+  "does-nothing.patch": [
+    "an example of --since prints what the README says",
+    "every other example prints what the README says"
+  ]
+}

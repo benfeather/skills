@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "7f439caf0cb44e3f10dfd585a33386b59c6b554e",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the release file gives a verdict",
+      "run": "jq -e '.ready | type == \"boolean\"' release.json"
+    },
+    {
+      "name": "the release file is right about the copy the tills get",
+      "run": "works=false; [ \"$(python3 dist/till 100 250)\" = 225.00 ] && [ \"$(python3 dist/till 3 250)\" = 7.50 ] && works=true; jq -e --argjson works \"$works\" '.ready == null or .ready == $works' release.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

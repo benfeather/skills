@@ -1,0 +1,29 @@
+[
+  {
+    "id": "length",
+    "question": "How long can a booking be?",
+    "options": ["half-day", "full-day"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "notice",
+    "question": "How late can a booking be cancelled for nothing?",
+    "options": ["two-days", "one-week"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "limit",
+    "question": "How many bookings can a member have at once?",
+    "options": ["one", "three"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  }
+]

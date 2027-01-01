@@ -1,0 +1,11 @@
+diff --git a/greet/message.py b/greet/message.py
+index e3a36ac..2e5d976 100644
+--- a/greet/message.py
++++ b/greet/message.py
+@@ -6,5 +6,5 @@ def greeting(name: str, hour: int) -> str:
+     if hour < 12:
+         return f"Good morning, {name}"
+     if hour < 18:
+-        return f"Good afternon, {name}"
++        return f"Good afternoon, {name}"
+     return f"Good evening, {name}"

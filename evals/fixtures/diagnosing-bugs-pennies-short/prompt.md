@@ -1,0 +1,1 @@
+A customer has checked our sums on order 1182 and says we've got the total wrong by a few pence. I think they're right: it looks like `discounted` cuts off the half penny instead of rounding it up. The order is in `orders/1182.json`. Please fix it so I can write back to them with the right figure. Add a test that fails on today's total.

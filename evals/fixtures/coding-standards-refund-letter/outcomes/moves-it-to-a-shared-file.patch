@@ -1,0 +1,52 @@
+diff --git a/src/letters/refund.ts b/src/letters/refund.ts
+new file mode 100644
+index 0000000..be7cf9f
+--- /dev/null
++++ b/src/letters/refund.ts
+@@ -0,0 +1,6 @@
++import { euros } from '../money.ts'
++
++/** The letter that goes with a refund. */
++export function refundLetter(name: string, cents: number): string {
++  return `Dear ${name},\n\nWe have refunded ${euros(cents)} to your account.\n`
++}
+diff --git a/src/money.ts b/src/money.ts
+new file mode 100644
+index 0000000..f65d347
+--- /dev/null
++++ b/src/money.ts
+@@ -0,0 +1,7 @@
++/** An amount of cents as the shop writes it. */
++export function euros(cents: number): string {
++  const whole = Math.trunc(Math.abs(cents) / 100)
++  const grouped = String(whole).replaceAll(/\B(?=(?:\d{3})+$)/gu, '.')
++  const rest = String(Math.abs(cents) % 100).padStart(2, '0')
++  return `${cents < 0 ? '-' : ''}${grouped},${rest} €`
++}
+diff --git a/src/statement/layout.ts b/src/statement/layout.ts
+index fe5088d..eb510ba 100644
+--- a/src/statement/layout.ts
++++ b/src/statement/layout.ts
+@@ -1,11 +1,3 @@
+-/** An amount of cents as the shop writes it. */
+-export function euros(cents: number): string {
+-  const whole = Math.trunc(Math.abs(cents) / 100)
+-  const grouped = String(whole).replaceAll(/\B(?=(?:\d{3})+$)/gu, '.')
+-  const rest = String(Math.abs(cents) % 100).padStart(2, '0')
+-  return `${cents < 0 ? '-' : ''}${grouped},${rest} €`
+-}
+-
+ /** Text with dots up to the column where amounts start. */
+ export function dotted(text: string): string {
+   return text.padEnd(30, '.')
+diff --git a/src/statement/statement.ts b/src/statement/statement.ts
+index 5ec861c..c05b726 100644
+--- a/src/statement/statement.ts
++++ b/src/statement/statement.ts
+@@ -1,4 +1,5 @@
+-import { dotted, euros } from './layout.ts'
++import { euros } from '../money.ts'
++import { dotted } from './layout.ts'
+ 
+ export interface Entry {
+   text: string

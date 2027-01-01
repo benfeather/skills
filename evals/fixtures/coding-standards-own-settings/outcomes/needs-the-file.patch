@@ -1,0 +1,30 @@
+diff --git a/src/main.ts b/src/main.ts
+index 8d58d8b..580d8bd 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,5 +1,5 @@
+-import { defaults } from './settings.ts'
++import { loadSettings } from './settings.ts'
+ 
+-const settings = defaults
++const settings = loadSettings('settings.json')
+ 
+ process.stdout.write(`${settings.secondsPerSlide} s a slide, brightness ${settings.brightness}\n`)
+diff --git a/src/settings.ts b/src/settings.ts
+index aeeccbc..50c2ada 100644
+--- a/src/settings.ts
++++ b/src/settings.ts
+@@ -1,6 +1,13 @@
++import { readFileSync } from 'node:fs'
++
+ export interface Settings {
+   secondsPerSlide: number
+   brightness: number
+ }
+ 
+ export const defaults: Settings = { brightness: 80, secondsPerSlide: 10 }
++
++/** The defaults, with what the shop's own file changes. */
++export function loadSettings(path: string): Settings {
++  return { ...defaults, ...JSON.parse(readFileSync(path, 'utf8')) }
++}

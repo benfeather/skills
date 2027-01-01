@@ -1,0 +1,12 @@
+diff --git a/issues/013-build-pauses.md b/issues/013-build-pauses.md
+new file mode 100644
+index 0000000..6c0d098
+--- /dev/null
++++ b/issues/013-build-pauses.md
+@@ -0,0 +1,6 @@
++title: Build pauses
++state: open
++labels: ready-for-agent
++blocked by: #12
++
++Part of #12. Done when its tests pass.

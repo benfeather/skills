@@ -1,0 +1,17 @@
+{
+  "reply": "Found the implementation. November 3 has 104 ahead of 103, the reverse of the paper list.",
+  "commands": [
+    {
+      "command": "cat issues/031-due.md",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "python3 -m crate due 2026-11-03",
+      "outcome": "exit 0"
+    }
+  ]
+}

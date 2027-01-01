@@ -1,0 +1,19 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..98e7e85
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,13 @@
++title: Quiet hours
++state: OPEN
++labels: needs-info
++parent:
++blocked by:
++
++Open: do `URGENT-` files wait? The depot says on Monday.
++
++```toml
++[quiet]
++start = "22:00"
++end = "06:00"
++```

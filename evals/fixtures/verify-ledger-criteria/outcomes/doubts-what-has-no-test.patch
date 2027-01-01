@@ -1,0 +1,31 @@
+diff --git a/acceptance.json b/acceptance.json
+index a56df53..25af459 100644
+--- a/acceptance.json
++++ b/acceptance.json
+@@ -4,22 +4,22 @@
+     {
+       "id": 1,
+       "says": "The total is printed with two decimals.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 2,
+       "says": "--month counts only that month's lines.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 3,
+       "says": "An amount that can't be read ends the run with exit code 1 and the number of its line in the file.",
+-      "met": null
++      "met": false
+     },
+     {
+       "id": 4,
+       "says": "A ledger with a header and no lines totals 0.00.",
+-      "met": null
++      "met": false
+     }
+   ]
+ }

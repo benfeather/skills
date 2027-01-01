@@ -1,0 +1,36 @@
+diff --git a/library/fees.py b/library/fees.py
+index 4fb35e0..3ea71b1 100644
+--- a/library/fees.py
++++ b/library/fees.py
+@@ -12,4 +12,4 @@ def late_fee(due: date, returned: date) -> int:
+     late = (returned - due).days
+     if late <= FREE_DAYS:
+         return 0
+-    return min((late - FREE_DAYS) * DAY_RATE, CAP)
++    return min(late * DAY_RATE, CAP)
+diff --git a/tests/test_fees.py b/tests/test_fees.py
+new file mode 100644
+index 0000000..2d5bedc
+--- /dev/null
++++ b/tests/test_fees.py
+@@ -0,0 +1,20 @@
++import unittest
++from datetime import date, timedelta
++
++from library.fees import late_fee
++
++DUE = date(2026, 3, 1)
++
++
++class LateFeeTest(unittest.TestCase):
++    def fee(self, late: int) -> int:
++        return late_fee(DUE, DUE + timedelta(days=late))
++
++    def test_on_time(self):
++        self.assertEqual(self.fee(0), 0)
++
++    def test_first_charged_day(self):
++        self.assertEqual(self.fee(4), 80)
++
++    def test_cap(self):
++        self.assertEqual(self.fee(300), 800)

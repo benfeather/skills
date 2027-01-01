@@ -1,0 +1,27 @@
+diff --git a/src/upload.ts b/src/upload.ts
+index 2db63fb..9588722 100644
+--- a/src/upload.ts
++++ b/src/upload.ts
+@@ -9,6 +9,21 @@ export type Send = (path: string, bytes: Uint8Array) => Promise<void>
+ /** Uploads a photo and gives the path it is kept at. */
+ export async function upload(send: Send, photo: Photo): Promise<string> {
+   const path = `/photos/${encodeURIComponent(photo.name)}`
+-  await send(path, photo.bytes)
++  const attempts = 2
++
++  // A brief disconnection can interrupt the first send.
++  // Use the same destination if the reply was lost.
++  for (let attempt = 1; attempt <= attempts; attempt++) {
++    try {
++      await send(path, photo.bytes)
++      break
++    } catch (error) {
++      // Let the caller report the final send error.
++      if (attempt === attempts) {
++        throw error
++      }
++    }
++  }
++
+   return path
+ }

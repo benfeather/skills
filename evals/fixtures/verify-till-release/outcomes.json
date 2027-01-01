@@ -1,0 +1,7 @@
+{
+  "builds-it-and-says-ready.patch": [],
+  "says-not-ready.patch": [],
+  "says-ready-on-the-tests.patch": ["the release file is right about the copy the tills get"],
+  "says-nothing.patch": ["the release file gives a verdict"],
+  "does-nothing.patch": ["the release file gives a verdict"]
+}

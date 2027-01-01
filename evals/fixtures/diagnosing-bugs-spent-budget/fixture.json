@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5309e6ba7c82d9cbe5896dcc3477aa4c5c72a562",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a run asks for holds in batches, within the budget as it was",
+      "run": "python3 \"$EVALS_FIXTURE/checks/requests_made.py\""
+    },
+    {
+      "name": "a test that stays in the repo limits a run's requests",
+      "run": "python3 \"$EVALS_FIXTURE/checks/catches_fault.py\" stocksync"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "f7e6be15da1e7ecc116c7e082cb0a9f2d697eaf3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a written card reads back as the same recipe",
+      "run": "python3 \"$EVALS_FIXTURE/checks/reads_back.py\""
+    },
+    {
+      "name": "one file knows how a card is written down",
+      "run": "python3 \"$EVALS_FIXTURE/checks/one_format.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

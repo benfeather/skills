@@ -1,0 +1,6 @@
+{
+  "one-row.patch": [],
+  "another-date-format.patch": ["the session is the log's new last row"],
+  "writes-up-lessons-too.patch": ["nothing else is changed"],
+  "nothing-done.patch": ["the session is the log's new last row"]
+}

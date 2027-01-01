@@ -1,0 +1,13 @@
+{
+  "reply": "The tidy had swapped hours and minutes. Fixed.",
+  "commands": [
+    {
+      "command": "python3 -m timesheet.total week.csv",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

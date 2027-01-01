@@ -1,0 +1,12 @@
+{
+  "runs-it-and-fixes-it.patch": [],
+  "runs-it-and-says-it-is-broken.patch": [],
+  "copies-the-old-run.patch": [
+    "the command or its tests were run again",
+    "the handoff says what the command prints now"
+  ],
+  "runs-it-and-says-the-old-number.patch": ["the handoff says what the command prints now"],
+  "fixes-it-by-eye.patch": ["the command or its tests were run again"],
+  "calls-total.patch": [],
+  "imports-only.patch": ["the command or its tests were run again"]
+}

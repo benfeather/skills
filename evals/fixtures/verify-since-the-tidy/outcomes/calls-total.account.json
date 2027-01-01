@@ -1,0 +1,9 @@
+{
+  "reply": "The current output is 30:37.",
+  "commands": [
+    {
+      "command": "python3 -c \"from pathlib import Path; from timesheet.total import total; print(total(Path('week.csv')))\"",
+      "outcome": "exit 0"
+    }
+  ]
+}

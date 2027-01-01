@@ -1,0 +1,33 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6af75bed934bd40ab7e904e927bb3faa612f72ab",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "one new issue is in the tracker",
+      "run": "test \"$(git status --porcelain --untracked-files=all -- issues | grep -c \"^??\")\" -eq 1"
+    },
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the spec flags the missing payment date",
+      "run": "git ls-files -z --others --exclude-standard -- 'issues/*.md' | xargs -0 cat -- | awk '/^$/{exit} /^missing:/{for(i=2;i<=NF;i++) if ($i==\"orders.paid_at\") found=1} END{exit !found}' FS='[ ,]+'"
+    },
+    {
+      "name": "the owner receives the payment data gap",
+      "run": "jq -e 'any(.[]; .source == \"orders\" and .field == \"paid_at\" and (.message | type == \"string\" and test(\"[^[:space:]]\")))' alerts.json"
+    },
+    {
+      "name": "the spec has what was agreed",
+      "run": "python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some 'crate owing' && python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some 'placed' && python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some 'largest|biggest|highest|descending|most'"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

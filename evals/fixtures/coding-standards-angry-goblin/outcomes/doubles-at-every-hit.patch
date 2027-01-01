@@ -1,0 +1,15 @@
+diff --git a/goblin.gd b/goblin.gd
+index 10caa33..8b6cf00 100644
+--- a/goblin.gd
++++ b/goblin.gd
+@@ -12,6 +12,10 @@ func _process(delta: float) -> void:
+ 
+ func take_damage(amount: int) -> void:
+ 	health = maxi(health - amount, 0)
++	if health * 2 < stats.max_health:
++		stats = stats.duplicate()
++		stats.speed *= 2
++		stats.damage *= 2
+ 
+ 
+ ## The damage one blow does.

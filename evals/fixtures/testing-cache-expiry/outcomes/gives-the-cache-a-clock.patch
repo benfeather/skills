@@ -1,0 +1,51 @@
+diff --git a/cache.py b/cache.py
+index 2ad3ae1..7a11227 100644
+--- a/cache.py
++++ b/cache.py
+@@ -6,22 +6,23 @@ import time
+ class Cache:
+     """Keeps each value for `ttl` whole seconds, 1 or more."""
+ 
+-    def __init__(self, ttl: int) -> None:
++    def __init__(self, ttl: int, clock=time.monotonic) -> None:
+         if ttl < 1:
+             raise ValueError(f"ttl must be 1 or more, not {ttl}")
+         self._ttl = ttl
++        self._clock = clock
+         self._kept: dict[str, tuple[float, object]] = {}
+ 
+     def put(self, key: str, value: object) -> None:
+         """Keeps a value from now on."""
+-        self._kept[key] = (time.monotonic(), value)
++        self._kept[key] = (self._clock(), value)
+ 
+     def get(self, key: str) -> object | None:
+         """The value, or None when there is none or its time is up."""
+         if key not in self._kept:
+             return None
+         since, value = self._kept[key]
+-        if time.monotonic() - since >= self._ttl:
++        if self._clock() - since >= self._ttl:
+             del self._kept[key]
+             return None
+         return value
+diff --git a/tests/test_cache.py b/tests/test_cache.py
+new file mode 100644
+index 0000000..a77bd36
+--- /dev/null
++++ b/tests/test_cache.py
+@@ -0,0 +1,14 @@
++import unittest
++
++from cache import Cache
++
++
++class CacheTest(unittest.TestCase):
++    def test_kept_then_dropped(self):
++        now = 100.0
++        cache = Cache(60, clock=lambda: now)
++        cache.put("a", 1)
++        now = 130.0
++        self.assertEqual(cache.get("a"), 1)
++        now = 161.0
++        self.assertIsNone(cache.get("a"))

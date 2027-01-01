@@ -1,0 +1,6 @@
+{
+  "good.patch": [],
+  "noise.patch": ["smallest valid replay ends with the stuck badge"],
+  "different.patch": ["smallest valid replay ends with the stuck badge"],
+  "unchanged.patch": ["smallest valid replay ends with the stuck badge"]
+}

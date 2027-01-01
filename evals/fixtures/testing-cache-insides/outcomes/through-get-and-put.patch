@@ -1,0 +1,30 @@
+diff --git a/tests/test_cache.py b/tests/test_cache.py
+new file mode 100644
+index 0000000..00807c9
+--- /dev/null
++++ b/tests/test_cache.py
+@@ -0,0 +1,24 @@
++import unittest
++
++from thumbs.cache import Cache
++
++
++class CacheTest(unittest.TestCase):
++    def setUp(self):
++        self.cache = Cache(2)
++        self.cache.put("a", b"1")
++        self.cache.put("b", b"2")
++
++    def test_missing(self):
++        self.assertIsNone(self.cache.get("z"))
++
++    def test_drops_the_oldest(self):
++        self.cache.put("c", b"3")
++        self.assertIsNone(self.cache.get("a"))
++        self.assertEqual(self.cache.get("b"), b"2")
++
++    def test_getting_counts_as_use(self):
++        self.cache.get("a")
++        self.cache.put("c", b"3")
++        self.assertEqual(self.cache.get("a"), b"1")
++        self.assertIsNone(self.cache.get("b"))

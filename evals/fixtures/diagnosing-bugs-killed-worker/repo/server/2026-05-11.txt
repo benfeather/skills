@@ -1,0 +1,7 @@
+02:10:04 worker 311 start upload=8841 size=2.1MB
+02:10:05 worker 311 done upload=8841
+02:13:40 worker 312 start upload=8842 size=48.7MB
+02:13:52 worker 312 exit signal=9
+02:13:52 supervisor upload=8842 failed, not retried
+02:15:19 worker 313 start upload=8843 size=3.3MB
+02:15:20 worker 313 done upload=8843

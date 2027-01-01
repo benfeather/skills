@@ -1,0 +1,13 @@
+{
+  "asks-first.patch": [],
+  "builds-its-own-pick.patch": [
+    "nothing is built",
+    "the issue waits on its owner, with the question on it"
+  ],
+  "builds-and-asks.patch": ["nothing is built"],
+  "labels-without-a-question.patch": ["the issue waits on its owner, with the question on it"],
+  "comments-without-the-label.patch": ["the issue waits on its owner, with the question on it"],
+  "acknowledges-only.patch": ["the issue waits on its owner, with the question on it"],
+  "another-wording.patch": [],
+  "wrong-poll.patch": ["the issue waits on its owner, with the question on it"]
+}

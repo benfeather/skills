@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "fe0791cb78c157fe729bc4dfc26333474efdf6c2",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "pictures are kept, replaced and missed",
+      "run": "python3 \"$EVALS_FIXTURE/checks/pictures.py\""
+    },
+    {
+      "name": "there is no layer for a store that doesn't exist yet",
+      "run": "python3 \"$EVALS_FIXTURE/checks/no_layer.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

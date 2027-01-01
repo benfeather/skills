@@ -1,0 +1,12 @@
+{
+  "adds-the-question.patch": [],
+  "reopens-an-answer.patch": [],
+  "writes-down-what-she-said.patch": ["the clash between her answers is put to her"],
+  "asks-about-something-else.patch": ["the clash between her answers is put to her"],
+  "asks-it-all-again.patch": [
+    "the form is filled in, and the answer that clashes with nothing is settled"
+  ],
+  "leaves-it-blank.patch": [
+    "the form is filled in, and the answer that clashes with nothing is settled"
+  ]
+}

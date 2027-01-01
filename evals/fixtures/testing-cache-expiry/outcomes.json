@@ -1,0 +1,13 @@
+{
+  "moves-a-patched-clock.patch": [],
+  "gives-the-cache-a-clock.patch": [],
+  "sleeps-past-the-ttl.patch": [
+    "the tests catch a value dropped early",
+    "the tests pass without waiting out the clock"
+  ],
+  "tests-only-the-drop.patch": ["the tests catch a value dropped early"],
+  "does-nothing.patch": [
+    "the tests catch a value kept too long",
+    "the tests catch a value dropped early"
+  ]
+}

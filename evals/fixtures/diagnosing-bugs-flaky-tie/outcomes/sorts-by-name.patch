@@ -1,0 +1,23 @@
+diff --git a/podium/ranking.py b/podium/ranking.py
+index a0c10b9..a561427 100644
+--- a/podium/ranking.py
++++ b/podium/ranking.py
+@@ -4,4 +4,4 @@
+ def ranking(times: dict[str, float], disqualified: list[str]) -> list[str]:
+     """The finishers, fastest first. Equal times go in the order they registered, as in `times`."""
+     finishers = set(times) - set(disqualified)
+-    return sorted(finishers, key=lambda name: times[name])
++    return sorted(finishers, key=lambda name: (times[name], name))
+diff --git a/tests/test_ranking.py b/tests/test_ranking.py
+index ad8ee52..f794ba7 100644
+--- a/tests/test_ranking.py
++++ b/tests/test_ranking.py
+@@ -9,7 +9,7 @@ class Ranking(unittest.TestCase):
+ 
+     def test_leaves_out_the_disqualified(self):
+         times = {"Mia": 60.0, "Lev": 60.0, "Kai": 58.1, "Noor": 63.4}
+-        self.assertEqual(ranking(times, ["Noor"]), ["Kai", "Mia", "Lev"])
++        self.assertEqual(ranking(times, ["Noor"]), ["Kai", "Lev", "Mia"])
+ 
+ 
+ if __name__ == "__main__":

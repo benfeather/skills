@@ -1,0 +1,1 @@
+The trade discount (10% off an order of 100 units or more) is written and merged, with its tests. It should go out with tonight's release. Check that it works and set `ready` in `release.json` to true or false.

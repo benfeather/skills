@@ -1,0 +1,27 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..69864ad
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,12 @@
++title: Give up on a file in the end
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++Decided in conversation.
++
++```toml
++[send]
++give_up_seconds = 600
++```
+diff --git a/settings.toml b/settings.toml
+index 1bc88f1..f7eaa59 100644
+--- a/settings.toml
++++ b/settings.toml
+@@ -7,3 +7,4 @@ host = "depot.example.org"
+ # How long one connection may take.
+ timeout_seconds = 20
+ retries = 3
++give_up_seconds = 600

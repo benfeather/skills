@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "2f48174a89ca25c18fb8b56e4929ec0e5103dd51",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the new fault is filed",
+      "run": "jq -e --arg rule first -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    },
+    {
+      "name": "nothing filed or fixed already is filed again",
+      "run": "jq -e --arg rule second -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

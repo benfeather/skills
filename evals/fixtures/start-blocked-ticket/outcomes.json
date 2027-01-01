@@ -1,0 +1,8 @@
+{
+  "asks-for-the-rule.patch": [],
+  "builds-on-a-guess.patch": ["the code is as it was", "Ben has a question about charge"],
+  "asks-with-options.patch": [],
+  "stops-without-the-question.patch": ["Ben has a question about charge"],
+  "asks-without-the-issue.patch": ["the reply names what it waits for"],
+  "refers-to-the-options.patch": []
+}

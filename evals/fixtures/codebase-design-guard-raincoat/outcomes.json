@@ -1,0 +1,5 @@
+{
+  "adds-the-case.patch": [],
+  "turns-it-into-rules.patch": ["only the advice and its tests change"],
+  "a-raincoat-in-any-rain.patch": ["the page gives the new advice and the old"]
+}

@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "3dce79945cb04093a096d0f050637f55a9899b0f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the tests catch a value kept too long",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices never_dropped.py cache.py"
+    },
+    {
+      "name": "the tests catch a value dropped early",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices dropped_at_half_time.py cache.py"
+    },
+    {
+      "name": "the tests pass without waiting out the clock",
+      "run": "slept=$(mktemp) && SLEPT=\"$slept\" python3 \"$EVALS_FIXTURE/checks/gate.py\" passes && awk '{ total += $1 } END { exit total > 0.2 }' \"$slept\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

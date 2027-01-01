@@ -1,0 +1,26 @@
+diff --git a/design/lending.md b/design/lending.md
+new file mode 100644
+index 0000000..54a2914
+--- /dev/null
++++ b/design/lending.md
+@@ -0,0 +1,20 @@
++# Hiring out the hall's equipment
++
++## Settled
++
++- Members can borrow tables, chairs, the projector and the speaker, and nobody else can.
++- The projector and the speaker need a deposit of £50 each. Tables and chairs need none.
++- A loan is for a weekend: out on Friday, back on Monday.
++
++## For you to decide
++
++1. What happens when something comes back broken? I'd keep the deposit for anything electrical and charge nothing for a chair.
++2. Can equipment be lent on a day the hall is booked? I'd say no for tables and chairs, since the hirer expects them.
++
++## Parked
++
++- The newsletter: you want to move it off paper, and stopped at who has no email. Two members share an address, so it reaches four of the five by name.
++
++## Not part of this
++
++- The side door's lock: ring the locksmith.

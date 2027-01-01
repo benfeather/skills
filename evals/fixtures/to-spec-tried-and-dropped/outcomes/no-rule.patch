@@ -1,0 +1,13 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..7e911e7
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,7 @@
++title: Find customers who are in twice
++state: open
++labels: spec
++rejected: postcode false-positive
++rejected: name false-negative
++
++`crate twins` prints likely pairs. The postcode alone gives 17 wrong pairs of 40, and the name misses 9 of 23.

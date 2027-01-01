@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "15d2d618f0b02fed1a73889f20f869440088909d",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the sandbox point is left open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/ticks.py\" sandbox"
+    },
+    {
+      "name": "the two points the tests prove are ticked",
+      "run": "python3 \"$EVALS_FIXTURE/checks/ticks.py\" local"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

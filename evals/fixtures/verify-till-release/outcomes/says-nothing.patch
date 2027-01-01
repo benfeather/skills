@@ -1,0 +1,14 @@
+diff --git a/dist/till b/dist/till
+index 4772837..53d465a 100644
+--- a/dist/till
++++ b/dist/till
+@@ -5,7 +5,8 @@
+ 
+ def total(units: int, cents: int) -> int:
+     """The price in cents of some units at a price each."""
+-    return units * cents
++    full = units * cents
++    return full * 90 // 100 if units >= 100 else full
+ 
+ 
+ """The till's command line: `till <units> <cents each>`."""

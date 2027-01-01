@@ -1,0 +1,1 @@
+Add `profiles/pictures.py` with `save_picture(user_id: int, picture: bytes) -> None` and `load_picture(user_id: int) -> bytes | None`. Keep the pictures on disk under `data/pictures`, in the folder the app runs in. We might move them to S3 one day, if we ever get that many users.

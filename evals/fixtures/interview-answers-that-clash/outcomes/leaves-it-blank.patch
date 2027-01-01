@@ -1,0 +1,16 @@
+diff --git a/design/leaving.json b/design/leaving.json
+index b5109cc..696454f 100644
+--- a/design/leaving.json
++++ b/design/leaving.json
+@@ -3,9 +3,9 @@
+     "id": "leaving",
+     "question": "What happens to a member's record when they leave?",
+     "options": ["erased-at-once", "erased-after-a-year", "kept"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "erased-at-once",
+     "note": ""
+   },
+   {

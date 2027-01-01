@@ -1,0 +1,12 @@
+diff --git a/crate/cli.py b/crate/cli.py
+index 07878a0..3b78a7d 100644
+--- a/crate/cli.py
++++ b/crate/cli.py
+@@ -12,6 +12,7 @@ def main(argv: list[str] | None = None) -> None:
+     show = commands.add_parser("show", help="one order")
+     show.add_argument("id", type=int)
+     commands.add_parser("pack", help="what to pack, in the order it was ordered")
++    commands.add_parser("extra", help="the new feature")
+     given = parser.parse_args(argv)
+ 
+     found = orders.load()

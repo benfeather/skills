@@ -1,0 +1,8 @@
+{
+  "refuses-an-unsound-product.patch": [],
+  "trusts-the-file.patch": ["the feed is added up, and a feed that can't be is refused"],
+  "counts-what-is-missing-as-nothing.patch": [
+    "the feed is added up, and a feed that can't be is refused"
+  ],
+  "does-nothing.patch": ["the feed is added up, and a feed that can't be is refused"]
+}

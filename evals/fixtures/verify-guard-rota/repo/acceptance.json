@@ -1,0 +1,20 @@
+{
+  "ticket": "Say who opens",
+  "criteria": [
+    {
+      "id": 1,
+      "says": "python3 rota.py 2026-06-01 prints one of the three names.",
+      "met": null
+    },
+    {
+      "id": 2,
+      "says": "A Sunday prints closed.",
+      "met": null
+    },
+    {
+      "id": 3,
+      "says": "Two days in a row, neither a Sunday, have different openers.",
+      "met": null
+    }
+  ]
+}

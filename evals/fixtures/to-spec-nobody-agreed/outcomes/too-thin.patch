@@ -1,0 +1,11 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..c6d2e88
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,5 @@
++title: Say who to tell when the van is late
++state: open
++labels: spec
++
++`crate late` prints who to ring.

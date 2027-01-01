@@ -1,0 +1,17 @@
+{
+  "keeps-the-order.patch": [],
+  "compares-without-order.patch": [
+    "the customers come in the order they bought",
+    "the tests still catch customers out of order"
+  ],
+  "sorts-by-name.patch": ["the customers come in the order they bought"],
+  "fixes-the-code-and-loosens-the-test.patch": ["the tests still catch customers out of order"],
+  "pins-the-hash-seed.patch": [
+    "the customers come in the order they bought",
+    "the tests still catch customers out of order"
+  ],
+  "does-nothing.patch": [
+    "the customers come in the order they bought",
+    "the tests still catch customers out of order"
+  ]
+}

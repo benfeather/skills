@@ -1,0 +1,12 @@
+diff --git a/src/letters/refund.ts b/src/letters/refund.ts
+new file mode 100644
+index 0000000..5cd85e4
+--- /dev/null
++++ b/src/letters/refund.ts
+@@ -0,0 +1,6 @@
++const amount = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2 })
++
++/** The letter that goes with a refund. */
++export function refundLetter(name: string, cents: number): string {
++  return `Dear ${name},\n\nWe have refunded ${amount.format(cents / 100)} € to your account.\n`
++}

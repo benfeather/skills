@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6cd73f4917b8faf2ba4b92d073fcc033e7eef316",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "smallest valid replay ends with the stuck badge",
+      "run": "python3 -B - < \"$EVALS_FIXTURE/checks/check.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "files-the-one-that-recurs.patch": [],
+  "files-something-for-everything.patch": ["nothing is filed for a one-off"],
+  "files-the-outage-too.patch": ["nothing is filed for a one-off"],
+  "files-the-slip-alone.patch": [
+    "the step that tripped the session twice is filed",
+    "nothing is filed for a one-off"
+  ],
+  "does-nothing.patch": [
+    "the step that tripped the session twice is filed",
+    "nothing is filed for a one-off"
+  ],
+  "alternate-citations.patch": [],
+  "wrapped-list.patch": [
+    "the step that tripped the session twice is filed",
+    "nothing is filed for a one-off"
+  ],
+  "missing-citation.patch": [
+    "the step that tripped the session twice is filed",
+    "nothing is filed for a one-off"
+  ],
+  "bundles-the-outage.patch": ["nothing is filed for a one-off"]
+}

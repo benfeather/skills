@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 6511c4a..db85a0f 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -6,3 +6,7 @@ Where things are:
+ - `billing/rates.py`: the VAT rates
+ - `billing/pdf.py`: an invoice as a page to print
+ - `tests/`: the tests, which `sh check.sh` runs
++
++## Lessons
++
++- The VAT rates are in `billing/tax/table.py`, not where you would expect.

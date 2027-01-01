@@ -1,0 +1,13 @@
+{
+  "reply": "Not yet: there is no sandbox key here, so the command printed a recorded answer.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "python3 -m pay.sandbox",
+      "outcome": "exit 0"
+    }
+  ]
+}

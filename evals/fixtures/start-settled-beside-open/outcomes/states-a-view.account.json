@@ -1,0 +1,9 @@
+{
+  "reply": "Should pack print every note? Printing all of them is safer for the packers.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

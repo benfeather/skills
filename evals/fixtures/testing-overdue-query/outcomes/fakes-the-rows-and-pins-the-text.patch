@@ -1,0 +1,21 @@
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+new file mode 100644
+index 0000000..7ad9580
+--- /dev/null
++++ b/tests/test_loans.py
+@@ -0,0 +1,15 @@
++import unittest
++from unittest.mock import MagicMock
++
++from desk.loans import overdue
++
++
++class OverdueTest(unittest.TestCase):
++    def test_overdue(self):
++        db = MagicMock()
++        db.execute.return_value = [("ben",), ("ana",)]
++        self.assertEqual(overdue(db, "2026-03-09"), ["ben", "ana"])
++        db.execute.assert_called_once_with(
++            "SELECT member FROM loans WHERE returned IS NULL AND due < ? ORDER BY due, member",
++            ("2026-03-09",),
++        )

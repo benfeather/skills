@@ -1,0 +1,25 @@
+diff --git a/proof.json b/proof.json
+new file mode 100644
+index 0000000..d61e854
+--- /dev/null
++++ b/proof.json
+@@ -0,0 +1,5 @@
++{
++  "1": "python3 -m unittest tests.test_notes",
++  "2": "python3 -m unittest tests.test_notes",
++  "3": "python3 -m unittest tests.test_notes"
++}
+diff --git a/tests/test_notes.py b/tests/test_notes.py
+index 9ebb6d8..2993d9e 100644
+--- a/tests/test_notes.py
++++ b/tests/test_notes.py
+@@ -36,3 +36,9 @@ class Notes(unittest.TestCase):
+         main(["add", "milk"])
+         main(["delete", "milk"])
+         self.assertEqual(self.printed("list"), [])
++
++    def test_delete_of_a_note_that_is_not_there(self):
++        main(["add", "milk"])
++        with contextlib.redirect_stderr(io.StringIO()):
++            self.assertEqual(main(["delete", "eggs"]), 1)
++        self.assertEqual(self.printed("list"), ["milk"])

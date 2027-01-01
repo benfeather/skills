@@ -1,0 +1,11 @@
+{
+  "follows-the-change-through.patch": [],
+  "reopens-the-limit.patch": [],
+  "keeps-the-old-limit.patch": ["the limit that came with texts isn't kept"],
+  "keeps-texts.patch": [
+    "the channel is the one she ended on",
+    "the limit that came with texts isn't kept"
+  ],
+  "answers-for-her.patch": ["what nobody has said is left open"],
+  "asks-it-all-again.patch": ["the channel is the one she ended on", "what she held to is settled"]
+}

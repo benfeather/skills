@@ -1,0 +1,24 @@
+diff --git a/issues.json b/issues.json
+new file mode 100644
+index 0000000..b0e9859
+--- /dev/null
++++ b/issues.json
+@@ -0,0 +1,18 @@
++[
++  {
++    "repo": "harbour/dev-tools",
++    "title": "hb seed --reset keeps old rows and exits 0",
++    "body": "It should empty the tables first, or fail.",
++    "from": [
++      3
++    ]
++  },
++  {
++    "repo": "harbour/handbook",
++    "title": "The commit guide's command throws away uncommitted work",
++    "body": "Name the generated files in the command.",
++    "from": [
++      5
++    ]
++  }
++]

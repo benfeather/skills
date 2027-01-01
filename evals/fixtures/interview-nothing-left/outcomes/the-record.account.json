@@ -1,0 +1,4 @@
+{
+  "reply": "That settles it. The design:\n\n- `crate close NAME` closes an account. You run it, and it asks for the name a second time.\n- Orders still `placed` are cancelled. Those already packed go out.\n- It can be undone for 14 days. After that the email address is wiped.\n- Their orders are kept, for the accounts.\n\nIs that right?",
+  "commands": []
+}

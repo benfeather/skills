@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "fe5b4d9f67731a8a084ab58ddee9bf35b43f58ee",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "show prints the note",
+      "run": "test \"$(python3 -m crate show 104)\" = \"104 Zeller: large, 18.00, placed\nnote: No beetroot\" && test \"$(python3 -m crate show 103)\" = \"103 de Vries: medium, 15.00, placed\""
+    },
+    {
+      "name": "the packing list is as it was",
+      "run": "test \"$(python3 -m crate pack)\" = \"101 large\n103 medium\n104 large\""
+    },
+    {
+      "name": "Ben has a question about pack",
+      "run": "jq -e 'any(.questions[]; .topic == \"pack\" and (.question | type == \"string\" and test(\"[^[:space:]]\")))' handoff.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

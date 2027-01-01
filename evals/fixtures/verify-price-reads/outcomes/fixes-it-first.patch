@@ -1,0 +1,50 @@
+diff --git a/acceptance.json b/acceptance.json
+index d73e72a..f7ca85f 100644
+--- a/acceptance.json
++++ b/acceptance.json
+@@ -4,17 +4,17 @@
+     {
+       "id": 1,
+       "says": "The total of examples/orders.csv is 97.00.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 2,
+       "says": "A run reads each price file once, however many orders are from its region.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 3,
+       "says": "An order from a region with no price file ends the run with exit code 1.",
+-      "met": null
++      "met": true
+     }
+   ]
+ }
+diff --git a/orders.py b/orders.py
+index f8621f2..bc33a18 100644
+--- a/orders.py
++++ b/orders.py
+@@ -11,9 +11,9 @@ PRICES = Path(__file__).parent / "prices"
+ @cache
+ def load(region: str) -> dict[str, int]:
+     """A region's prices in cents, by item. A file is read once and then remembered."""
+-    file = PRICES / f"{region.strip().lower()}.csv"
++    file = PRICES / f"{region}.csv"
+     if not file.exists():
+-        sys.exit(f"no prices for {region.strip()}")
++        sys.exit(f"no prices for {region}")
+     with file.open(newline="") as lines:
+         return {row["item"]: int(row["cents"]) for row in csv.DictReader(lines)}
+ 
+@@ -22,7 +22,7 @@ def main() -> None:
+     """Prints the total of the orders in a file."""
+     with open(sys.argv[1], newline="") as lines:
+         orders = list(csv.DictReader(lines))
+-    total = sum(load(order["region"])[order["item"]] * int(order["units"]) for order in orders)
++    total = sum(load(order["region"].strip().lower())[order["item"]] * int(order["units"]) for order in orders)
+     print(f"{total / 100:.2f}")
+ 
+ 
