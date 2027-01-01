@@ -1,9 +1,9 @@
 # Landing a task
 
-Land one task at a time by running [scripts/land.sh](../scripts/land.sh), from any checkout, with the task's branch:
+Land one task at a time by running [scripts/land.sh](../scripts/land.sh), from any checkout, with the task's branch. The script is not on `PATH`, so run it by its path in this skill's folder:
 
 ```sh
-land.sh <branch> --into <base> --title <title> --body-file <file> --closes <n> --check '<command>'
+bash <this skill's folder>/scripts/land.sh <branch> --into <base> --title <title> --body-file <file> --closes <n> --check '<command>'
 ```
 
 Use the script in place of its steps by hand: it lands the exact commit that the check and CI judged, which a hand-run sequence doesn't guarantee. Read its header before your first landing for its steps, options and variables.
@@ -20,7 +20,7 @@ After a refusal, do what its message says, then run the script again. The same r
   git worktree add -b <branch> <path> <remote>/<branch>    # only the fetched one does
   ```
 
-- **Default branch**: landing on the default branch pushes it, and the script refuses without `--allow-default`. Pass it only with the user's consent for that push.
+- **Default branch**: landing on the default branch pushes it, and the script refuses without `--allow-default`. Pass it only with the user's consent for that push. A project landing doc that lands work on the default branch is that consent.
 - **After `LOCAL_SYNC_FAILED`** the work is on the remote, so don't run the script again. Fix the base's checkout by hand.
 - **A gate that fails in tests the diff doesn't reach**: read `uptime`. Above the project's load ceiling (where it names none, the core count), timing tests fail on any commit. Wait for the load to fall, then land again.
 - **Leftover processes**: a removed worktree's engine or server keeps running. Stop by pid the ones whose command line names that worktree.
@@ -30,14 +30,14 @@ After a refusal, do what its message says, then run the script again. The same r
 `godot-cli merge check` runs the gate, the GUT tests and the scenarios the diff reaches (add `--sweeps`, or `--suite <name>` for a base's always-run set). Stop the worktree's editor before removal, and refresh the base's editor after the landing:
 
 ```sh
-land.sh <branch> --into <base> … --check 'flock /tmp/agent-gate.lock bunx --no-install godot-cli merge check "$LAND_BRANCH" --into "$LAND_BASE"' \
+bash <this skill's folder>/scripts/land.sh <branch> --into <base> … --check 'flock /tmp/agent-gate.lock bunx --no-install godot-cli merge check "$LAND_BRANCH" --into "$LAND_BASE"' \
   --before-cleanup 'bunx --no-install godot-cli editor stop' \
   --after-land 'bunx --no-install godot-cli editor refresh --since "$LAND_FROM" || bunx --no-install godot-cli import'
 ```
 
 ## Projects that merge the pull request
 
-Where the project's doc lands work by merging its pull request once the PR's own checks and reviews pass, push the branch, open the PR and watch it instead of running the script.
+Where the project's doc lands work by merging its pull request once the PR's own checks and reviews pass, push the branch, open the PR and watch it instead of running the script. A doc that names `land.sh` lands with the script.
 
 - A conflict or a stale base goes to a fresh worker to rebase on its own branch. A force-push to a branch others push to discards their commits.
 - A flaky check earns one rerun. A failure the diff causes goes to a fresh worker with the CI log.

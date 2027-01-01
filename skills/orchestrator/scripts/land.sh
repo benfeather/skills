@@ -30,7 +30,7 @@ warn() { say "warning: $*"; }
 trap 'echo "land: FAILED: line $LINENO exited $?" >&2' ERR
 
 usage() {
-  sed -n '4,5p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '4,/^#$/{/^#$/!p;}' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 

@@ -308,5 +308,12 @@ lands --no-ci
 ! git -C "$main" rev-parse -q --verify "refs/heads/$branch" >/dev/null || fail "the local branch is kept"
 [[ -z $(git -C "$remote" branch --list "$branch") ]] || fail "the remote branch is kept"
 
+# --help names every flag the parser takes, so a flag added to one is added to the other.
+case='--help lists every flag'
+out=$(bash "$land" --help 2>&1) && fail "--help exited 0"
+for flag in $(sed -n '/^while ((\$# > 0)); do$/,/^done$/p' "$land" | grep -oE '^  --[a-z-]+' | sort -u); do
+  grep -qF -- "[$flag" <<<"$out" || fail "--help leaves out $flag"
+done
+
 ((failures == 0)) || exit 1
 echo "land_test: ok"

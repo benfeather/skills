@@ -54,9 +54,11 @@ You have no user to ask. Make each choice you can undo, and record what you chos
 
 ## Report
 
-Stop when the done criterion is met with the gate passing, or when all that is left waits on a blocker. Commit, checkpoint what is left, and end with the report. Keep it brief and leave the detail in your checkpoints.
+Stop when the done criterion is met with the gate passing, or when all that is left waits on a blocker. Commit, checkpoint what is left, and end with the report.
 
-- status: `done` or `blocked`
+When the orchestrator tells you to pause, stop at the next safe point instead: commit partial work with `WIP: ` first in the message, checkpoint, skip the gate and report `paused`. Keep it brief and leave the detail in your checkpoints.
+
+- status: `done`, `blocked` or `paused`
 - the head commit, its branch and its files
 - each check you ran with its verdict, the gate's included, and what you did not check
 - each blocker: the command, its output, the cause and the fix you propose
