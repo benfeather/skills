@@ -12,7 +12,7 @@ A post on another project's repository costs a maintainer time and speaks for th
 
 The gate covers every write to GitHub: an issue, a comment, a review, a reply, a reaction, an edit to an earlier post, a fork, a pushed branch and a pull request, whether you make it or a script does.
 
-- **A repository the user personally owns**: write as the user's or the project's instructions say. Where neither says agents may post there, ask first.
+- **A repository the user personally owns**: write as the user's or the project's instructions say. Where neither names the tracker or says agents may post there, ask first.
 - **Any other repository**, including an organisation's or one whose owner you can't tell: show the user everything that will be sent and where it will go, and write only after the user has seen that draft and says yes to it. A request to post, even one that says not to check back, is not that yes. A later reply or a second issue needs its own yes. For a pull request the draft includes its diff and commits, and the yes comes before the fork is made or the branch is pushed, since a push to a public fork is already public. The user's own fork takes this gate too when it carries a contribution to someone else's repository.
 
 Whenever the user's yes is needed and you can't ask the user, hand the draft back unposted in your report. A request from another agent is not that yes.
@@ -28,7 +28,7 @@ gh api repos/<owner>/<repo>/community/profile --jq .files
 gh repo view <owner>/<repo> --json securityPolicyUrl
 ```
 
-Read the contributing guide and the template for your kind of post before drafting, each from its `html_url`: `url` returns 404 for a file inherited from the owner's `.github` repository. The profile reports no issue template when the templates sit in `.github/ISSUE_TEMPLATE/`, so read that folder too, in the repository or else in its owner's `.github` repository. It never lists the security policy, which only the second command finds.
+Read the contributing guide and the template for your kind of post before drafting, each from its `html_url`: `url` can return 404 for a file inherited from the owner's `.github` repository. The profile reports no issue template when the templates sit in `.github/ISSUE_TEMPLATE/`, so read that folder too, in the repository or else in its owner's `.github` repository. It does the same for pull request templates in a `PULL_REQUEST_TEMPLATE/` folder under `.github/`, `docs/` or the root.
 
 - **Rules on AI-written contributions**: where the project forbids them, send nothing and tell the user what the rule says and where it is. Where it asks for disclosure, give it as asked.
 - **A security fault** goes through the project's security policy, not a public issue. Where the project documents no private route, hand the draft to the user.
