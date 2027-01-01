@@ -9,7 +9,7 @@ Get what the user knows and wants into a record a spec can be written from. Thei
 
 ## Rounds
 
-A round asks every decision that does not hang on an answer you lack, then waits. One question at a time makes the user the bottleneck.
+A round asks every decision that does not hang on an answer you lack, then waits for the reply. One question at a time makes the user the bottleneck.
 
 Give each question a number that stays unique for the whole interview, and a recommended answer worded so "yes" accepts it:
 
@@ -35,8 +35,10 @@ When the interview introduces or changes a domain term, load the `domain-modelin
 The interview is done when every fact is looked up and no decision is open except those the user deferred. Put the record to the user, worded so "yes" confirms it:
 
 - **Destination**: what is true when the work is done, in a sentence or two.
-- **Claims**: each a sentence the user would recognise, with how it will be observed.
+- **Claims**: each a sentence the user would recognise, with how it will be observed and what result shows it.
 - **Constraints**: what the user ruled in or out, beside the claim it limits.
-- **Fog**: each question raised and not settled, the deferred ones included.
+- **Fog**: each question raised and not settled, the deferred ones included, with your recommended answer. Where the user will decide only after trying something, say what they need to try.
 
-Wait for that yes before implementing the agreed design; a prototype during the interview is not that. After confirmation, give the record to the skill that called this one, or with no caller, then load the `to-spec` skill.
+Wait for that yes before implementing the agreed design; a prototype during the interview is not that. After confirmation, give the record to the skill that called this one. With no caller, the confirmed record ends the interview, unless the user also asked for a spec, tickets or the build: then load the `to-spec` skill.
+
+When the user cannot answer, because they say so or said at the start to carry on without them, do not wait on them: put each open decision in Fog, and hand the record on marked as unconfirmed, without the yes.

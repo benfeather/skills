@@ -5,14 +5,14 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 
 ## Workflow
 
-[Start](skills/start/SKILL.md) defines where to enter the workflow. A change Ben can state in one sentence can go straight to implementation and verification.
+Enter the workflow at the step the work has reached, judged from what exists, and go only as far as the user asked. `/start` is the user's way in, and agents can't invoke it: follow this list. A change Ben can state in one sentence can go straight to implementation and verification.
 
-1. **Start** with a rough outline of the idea or feature. Invoke `start` to identify the next step.
+1. **Start** with a rough outline of the idea or feature.
 2. **Grill** with `interview` until Ben and the agent agree on the design.
 3. **Prototype** with `prototype` when trying alternatives can settle a design question. Bring the result back to the interview.
 4. **Write the spec** with `to-spec`. Publish the decisions and identify any open questions.
 5. **Create tickets** with `to-tickets`. Record which tickets block others.
-6. **Implement** a single ticket in this thread if it fits in context. Use `orchestrator` for parallel tickets or larger work. Each worker must verify its ticket before handing it back for review.
+6. **Implement** tickets in this thread, one at a time, when they fit in context: verify and [land](docs/agents/landing.md) each before the next starts. Use `orchestrator` for parallel tickets or larger work. Each worker must verify its ticket before handing it back for review.
 7. **Audit comments** with `audit-comments`. Trim comments in the diff to what future readers need.
 8. **Review** the diff in a fresh context with `code-review`. Check it against the spec, tickets and coding standards.
 9. **Run a retrospective** on the thread with `retrospective`. File follow-up issues for obstacles that slowed agents down.
@@ -39,7 +39,7 @@ Each skill lives at `skills/<name>/SKILL.md`. The folder name must match the ski
 | [`orchestrator`](skills/orchestrator/SKILL.md)             | Assign tickets to subagents, define each worker’s responsibilities and land the work through pull requests.                                                         |
 | [`prototype`](skills/prototype/SKILL.md)                   | Answer a design question with a throwaway prototype. Use a shareable HTML file for state or logic, or switch between distinct UI variants on one route.             |
 | [`retrospective`](skills/retrospective/SKILL.md)           | After a session, rank improvements to navigation, automated checks, coding standards, agent instructions and tooling by severity.                                   |
-| [`start`](skills/start/SKILL.md)                           | Find the right entry point in the [workflow](#workflow).                                                                                                            |
+| [`start`](skills/start/SKILL.md)                           | The user's `/start` command: find the entry point in the [workflow](#workflow).                                                                                     |
 | [`testing`](skills/testing/SKILL.md)                       | Write tests that catch real failures and keep CI fast.                                                                                                              |
 | [`to-spec`](skills/to-spec/SKILL.md)                       | Turn the existing conversation into a spec and publish it to the issue tracker without another interview.                                                           |
 | [`to-tickets`](skills/to-tickets/SKILL.md)                 | Split the agreed design into tracked tickets with explicit blockers.                                                                                                |
