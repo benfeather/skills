@@ -1,6 +1,6 @@
 ---
 name: audit-comments
-description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state a constraint the code can't show. Use when a ticket's change is ready for code review, or when asked to audit or clean up the comments.
+description: Audits a diff's comments, removing the redundant, stale and misleading and keeping those that state what the code can't show. Use when a change is ready for code review, or asked to audit, clean up or strip comments, or told code is over-commented.
 ---
 
 # Audit comments
@@ -11,9 +11,9 @@ Audit a finished change's comments against one rule: a comment states only a con
 
 The diff or files the user names. Otherwise the branch's changes since its merge base with the default branch, uncommitted work included.
 
-List the comments with `python3 <this skill's directory>/scripts/comments.py`, run from inside the repository. When the user named files, add `--` and their paths. Exit status 3 means the list is incomplete: read the files it reports as skipped yourself. When a program it needs is missing and can't be supplied, find the comments by hand.
+List the comments with `python3 <this skill's directory>/scripts/comments.py`, run from inside the repository. When the user named files, add `--` and their paths. When the user named a baseline, add `--base <ref>` instead. When the list is empty and the user named a finished change, such as work already committed on the default branch, rerun with `--base` at the commit before that change. Exit status 3 means the list is incomplete: read the files it reports as skipped yourself. Exit status 2 is an error with no list, not an empty audit: do what its message says. When a program it needs is missing and can't be supplied, find the comments by hand.
 
-For a diff, the script ties a comment to the one statement that follows it, and a comment above a file's first code to the whole file. Read the comments around the changed code for any that it missed, such as one that describes several statements.
+For a diff, the script lists a comment when the change touched its lines or the code it is attached to: the code that follows it, for a trailing comment the code before it on its line, for a docstring its definition, and for a comment above a file's first code the whole file. Read the comments around the changed code for any that it missed, such as one that describes several statements.
 
 Markdown prose and fenced examples are outside this audit.
 

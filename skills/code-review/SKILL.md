@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews the diff from a fixed baseline against the repository's standards, Fowler's code smells and the issue or spec it implements. Use when asked to review a branch, a PR, uncommitted work or the changes since a commit.
+description: Reviews a diff from a fixed baseline against the repository's standards, Fowler's code smells and the issue or spec it implements. Use when asked to review or look over a branch, PR, commit or uncommitted work, or whether a change is ready to merge.
 compatibility: Requires Git.
 ---
 
@@ -8,13 +8,13 @@ compatibility: Requires Git.
 
 The reviewer reports and changes no files: whoever wrote the change fixes it.
 
-If you wrote the change, hand the review to a fresh agent. Pick its model in this order: the user's stated choice, the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, on another model family than yours when one is available. Its brief names this skill to load, the target, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say so in the report.
+If you wrote the change, hand the review to a fresh agent. A workflow's review step is that agent's, so an author who reaches it hands over and does not review their own change. Pick its model in this order: the user's stated choice, the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, on another model family than yours when one is available. Its brief names this skill to load, the target, the baseline, the spec, the standards files, what the change is for and what it leaves out on purpose. With no agent to hand to, review it yourself and say so in the report.
 
 ## The diff
 
 Settle two things before reading anything: the **target**, the change under review, and the **baseline** it is compared with.
 
-- **A branch, PR or commit.** The baseline is the one you were given, or else the default branch; say which in the report. Resolve both to commits and diff them, whichever branch is checked out:
+- **A branch, PR or commit.** The baseline is the one you were given, or else the default branch for a branch, its base for a PR, and its parent (`<commit>^`) for a commit; say which in the report. Resolve a PR to its base and head commits first: on GitHub, `gh pr view <pr> --json baseRefOid,headRefOid`, fetching the head when it isn't local. Resolve both to commits and diff them, whichever branch is checked out:
 
   ```sh
   git rev-parse --verify '<baseline>^{commit}'
@@ -28,6 +28,8 @@ Settle two things before reading anything: the **target**, the change under revi
   git diff <baseline>
   git ls-files --others --exclude-standard
   ```
+
+- **A checked-out target with uncommitted or untracked files.** They are in the review unless the user limited it to commits. Use the second form, with `git merge-base <baseline> HEAD` as its baseline.
 
 The report records the baseline and the target as commit ids. Uncommitted work has no id, so record what you read: save `git diff <baseline>` and a copy of each untracked file to a folder outside the repository, and name its path.
 
