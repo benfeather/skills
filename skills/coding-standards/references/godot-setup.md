@@ -29,6 +29,6 @@ gdscript_formatter_exclude = true
 
 **Tests**: GUT vendored in `addons/gut`, at the release matching the engine, with tests in `tests/` mirroring the source tree, run by `godot-cli test`.
 
-**Editor bridge**: godot_mcp_toolkit vendored in `addons/godot_mcp_toolkit` and enabled in `project.godot`. Commit the `.mcp.json` its dock writes at the root, with its bridge version pinned to the add-on's. Agents drive the editor through it, as the `godot` skill's editing doc describes.
+**Editor bridge**: godot_mcp_toolkit vendored in `addons/godot_mcp_toolkit` and enabled in `project.godot`. Commit the `.mcp.json` its dock writes at the root, with its bridge version pinned to the add-on's. Agents drive the editor through it, as the `godot` skill describes.
 
 **Git**: commit `.uid` sidecars and ignore `.godot/`.

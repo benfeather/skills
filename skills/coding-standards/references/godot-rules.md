@@ -1,6 +1,6 @@
 # GDScript
 
-Godot 4, statically typed. The formatter, gdlint and the untyped-declaration error enforce the style guide's mechanics, so the rules here are the ones those checks miss. Load the `godot` skill for architecture, lifetimes, engine traps and how to run tests.
+Godot 4, statically typed. The formatter, gdlint and the untyped-declaration error enforce the style guide's mechanics, so the rules here are the ones those checks miss. Load the `godot` skill for engine traps and how to run the engine.
 
 ## Typing
 

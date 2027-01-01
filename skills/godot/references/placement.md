@@ -1,23 +1,6 @@
-# Placement audit
+# Placement audit: mounts and limits
 
-`godot-cli scene placement-audit` builds a scene and finds the props that float over what is under them and the pairs that clip into each other. Run it after placing props, by hand or by a procedural placer: a screenshot rarely shows either fault. Its `--help` lists the flags, the report and the audit file's fields.
-
-```json
-{
-  "scene": "res://levels/town.tscn",
-  "setup": "res://tools/audit_hook.gd",
-  "areas": [{ "name": "market", "node": "Districts/Market" }],
-  "goto": "tp {x} {y} {z}"
-}
-```
-
-Only `scene` is required. A scene that needs building or dressing gives `setup`, the hook of [captures.md](captures.md), which awaits its placers. The hook takes its seed from `OS.get_environment("GODOT_CLI_SEED")`. Audit several seeds with one run each: a layout fault rarely shows in every seed.
-
-## Fix a finding
-
-1. Audit before the change: `scene placement-audit audit.json --seed 3 --out .tmp/audit/before`.
-2. **Fix the placer, not the piece.** A floating or clipping prop comes from a wrong height, a missing ray to the ground or a missing spacing rule, and the fix clears every piece it placed. Never mark a piece to silence its finding.
-3. Audit again into another folder, then compare: `scene placement-audit compare .tmp/audit/before/report.json .tmp/audit/after/report.json`. The fix is done when it has no new findings.
+Fix the placer, not the piece: a floating or clipping prop comes from a wrong height, a missing ray to the ground or a missing spacing rule, and that fix clears every piece it placed. Never mark a piece to silence its finding.
 
 ## Mounts
 
