@@ -8,6 +8,8 @@ the dev shell its programs alone.
 import hashlib
 import os
 import platform
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -56,6 +58,7 @@ def seal(scratch: Path) -> str | None:
     machine = dict(os.environ)
     home = scratch / "home"
     home.mkdir()
+    (home / ".gitconfig").write_text("[advice]\n\tdefaultBranchName = false\n")
     programs = [each for each in machine.get("PATH", "").split(":") if each.startswith(STORE)]
     path = ":".join(programs)
     is_named = (
@@ -83,3 +86,16 @@ def seal(scratch: Path) -> str | None:
     system = [f"{each}\0{_named(each)}" for each in SYSTEM if os.path.exists(each)]
     settings = [f"{name}\0{value}" for name, value in sorted(kept.items())]
     return "\n".join([platform.platform(), os.path.realpath(sys.executable), *system, *settings])
+
+
+def settle() -> None:
+    """Has the programs that fill a cache in the home do so once, before several start at a time.
+
+    The first runs of gdformat race to make its cache's folder, and those that lose fail (gdtoolkit
+    4.5.0, `Parser._get_parser`).
+    """
+    if shutil.which("gdformat") is None:
+        return
+    script = Path.home() / "first.gd"
+    script.write_text("extends Node\n")
+    subprocess.run(["gdformat", "--check", script], check=True, capture_output=True)

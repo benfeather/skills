@@ -40,7 +40,7 @@ from typing import Any
 
 from cores import free_cores
 from passes import Passes
-from sealed import seal
+from sealed import seal, settle
 
 # How many of the slowest cases the summary names.
 SLOWEST = 5
@@ -349,6 +349,8 @@ def test_sealed(
     for folder in reused:
         print(f"{folder.name}: passed before on the same files")
     tested = [folder for folder in folders if folder not in reused]
+    if tested:
+        settle()
     reports = test_fixtures(tested, None, shard)
     if shard.of == 1:
         passes.record(each for each in tested if not reports[each.name].problems)
