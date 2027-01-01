@@ -18,7 +18,7 @@ Audit the instruction text the user names, or else the repository's `AGENTS.md`,
 
 The arms differ only in the passage. Each is a condition folder holding the text under test: a skill in `skills/<name>/`, or the text of `AGENTS.md` or `CLAUDE.md` as the folder's `AGENTS.md`. Where the passage is in a skill, that `AGENTS.md` is the same line in both arms, telling the agent to load the skill.
 
-The arm with the passage is `--condition`. The arm without it is the `keep.baseline` of every case, written as its folder's bare name, so run from the folder that holds it. Name neither arm `none`, `ours` or `upstream`, which the harness keeps for conditions of its own:
+The arm with the passage is `--condition`. The arm without it is the `keep.baseline` of every case, written as its folder's bare name, so run from the folder that holds it. Name neither arm `none`, `ours` or `upstream`, which `skill-evals` keeps for conditions of its own:
 
 ```sh
 <this skill's directory>/scripts/evals.sh prove --cases <case>,<case> --condition <arm with the passage> --runs <runs>
