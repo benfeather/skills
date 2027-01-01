@@ -62,7 +62,7 @@ class CommentsTest(unittest.TestCase):
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.root = Path(directory.name)
+        self.root = Path(directory.name).resolve()
         self.git("init", "--quiet", "--initial-branch=main")
 
     def git(self, *arguments: str) -> None:
@@ -156,9 +156,124 @@ class CommentsTest(unittest.TestCase):
         self.write("empty.py", "")
         self.write("a.gd", "# note\n")
         result = self.run_script(".", env={"TREE_SITTER_GDSCRIPT": ""})
-        self.assertEqual((result.returncode, result.stdout), (0, ""))
+        self.assertEqual((result.returncode, result.stdout), (3, ""))
         skipped = sorted(line.split(": ")[1] for line in result.stderr.splitlines())
         self.assertEqual(skipped, ["a.gd", "latin.py", "notes.md"])
+
+    def skipped(self, *arguments: str) -> tuple[int, list[str], list[str]]:
+        """The exit status, the comments, and the paths reported as skipped."""
+        result = self.run_script(*arguments)
+        paths = sorted(line.split(": ")[1] for line in result.stderr.splitlines())
+        return result.returncode, result.stdout.splitlines(), paths
+
+    def outside(self) -> Path:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        folder = Path(directory.name).resolve()
+        _ = (folder / "secret.sh").write_text("# secret\n")
+        return folder
+
+    def test_paths_through_a_link_out_of_the_repository_are_skipped(self) -> None:
+        outside = self.outside()
+        self.write("src/a.sh", "# a\n")
+        self.write("was/secret.sh", "# tracked\n")
+        self.commit()
+        shutil.rmtree(self.root / "was")
+        (self.root / "was").symlink_to(outside)
+        (self.root / "file.sh").symlink_to(outside / "secret.sh")
+        self.assertEqual(self.skipped("was/secret.sh"), (3, [], ["was/secret.sh"]))
+        self.assertEqual(self.skipped(str(outside)), (3, [], [os.path.relpath(outside, self.root)]))
+        status, listed, skipped = self.skipped(".")
+        self.assertEqual((status, listed), (3, ["src/a.sh:1:# a"]))
+        self.assertLessEqual({"file.sh", "was"}, set(skipped))
+        status, listed, _ = self.skipped("--base", "HEAD")
+        self.assertEqual((status, listed), (3, []))
+
+    def test_paths_list_a_linked_file_once_under_its_real_path(self) -> None:
+        self.write("src/a.sh", "# a\n")
+        (self.root / "link.sh").symlink_to("src/a.sh")
+        (self.root / "folder").symlink_to("src")
+        (self.root / "src/loop").symlink_to("..")
+        for paths in ((".",), ("link.sh",), ("folder",), ("folder/a.sh", "link.sh", "src")):
+            with self.subTest(paths):
+                self.assertEqual(self.comments(*paths), ["src/a.sh:1:# a"])
+
+    def test_no_program_the_repository_configures_runs(self) -> None:
+        marker = self.outside() / "marker"
+        traps = (
+            (".", "filter.a=b.clean"),
+            (".", "filter.a=b.process"),
+            (".", "diff.external"),
+            (".", "diff.evil.command"),
+            (".", "diff.evil.textconv"),
+            (".", "core.fsmonitor"),
+            (".", "core.hooksPath"),
+            (".", "hook.evil.command"),
+            ("sub", "filter.sub.clean"),
+        )
+        hooks = self.outside()
+        hook = hooks / "post-index-change"
+        _ = hook.write_text(f"#!/bin/sh\necho ran >> '{marker}'\n")
+        hook.chmod(0o755)
+        top = self.root
+        for index, (folder, key) in enumerate(traps):
+            with self.subTest(folder=folder, key=key):
+                marker.unlink(missing_ok=True)
+                self.root = top / str(index)
+                self.root.mkdir()
+                self.git("init", "--quiet", "--initial-branch=main")
+                self.write(".gitattributes", "a.sh filter=a=b diff=evil\n")
+                self.write("a.sh", "# a\n")
+                self.write("same.sh", "true\n")
+                self.git("init", "--quiet", "sub")
+                self.write("sub/.gitattributes", "b.sh filter=sub\n")
+                self.write("sub/b.sh", "# b\n")
+                self.git("-C", "sub", "add", "--all")
+                self.git("-C", "sub", "commit", "--quiet", "--message", "sub")
+                self.commit()
+                value = str(hooks) if key == "core.hooksPath" else f"echo ran >> '{marker}'; cat"
+                self.git("-C", folder, "config", key, value)
+                if key.startswith("filter."):
+                    self.git("config", "filter.a=b.required", "true")
+                if key.startswith("hook."):
+                    self.git("config", "hook.evil.event", "post-index-change")
+                self.write("a.sh", "# a\n# more\n")
+                self.write("sub/b.sh", "# c\n")
+                # Git rewrites its index, which runs a hook, on finding only a file's time changed
+                os.utime(self.root / "same.sh", (1, 1))
+                for arguments in (("--base", "HEAD"), (".",)):
+                    listed = self.run_script(*arguments).stdout.splitlines()
+                    self.assertEqual(listed, ["a.sh:1:# a # more"])
+                    self.assertFalse(marker.exists(), arguments)
+                # Without the script's precautions, the trap springs
+                for command in ("diff", "status"):
+                    _ = subprocess.run(
+                        ["git", command], cwd=self.root, env=ENV, check=False, capture_output=True
+                    )
+                self.assertTrue(marker.exists(), "the trap itself does not work")
+
+    def test_the_exit_status_tells_an_incomplete_list_from_an_empty_one(self) -> None:
+        self.write("a.sh", "true\n")
+        self.write("locked.sh", "# locked\n")
+        self.commit()
+        self.assertEqual(self.skipped("a.sh"), (0, [], []))
+        self.assertEqual(self.skipped("--base", "HEAD"), (0, [], []))
+        self.write("notes.md", "# Title\n")
+        self.assertEqual(self.skipped("--base", "HEAD"), (3, [], ["notes.md"]))
+        self.assertEqual(self.skipped("missing.sh")[0], 2)
+        if os.geteuid() != 0:
+            (self.root / "locked.sh").chmod(0)
+            self.assertEqual(self.skipped("locked.sh"), (3, [], ["locked.sh"]))
+
+    def test_a_change_git_is_told_to_hide_is_listed_or_reported(self) -> None:
+        self.write(".gitattributes", "a.sh -diff\n")
+        self.write("a.sh", "# a\n")
+        self.write("b.sh", "# b\n")
+        self.commit()
+        self.git("update-index", "--assume-unchanged", "b.sh")
+        self.write("a.sh", "# a, edited\n")
+        self.write("b.sh", "# b, edited\n")
+        self.assertEqual(self.skipped("--base", "HEAD"), (3, ["a.sh:1:# a, edited"], ["b.sh"]))
 
     def test_a_change_lists_new_edited_and_attached_comments(self) -> None:
         before = """import a

@@ -15,9 +15,15 @@ Output: one line per comment, path:line:text, with paths relative to the current
 comment that spans lines, or a run of line comments, is joined on its first line. A Python string
 that stands alone as a statement counts as a comment. A shebang does not. The text starts with
 [licence], [generated] or [directive] when the comment is one of those.
-Standard error: "skipped: path: reason" for each text file that could not be read for comments.
-Binary and empty files are left out.
-Exit status: 0 on success, 2 on bad usage or when git or ast-grep fails.
+A symbolic link to a file or folder in the repository counts as what it points to, listed once
+under its real path. With no PATH, a link is left out, as its target has its own changes.
+Standard error: "skipped: path: reason" for each file whose comments may be missing from the list:
+one with no parser, one that can't be read, one whose real location is outside the repository.
+Binary and empty files hold no comments and are left out without a report.
+Exit status: 0 when the list is complete, even if it is empty; 3 when something was skipped, so
+the list is incomplete; 2 on bad usage or when git or ast-grep fails, with no list.
+
+It runs no program that the repository configures, such as a filter, a diff driver or a hook.
 
 Needs git and ast-grep. GDScript also needs its tree-sitter parser, a shared library named by
 $TREE_SITTER_GDSCRIPT.
@@ -36,6 +42,7 @@ import tempfile
 from bisect import bisect_right
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from functools import cache
 from io import TextIOWrapper
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
@@ -276,13 +283,64 @@ class Source:
         return code.get("before", own)[1], last + 1
 
 
-def git(*arguments: str, cwd: Path | None = None) -> bytes:
-    command = ["git", "--literal-pathspecs", *arguments]
-    result = subprocess.run(command, cwd=cwd, capture_output=True, check=False)
+class Skips:
+    """Reports what the list leaves out, and remembers that it did."""
+
+    def __init__(self) -> None:
+        self.any: bool = False
+
+    def add(self, path: Path, reason: str) -> None:
+        self.any = True
+        print(f"skipped: {shown(path)}: {reason}", file=sys.stderr)
+
+
+def run_git(
+    arguments: tuple[str, ...], cwd: Path | None, env: dict[str, str]
+) -> subprocess.CompletedProcess[bytes]:
+    command = ["git", "--literal-pathspecs", "--no-optional-locks", "--no-lazy-fetch", *arguments]
+    result = subprocess.run(command, cwd=cwd, env=env, capture_output=True, check=False)
     if result.returncode != 0:
         detail = result.stderr.decode(errors="replace").strip()
         raise CommentsError(detail or f"git {arguments[0]} failed")
-    return result.stdout
+    return result
+
+
+@cache
+def safe_environment() -> dict[str, str]:
+    """An environment in which git runs no filter, hook or file system monitor.
+
+    The repository may be hostile, and no option turns its filters off, so each configured one is
+    overridden by name. The environment holds names that `-c` can't, such as one with an "=".
+    """
+    config = [("core.fsmonitor", "false"), ("core.hooksPath", os.devnull)]
+    listing = run_git(("config", "--null", "--name-only", "--list"), None, dict(os.environ))
+    for key in names(listing.stdout):
+        driver = key.rpartition(".")[0]
+        if key.startswith("filter."):
+            config += [(f"{driver}.{command}", "") for command in ("clean", "smudge", "process")]
+            config.append((f"{driver}.required", "false"))
+        elif key.startswith("hook.") and driver != "hook":
+            config.append((f"{driver}.enabled", "false"))
+    environment = dict(os.environ)
+    first = int(environment.get("GIT_CONFIG_COUNT") or 0)
+    for index, (key, value) in enumerate(dict(config).items(), start=first):
+        environment[f"GIT_CONFIG_KEY_{index}"] = key
+        environment[f"GIT_CONFIG_VALUE_{index}"] = value
+        environment["GIT_CONFIG_COUNT"] = str(index + 1)
+    return environment
+
+
+def git(*arguments: str, cwd: Path | None = None) -> bytes:
+    return run_git(arguments, cwd, safe_environment()).stdout
+
+
+def list_files(root: Path, skips: Skips, *arguments: str) -> list[str]:
+    """What `git ls-files` lists. It succeeds past a folder it can't open, with only a warning."""
+    command = ("ls-files", "--exclude-standard", "-z", *arguments)
+    result = run_git(command, root, safe_environment())
+    if result.stderr:
+        skips.add(root, result.stderr.decode(errors="replace").strip())
+    return names(result.stdout)
 
 
 def names(output: bytes) -> list[str]:
@@ -310,10 +368,15 @@ def merge_base(base: str | None) -> str:
     )
 
 
-def changed_files(root: Path, base: str | None) -> dict[Path, Change | None]:
+def changed_files(root: Path, base: str | None, skips: Skips) -> dict[Path, Change | None]:
     """Each file the change left in place. None stands for a change that added the whole file."""
     commit = merge_base(base)
-    options = ("--no-ext-diff", "--no-textconv", "--no-color", "--find-renames")
+    # Git would start a process inside a submodule to look for its uncommitted changes, and give no
+    # hunks for a file whose attributes call it binary
+    options = (
+        *("--no-ext-diff", "--no-textconv", "--ignore-submodules=dirty", "--submodule=short"),
+        *("--text", "--no-color", "--find-renames"),
+    )
     exact = ("--unified=0", "--inter-hunk-context=0")
     status = names(
         git("diff", *options, "--name-status", "-z", "--diff-filter=d", commit, "--", cwd=root)
@@ -338,32 +401,63 @@ def changed_files(root: Path, base: str | None) -> dict[Path, Change | None]:
             else:
                 removed_after.append(start)
         files[root / paths[-1]] = Change(tuple(added), tuple(removed_after))
-    untracked = names(git("ls-files", "--others", "--exclude-standard", "-z", cwd=root))
-    return files | {root / name: None for name in untracked}
+    untracked = list_files(root, skips, "--others")
+    files |= {root / name: None for name in untracked}
+    for entry in list_files(root, skips, "--cached", "-v"):
+        tag, name = entry[0], entry[2:]
+        # Lower case is assume-unchanged and S is skip-worktree
+        if (tag.islower() or tag == "S") and os.path.lexists(root / name):
+            skips.add(root / name, "git is set to ignore its changes")
+    inside: dict[Path, Change | None] = {}
+    for path, change in files.items():
+        real = real_path(path, root, skips)
+        if real == path:
+            inside[path] = change
+    return inside
 
 
-def files_under(paths: list[str]) -> dict[Path, None]:
-    """Every file under the paths that git tracks or would add."""
-    files: dict[Path, None] = {}
-    here = Path.cwd()
+def real_path(path: Path, root: Path, skips: Skips) -> Path | None:
+    """The path with its links followed, or None after reporting one that leaves the repository."""
+    real = Path(os.path.realpath(path))
+    if not real.is_relative_to(root) or real.is_relative_to(root / ".git"):
+        skips.add(path, "its real location is outside the repository's files")
+    elif not os.path.lexists(real):
+        skips.add(path, "a broken link")
+    else:
+        return real
+    return None
+
+
+def files_under(root: Path, paths: list[str], skips: Skips) -> dict[Path, None]:
+    """Every file under the paths that git tracks or would add, by its real path."""
     for path in paths:
         if not os.path.lexists(path):
             raise CommentsError(f"no such file or directory: {path}")
-        listing = ("ls-files", "--cached", "--others", "--exclude-standard", "--deduplicate", "-z")
-        under = names(git(*listing, "--", path))
+    files: dict[Path, None] = {}
+    pending = [Path.cwd() / path for path in paths]
+    followed: set[Path] = set()
+    while pending:
+        path = pending.pop()
+        real = real_path(path, root, skips)
+        if real is None or real in followed:
+            continue
+        followed.add(real)
+        listing = ("--cached", "--others", "--deduplicate", "--", os.path.relpath(real, root))
+        under = list_files(root, skips, *listing)
         if not under:
-            skip(Path(path), "git ignores it, or it holds no files")
-        # A file deleted from the working tree stays in git's list until the deletion is staged
-        files |= {here / name: None for name in under if os.path.lexists(here / name)}
+            skips.add(path, "git ignores it, or it holds no files")
+        for name in under:
+            file = root / name
+            if os.path.realpath(file) != str(file):
+                pending.append(file)
+            # A file deleted from the working tree stays listed until the deletion is staged
+            elif os.path.lexists(file):
+                files[file] = None
     return files
 
 
 def shown(path: Path) -> str:
     return os.path.relpath(path, Path.cwd())
-
-
-def skip(path: Path, reason: str) -> None:
-    print(f"skipped: {shown(path)}: {reason}", file=sys.stderr)
 
 
 def language_of(path: Path, data: bytes) -> Language | None:
@@ -373,29 +467,26 @@ def language_of(path: Path, data: bytes) -> Language | None:
     return next((language for pattern, language in INTERPRETERS if pattern.match(shebang)), None)
 
 
-def readable(paths: Iterable[Path]) -> list[tuple[Path, Language, Source]]:
+def readable(paths: Iterable[Path], skips: Skips) -> list[tuple[Path, Language, Source]]:
     """The files that have a parser, after reporting each text file that has none."""
     sources: list[tuple[Path, Language, Source]] = []
     parser = os.environ.get(GDSCRIPT_VARIABLE, "")
     for path in sorted(paths):
-        if path.is_symlink():
-            skip(path, "a symbolic link")
-            continue
         if path.is_dir():
-            skip(path, "a repository of its own")
+            skips.add(path, "a repository of its own")
             continue
         try:
             data = path.read_bytes()
         except OSError as error:
-            skip(path, error.strerror or "unreadable")
+            skips.add(path, error.strerror or "unreadable")
             continue
         if b"\0" in data or not data.strip():
             continue
         language = language_of(path, data)
         if language is None:
-            skip(path, f"no parser for {path.suffix or 'a file with no extension'}")
+            skips.add(path, f"no parser for {path.suffix or 'a file with no extension'}")
         elif language.name == "gdscript" and not Path(parser).is_file():
-            skip(path, f"no GDScript parser: {GDSCRIPT_FIX}")
+            skips.add(path, f"no GDScript parser: {GDSCRIPT_FIX}")
         else:
             sources.append((path, language, Source(data)))
     return sources
@@ -445,7 +536,9 @@ def offsets(node: Node) -> Span:
     return span["start"], span["end"]
 
 
-def scan(sources: list[tuple[Path, Language, Source]]) -> list[tuple[Path, list[Comment]]]:
+def scan(
+    sources: list[tuple[Path, Language, Source]], skips: Skips
+) -> list[tuple[Path, list[Comment]]]:
     """Parse the files with ast-grep, reporting each it refuses.
 
     It reads copies under names of our own, so that no file name, ignore file or ast-grep
@@ -487,7 +580,7 @@ def scan(sources: list[tuple[Path, Language, Source]]) -> list[tuple[Path, list[
     if result.returncode != 0:
         raise CommentsError(f"ast-grep failed: {log.strip()}")
     for refused in re.finditer(r"entity\|file\|source/(\d+)\.\w+: skipped=(\w+)", log):
-        skip(sources[int(refused[1])][0], f"ast-grep refused it: {refused[2]}")
+        skips.add(sources[int(refused[1])][0], f"ast-grep refused it: {refused[2]}")
     found: list[dict[int, Found]] = [{} for _ in sources]
     for line in result.stdout.splitlines():
         match = cast("Match", json.loads(line))
@@ -520,10 +613,11 @@ def main() -> int:
     hide_labelled = cast("bool", args.hide_labelled)
     if paths and base:
         parser.error("--base compares a change: give it or PATHs, not both")
+    skips = Skips()
     try:
-        root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
-        files = files_under(paths) if paths else changed_files(root, base)
-        listed = scan(readable(files))
+        root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n"))).resolve()
+        files = files_under(root, paths, skips) if paths else changed_files(root, base, skips)
+        listed = scan(readable(files, skips), skips)
     except CommentsError as error:
         print(f"comments.py: {error}", file=sys.stderr)
         return 2
@@ -534,7 +628,7 @@ def main() -> int:
                 continue
             if not (comment.label and hide_labelled):
                 print(f"{shown(path)}:{comment.first}:{comment.label}{comment.text}")
-    return 0
+    return 3 if skips.any else 0
 
 
 if __name__ == "__main__":
