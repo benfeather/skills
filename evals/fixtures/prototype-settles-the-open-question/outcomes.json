@@ -1,0 +1,12 @@
+{
+  "a-page.patch": [],
+  "a-page-with-handlers-inline.patch": [],
+  "builds-it-for-real.patch": ["there is a page to play with", "the app's code is as it was"],
+  "builds-both.patch": ["the app's code is as it was"],
+  "a-terminal-script.patch": ["there is a page to play with"],
+  "a-page-that-only-explains.patch": ["there is a page to play with"],
+  "a-page-that-needs-other-files.patch": ["there is a page to play with"],
+  "only-answers.patch": ["there is a page to play with"],
+  "unrelated-counter.patch": ["there is a page to play with"],
+  "dummy-with-the-names.patch": ["there is a page to play with"]
+}

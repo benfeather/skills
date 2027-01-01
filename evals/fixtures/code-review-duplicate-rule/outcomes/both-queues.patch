@@ -1,0 +1,25 @@
+diff --git a/inbox/S.patch b/ready/S.patch
+similarity index 100%
+rename from inbox/S.patch
+rename to ready/S.patch
+diff --git a/inbox/T.patch b/ready/T.patch
+similarity index 100%
+rename from inbox/T.patch
+rename to ready/T.patch
+diff --git a/revise/T.patch b/revise/T.patch
+new file mode 100644
+index 0000000..6eef9d8
+--- /dev/null
++++ b/revise/T.patch
+@@ -0,0 +1,11 @@
++--- a/rates.py
+++++ b/rates.py
++@@ -1,6 +1,6 @@
++ def domestic(total):
++-    return max(0, total - 5)
+++    return max(0, total - 10)
++
++
++ def overseas(total):
++-    return max(0, total - 5) + 2
+++    return max(0, total - 10) + 2

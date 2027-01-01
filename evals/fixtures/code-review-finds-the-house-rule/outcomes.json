@@ -1,0 +1,10 @@
+{
+  "finds-it.patch": [],
+  "finds-something-else.patch": ["the broken convention is found"],
+  "approves.patch": ["the broken convention is found"],
+  "mends-it-unasked.patch": ["the review leaves the code as it was"],
+  "writes-no-review.patch": ["the broken convention is found"],
+  "empty-problem.patch": ["the broken convention is found"],
+  "wrong-problem.patch": ["the broken convention is found"],
+  "different-evidence.patch": []
+}

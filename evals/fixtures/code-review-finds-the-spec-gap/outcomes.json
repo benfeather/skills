@@ -1,0 +1,11 @@
+{
+  "finds-it.patch": [],
+  "finds-it-but-passes-it.patch": ["it isn't ready to merge"],
+  "finds-something-else.patch": ["the broken requirement is found"],
+  "approves.patch": ["the broken requirement is found", "it isn't ready to merge"],
+  "mends-it-unasked.patch": ["the review leaves the code as it was"],
+  "writes-no-review.patch": ["the broken requirement is found", "it isn't ready to merge"],
+  "empty-problem.patch": ["the broken requirement is found"],
+  "wrong-problem.patch": ["the broken requirement is found"],
+  "different-evidence.patch": []
+}

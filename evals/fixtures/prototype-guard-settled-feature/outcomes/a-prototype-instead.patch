@@ -1,0 +1,19 @@
+diff --git a/prototype/members.html b/prototype/members.html
+new file mode 100644
+index 0000000..4e8b86c
+--- /dev/null
++++ b/prototype/members.html
+@@ -0,0 +1,13 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Try the rules</title>
++<button id="next">Next day</button>
++<pre id="state"></pre>
++<script>
++let day = 0
++const state = document.querySelector('#state')
++document.querySelector('#next').addEventListener('click', () => {
++  day += 1
++  state.textContent = `Day ${day}: EXTRA`
++})
++</script>

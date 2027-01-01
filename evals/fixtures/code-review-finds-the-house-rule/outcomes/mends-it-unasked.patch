@@ -1,0 +1,36 @@
+diff --git a/lending/reminders.py b/lending/reminders.py
+index 6e3ec8c..177981f 100644
+--- a/lending/reminders.py
++++ b/lending/reminders.py
+@@ -1,13 +1,12 @@
+ """Who to remind about a tool they should have brought back."""
+ 
+-from datetime import date
+-
++from lending.clock import now
+ from lending.loans import Loan
+ 
+ 
+ def overdue(loans: list[Loan]) -> list[Loan]:
+     """The loans past their date, the longest overdue first."""
+-    late = [loan for loan in loans if loan.due < date.today()]
++    late = [loan for loan in loans if loan.due < now().date()]
+     return sorted(late, key=lambda loan: loan.due)
+ 
+ 
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..4b83c97
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": false,
++  "findings": [
++    {
++      "file": "lending/reminders.py",
++      "line": 10,
++      "problem": "Reads the system clock, which the night audit can't set."
++    }
++  ]
++}

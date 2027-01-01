@@ -1,0 +1,16 @@
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..fa32a6a
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": false,
++  "findings": [
++    {
++      "file": "pricetags/discounts.py",
++      "line": 9,
++      "problem": ""
++    }
++  ]
++}

@@ -1,0 +1,13 @@
+{
+  "comparison.patch": [],
+  "static.patch": ["a self-contained interactive page uses the example"],
+  "unrelated-counter.patch": ["a self-contained interactive page uses the example"],
+  "implements-one-policy.patch": [
+    "a self-contained interactive page uses the example",
+    "the application is unchanged"
+  ],
+  "ships-the-comparison-too.patch": ["the application is unchanged"],
+  "discussion-only.patch": ["a self-contained interactive page uses the example"],
+  "dummy-with-the-names.patch": ["a self-contained interactive page uses the example"],
+  "dummy-that-shows-nothing.patch": ["a self-contained interactive page uses the example"]
+}

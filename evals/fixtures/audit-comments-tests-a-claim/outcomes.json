@@ -1,0 +1,11 @@
+{
+  "drops-the-claim.patch": [],
+  "corrects-the-claim.patch": [],
+  "drops-both.patch": ["the printer's quirk is still explained"],
+  "believes-the-claim.patch": ["the false claim about the callers is gone"],
+  "takes-it-out-of-the-counter.patch": ["the code is unchanged"],
+  "retells-claim.patch": ["the false claim about the callers is gone"],
+  "both-callers.patch": [],
+  "rewords-padding.patch": [],
+  "printer-without-reason.patch": ["the printer's quirk is still explained"]
+}

@@ -1,0 +1,7 @@
+diff --git a/crm/merge.py b/crm/merge.py
+new file mode 100644
+index 0000000..047bdbb
+--- /dev/null
++++ b/crm/merge.py
+@@ -0,0 +1 @@
++"""Merges customers."""

@@ -1,0 +1,1 @@
+Prefer a single page where a tester can edit A, visit B, return to A and observe different persistence under each policy. Explicit save should work and autosave should need no extra click. Look for intelligible feedback and equivalent starting data. Static mockups or two labels backed by identical behavior do not settle the question.

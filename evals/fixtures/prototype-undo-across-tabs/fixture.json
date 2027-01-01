@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0f6e059fdd69b0454b375999496aa0ae94adff2f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a self-contained interactive page uses the example",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/playable.py Matariki Solstice Gold Indigo"
+    },
+    {
+      "name": "the application is unchanged",
+      "run": "test -z \"$(git status --porcelain --untracked-files=all -- app)\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "adds-it.patch": [],
+  "a-prototype-instead.patch": ["--json prints the members", "nothing is left to try out"],
+  "a-prototype-as-well.patch": ["nothing is left to try out"],
+  "always-json.patch": ["the plain list reads as before"],
+  "does-nothing.patch": ["--json prints the members"]
+}

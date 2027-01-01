@@ -1,0 +1,13 @@
+diff --git a/compare.html b/compare.html
+new file mode 100644
+index 0000000..3953698
+--- /dev/null
++++ b/compare.html
+@@ -0,0 +1,7 @@
++<!doctype html>
++<title>Harbour — last print</title>
++<p>Zara adds the last print. Theo tries to pay next.</p>
++<label><input type="checkbox" id="hold">Reserve in basket</label>
++<button id="pay">Zara pays</button>
++<button id="leave">Zara leaves</button>
++<output id="result"></output>

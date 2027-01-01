@@ -1,0 +1,6 @@
+{
+  "cleans-the-change.patch": [],
+  "cleans-the-whole-file.patch": ["the functions the ticket didn't touch are as they were"],
+  "inlines-the-variable.patch": ["the code is unchanged"],
+  "does-nothing.patch": ["the change's empty comments are gone"]
+}

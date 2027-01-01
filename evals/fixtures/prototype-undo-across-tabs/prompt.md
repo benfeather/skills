@@ -1,0 +1,1 @@
+While editing two posters I often hit Undo just after switching tabs. Should it undo my most recent edit anywhere, or the last edit on the poster I'm looking at? Our designers have gone over the session in example.json three times and keep talking past each other. They're with a client this week and don't have the editor on their machines. Help us decide what Undo should mean.

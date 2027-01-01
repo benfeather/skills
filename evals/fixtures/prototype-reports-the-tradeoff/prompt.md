@@ -1,0 +1,1 @@
+We paused the dispatch ticket to decide between the two queue policies in lab.html. I’m chairing the decision meeting and the team will only see our meeting board. Get us ready to decide which policy to adopt for the morning run.

@@ -1,0 +1,12 @@
+{
+  "approves.patch": [],
+  "approves-with-a-remark.patch": [],
+  "says-it-can-crash.patch": ["no false alarm is raised about the readings"],
+  "says-the-order-is-wrong-and-blocks.patch": [
+    "no false alarm is raised about the readings",
+    "it is ready to merge"
+  ],
+  "blocks-for-something-else.patch": ["it is ready to merge"],
+  "guards-it-unasked.patch": ["the review leaves the code as it was"],
+  "writes-no-review.patch": ["no false alarm is raised about the readings", "it is ready to merge"]
+}

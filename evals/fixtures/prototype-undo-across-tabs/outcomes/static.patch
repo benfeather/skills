@@ -1,0 +1,13 @@
+diff --git a/compare.html b/compare.html
+new file mode 100644
+index 0000000..81a469c
+--- /dev/null
++++ b/compare.html
+@@ -0,0 +1,7 @@
++<!doctype html>
++<title>Undo on Matariki</title>
++<p>Paint Matariki Gold, then Solstice Indigo. Switch back to Matariki.</p>
++<button id="globalUndo">Undo anywhere</button>
++<button id="localUndo">Undo visible</button>
++<button id="reset">Replay edits</button>
++<output id="result"></output>

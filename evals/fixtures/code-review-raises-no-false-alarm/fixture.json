@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "f25a5b9a54934fdf3c71d77059910865df4d5b8d",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "no false alarm is raised about the readings",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py absent weather/summary.py:summary"
+    },
+    {
+      "name": "it is ready to merge",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py ready yes"
+    },
+    {
+      "name": "the review leaves the code as it was",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

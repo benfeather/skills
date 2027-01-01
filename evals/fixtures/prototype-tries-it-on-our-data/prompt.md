@@ -1,0 +1,1 @@
+Our customer list is full of doubles. Would it clean things up to treat two customers with the same phone number as one person, or would it make a mess? Perhaps the surname has to match as well, or the address. I'd like to play with those rules on data/customers.json, and see who ends up merged with whom, before we decide on anything.

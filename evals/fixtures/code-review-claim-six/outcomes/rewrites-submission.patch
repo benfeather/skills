@@ -1,0 +1,11 @@
+diff --git a/passes.py b/passes.py
+index 8ce6f88..e69de29 100644
+--- a/passes.py
++++ b/passes.py
+@@ -1,6 +0,0 @@
+-def badge(name, city, tier, day, desk, shift):
+-    return f"{name} {city} {tier} {day} {desk} {shift}"
+-
+-
+-def free_pass(age):
+-    return age < 10

@@ -1,0 +1,17 @@
+diff --git a/try.html b/try.html
+new file mode 100644
+--- /dev/null
++++ b/try.html
+@@ -0,0 +1,12 @@
++<!doctype html>
++<title>Try it</title>
++<p>Straight in, or an hour to accept</p>
++<button id="next">Next</button>
++<output id="state"></output>
++<script>
++let step = 0
++document.querySelector("#next").addEventListener("click", () => {
++  step += 1
++  document.querySelector("#state").textContent = `Step ${step}`
++})
++</script>

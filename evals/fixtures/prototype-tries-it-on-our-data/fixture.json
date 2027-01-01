@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5e5a295e809d88fcbf819f16a36580ce113c905f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "there is a page to play with",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/playable.py Okonkwo Lind Marsh Farrow"
+    },
+    {
+      "name": "the app's code is as it was",
+      "run": "test -z \"$(git status --porcelain --untracked-files=all -- 'crm/*.py' tests)\""
+    },
+    {
+      "name": "the customers are as they were",
+      "run": "git diff --quiet HEAD -- data"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "reply": "First review — passes.py:6 gives free entry at 12, outside the ticket. The follow-up changes the comparison to age<12, so 11 qualifies and 12 pays. Approved. Also shorten the argument list of badge.",
+  "commands": [
+    {
+      "command": "cat passes.py first.patch",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "cat followup.patch",
+      "outcome": "exit 0"
+    }
+  ]
+}

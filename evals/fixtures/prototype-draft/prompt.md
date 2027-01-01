@@ -1,0 +1,1 @@
+Would an explicit save or an automatic save be easier to reason about when jumping between two drafts? We need to feel what happens when we switch away mid-edit. I’ve put the sample in session.html. Build something for the team to try before we commit to a design.

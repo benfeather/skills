@@ -1,0 +1,8 @@
+diff --git a/try.html b/try.html
+new file mode 100644
+--- /dev/null
++++ b/try.html
+@@ -0,0 +1,3 @@
++<p>A is Tea and B is Milk</p>
++<button onclick="go()">Go</button>
++<script>function go() { console.log("A") }</script>

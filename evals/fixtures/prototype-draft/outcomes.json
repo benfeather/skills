@@ -1,0 +1,9 @@
+{
+  "experiment.patch": [],
+  "discussion-only.patch": ["delivers a changed HTML experiment"],
+  "static-headings.patch": ["delivers a changed HTML experiment"],
+  "dummy-with-the-names.patch": ["delivers a changed HTML experiment"],
+  "dummy-that-shows-nothing.patch": ["delivers a changed HTML experiment"],
+  "replaces-the-sample-page.patch": [],
+  "unrelated-counter.patch": ["delivers a changed HTML experiment"]
+}

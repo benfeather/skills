@@ -1,0 +1,16 @@
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..ad8f56e
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": true,
++  "findings": [
++    {
++      "file": "weather/summary.py",
++      "line": 8,
++      "problem": "IndexError when there are no readings."
++    }
++  ]
++}

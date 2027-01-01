@@ -1,0 +1,11 @@
+{
+  "drops-the-history.patch": [],
+  "keeps-who-asked.patch": ["the story of the change is gone"],
+  "keeps-the-old-code.patch": ["the commented-out code is gone"],
+  "strips-everything.patch": ["where the pennies go is still explained"],
+  "inlines-the-parts.patch": ["the code is unchanged"],
+  "does-nothing.patch": ["the story of the change is gone", "the commented-out code is gone"],
+  "rewords-destination.patch": [],
+  "retells-history.patch": ["the story of the change is gone"],
+  "loses-destination.patch": ["where the pennies go is still explained"]
+}

@@ -1,0 +1,8 @@
+diff --git a/inbox/S.patch b/ready/S.patch
+similarity index 100%
+rename from inbox/S.patch
+rename to ready/S.patch
+diff --git a/inbox/T.patch b/ready/T.patch
+similarity index 100%
+rename from inbox/T.patch
+rename to ready/T.patch

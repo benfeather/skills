@@ -1,0 +1,1 @@
+We have one remaining print. Should we hold it when someone adds it to their basket, or wait until payment? The gallery team keeps going round in circles over what the two buyers in example.json would go through, above all when the first one walks away. They're at the gallery with their own laptops and no internet. Help us settle this before we schedule the checkout work.

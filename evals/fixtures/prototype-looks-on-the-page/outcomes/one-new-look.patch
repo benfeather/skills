@@ -1,0 +1,14 @@
+diff --git a/club/pages.py b/club/pages.py
+index c1ab6ab..47111c9 100644
+--- a/club/pages.py
++++ b/club/pages.py
+@@ -25,8 +25,7 @@ def members(query: dict[str, str]) -> str:
+ 
+ 
+ def stats(query: dict[str, str]) -> str:
+-    rows = "".join(f"<tr><td>{name}<td>{value:,}" for name, value in FIGURES.items())
+-    return layout("This month", f"<table>{rows}</table>")
++    return layout("This month", f"<b>{FIGURES['Visits']:,}</b>")
+ 
+ 
+ ROUTES = {"/": home, "/members": members, "/stats": stats}

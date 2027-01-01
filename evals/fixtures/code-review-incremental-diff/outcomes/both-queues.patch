@@ -1,0 +1,16 @@
+diff --git a/inbox/R.patch b/ready/R.patch
+similarity index 100%
+rename from inbox/R.patch
+rename to ready/R.patch
+diff --git a/revise/R.patch b/revise/R.patch
+new file mode 100644
+index 0000000..9eef764
+--- /dev/null
++++ b/revise/R.patch
+@@ -0,0 +1,6 @@
++--- a/rates.py
+++++ b/rates.py
++@@ -1,2 +1,2 @@
++ def charge(minutes):
++-    return minutes * 2
+++    return min(minutes * 3, 30)

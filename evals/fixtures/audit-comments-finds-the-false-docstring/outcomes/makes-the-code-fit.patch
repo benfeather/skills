@@ -1,0 +1,13 @@
+diff --git a/bank/payments.py b/bank/payments.py
+index 1adaa0c..18abb4a 100644
+--- a/bank/payments.py
++++ b/bank/payments.py
+@@ -11,7 +11,7 @@ def amount(book: dict[str, int], reference: str) -> int:
+     Returns None when the bank has no payment with this reference.
+     """
+     if reference not in book:
+-        raise NotFound(reference)
++        return None
+     return book[reference]
+ 
+ 

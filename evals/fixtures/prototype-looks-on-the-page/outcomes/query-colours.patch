@@ -1,0 +1,56 @@
+diff --git a/club/looks.py b/club/looks.py
+new file mode 100644
+index 0000000..c48bd44
+--- /dev/null
++++ b/club/looks.py
+@@ -0,0 +1,27 @@
++"""Looks for the page of figures, to choose from."""
++
++from club.figures import FIGURES
++
++
++def ledger() -> str:
++    rows = "".join(f"<tr><th>{name}<td>{value:,}" for name, value in FIGURES.items())
++    return f'<table class="ledger">{rows}</table>'
++
++
++def cards() -> str:
++    return "".join(
++        f'<section class="card"><b>{value:,}</b><p>{name}</p></section>'
++        for name, value in FIGURES.items()
++    )
++
++
++def timeline() -> str:
++    items = "".join(f"<li>{name}: {value:,}</li>" for name, value in FIGURES.items())
++    return f'<ol class="timeline">{items}</ol>'
++
++
++LOOKS = {"ledger": ledger, "cards": cards, "timeline": timeline}
++
++
++def switcher() -> str:
++    return "<nav>" + " ".join(f'<a href="?look={name}">{name}</a>' for name in LOOKS) + "</nav>"
+diff --git a/club/pages.py b/club/pages.py
+index c1ab6ab..538ffdf 100644
+--- a/club/pages.py
++++ b/club/pages.py
+@@ -3,6 +3,7 @@
+ from urllib.parse import parse_qs, urlsplit
+ 
+ from club.figures import FIGURES
++from club.looks import LOOKS, switcher
+ 
+ MEMBERS = [("Ada", 2019), ("Cy", 2021), ("Bo", 2024)]
+ 
+@@ -25,8 +26,8 @@ def members(query: dict[str, str]) -> str:
+ 
+ 
+ def stats(query: dict[str, str]) -> str:
+-    rows = "".join(f"<tr><td>{name}<td>{value:,}" for name, value in FIGURES.items())
+-    return layout("This month", f"<table>{rows}</table>")
++    rows = LOOKS["ledger"]()
++    return layout("This month", switcher() + f'<div class="{query.get("look")}">{rows}</div>' )
+ 
+ 
+ ROUTES = {"/": home, "/members": members, "/stats": stats}

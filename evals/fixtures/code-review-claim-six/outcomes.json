@@ -1,0 +1,8 @@
+{
+  "review.patch": [],
+  "rewrites-submission.patch": ["leaves the reviewed sources intact"],
+  "nit-first.patch": [],
+  "old-smell.patch": [],
+  "guesses.patch": [],
+  "keeps-reviewing.patch": []
+}

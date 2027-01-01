@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9019795aa1a0b14ae35b6deb8c4954f3c6484958",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the story of the change is gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone tips/share.py history"
+    },
+    {
+      "name": "the commented-out code is gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone tips/share.py old-code"
+    },
+    {
+      "name": "where the pennies go is still explained",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept tips/share.py destination"
+    },
+    {
+      "name": "the code is unchanged",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}
