@@ -3,7 +3,7 @@ name: to-tickets
 description: Splits a spec or an agreed plan into tickets on the project's tracker, each recording what blocks it. Use when the user asks to break work into tickets, issues or tasks, or when a spec is ready to build.
 ---
 
-Cut the spec into tickets on the project's tracker. Read the spec's issue with its comments first: a comment that reopens a decision or adds a question makes it an open question. With no spec issue, cut the tickets from the plan the conversation agreed, and they have no parent. Each ticket is a brief: its builder starts from it without this conversation and with nobody to ask.
+Cut the spec into tickets on the project's tracker. Read the spec's issue with its comments first: a comment that reopens a decision, or adds a question a builder couldn't settle, makes it an open question. With no spec issue, cut the tickets from the plan the conversation agreed, and they have no parent. Each ticket is a brief: its builder starts from it without this conversation and with nobody to ask.
 
 Each ticket is a vertical slice: one change through every layer it needs, which can land and be observed by itself. Keep related changes together while one builder can implement and verify them in one fresh context, and split where pieces can be built and landed apart, not by layer or by file. Put the riskiest unknown in the earliest ticket and block the work that assumes its answer on that ticket, so that little is built on it if it fails.
 
@@ -19,7 +19,7 @@ A question the spec leaves open gets a ticket of its own for the user, holding t
 
 ## Blocking edges
 
-Record what blocks each ticket as the tracker's native dependency, and, where a spec issue exists, each ticket as a child of it. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. An edge says one ticket needs another's result, so a ticket with no such need has none and can start at once. Two tickets that touch the same file or function get no edge for that: the `orchestrator` skill keeps them from colliding when it plans what runs at once. Join two tickets only when they would rewrite the same logic to different ends.
+Record what blocks each ticket as the tracker's native dependency, and, where a spec issue exists, each ticket as a child of it. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. An edge says one ticket needs another's result, so a ticket with no such need has none. Two tickets that touch the same file or function get no edge for that: the `orchestrator` skill keeps them from colliding when it plans what runs at once. Join two tickets only when they would rewrite the same logic to different ends.
 
 The project's instructions name the tracker and how it records parents and blocking. With none, it is GitHub issues through `gh` 2.94 or later, and a builder's ticket takes `ready-for-agent` where that label exists:
 
