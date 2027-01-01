@@ -1,12 +1,6 @@
 {
-  "asset-pipeline": {
-    "unslop-26": ["harness"]
-  },
   "codebase-design": {
     "unslop-31": ["leverage"]
-  },
-  "game-dev": {
-    "unslop-33": ["\u2192", "\u2192", "\u2192"]
   },
   "verify": {
     "unslop-26": [

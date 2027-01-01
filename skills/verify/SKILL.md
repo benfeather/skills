@@ -21,7 +21,7 @@ Evidence is what you observed yourself, in this session, on the real artifact, t
 - **Doubt the observation first.** When a result surprises you, rule out a stale build, the wrong instance and the wrong file before you doubt the code.
 - **Leave judgement to the user.** Feel, look, sound and pacing are theirs to judge. Measure what can be measured and ask the rest in the handoff.
 
-If the project has `docs/agents/verify.md`, read it before driving the app: it is the project's harness, with how to launch, check, drive and clean up the app and a recipe per feature. Without one, drive the path the change affects. When a recipe that path needs fails because the app moved on, repair that recipe and no other. In a Godot or Blender project, load the `godot` or `blender` skill as well: its verification rules come first.
+If the project has `docs/agents/verify.md`, read it before driving the app: it is the project's harness, with how to launch, check, drive and clean up the app and a recipe per feature. Without one, drive the path the change affects. When a recipe that path needs fails because the app moved on, repair that recipe and no other. In a Godot project, load the `godot` skill as well: runs there queue for a shared engine and GPU.
 
 Read a reference when a claim calls for it:
 
