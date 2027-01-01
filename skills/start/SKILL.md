@@ -31,7 +31,7 @@ A settled change the user can state in one sentence skips the planning and the t
 - Writing or changing a test: `testing`.
 - Code that is hard to change or test: `codebase-design`.
 - Writing or editing a skill, `AGENTS.md`, `CLAUDE.md`, a prompt or a brief: `writing-for-agents`.
-- Auditing instruction text for rules a check could hold: `no-prose`.
+- Auditing instruction text for rules a check could hold: `audit-prose`.
 - A domain term or the glossary: `domain-modeling`.
 - A README or other document people consult: `writing-for-humans`.
 - Filing an issue, posting a comment or opening a pull request on GitHub, a fix sent upstream included: `contribute`.
