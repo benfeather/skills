@@ -13,7 +13,7 @@ Godot 4, statically typed. The formatter, gdlint and the untyped-declaration err
 ## Naming and layout
 
 - A reusable script has a `class_name`, and its file is that name in snake_case. A script used only by its own scene may stay unnamed.
-- Signals are past tense (`died`, `health_changed`). Handlers are `_on_<node>_<signal>`.
+- Signals are past tense (`died`, `health_changed`). Handlers are `_on_<node>_<signal>`, with the node's name in snake_case.
 - Booleans start with `is_`, `can_` or `has_`. Enum types are singular, with unprefixed members.
 - Write `and`, `or` and `not`, not `&&`, `||` and `!`.
 - A variable used by one method is a local.
@@ -24,8 +24,8 @@ Godot 4, statically typed. The formatter, gdlint and the untyped-declaration err
 
 A `##` comment is what the editor shows as documentation. Put there what a class requires of its users and the code can't show: what a subclass sets and overrides, and what its scene must provide.
 
-## Tests (GUT)
+## Tests
 
-- Tests mirror the source path: `res://player/movement.gd` is tested by `res://tests/player/movement_test.gd`. The script extends `GutTest`, with one `test_<what_holds>` per behaviour, named as a sentence.
+- Tests mirror the source path: `res://player/movement.gd` is tested by `res://tests/player/movement_test.gd`. The script extends `GutTest`, or the base class of the runner the project already uses, with one `test_<what_holds>` per behaviour, named as a sentence.
 - In scope: the `RefCounted` brains and core systems (saves, networking, game state, rules), tested through their public interface. Out of scope: scene wiring, game feel and visuals, which are judged by running the game.
-- A seam's fake is a real stand-in where the engine has one (`OfflineMultiplayerPeer`, a seeded `RandomNumberGenerator`, a stepped clock). Use a GUT double only at an engine or external boundary that has none.
+- A seam's fake is a real stand-in where the engine has one (`OfflineMultiplayerPeer`, a seeded `RandomNumberGenerator`, a stepped clock). Use the runner's double only at an engine or external boundary that has none.
