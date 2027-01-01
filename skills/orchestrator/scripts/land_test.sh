@@ -376,12 +376,52 @@ expect_code GATE_LOCK_HELD
 expect_unlanded
 expect_untouched
 
+# flock -o closes the lock to the script, and --check would then wait for it for ever.
+case='run under a gate lock the script was not given'
+setup closed-lock clean
+out=$(cd "$main" && flock -o "$AGENT_GATE_LOCK" timeout 20 bash "$land" task --into master --no-ci \
+  --check "flock '$AGENT_GATE_LOCK' true" 2>&1) && fail "land.sh ran while an ancestor holds the gate lock"
+expect_code GATE_LOCK_HELD
+expect_untouched
+
+# Starts a landing that stops where $GH_CI/ready is written until $GH_CI/go is, then kills the
+# process the caller started, which holds its turn, and lets what is left of it go on.
+killed_landing() {
+  mkfifo "$GH_CI/ready" "$GH_CI/go"
+  (cd "$main" && exec bash "$land" task --into master --no-ci "$@") >"$GH_CI/out" 2>&1 &
+  local pid=$!
+  # shellcheck disable=SC2016 # the inner shell expands it
+  timeout 10 bash -c 'read -r <"$GH_CI/ready"' || fail "the landing never got there"
+  kill -TERM "$pid"
+  wait "$pid" 2>/dev/null && fail "the killed landing succeeded"
+  flock -w 10 "$main/.git/land.lock" true || fail "the killed landing keeps its turn"
+  # shellcheck disable=SC2016
+  timeout 10 bash -c 'echo >"$GH_CI/go"' || true # nobody reads it once all of it is dead
+  # Long enough for a survivor to land, which takes a tenth of this
+  read -r -t 1 <> <(:) || true
+  out=$(cat "$GH_CI/out")
+}
+
+case='killed during its check'
+setup killed-check clean
+killed_landing --check "echo >'$GH_CI/ready'; read -r <'$GH_CI/go'"
+expect_unlanded
+[[ -z $(git -C "$remote" branch --list task) ]] || fail "it pushed the branch after its death"
+
+case='killed in the pre-push hook of the base'
+setup killed-push clean
+# shellcheck disable=SC2016 # the hook expands them
+printf '#!/usr/bin/env bash\nread -r _ _ ref _\n[[ $ref == */master ]] || exit 0\necho >"$GH_CI/ready"\nread -r <"$GH_CI/go"\n' \
+  >"$main/.git/hooks/pre-push"
+chmod +x "$main/.git/hooks/pre-push"
+killed_landing
+expect_unlanded
+
 case='a process the check left running'
 setup left-running clean
 lands --no-ci --check "tail -f /dev/null >/dev/null 2>&1 & echo \$! >'$GH_CI/left'"
 flock -n "$main/.git/land.lock" true || fail "it keeps the next landing waiting"
 kill "$(cat "$GH_CI/left")"
-
 
 # --help names every flag the parser takes, so a flag added to one is added to the other.
 case='--help lists every flag'

@@ -164,9 +164,9 @@ At least one outcome must pass every check, and each check must fail on at least
 
 `bun run check` runs the self-test of each fixture the branch changed. It runs all of them when something they share changed (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`), or with `EVALS_SELF_TESTS=all`. CI chooses the same way, and splits the outcomes over parallel jobs with `--shard <n>/<of>`.
 
-A fixture that passed is skipped until something a self-test rests on changes: any fixture, `evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or the programs on `PATH`. Every worktree of a clone shares the passes, in its `.git/evals-passes/`, so a landing doesn't repeat its worker's. `EVALS_SELF_TESTS=all` skips none.
+Self-tests run sealed from your environment: an empty home, a few variables and, in the dev shell, its programs alone (`scripts/sealed.py`). A fixture that passed there is skipped until something a self-test rests on changes: any file, ignored or not, of `evals/fixtures/`, `evals/scripts/` or `evals/testbed/`, `bun.lock`, the flake, the dev shell or the system. Nothing is remembered outside the dev shell, under `--ask`, or while a link there leads out of those folders. Every worktree of a clone shares the passes, in its `.git/evals-passes/`, so a landing doesn't repeat its worker's. `EVALS_SELF_TESTS=all` skips none.
 
-Outcomes are tested at once, as many as three quarters of the cores and at least three, so a check must pass on a busy machine. Count events or compare processor time, not time on the clock.
+Outcomes are tested at once, as many as three quarters of the free cores and at least three, so a check must pass on a busy machine. Count events or compare processor time, not time on the clock.
 
 **Asked checks** put a question to a grader (`ask`, in the harness's README). The self-test leaves them out and says so. `--ask` has them asked, which costs money. Run it, with a yes, after changing a question or an outcome. It can't test a check with `ofReply`, because `evals ask-checks` passes no reply.
 

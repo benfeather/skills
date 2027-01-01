@@ -1,32 +1,29 @@
 """Remembers which fixtures' self-tests passed, and on what, for every worktree of this clone.
 
 A landing's gate runs on what its worker's gate just passed, and a retried landing on what the last
-try did, so the same self-tests would run again on the same files. A pass is kept under a digest of
-everything a self-test rests on, and holds only while that digest does.
+try did, so the same self-tests would run again on the same files. A pass may only ever skip a
+self-test that would pass again: it is kept under a digest of everything a sealed self-test
+(sealed.py) rests on, and where something can't be told by a digest, nothing is remembered.
 """
 
 import hashlib
 import os
-import shutil
+import stat
 import subprocess
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
+FIXTURES = "evals/fixtures"
 # Whole, as a fixture may read another's folder: gh-short-refund builds its repo from
-# gh-report-defect's. `.github/` only holds how CI runs them.
-RESTS_ON = (
-    "evals/fixtures",
-    "evals/scripts",
-    "evals/testbed",
-    "bun.lock",
-    "flake.nix",
-    "flake.lock",
-)
-# In the dev shell each resolves to a store path, which names its exact build. The flake pins the
-# rest; these tell that shell from a machine's own programs.
-PROGRAMS = ("bash", "bun", "ffmpeg", "gdformat", "git", "godot", "magick", "node", "python3")
-# What the dev shell sets for the engine and its sheets.
-SETTINGS = ("CONTACT_SHEET_FONT", "GODOT_CLI_VULKAN_SOFTWARE")
+# gh-report-defect's. Outside them a self-test reads only commits, by their ids.
+FOLDERS = (FIXTURES, "evals/scripts", "evals/testbed")
+FILES = ("bun.lock", "flake.nix", "flake.lock")
+# Settings of the clone that change with every branch, and that no self-test's git command reads
+BRANCHES = ("branch.", "remote.")
+
+
+class Untold(Exception):
+    """Something the self-tests rest on that a digest can't stand for."""
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -35,48 +32,91 @@ def _git(repo: Path, *args: str) -> str:
     ).stdout
 
 
-def digest(repo: Path) -> str:
-    """One digest of the files, committed or not, and the programs the self-tests rest on."""
-    listed = _git(
-        repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *RESTS_ON
+def _is_bytecode(folder: Path) -> bool:
+    """Whether a folder holds only what Python made of the scripts beside it, which goes unread."""
+    return folder.name == "__pycache__" and all(
+        file.suffix == ".pyc" and (folder.parent / f"{file.name.split('.')[0]}.py").exists()
+        for file in folder.iterdir()
     )
-    whole = hashlib.sha256()
-    for name in sorted({name for name in listed.split("\0") if name}):
-        path = repo / name
-        if path.is_symlink():
-            kind, held = "link", os.fsencode(path.readlink())
-        elif path.is_file():
-            kind = "program" if os.access(path, os.X_OK) else "file"
-            held = path.read_bytes()
-        else:
-            continue  # deleted, and not yet committed
-        whole.update(f"{name}\0{kind}\0{hashlib.sha256(held).hexdigest()}\n".encode())
-    for program in PROGRAMS:
-        found = shutil.which(program)
-        whole.update(f"{program}\0{found and os.path.realpath(found)}\n".encode())
-    for setting in SETTINGS:
-        whole.update(f"{setting}\0{os.environ.get(setting)}\n".encode())
+
+
+def _held(path: Path, roots: tuple[Path, ...]) -> Iterator[tuple[Path, str, bytes]]:
+    """Every path from this one down, ignored by git or not, with its kind and content."""
+    if path.is_symlink():
+        # A script found through a link reads its neighbours, so the link must end among these
+        if not any(path.resolve().is_relative_to(root) for root in roots):
+            raise Untold(f"{path} links outside the evals")
+        yield path, "link", os.fsencode(path.readlink())
+        return
+    mode = path.lstat().st_mode
+    if stat.S_ISDIR(mode):
+        yield path, "folder", b""
+        for each in sorted(path.iterdir()):
+            if not _is_bytecode(each):
+                yield from _held(each, roots)
+    elif stat.S_ISREG(mode):
+        kind = "program" if mode & stat.S_IXUSR else "file"
+        yield path, kind, path.read_bytes()
+    else:
+        raise Untold(f"{path} is no file or folder")
+
+
+def digest(repo: Path, surroundings: str) -> str:
+    """One digest of the files and surroundings the self-tests rest on."""
+    whole = hashlib.sha256(surroundings.encode())
+    roots = tuple(repo / folder for folder in FOLDERS)
+    for start in (*roots, *(repo / name for name in FILES)):
+        if not start.exists():
+            continue
+        for path, kind, content in _held(start, roots):
+            told = hashlib.sha256(content).hexdigest()
+            whole.update(f"{path.relative_to(repo)}\0{kind}\0{told}\n".encode())
+    # scene-bench-spec takes an old commit's files out of this clone, whose settings can alter them
+    settings = _git(repo, "config", "--list", "--includes", "-z").split("\0")
+    whole.update("\0".join(each for each in settings if not each.startswith(BRANCHES)).encode())
+    attributes = _common(repo) / "info/attributes"
+    whole.update(attributes.read_bytes() if attributes.exists() else b"")
     return whole.hexdigest()
 
 
+def _common(repo: Path) -> Path:
+    return Path(_git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+
+
 class Passes:
-    """The fixtures that passed on what this checkout held when this was made."""
+    """The fixtures that passed on what this checkout held when this was made.
 
-    def __init__(self, repo: Path) -> None:
-        self._repo = repo
-        self._digest = digest(repo)
-        common = _git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
-        self._folder = Path(common) / "evals-passes" / self._digest
+    `surroundings` is what `sealed.seal` gave; with None, nothing holds and nothing is kept.
+    """
 
-    def holds(self, name: str) -> bool:
+    def __init__(self, repo: Path, surroundings: str | None) -> None:
+        self._repo, self._surroundings = repo, surroundings
+        self._digest = self._now()
+
+    def _now(self) -> str | None:
+        if self._surroundings is None:
+            return None
+        try:
+            return digest(self._repo, self._surroundings)
+        except (Untold, OSError):
+            return None
+
+    def _file(self, fixture: Path) -> Path | None:
+        """Where a fixture's pass is kept, if it is one of this checkout's own."""
+        if self._digest is None or fixture.resolve().parent != self._repo / FIXTURES:
+            return None
+        return _common(self._repo) / "evals-passes" / self._digest / fixture.resolve().name
+
+    def holds(self, fixture: Path) -> bool:
         """Whether this fixture passed on exactly this."""
-        return (self._folder / name).exists()
+        file = self._file(fixture)
+        return file is not None and file.exists()
 
-    def record(self, names: Iterable[str]) -> None:
-        """Keeps these passes, unless a file changed while the self-tests ran."""
-        passed = list(names)
-        if not passed or digest(self._repo) != self._digest:
+    def record(self, fixtures: Iterable[Path]) -> None:
+        """Keeps these passes, unless something changed while the self-tests ran."""
+        if self._digest is None or self._now() != self._digest:
             return
-        self._folder.mkdir(parents=True, exist_ok=True)
-        for name in passed:
-            (self._folder / name).touch()
+        for fixture in fixtures:
+            if file := self._file(fixture):
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.touch()

@@ -16,7 +16,8 @@
 # worktree and remove the worktree and the branch, locally and on the remote. Each command runs in
 # bash with LAND_BRANCH, LAND_BASE, LAND_COMMIT (the pinned commit) and LAND_FROM (the base's tip
 # before the landing) set. Landings of one repository take turns, each holding land.lock in its .git
-# from start to end, since the second to push would be refused and have to start again. The machine's
+# from start to end, since the second to push would be refused and have to start again. Killing the
+# landing ends its turn, and nothing is pushed after. The machine's
 # gate lock belongs in --check alone (`--check 'flock /tmp/agent-gate.lock <gate>'`): held around
 # the whole script, it would keep every other gate waiting on this landing's CI, so that is refused.
 # A check that prints a `Checked: <sha>` line names the commit it judged,
@@ -79,18 +80,32 @@ main=$(dirname "$common")
 
 # ---- One landing of a repository at a time, without the machine's gate lock ----
 
-# An outer `flock <file> land.sh` leaves the file it locked open here.
+# Whoever holds the gate lock has its file open: this script, where `flock <file> land.sh` left it
+# so, or an ancestor, such as `flock -o`. Seen through /proc, so not on macOS.
 gate_lock=${AGENT_GATE_LOCK:-/tmp/agent-gate.lock}
-for fd in "/proc/$$/fd/"*; do # none on macOS, which has no /proc
-  if [[ $fd -ef $gate_lock ]]; then
-    die GATE_LOCK_HELD "run without the outer flock: it would hold $gate_lock while CI runs. Put it in the check: --check 'flock $gate_lock <gate>'"
-  fi
+ancestor=$$
+while [[ -r /proc/$ancestor/status ]] && ((ancestor > 1)); do
+  for fd in "/proc/$ancestor/fd/"*; do
+    if [[ $fd -ef $gate_lock ]]; then
+      die GATE_LOCK_HELD "process $ancestor, which this runs in, holds $gate_lock, and would while CI runs; a check that takes it would wait for ever. Run without the outer flock, and put it in the check: --check 'flock $gate_lock <gate>'"
+    fi
+  done
+  ancestor=$(awk '$1 == "PPid:" { print $2 }' "/proc/$ancestor/status")
 done
-# flock holds the lock, closed to this script (-o), so nothing the check leaves running keeps it.
-# Where there is no flock, the leased pushes below still refuse the later of two landings.
-if [[ ${LAND_TURN:-} != "$common" ]] && command -v flock >/dev/null; then
-  flock -n "$common/land.lock" true || say "another landing of this repository is running: waiting for it"
-  LAND_TURN=$common exec flock -o "$common/land.lock" bash "$0" "${arguments[@]}"
+
+# Runs a command that dies with this script, so that nothing is published after its death.
+tied() { "$@"; }
+# flock holds the turn, closed to this script (-o), so nothing the check leaves running keeps it. The
+# script dies with flock (setpriv), so it never goes on without its turn. Without either program, as
+# on macOS, the leased pushes below still refuse the later of two landings.
+if command -v flock >/dev/null && command -v setpriv >/dev/null; then
+  tied() { setpriv --pdeathsig KILL "$@"; }
+  if [[ -z ${LAND_TURN:-} ]]; then
+    flock -n "$common/land.lock" true || say "another landing of this repository is running: waiting for it"
+    LAND_TURN=$$ exec flock -o "$common/land.lock" setpriv --pdeathsig KILL bash "$0" "${arguments[@]}"
+  fi
+  # flock kept the pid the script had. Another parent means it died before setpriv tied this to it.
+  [[ $PPID == "$LAND_TURN" ]] || die TURN_LOST "the process that held this landing's turn is gone: land again"
 fi
 unset LAND_TURN
 
@@ -266,7 +281,7 @@ fi
 
 push_flags=()
 ((rebase == 0)) || push_flags=("--force-with-lease=refs/heads/$branch:$remote_branch")
-git -C "$wt" push -q "${push_flags[@]}" "$remote" "$checked:refs/heads/$branch" ||
+tied git -C "$wt" push -q "${push_flags[@]}" "$remote" "$checked:refs/heads/$branch" ||
   die PUSH_FAILED "the push of $branch failed: read its output above, fix in $wt, then land again"
 
 # ---- 5. Open the PR, or reuse the open one, its body closing each --closes issue ----
@@ -351,7 +366,7 @@ fi
 state=$(gh pr view "$pr" --repo "$repo" --json state --jq .state) || die GH_FAILED "gh pr view $pr failed"
 [[ $state == OPEN ]] ||
   die PR_CLOSED "PR #$pr is $state, closed while $branch was checked and pushed: reopen it (gh pr reopen $pr --repo $repo) if it should land, then land again"
-git -C "$main" push -q "--force-with-lease=refs/heads/$base:$remote_tip" "$remote" "$checked:refs/heads/$base" ||
+tied git -C "$main" push -q "--force-with-lease=refs/heads/$base:$remote_tip" "$remote" "$checked:refs/heads/$base" ||
   die BASE_PUSH_FAILED "pushing ${checked:0:9} to $remote/$base failed ($remote moved past ${remote_tip:0:9}, or the hook refused); nothing landed: fetch, then land again"
 say "pushed ${checked:0:9} to $remote/$base"
 

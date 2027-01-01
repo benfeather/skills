@@ -4,6 +4,7 @@
 # finished work isn't in its history, and leaves out the agent instructions, wherever they lie.
 # Usage: build-repo.sh [out.bundle, default repo.bundle beside this script]
 set -euo pipefail
+unset "${!GIT_@}" # the caller's may change the result
 
 before_work=8b6f10a3e67f8e65652716fabef7928ef10f739a
 here="$(cd "$(dirname "$0")" && pwd)"

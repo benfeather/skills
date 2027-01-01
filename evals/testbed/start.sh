@@ -3,6 +3,7 @@
 # name. A fixture links this file as its build-repo.sh, and the bundle as its repo.bundle.
 # Usage: build-repo.sh [out.bundle, a copy of the one all these fixtures share]
 set -euo pipefail
+unset "${!GIT_@}" # the caller's may change the result
 
 # The link's folder, not this file's
 fixture=$(cd "$(dirname "$0")" && pwd)

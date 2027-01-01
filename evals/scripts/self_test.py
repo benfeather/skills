@@ -16,11 +16,13 @@ outcome without one said and ran nothing.
 `--shard 2/12` runs the second of twelve shares of the test files and outcomes. Together the shares
 run each once, so CI runs them on twelve machines at a time.
 
-A fixture that passes whole is remembered (passes.py). `--reuse` leaves out each that passed before
-on the same files and programs, and says so.
+They run sealed from the caller's variables and home (sealed.py), and as many at once as the cores
+free now bear (cores.py). One of this repo's fixtures that passes whole is remembered (passes.py),
+and `--reuse` leaves out each that passed before on the same files and programs, and says so.
 
 A check that asks a grader costs money and needs its credential, so it is left out, and said to be,
-unless `--ask` is given. With it, the harness asks as it does for a run, and the cost is printed.
+unless `--ask` is given. With it, the harness asks as it does for a run, and the cost is printed;
+as it needs the caller's credential, nothing is sealed, remembered or reused.
 """
 
 import argparse
@@ -36,15 +38,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from cores import free_cores
 from passes import Passes
+from sealed import seal
 
-CORES = os.cpu_count() or 1
-# Outcomes tested side by side, each in a clone of its own. A check may start several engines, and
-# the testbed caps each of its game's tests at 5 s, so more than the cores bear fails it: three on
-# a 4-core runner.
-AT_ONCE = max(3, CORES * 3 // 4)
-# Test files run side by side, each of which starts as many engines as 4 cores bear.
-FILES_AT_ONCE = max(1, CORES // 4)
 # How many of the slowest cases the summary names.
 SLOWEST = 5
 
@@ -61,6 +58,21 @@ HARNESS = ROOT / "node_modules/.bin/skill-evals"
 
 # Asks a fixture's asked checks about a worktree, and gives the results the harness would record.
 Asker = Callable[[Path, Path], list[dict[str, Any]]]
+
+
+def outcomes_at_once(cores: float) -> int:
+    """How many outcomes to test side by side, each in a clone of its own.
+
+    A check may start several engines, and the testbed caps each of its game's tests at 5 s, so more
+    than the cores bear fails it. Three pass on any machine the gate has run on.
+    """
+    return max(3, int(cores * 3 / 4))
+
+
+def files_at_once(cores: float) -> int:
+    """How many test files to run side by side, each starting as many engines as 4 cores bear."""
+    return max(1, int(cores / 4))
+
 
 # A fixture, and one of its cases.
 Case = tuple["Fixture", Path]
@@ -307,10 +319,11 @@ def test_fixtures(
     }
     sound = [(owner, case) for owner, case in mine if owner.folder.name not in broken]
     files = [(owner, case) for owner, case in sound if case in owner.tests]
-    with ThreadPoolExecutor(FILES_AT_ONCE) as pool:
+    cores = free_cores()
+    with ThreadPoolExecutor(files_at_once(cores)) as pool:
         verdicts = pool.map(judge_test, [case for _, case in files])
         judged = [(owner, each) for (owner, _), each in zip(files, verdicts, strict=True)]
-    with ThreadPoolExecutor(AT_ONCE) as pool:
+    with ThreadPoolExecutor(outcomes_at_once(cores)) as pool:
         running = [
             (owner, pool.submit(judge_outcome, owner, case, ask))
             for owner, case in sound
@@ -327,6 +340,21 @@ def test_fixtures(
     return reports
 
 
+def test_sealed(
+    folders: list[Path], scratch: Path, shard: Shard, is_reusing: bool
+) -> dict[str, Report]:
+    """Tests fixtures sealed off from the caller, and remembers those that pass whole."""
+    passes = Passes(ROOT, seal(scratch))
+    reused = [folder for folder in folders if is_reusing and passes.holds(folder)]
+    for folder in reused:
+        print(f"{folder.name}: passed before on the same files")
+    tested = [folder for folder in folders if folder not in reused]
+    reports = test_fixtures(tested, None, shard)
+    if shard.of == 1:
+        passes.record(each for each in tested if not reports[each.name].problems)
+    return reports
+
+
 def main() -> int:
     """Tests the fixtures, prints how each and the slowest cases did, and returns the exit code."""
     usage, _, about = (__doc__ or "").partition("\n\n")
@@ -339,15 +367,11 @@ def main() -> int:
     parser.add_argument("fixtures", nargs="+", type=Path, metavar="<fixture folder>")
     given = parser.parse_args()
     folders = [folder.resolve() for folder in given.fixtures]
-    passes = Passes(ROOT)
-    if given.reuse:
-        reused = [folder for folder in folders if passes.holds(folder.name)]
-        folders = [folder for folder in folders if folder not in reused]
-        for folder in reused:
-            print(f"{folder.name}: passed before on the same files")
-    reports = test_fixtures(folders, ask_harness if given.ask else None, given.shard)
-    if given.shard.of == 1:
-        passes.record(name for name, report in reports.items() if not report.problems)
+    if given.ask:
+        reports = test_fixtures(folders, ask_harness, given.shard)
+    else:
+        with tempfile.TemporaryDirectory(prefix="evals-") as scratch:
+            reports = test_sealed(folders, Path(scratch).resolve(), given.shard, given.reuse)
     for name, report in reports.items():
         print(f"{name}: {'FAILED' if report.problems else 'ok'}")
         for line in report.problems + report.notes:

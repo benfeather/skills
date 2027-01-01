@@ -11,6 +11,8 @@ out="$(cd "$(dirname "$target")" && pwd)/$(basename "$target")"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+# No git variable or setting of the caller's may change the id
+unset "${!GIT_@}"
 export GIT_AUTHOR_NAME=evals GIT_AUTHOR_EMAIL=evals@example.invalid
 export GIT_COMMITTER_NAME=evals GIT_COMMITTER_EMAIL=evals@example.invalid
 export GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'
@@ -19,7 +21,7 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 cp -R "$source/." "$work"
 find "$work" -name __pycache__ -type d -prune -exec rm -rf {} +
 git -C "$work" init --quiet --initial-branch=main
-git -C "$work" add --all
+git -C "$work" -c core.excludesFile=/dev/null -c core.attributesFile=/dev/null add --all
 git -C "$work" commit --quiet -m 'Import'
 git -C "$work" bundle create --quiet "$out" main
 git -C "$work" rev-parse HEAD
