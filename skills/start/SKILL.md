@@ -27,7 +27,7 @@ A settled change the user can state in one sentence skips the planning and the t
 
 ## Side paths
 
-- A bug, a failure or a slowdown: `diagnosing-bugs`.
+- A bug, a failure or a slowdown: reproduce it with a failing check before you fix the cause.
 - Writing or changing a test: `testing`.
 - Code that is hard to change or test: `codebase-design`.
 - Writing or editing a skill, `AGENTS.md`, `CLAUDE.md`, a prompt or a brief: `writing-for-agents`.

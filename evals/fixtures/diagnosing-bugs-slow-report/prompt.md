@@ -1,1 +1,0 @@
-The tag report used to be instant and now takes ages on my 30,000 notes. I reckon it's the triple loop in `pairs.py`, which has always looked bad to me. `python3 -m tagcloud.bench` shows it. Can you make it quick again? Keep the change small, I have to review it tonight.

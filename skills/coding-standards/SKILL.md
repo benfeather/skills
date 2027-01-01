@@ -32,8 +32,6 @@ A lint, type or warning suppression is for a rule the code cannot satisfy. Where
 
 ## Comments
 
-A comment states a constraint the code can't show: why a surprising choice was made, an invariant another file relies on, a race, a workaround and its cause. A doc comment is held to the same bar, so a public symbol gets one only when its callers must know something its name and signature don't say. Comments describe the code as it stands, since git holds the history.
-
-## Tests
+A comment states a constraint the code can't show: why a surprising choice was made, an invariant another file relies on, a race, a workaround and its cause. A doc comment is held to the same bar.
 
 Load the `testing` skill before writing or changing a test.

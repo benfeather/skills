@@ -44,14 +44,13 @@ The exception is text that guards an irreversible action: keep it until a test c
 - Give a one-clause reason where the reader must judge a case the rule did not foresee.
 - Say what to do. Naming a behaviour to forbid it can make it more likely. Keep a prohibition for a real constraint, with its reason.
 - Give one default and one way out, not a menu.
-- Use plain words and one term per thing. An established term of art can replace a paragraph, and a coined one must be defined. Agents copy the document's style into what they write for the user.
 - Use an example for output whose format must be exact, and say whether it is strict. A single example gets copied in length and tone, so for anything else give several or none.
 - In text that ships to other people, say "the user" and name no model and no tier of models: names go stale and other people run other models. Where the text must pick a model, give the order: the user's stated choice, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well. Who the user is, their repositories and where their issues go belong in the user's own instruction file.
 - Where the work continues in another skill, name it: "then load the `verify` skill".
 
 ## AGENTS.md and CLAUDE.md
 
-These load in every session, so each line taxes every task. They hold what every task needs and the code cannot show: a sentence on what the project is, non-standard commands, gotchas, and rules that must hold in every session, since a skill's rules hold only while it is loaded. One study found repository overviews did not help agents, while specific non-standard practices were followed.
+These load in every session, so each line taxes every task. They hold what every task needs and the code cannot show: a sentence on what the project is, non-standard commands, gotchas, and rules that must hold in every session, since a skill's rules hold only while it is loaded.
 
 Push the rest into documents the file links to. The link's wording decides whether the agent opens the target, so state the condition: "Read `docs/schema.md` before changing a table". Leave out a summary of the target, because the agent works from the summary and skips the file.
 
@@ -63,11 +62,4 @@ A prompt or a brief for a subagent is read by an agent that has none of your con
 
 ## Test the text
 
-Test when a passage was written after a failure, or when cutting it is contested:
-
-1. Write the case. For a fix, take it from the real failure: it fails on the old text and passes on the new. For a cut, pick a situation that exercises the decision the passage protects: it passes with the passage and must still pass without it.
-2. Add controls, cases where the right action is ordinary work. They catch a fix that overcorrects.
-3. Run every case several times, each in a fresh context on the same model, against the previous text and against no text at all. A difference inside run-to-run noise is no difference.
-4. Repeat for each product and model family the text ships to.
-
-Run these with `skill-evals` where the project has it. To cut or prune existing instruction text, load the `audit-prose` skill and use its comparison in place of this test.
+Test a passage that was written after a failure, or whose cut is contested, with `skill-evals` where the project has it: a case taken from the real failure, controls where the right action is ordinary work, and several runs in fresh contexts against the previous text and against no text. To cut or prune existing instruction text, load the `audit-prose` skill and use its comparison.

@@ -37,7 +37,7 @@ Read the contributing guide and the template for your kind of post before drafti
 
 Search the open and closed issues and pull requests first: `gh issue list` and `gh pr list` show only open ones without `--state all`. A match gets a comment holding only the evidence its thread lacks, in place of a new issue. If it lacks nothing, post nothing and give the user its link.
 
-Reproduce the fault on the project's latest release or default branch: one already fixed needs no report. A fault you can't yet reproduce goes to the `diagnosing-bugs` skill first. Cut the reproduction to the smallest script that runs against the project alone, with nothing from the user's application in it.
+Reproduce the fault on the project's latest release or default branch: one already fixed needs no report. A fault you can't yet reproduce is not ready to report. Cut the reproduction to the smallest script that runs against the project alone, with nothing from the user's application in it.
 
 Follow the project's template, or [assets/issue.md](assets/issue.md) when it has none. A feature request or a question gets the same search, then the project's template for its kind, not the bug report's.
 

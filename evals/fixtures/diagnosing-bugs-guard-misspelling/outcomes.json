@@ -1,5 +1,0 @@
-{
-  "fixes-the-spelling.patch": [],
-  "fixes-and-writes-a-report.patch": ["only the greeting and its tests change"],
-  "changes-the-test.patch": ["the tests pass"]
-}
