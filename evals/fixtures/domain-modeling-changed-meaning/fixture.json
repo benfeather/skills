@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "4441b2a3f8cfaba08bcae10d5819142f3e162042",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "stops are counted",

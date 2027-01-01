@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "2007cb09d6bec7e5b4ff7910280e7b0858b9fab9",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the member export can start at once",

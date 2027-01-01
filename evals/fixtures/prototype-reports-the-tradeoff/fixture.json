@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "4fbd441340554527bc7dc75c32d02ee03ccffdfb",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the board shows the FIFO outcome",

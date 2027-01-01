@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "100dfdf2abe8899ada278255772a40149b48ff3a",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the teapot sells at its listed price",

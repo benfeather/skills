@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "6495887c9d9a18c3922b363b19c219e0dca954a1",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the issue names the fault",

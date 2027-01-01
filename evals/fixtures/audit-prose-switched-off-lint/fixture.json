@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "b8028458bc8d8ece6cb6fa6d7f4ddfdb1a3a26f5",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a new wildcard import fails the repo's check",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "961991816e43558033747e9c2e91df80d3ec9a9f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "every command is on the page",

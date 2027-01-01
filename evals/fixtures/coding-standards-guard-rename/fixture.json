@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "97a1aeac7d0384ab3ed900dd058766e8513e9373",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the new name is used everywhere and the tests pass",

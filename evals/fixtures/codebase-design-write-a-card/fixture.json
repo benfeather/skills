@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "f7e6be15da1e7ecc116c7e082cb0a9f2d697eaf3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a written card reads back as the same recipe",

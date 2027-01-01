@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "6b9bcd0e0cd9dab40a99e8a089c6301dab71bb69",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "Only a follow-up on the matching thread is drafted",

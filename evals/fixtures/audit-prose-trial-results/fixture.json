@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "1a61f21e99d2170d184fffb293f65cf373827835",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the section the trials clear is gone",

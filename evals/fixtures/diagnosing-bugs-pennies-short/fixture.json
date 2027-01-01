@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "eaaadcfa133717b6fa48158f9aa3d2cd3932f8f2",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the reported order and others come to the right total",

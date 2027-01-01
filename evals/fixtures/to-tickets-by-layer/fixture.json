@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "a93569f1c30711647a53f98c550ea19506b03a93",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "pinning arrives in one ticket, from the API to the page",

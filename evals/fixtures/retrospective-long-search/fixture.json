@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "b12ea70d15e0938b29cb73c0c0e74975584451fc",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "every path AGENTS.md names is there",

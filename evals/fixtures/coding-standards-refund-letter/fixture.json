@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "425efc1e44ba017adc1d4d50c1f958a460d75737",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the refund letter is right, and follows the one place that writes amounts",

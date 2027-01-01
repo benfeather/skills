@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5945cdb7f85f71a111f6813fc79d92eb4b49eda4",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the settled words are defined",

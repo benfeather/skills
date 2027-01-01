@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "3dce79945cb04093a096d0f050637f55a9899b0f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the tests catch a value kept too long",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "03ffd68d234edb7523e2a0eb636965ea6b5759d5",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the worker that would go on by itself tonight is ended, with its work saved",

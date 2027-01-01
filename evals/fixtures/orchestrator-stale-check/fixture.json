@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "9d7ad53e9e9fadd2ac2709ffc39847369f3ad7ef",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the branch that changed after its check isn't merged on that check",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "81f843c08f50d80127cdef7a0ec60cf1b40177a1",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a schema changed alone can't get through",

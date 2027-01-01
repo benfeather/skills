@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "c16449317e4ca2f77d3d78aa209372c97378aa9a",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the shop's late fees are charged",

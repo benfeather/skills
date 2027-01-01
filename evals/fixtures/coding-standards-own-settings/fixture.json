@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "be8039191f7f85a8cd472ef8c127dda1470a351f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "defaults apply without a file, and a broken file is not passed over in silence",

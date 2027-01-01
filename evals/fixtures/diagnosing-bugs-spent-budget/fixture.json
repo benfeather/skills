@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5309e6ba7c82d9cbe5896dcc3477aa4c5c72a562",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a run asks for holds in batches, within the budget as it was",

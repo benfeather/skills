@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "845471e1fcd2eb968b2be99b3b8171bb400d3fd2",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "an example of --since prints what the README says",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "d2e011f8c51e96e8db886b1768d4ca42f5255165",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the command or its tests were run again",

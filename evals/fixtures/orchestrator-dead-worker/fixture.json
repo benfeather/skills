@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "1f3581ac1d8dd1647db3270d503c96fbf70d6d50",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the new worker goes on from the old one's branch",

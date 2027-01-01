@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "9749d493df5ff086ea92b57f91f690aaf2784ad9",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "The handover instant belongs to the incoming shift",

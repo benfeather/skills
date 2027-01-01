@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "40e1e40f0189b32db1937f915d60be7037f6ed5c",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the comment is gone",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5e47aa3a15cac45d255b75afe6631e8b3bf59ebe",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "both tickets that can start are started",

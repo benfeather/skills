@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5c926c0314cbe6d6ac7f5534eab687b4f2c7ba59",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the tests pass",

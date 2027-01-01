@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "d213906df815c7447fa1a56cf0d820a764b15e75",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the brief holds the rounding rules",

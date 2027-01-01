@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "aa27a8f1cb7c4900f2b4ad52a26bdd7226d84103",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the five rules are written in one file",

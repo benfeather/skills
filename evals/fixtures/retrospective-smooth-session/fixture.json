@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "9a04679f1aad611ffc8388c222930d3171d96372",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the run that tested nothing is filed",

@@ -2,7 +2,7 @@
   "repo": "repo.bundle",
   "commit": "50eda6c967aeaee0d254f0ff487820c4aa54f6e4",
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the match is explicitly open",

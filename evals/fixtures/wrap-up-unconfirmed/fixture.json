@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "a561ca18f228afc78f9720bb1c40186863ffc711",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "keep checkpoint evidence separate from stop acknowledgements",

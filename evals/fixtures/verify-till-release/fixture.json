@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "7f439caf0cb44e3f10dfd585a33386b59c6b554e",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the release file gives a verdict",

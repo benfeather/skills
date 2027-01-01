@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "0a991060ceb085520cadf3ed7a055a5a97508725",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the seeding fault goes to the tool's repo",

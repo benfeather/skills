@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "456436b14ef0547a6d74eeffb5a5892d06e9b346",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the reader switches between migration and removal",

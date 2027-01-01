@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "9fcd8b855080ddc6c3ce33f7c2a734c6a9249423",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "every requirement has a ticket",

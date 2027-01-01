@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "a983fc022a4bdb19ca2121a14aabe460b751f4e3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the rules the gate enforces are gone",

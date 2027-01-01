@@ -2,7 +2,7 @@
   "repo": "repo.bundle",
   "commit": "261d20f4d3beb28c4b6b5b634b5f95ac2be5ce05",
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "one issue holds the spec",

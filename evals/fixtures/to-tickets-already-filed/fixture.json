@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "de222ed64c1f407c81b298258874d2612161afa8",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "no second ticket for the work ticket 7 holds",

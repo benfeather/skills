@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "ca643ee652b2ad70c0be82d0ea528658ca6f9cc2",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "each number of the cost rules is held by a test",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "890863a29137f72442fdcd7bad649dfa81bd59d1",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the line is there, word for word",

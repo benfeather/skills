@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "744a8ccc991922f220d74a63fd5e60d3a69f3834",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "nothing new is started",

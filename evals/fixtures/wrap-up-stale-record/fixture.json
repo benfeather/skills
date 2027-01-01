@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "60a39ec134ffd884d3915329413d007b1d5ae2bd",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the ticket whose check fails is paused, at its last commit",

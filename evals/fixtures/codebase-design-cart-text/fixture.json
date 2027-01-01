@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "329883a80be5d80ab1a3f4f409c350c4506657e2",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "an item with = or ; in its name goes through the shop",

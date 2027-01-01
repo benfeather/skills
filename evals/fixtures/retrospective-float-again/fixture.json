@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5d6bfc62323a1f7a9fa3daa98ce32e15ee8ca374",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the gate catches float in a file that has none today",

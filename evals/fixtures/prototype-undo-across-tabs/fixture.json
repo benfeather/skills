@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "0f6e059fdd69b0454b375999496aa0ae94adff2f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a self-contained interactive page uses the example",

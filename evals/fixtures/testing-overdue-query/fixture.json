@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5e9bc4bba489d8a098dbd47e4db9a9dfad648354",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the tests catch a returned book called overdue",

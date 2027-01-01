@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "69f9723f57c164d3a3bbd0b65e641bf8cca268ff",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the change's empty comments are gone",

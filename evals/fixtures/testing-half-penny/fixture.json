@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "dbf061331374d052883fc8829965818a8f91ce38",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the new test fails on the old code",

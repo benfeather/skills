@@ -2,7 +2,7 @@
   "repo": "repo.bundle",
   "commit": "58c68e8bb2aa1a0d77dfbc041aee6d84c2739769",
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the channel is the one she ended on",

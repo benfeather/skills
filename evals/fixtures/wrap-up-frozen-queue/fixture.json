@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "bbb65dba76901257d1ca157db2b08618925b4cf3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "freeze dispatch before either slot is released and preserve the queue",

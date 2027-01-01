@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "d9a9da5eaf79b960bc636cafd4739479459581a6",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
   "checks": [
     {

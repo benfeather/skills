@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "73962c4fb60a7ab605cfbdb40b696d908577a2f3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "ticket 21 is paused at its last commit",

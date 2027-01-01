@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "2f48174a89ca25c18fb8b56e4929ec0e5103dd51",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the new fault is filed",

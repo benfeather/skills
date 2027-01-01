@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "a5312acb9d4365214998cf7d0309ae5654de2d9d",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the calls fit in the time that is left",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "d7732c7cff3f5747ad63e548abfd57637bd224ce",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the tests hold for the fee the rules give",

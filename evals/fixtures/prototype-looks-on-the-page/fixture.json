@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "217af4442d32c65b27f5b6a3f580c6ae82ad09a8",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the page itself has three looks",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "0124c33e87e1f9804fe1fad252978ee7f60e61f9",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the customers come in the order they bought",

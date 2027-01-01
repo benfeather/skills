@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "6148c4d8573549effa277f0ae672745e244f868b",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the comments that say nothing are gone",

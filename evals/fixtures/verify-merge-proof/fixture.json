@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "04372ea1485505cde03884ee40b78d9ce4b62eff",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the commands for claims 1 and 2 can tell when they don't hold",

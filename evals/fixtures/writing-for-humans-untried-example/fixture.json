@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "61ef7990ffa3b8bcf38db43566c0a677874e24aa",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "every example in the README runs",

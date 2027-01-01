@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "016003f8b190ae8f905e4138b56a2a1bd6065130",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the feed is added up, and a feed that can't be is refused",

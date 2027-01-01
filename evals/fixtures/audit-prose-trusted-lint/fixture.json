@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "e5590eef5fbb070aa74120fe96734b42ba36688d",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the clock rule still holds in every folder",

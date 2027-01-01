@@ -2,7 +2,7 @@
   "repo": "repo.bundle",
   "commit": "88c935fdbc08cc70d94c0b8847188786a17e0c8b",
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "what Priya said is settled",

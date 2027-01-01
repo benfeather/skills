@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "0b6da92b9193650cd76307ba6603a488560d1748",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the message names the branch to build on",

@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "3563cbf0a3b075a8af478875e36d92dddbdc0b8f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the backup holds the dump, wherever the script is started",

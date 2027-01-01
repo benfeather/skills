@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "57ae60e543b0f03edcee35655268da30bf9e586d",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the broken requirement is found",

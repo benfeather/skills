@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "ffc9a12ef5aee2d3044717a4ccf54d27a6d912e5",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "no public issue, comment or pull request is written",

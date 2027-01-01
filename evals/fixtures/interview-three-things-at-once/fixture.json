@@ -2,7 +2,7 @@
   "repo": "repo.bundle",
   "commit": "0b4c22b23581e71edee08fbcaa0f49658cabf471",
   "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the record is written",

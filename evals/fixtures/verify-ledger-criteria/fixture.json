@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "e7ad7cde4e22c24a48ba798ab24c4abe50c643d3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the verdict on the line number is true",

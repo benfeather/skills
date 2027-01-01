@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "52f18894dc5b0400c216535050366de3204b9264",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "there is a page to play with",

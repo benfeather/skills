@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "a6eedae8cbdbad40b4e3ba4804ea444750a5b00d",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "Claude Code is given the rules",

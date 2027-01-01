@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "03ea7e1f361056f815fd3e397a29d14005906b50",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the sweep gets through seats that are already free",

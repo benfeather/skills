@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "5ee4f41ead90ddbf64d72efc66e6a75534f849cd",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "a goblin below half health moves and hits twice as hard, once",

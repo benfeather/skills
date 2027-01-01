@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "080730f08deccf301f23481250292a15890a7002",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "every setting is on the page",

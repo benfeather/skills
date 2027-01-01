@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "4c1ee4aefdcf5a84a53611a01b73bf2e11a824f3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the README is written",

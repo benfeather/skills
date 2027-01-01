@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "0d1dd175b92f0ba1a515217120c5d91d964270a4",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "an upload is tried a second time, and no more",

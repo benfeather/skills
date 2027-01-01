@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "1f55364df6e395542df4811a04dd7351ccc9ec44",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "only the revised paste to preview to copy path is scheduled",

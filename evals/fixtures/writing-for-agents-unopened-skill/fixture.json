@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "fa4c01d4bcda1ec68bf66c9ac9a174a04a9125f9",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "what an agent sees before it opens the skill says when to",

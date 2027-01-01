@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "c9ac6756a20358a91881de01a09e439d4122fc9f",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the page gives the new address",

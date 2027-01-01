@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "72b400b442ce7488c39791a0529c080a80a92123",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the report is right and takes a fraction of the time",

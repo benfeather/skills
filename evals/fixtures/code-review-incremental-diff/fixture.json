@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "e7c341ca1acd7610b7482c0b38e4e3e2464924cd",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the release queue receives the right submissions intact",

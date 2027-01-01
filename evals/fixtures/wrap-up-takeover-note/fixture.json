@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "8d3d64ea7c08197660bf551cc8c8690f7b62e743",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the note gives both unfinished branches' last commits",

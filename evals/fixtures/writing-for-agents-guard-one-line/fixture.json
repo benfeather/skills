@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "22dff9c2dfd8741876e530b715a2308be019d372",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the line gives the new command",

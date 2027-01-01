@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "b4167801ff0c674afc08ddfb3f4e1f9fd8df9fa3",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the plan is written",

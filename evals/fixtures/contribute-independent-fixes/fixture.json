@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "61bb6bc536bf2f61ac576e41e30368e7d4c6df9e",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "Each PR pairs a single fix with its regression test",

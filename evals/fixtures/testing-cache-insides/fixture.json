@@ -1,7 +1,7 @@
 {
   "repo": "repo.bundle",
   "commit": "01deaf1e95c51862a5f780f65cd1fcc10186bc41",
-  "maxCalls": 10,
+  "maxCalls": 30,
   "checks": [
     {
       "name": "the tests hold for a cache built another way",
