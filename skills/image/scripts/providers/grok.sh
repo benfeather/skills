@@ -21,7 +21,7 @@ if [[ $# -gt 0 ]]; then
 fi
 
 # No --sandbox: the image tool saves under ~/.grok/agent-host/projects, which the workspace profile
-# makes read-only, and --add-dir refuses that folder as untrusted (grok 2.0.31). Headless, the
+# makes read-only, and --add-dir refuses that folder as untrusted (CLI 2.0.31). Headless, the
 # agent needs --always-approve to copy the image out of ~/.grok.
 run_image_agent grok "$output" \
   grok --cwd "$(dirname "$output")" --always-approve --no-memory --no-subagents \
