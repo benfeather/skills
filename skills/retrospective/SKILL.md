@@ -46,4 +46,4 @@ Give the ranked list: each item with its evidence, its mechanism, and its issue'
 
 End by asking which of the listed issues the user wants worked on now, and start none of them before the answer.
 
-When a workflow run continues from here, the question doesn't hold it up: load the `verify` skill for the handoff, and put the question at its end.
+When a workflow run continues from here, load the `verify` skill for the handoff, and put the question at its end.

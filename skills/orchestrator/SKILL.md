@@ -16,8 +16,8 @@ A run resumes from its **record**, so write each launch, report, decision, landi
 
 After a compaction, a usage-limit reset or a restart, or when you resume a run in a fresh thread, re-read the record and `git worktree list` before acting, and trust them over your memory. Then settle each row that isn't `landed` before you replace anyone. For a `running` row, go by the reports in your thread and T3 Code's thread list (`t3_thread_list` with `includeSubagents`). A fresh thread has neither for a worker an earlier thread launched, so read that worker's recorded thread (`t3_thread_read`).
 
-- **Reported**, in your thread, its own thread or the record: handle the report.
-- **Running, waiting or queued**: leave it alone. Your own delegate's report wakes you, and T3 Code forbids polling it. An earlier thread's worker reports to that thread, so read its thread again once your other rows are settled.
+- **Reported**, in your thread, its own thread or the record: handle the report. A `paused` report makes its row `stopped`, to relaunch from its last checkpoint.
+- **Running, waiting or queued**: leave it alone. Your own delegate's report wakes you, and T3 Code forbids polling it. An earlier thread's worker reports to that thread and won't wake you, so once your other rows are settled, wait for its result with `t3_thread_wait`.
 - **Stopped**: do the row's next action. A paused task relaunches with its branch as the predecessor, and a cancelled one stays stopped.
 - **Failed on a usage limit**: handle it as [a usage limit](#when-a-worker-reports).
 - **Failed or interrupted otherwise, with no report**: [confirm the crash](#a-crash), then replace it.
@@ -45,14 +45,14 @@ Before your first launch, read [references/contract.md](references/contract.md),
 
 **Model.** The user's stated choice wins, then the project's `docs/agents/models.md`, then the cheapest model and effort that does the task well, keeping the strongest model for the hardest work. A reviewer runs on a different model family from the author when one is available, because the same family shares the author's blind spots.
 
-**A retry or a fix round** goes to a fresh worker, briefed with the original brief, each later directive, and the earlier report and branch. An agent that failed and is told to continue builds on the context that went wrong. A worker's question is the exception: answer it in its own thread (`t3_thread_send`) and record the answer.
+**A retry or a fix round** goes to a fresh worker, briefed with the original brief, each later directive, and the earlier report and branch. An agent that failed and is told to continue builds on the context that went wrong. Two cases stay in the worker's own thread: its question, which you answer there (`t3_thread_send`) and record, and its recovery from a usage limit.
 
 ## When a worker reports
 
 - **Done**: read its diff against the done criterion. Its checks cover the mechanics, and you cover the wiring across tasks and whether it is the simplest change that works. Then land it by [references/landing.md](references/landing.md). Afterwards remove the large disposable outputs the task created outside its worktree (renders, builds, logs), once the evidence that must be kept is saved.
 - **Blocked**: settle the blocker, then launch a fresh worker on the old branch. When the evidence contradicts the ticket's premise, the ticket goes back to `to-tickets`, or the spec's decision to the user.
 - **An environment issue** (the tooling, not the work): every later agent hits it again, so file it now with the command, its output, the cause and the workaround, or comment on an open match. One tagged `upstream?` also goes to the `contribute` skill.
-- **Usage limit**: the notice arrives as `[failed]` and names a usage or rate limit. A replacement on that provider would hit the same limit, so launch nothing in its place and record the limit and its reset time on the row. T3 Code resumes the worker at the reset only where the user has turned that on. A worker still failed after the reset continues in its own thread: send it "continue" (`t3_thread_send`) and record the task id the send returns.
+- **Usage limit**: the notice arrives as `[failed]` and names a usage or rate limit. A replacement on that provider would hit the same limit, so launch nothing in its place and record the limit and its reset time on the row, taken from the notice or the task's final summary: `task_status` has no field for either. T3 Code resumes the worker at the reset only where the user has turned that on, and the old task stays failed beside a resumed run. So after the reset, read the thread's latest run and pending work (`t3_thread_read`). Only when nothing is running or queued there, send it "continue" (`t3_thread_send`) and record the task id the send returns.
 - **Crash** (it failed or vanished unasked): [confirm it](#a-crash), then launch a fresh worker with the old branch as its predecessor.
 - **Cancel** (you or the user stopped it): record the task as `stopped`, with the reason and "cancelled" as what comes next, and launch nothing in its place.
 - **Another version of the same work** (a failed check or review, "still looks wrong"): count it in the record's [attempt ledger](references/record.md#attempts) before relaunching: the ledger says when an approach stops.
