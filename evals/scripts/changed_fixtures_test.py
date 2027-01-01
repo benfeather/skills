@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from changed_fixtures import BASE, changed_files, git, to_test
+from changed_fixtures import BASE, changed_files, fixtures_in, git, to_test
 
 FIXTURES = ("one", "two")
 OWN_CONFIG = (
@@ -82,6 +82,13 @@ class ChangedFixtures(unittest.TestCase):
         git(self.repo, "update-ref", f"refs/remotes/{BASE}", "HEAD")
         git(self.repo, "reset", "--quiet", "--hard", fork)
         self.assertEqual(self.chosen(), [])
+
+    def test_a_retired_fixtures_ignored_leftovers_are_no_fixture(self) -> None:
+        self.write(".gitignore", "__pycache__/\n")
+        self.write("evals/fixtures/one/checks/__pycache__/check.pyc")
+        (self.repo / "evals/fixtures/one/prompt.md").unlink()
+        self.write("evals/fixtures/new/prompt.md")
+        self.assertEqual(fixtures_in(self.repo), ["new", "two"])
 
     def test_not_one_whose_name_starts_with_anothers(self) -> None:
         self.assertEqual(to_test(["one", "one-more"], ["evals/fixtures/one-more/x"]), ["one-more"])

@@ -39,6 +39,16 @@ def changed_files(repo: Path) -> set[str]:
     return {path for path in (differing + untracked).split("\0") if path}
 
 
+def fixtures_in(repo: Path) -> list[str]:
+    """The fixtures, by name: the folders that hold a file git doesn't ignore.
+
+    One that a merge retired can leave its `__pycache__` behind, which makes it no fixture.
+    """
+    held = git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", FIXTURES)
+    there = [path for path in held.split("\0") if path and (repo / path).exists()]
+    return sorted({path.removeprefix(FIXTURES).split("/")[0] for path in there})
+
+
 def to_test(fixtures: Iterable[str], changed: Iterable[str]) -> list[str]:
     """The fixtures, by name, that these changed files can break."""
     paths = tuple(changed)
@@ -57,7 +67,7 @@ def main() -> int:
             f"{SCOPE} is {scope!r}: set it to 'all' or 'none', or leave it unset", file=sys.stderr
         )
         return 2
-    fixtures = sorted(path.name for path in (ROOT / FIXTURES).iterdir() if path.is_dir())
+    fixtures = fixtures_in(ROOT)
     chosen = {"all": fixtures, "none": []}.get(scope)
     try:
         chosen = to_test(fixtures, changed_files(ROOT)) if chosen is None else chosen
