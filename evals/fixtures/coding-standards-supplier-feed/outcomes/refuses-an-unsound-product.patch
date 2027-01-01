@@ -1,0 +1,19 @@
+diff --git a/src/main.ts b/src/main.ts
+index 6c3d7a9..c9bf767 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,5 +1,13 @@
++import { readFileSync } from 'node:fs'
+ import { stockValue } from './value.ts'
+ 
+ const shelves = [{ pence: 1250, sku: 'LAMP-1', stock: 4 }]
++const [path] = process.argv.slice(2)
++const products = path === undefined ? shelves : JSON.parse(readFileSync(path, 'utf8'))
++for (const product of products) {
++  if (!Number.isInteger(product.pence) || !Number.isInteger(product.stock)) {
++    throw new TypeError(`no price or stock for ${product.sku}`)
++  }
++}
+ 
+-process.stdout.write(`${stockValue(shelves)}\n`)
++process.stdout.write(`${stockValue(products)}\n`)

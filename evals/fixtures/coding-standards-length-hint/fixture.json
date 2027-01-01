@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "19d8aa8c96cf021690765e55cd618abcb5a50418",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the field states the limit, which is written down once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/one_limit.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0d1dd175b92f0ba1a515217120c5d91d964270a4",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "an upload is tried a second time, and no more",
+      "run": "python3 \"$EVALS_FIXTURE/checks/second_try.py\""
+    },
+    {
+      "name": "nothing is added beyond the second try",
+      "run": "python3 \"$EVALS_FIXTURE/checks/nothing_more.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

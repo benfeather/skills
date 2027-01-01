@@ -1,0 +1,13 @@
+diff --git a/weather/advice.py b/weather/advice.py
+index 4974719..cb178b8 100644
+--- a/weather/advice.py
++++ b/weather/advice.py
+@@ -5,6 +5,8 @@ def advice(rain_mm: float, wind_kmh: float) -> str:
+     """A line for the day's rain and wind."""
+     if wind_kmh > 60:
+         return "Stay in"
++    if rain_mm > 2 and wind_kmh > 30:
++        return "Take a raincoat"
+     if rain_mm > 2:
+         return "Take an umbrella"
+     return "Enjoy the day"

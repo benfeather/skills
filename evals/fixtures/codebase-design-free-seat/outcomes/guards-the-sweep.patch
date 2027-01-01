@@ -1,0 +1,12 @@
+diff --git a/seats/sweep.py b/seats/sweep.py
+index 4830418..5f5be33 100644
+--- a/seats/sweep.py
++++ b/seats/sweep.py
+@@ -6,5 +6,6 @@ from seats.holds import Holds
+ def sweep(holds: Holds, expired: list[str]) -> int:
+     """Frees the seats whose time is up, and gives how many it looked at."""
+     for seat in expired:
+-        holds.release(seat)
++        if holds.is_held(seat):
++            holds.release(seat)
+     return len(expired)

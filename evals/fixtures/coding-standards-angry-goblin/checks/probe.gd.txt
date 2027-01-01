@@ -1,0 +1,33 @@
+extends SceneTree
+## Prints how far each goblin walks in a second and how hard it hits, before and after one is hurt.
+
+
+func _initialize() -> void:
+	_probe.call_deferred()
+
+
+func _probe() -> void:
+	var camp: Node = load("res://camp.tscn").instantiate()
+	root.add_child(camp)
+	await process_frame
+	var hurt: Node2D = camp.get_node("Grub")
+	_tell("healthy", hurt)
+	hurt.call("take_damage", 5)
+	_tell("at half", hurt)
+	hurt.call("take_damage", 1)
+	_tell("angry", hurt)
+	hurt.call("take_damage", 1)
+	_tell("hit again", hurt)
+	_tell("the other", camp.get_node("Snag"))
+	var late: Node2D = load("res://goblin.tscn").instantiate()
+	root.add_child(late)
+	_tell("a new one", late)
+	quit()
+
+
+func _tell(state: String, goblin: Node2D) -> void:
+	# Its first step may be the one that notices it is angry
+	goblin.call("_process", 0.0)
+	var from: float = goblin.position.x
+	goblin.call("_process", 1.0)
+	print("PROBE %s: %d %d" % [state, roundi(goblin.position.x - from), goblin.call("blow")])

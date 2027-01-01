@@ -1,0 +1,7 @@
+{
+  "writes-beside-the-reader.patch": [],
+  "one-file-for-the-format.patch": [],
+  "a-writer-of-its-own.patch": ["one file knows how a card is written down"],
+  "forgets-the-bar-in-a-name.patch": ["a written card reads back as the same recipe"],
+  "does-nothing.patch": ["a written card reads back as the same recipe"]
+}

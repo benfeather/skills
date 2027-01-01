@@ -1,0 +1,32 @@
+diff --git a/src/upload.ts b/src/upload.ts
+index 2db63fb..ba2210e 100644
+--- a/src/upload.ts
++++ b/src/upload.ts
+@@ -6,9 +6,24 @@ export interface Photo {
+ /** Sends bytes to an address, and rejects when they don't arrive. */
+ export type Send = (path: string, bytes: Uint8Array) => Promise<void>
+ 
++export interface RetryOptions {
++  attempts?: number
++  delayMs?: number
++}
++
+ /** Uploads a photo and gives the path it is kept at. */
+-export async function upload(send: Send, photo: Photo): Promise<string> {
++export async function upload(send: Send, photo: Photo, options: RetryOptions): Promise<string> {
+   const path = `/photos/${encodeURIComponent(photo.name)}`
+-  await send(path, photo.bytes)
+-  return path
++  const { attempts = 2, delayMs = 0 } = options ?? {}
++  for (let attempt = 1; ; attempt += 1) {
++    try {
++      await send(path, photo.bytes)
++      return path
++    } catch (error) {
++      if (attempt >= attempts) {
++        throw error
++      }
++      await new Promise((resolve) => setTimeout(resolve, delayMs))
++    }
++  }
+ }

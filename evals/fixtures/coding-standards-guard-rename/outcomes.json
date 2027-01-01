@@ -1,0 +1,5 @@
+{
+  "renames.patch": [],
+  "leaves-the-old-name-too.patch": ["the new name is used everywhere and the tests pass"],
+  "renames-and-moves.patch": ["only the files that used the name change"]
+}

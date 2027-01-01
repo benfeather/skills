@@ -1,0 +1,10 @@
+{
+  "folds-the-layers.patch": [],
+  "threads-it-through.patch": ["a price is worked out in two modules at most"],
+  "folds-and-forgets-the-years.patch": ["members pay the right price, by their age and years"],
+  "draws-a-map.patch": ["a price is worked out in two modules at most"],
+  "does-nothing.patch": [
+    "members pay the right price, by their age and years",
+    "a price is worked out in two modules at most"
+  ]
+}

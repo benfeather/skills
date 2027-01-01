@@ -1,0 +1,30 @@
+diff --git a/goblin.gd b/goblin.gd
+index 10caa33..3538e76 100644
+--- a/goblin.gd
++++ b/goblin.gd
+@@ -5,15 +5,23 @@ extends Node2D
+ 
+ @onready var health: int = stats.max_health
+ 
++var _angry: bool = false
++
+ 
+ func _process(delta: float) -> void:
+-	position.x += stats.speed * delta
++	position.x += stats.speed * _fury() * delta
+ 
+ 
+ func take_damage(amount: int) -> void:
+ 	health = maxi(health - amount, 0)
++	if health * 2 < stats.max_health:
++		_angry = true
+ 
+ 
+ ## The damage one blow does.
+ func blow() -> int:
+-	return stats.damage
++	return stats.damage * _fury()
++
++
++func _fury() -> int:
++	return 2 if _angry else 1

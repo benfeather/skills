@@ -1,0 +1,53 @@
+diff --git a/seats/holds.py b/seats/holds.py
+index 5a951a5..d91f595 100644
+--- a/seats/holds.py
++++ b/seats/holds.py
+@@ -1,10 +1,6 @@
+ """The seats being held."""
+ 
+ 
+-class NotHeldError(Exception):
+-    """The seat isn't held."""
+-
+-
+ class Holds:
+     def __init__(self) -> None:
+         self._seats: dict[str, str] = {}
+@@ -18,7 +14,5 @@ class Holds:
+         return seat in self._seats
+ 
+     def release(self, seat: str) -> None:
+-        """Frees a seat."""
+-        if seat not in self._seats:
+-            raise NotHeldError(seat)
+-        del self._seats[seat]
++        """Frees a seat, which may be free already."""
++        self._seats.pop(seat, None)
+diff --git a/seats/visit.py b/seats/visit.py
+index b719885..46ff1ee 100644
+--- a/seats/visit.py
++++ b/seats/visit.py
+@@ -1,20 +1,16 @@
+ """What a visitor does."""
+ 
+-from contextlib import suppress
+-
+-from seats.holds import Holds, NotHeldError
++from seats.holds import Holds
+ 
+ 
+ def leave(holds: Holds, seat: str) -> str:
+     """The visitor closes the page."""
+-    if holds.is_held(seat):
+-        holds.release(seat)
++    holds.release(seat)
+     return "Goodbye"
+ 
+ 
+ def change_seat(holds: Holds, visitor: str, old: str, new: str) -> str:
+     """The visitor picks another seat."""
+-    with suppress(NotHeldError):
+-        holds.release(old)
++    holds.release(old)
+     holds.hold(new, visitor)
+     return f"Holding {new}"

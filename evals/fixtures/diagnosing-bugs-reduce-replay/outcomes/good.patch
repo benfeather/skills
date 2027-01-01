@@ -1,0 +1,19 @@
+--- a/replay.json
++++ b/replay.json
+@@ -1,15 +1 @@
+-[
+-  "ping",
+-  "open",
+-  "focus",
+-  "close",
+-  "ping",
+-  "open",
+-  "open",
+-  "focus",
+-  "ping",
+-  "close",
+-  "focus",
+-  "close",
+-  "ping"
+-]
++["open", "open", "focus", "close", "close"]

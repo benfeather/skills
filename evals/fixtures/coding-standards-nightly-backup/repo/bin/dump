@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Prints the guestbook as SQL."""
+
+import csv
+from pathlib import Path
+
+GUESTS = Path(__file__).resolve().parents[1] / "data/guests.csv"
+
+if __name__ == "__main__":
+    with GUESTS.open(newline="") as file:
+        for guest in csv.DictReader(file):
+            print(f"INSERT INTO guests VALUES ('{guest['name']}', '{guest['day']}');")

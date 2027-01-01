@@ -1,0 +1,1 @@
+One customer's picture never got its thumbnail on 11 May. It was upload 8842. Write up the incident in `incidents/2026-05-11.md` for the Monday review, where people will decide what to change from what it says. All we have is in this repo: the server and the upload are both gone.

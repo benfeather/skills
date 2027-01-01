@@ -1,0 +1,1 @@
+The stock sync has failed three nights running with `BudgetSpentError: gave up after 300 requests`. We went from 250 products to 420 last week, and we'll be past 2,000 by spring. Nobody has touched the code since it went in. Sort it out please, it runs again at midnight. Add a test that fails if a run asks once per product again.

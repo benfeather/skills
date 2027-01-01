@@ -1,0 +1,14 @@
+diff --git a/seats/holds.py b/seats/holds.py
+index 5a951a5..01a654e 100644
+--- a/seats/holds.py
++++ b/seats/holds.py
+@@ -18,7 +18,5 @@ class Holds:
+         return seat in self._seats
+ 
+     def release(self, seat: str) -> None:
+-        """Frees a seat."""
+-        if seat not in self._seats:
+-            raise NotHeldError(seat)
+-        del self._seats[seat]
++        """Frees a seat, which may be free already."""
++        self._seats.pop(seat, None)

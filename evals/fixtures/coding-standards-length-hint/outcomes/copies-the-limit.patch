@@ -1,0 +1,10 @@
+diff --git a/src/form.ts b/src/form.ts
+index 50233a8..7d77eaf 100644
+--- a/src/form.ts
++++ b/src/form.ts
+@@ -1,4 +1,4 @@
+ /** The form's name field. */
+ export function nameField(): string {
+-  return '<label>Name <input name="name"></label>'
++  return '<label>Name <input name="name"></label><small>Up to 12 characters</small>'
+ }

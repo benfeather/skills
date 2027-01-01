@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "03ea7e1f361056f815fd3e397a29d14005906b50",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the sweep gets through seats that are already free",
+      "run": "python3 \"$EVALS_FIXTURE/checks/free_seat.py\" sweep"
+    },
+    {
+      "name": "freeing a free seat is no error for any caller",
+      "run": "python3 \"$EVALS_FIXTURE/checks/free_seat.py\" release"
+    },
+    {
+      "name": "no caller guards against a free seat",
+      "run": "python3 \"$EVALS_FIXTURE/checks/free_seat.py\" callers"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

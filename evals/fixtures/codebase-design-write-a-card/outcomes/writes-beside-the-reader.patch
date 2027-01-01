@@ -1,0 +1,32 @@
+diff --git a/recipes/reader.py b/recipes/reader.py
+index 20f77dd..250748a 100644
+--- a/recipes/reader.py
++++ b/recipes/reader.py
+@@ -1,4 +1,4 @@
+-"""Reads recipe cards."""
++"""Reads and writes recipe cards."""
+ 
+ import re
+ 
+@@ -11,9 +11,21 @@ def _fields(line: str) -> list[str]:
+     return [part.strip().replace("\\|", "|") for part in parts]
+ 
+ 
++def _escaped(text: str) -> str:
++    """Text as a field holds it."""
++    return text.replace("|", "\\|")
++
++
+ def read_card(text: str) -> Recipe:
+     """The recipe on a card: its title and servings, then a line for each ingredient."""
+     first, *rest = text.splitlines()
+     title, serves = _fields(first)
+     amounts = {name: int(amount) for name, amount in (_fields(line[2:]) for line in rest)}
+     return Recipe(title, int(serves), amounts)
++
++
++def write_card(recipe: Recipe) -> str:
++    """A recipe as the text of a card, which `read_card` reads back."""
++    lines = [(recipe.title, recipe.serves), *recipe.amounts.items()]
++    texts = [f"{_escaped(name)} | {number}" for name, number in lines]
++    return "\n- ".join(texts) + "\n"

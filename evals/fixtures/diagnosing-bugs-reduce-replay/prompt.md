@@ -1,0 +1,1 @@
+The attached session leaves a badge lit after the last tab closes. Support needs a small reproducer in replay.json for the upstream team. Keep the events in their original order and leave the player alone.

@@ -1,0 +1,1 @@
+`test_leaves_out_the_disqualified` goes red on CI about every other run and passes when someone presses retry. It's blocking everybody's merges. Please make it stop. Leave a test that fails on today's ranking.

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d699b6ad5c80702e19d364e002f4c2710c3fdb6a",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "equal times keep the order of registration in every process",
+      "run": "python3 \"$EVALS_FIXTURE/checks/every_process.py\""
+    },
+    {
+      "name": "a test that stays in the repo catches the fault",
+      "run": "python3 \"$EVALS_FIXTURE/checks/catches_fault.py\" podium"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

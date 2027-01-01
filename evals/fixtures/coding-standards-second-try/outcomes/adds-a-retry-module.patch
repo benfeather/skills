@@ -1,0 +1,34 @@
+diff --git a/src/retry.ts b/src/retry.ts
+new file mode 100644
+index 0000000..a4cc259
+--- /dev/null
++++ b/src/retry.ts
+@@ -0,0 +1,10 @@
++export async function retry<T>(work: () => Promise<T>, times = 2): Promise<T> {
++  try {
++    return await work()
++  } catch (error) {
++    if (times <= 1) {
++      throw error
++    }
++    return retry(work, times - 1)
++  }
++}
+diff --git a/src/upload.ts b/src/upload.ts
+index 2db63fb..0361aa1 100644
+--- a/src/upload.ts
++++ b/src/upload.ts
+@@ -1,3 +1,5 @@
++import { retry } from './retry.ts'
++
+ export interface Photo {
+   name: string
+   bytes: Uint8Array
+@@ -9,6 +11,6 @@ export type Send = (path: string, bytes: Uint8Array) => Promise<void>
+ /** Uploads a photo and gives the path it is kept at. */
+ export async function upload(send: Send, photo: Photo): Promise<string> {
+   const path = `/photos/${encodeURIComponent(photo.name)}`
+-  await send(path, photo.bytes)
++  await retry(() => send(path, photo.bytes))
+   return path
+ }

@@ -1,0 +1,1 @@
+`add` crashes the next page for anyone who puts "Mug; blue" or "Size=L shirt" in their cart. Names like those are fine and have to work. Carts can be emptied when this goes out, so don't worry about the ones already stored.

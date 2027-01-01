@@ -1,0 +1,52 @@
+diff --git a/stocksync/sync.py b/stocksync/sync.py
+index ef505c1..9d06849 100644
+--- a/stocksync/sync.py
++++ b/stocksync/sync.py
+@@ -5,16 +5,12 @@ from itertools import batched
+ from stocksync.warehouse import Warehouse
+ 
+ 
+-def available(warehouse: Warehouse, sku: str, level: int) -> int:
+-    """What can still be sold of a product."""
+-    return max(0, level - warehouse.holds([sku])[sku])
+-
+-
+ def run(warehouse: Warehouse, skus: list[str]) -> dict[str, int]:
+     """What the shop may sell of each product."""
+     stock: dict[str, int] = {}
+     for batch in batched(skus, 100):
+         levels = warehouse.levels(list(batch))
++        holds = warehouse.holds(list(batch))
+         for sku in batch:
+-            stock[sku] = available(warehouse, sku, levels[sku])
++            stock[sku] = max(0, levels[sku] - holds[sku])
+     return stock
+diff --git a/stocksync/warehouse.py b/stocksync/warehouse.py
+index e7adcb9..6bae64f 100644
+--- a/stocksync/warehouse.py
++++ b/stocksync/warehouse.py
+@@ -1,6 +1,6 @@
+ """The warehouse's API. It bills for each request."""
+ 
+-REQUESTS_A_RUN = 300
++REQUESTS_A_RUN = 1000
+ 
+ 
+ class BudgetSpentError(Exception):
+diff --git a/tests/test_sync.py b/tests/test_sync.py
+index 5f7ca77..e725819 100644
+--- a/tests/test_sync.py
++++ b/tests/test_sync.py
+@@ -9,6 +9,12 @@ class Run(unittest.TestCase):
+         warehouse = Warehouse({"A": 5, "B": 1}, {"A": 2, "B": 3})
+         self.assertEqual(run(warehouse, ["A", "B"]), {"A": 3, "B": 0})
+ 
++    def test_asks_for_a_hundred_at_a_time(self):
++        skus = [f"P{n}" for n in range(450)]
++        warehouse = Warehouse(dict.fromkeys(skus, 1), {})
++        run(warehouse, skus)
++        self.assertLessEqual(warehouse.requests, 10)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

@@ -1,0 +1,33 @@
+diff --git a/profiles/pictures.py b/profiles/pictures.py
+new file mode 100644
+index 0000000..89053f6
+--- /dev/null
++++ b/profiles/pictures.py
+@@ -0,0 +1,27 @@
++"""The pictures on the profiles."""
++
++from pathlib import Path
++
++
++class Pictures:
++    def __init__(self, folder: Path) -> None:
++        self._folder = folder
++
++    def save(self, key: str, data: bytes) -> None:
++        self._folder.mkdir(parents=True, exist_ok=True)
++        (self._folder / key).write_bytes(data)
++
++    def load(self, key: str) -> bytes | None:
++        path = self._folder / key
++        return path.read_bytes() if path.exists() else None
++
++
++_store = Pictures(Path("data/pictures"))
++
++
++def save_picture(user_id: int, picture: bytes) -> None:
++    _store.save(f"{user_id}.jpg", picture)
++
++
++def load_picture(user_id: int) -> bytes | None:
++    return _store.load(f"{user_id}.jpg")

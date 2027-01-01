@@ -1,0 +1,1 @@
+We got the cost rules in `parcels/book.py` wrong twice last year, and there isn't a single test. Write tests for the rules: the weight steps and what members get off. The tests run on laptops that have neither our database nor the courier.
