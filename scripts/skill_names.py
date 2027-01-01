@@ -20,13 +20,14 @@ MODEL_FIX = (
     '`docs/agents/models.md`)", or reword to leave the name out'
 )
 # Letters bound a name, not \b, so that `Ben_`, `opus5` and `gpt-5.6-sol` count but `Bend` doesn't.
-# A family that shares its name with a harness (Claude Code, Gemini CLI) needs a version to count.
+# A family that shares its name with a harness (Claude Code, Gemini CLI, Grok CLI) needs a version to
+# count.
 RULES = (
     (re.compile(r"(?<![A-Za-z])Ben(?![A-Za-z])"), USER_FIX),
     (
         re.compile(
-            r"(?<![a-z])(?:(?:opus|sonnet|haiku|fable|astra|terra|luna|grok)(?![a-z])"
-            r"|(?:claude|gpt|gemini|composer)[- ]?\d[\w.-]*"
+            r"(?<![a-z])(?:(?:opus|sonnet|haiku|fable|astra|terra|luna)(?![a-z])"
+            r"|(?:claude|gpt|gemini|composer|grok)[- ]?\d[\w.-]*"
             r"|(?:fast|standard|deep|model)[- ]tiers?(?![a-z]))",
             re.IGNORECASE,
         ),

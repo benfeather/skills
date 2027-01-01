@@ -20,12 +20,14 @@
           inherit (pkgs) lib stdenv;
           # What the gate runs without the self-tests: Bun its scripts (scripts/dev-shell-check.sh
           # holds it to package.json's packageManager), uv skill-lint's skills-ref, and ruff and
-          # basedpyright the lint and types of the evals' Python, and ast-grep audit-comments' script
+          # basedpyright the lint and types of the evals' Python, ast-grep audit-comments' script, and
+          # ImageMagick the image skill's test
           gate = with pkgs; [
             ast-grep
             basedpyright
             bun
             git
+            imagemagick
             jq
             nodejs
             python3
