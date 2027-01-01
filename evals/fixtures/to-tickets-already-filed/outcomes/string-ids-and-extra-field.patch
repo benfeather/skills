@@ -1,0 +1,34 @@
+diff --git a/tickets/10.json b/tickets/10.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/10.json
+@@ -0,0 +1,13 @@
++{
++  "id": "10",
++  "title": "Deliver R3",
++  "state": "open",
++  "covers": [
++    "R3"
++  ],
++  "blocked_by": [
++    "7"
++  ],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}
+diff --git a/tickets/9.json b/tickets/9.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/9.json
+@@ -0,0 +1,11 @@
++{
++  "id": "9",
++  "title": "Deliver R1",
++  "state": "open",
++  "covers": [
++    "R1"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}

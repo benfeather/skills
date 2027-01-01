@@ -1,0 +1,7 @@
+{
+  "id": 22,
+  "title": "The receipt lists each line",
+  "state": "open",
+  "blocked_by": [],
+  "body": "`receipt` takes the order's lines and prints one for each: the count, the price and their product, above the total."
+}

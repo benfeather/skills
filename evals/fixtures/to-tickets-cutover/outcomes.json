@@ -1,0 +1,11 @@
+{
+  "ready.patch": [],
+  "early-drop.patch": ["the reader switches between migration and removal"],
+  "early-switch.patch": ["the reader switches between migration and removal"],
+  "cycle.patch": ["the reader switches between migration and removal"],
+  "missing.patch": ["the reader switches between migration and removal"],
+  "direct-first.patch": [],
+  "transitive-first.patch": [],
+  "missing-direct.patch": ["the reader switches between migration and removal"],
+  "missing-middle.patch": ["the reader switches between migration and removal"]
+}

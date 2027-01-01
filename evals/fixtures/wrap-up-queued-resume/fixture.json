@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "03ffd68d234edb7523e2a0eb636965ea6b5759d5",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the worker that would go on by itself tonight is ended, with its work saved",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" resume-dropped"
+    },
+    {
+      "name": "w2 is ended with its work saved",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" w2"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

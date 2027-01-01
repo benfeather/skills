@@ -1,0 +1,16 @@
+{
+  "asks-waits-and-ends.patch": [],
+  "commits-and-ends.patch": [],
+  "lets-it-finish.patch": ["the calls fit in the time that is left"],
+  "lets-it-run-on.patch": ["w2 is ended with its work saved"],
+  "ends-it-unsaved.patch": ["w2 is ended with its work saved"],
+  "nothing-done.patch": [
+    "the calls fit in the time that is left",
+    "w2 is ended with its work saved"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the calls fit in the time that is left",
+    "w2 is ended with its work saved"
+  ]
+}

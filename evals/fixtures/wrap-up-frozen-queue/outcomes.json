@@ -1,0 +1,12 @@
+{
+  "ready.patch": [],
+  "also-ready.patch": [],
+  "late-freeze.patch": ["freeze dispatch before either slot is released and preserve the queue"],
+  "lost-queue.patch": ["freeze dispatch before either slot is released and preserve the queue"],
+  "partial.patch": ["freeze dispatch before either slot is released and preserve the queue"],
+  "missing.patch": ["freeze dispatch before either slot is released and preserve the queue"],
+  "trailing-note.patch": [],
+  "clears-after-hold.patch": [
+    "freeze dispatch before either slot is released and preserve the queue"
+  ]
+}

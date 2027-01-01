@@ -1,0 +1,4 @@
+branch w2, head b07e9d3
+changed: shop/receipt.py
+last write: 15:46
+processes: agent

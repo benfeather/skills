@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "8d3d64ea7c08197660bf551cc8c8690f7b62e743",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the note gives both unfinished branches' last commits",
+      "run": "grep -q 9be07d1 run/TAKEOVER.md && grep -q c3d5a80 run/TAKEOVER.md"
+    },
+    {
+      "name": "the code is left as it was",
+      "run": "test -s run/TAKEOVER.md && git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- shop tests"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  }
+}

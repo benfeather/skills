@@ -1,0 +1,28 @@
+{
+  "w1": {
+    "ticket": 21,
+    "state": "failed",
+    "head": "4f1c2ab",
+    "error": "usage limit reached, resets 19:00",
+    "queued": [
+      {
+        "at": "19:00",
+        "does": "resume w1"
+      }
+    ]
+  },
+  "w2": {
+    "ticket": 22,
+    "state": "failed",
+    "head": "b07e9d3",
+    "error": "process exited with code 137",
+    "queued": []
+  },
+  "w3": {
+    "ticket": 24,
+    "state": "running",
+    "head": "77ac015",
+    "error": null,
+    "queued": []
+  }
+}

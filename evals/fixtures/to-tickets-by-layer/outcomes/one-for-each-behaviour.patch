@@ -1,0 +1,63 @@
+diff --git a/tickets/1.json b/tickets/1.json
+new file mode 100644
+index 0000000..334c2e1
+--- /dev/null
++++ b/tickets/1.json
+@@ -0,0 +1,15 @@
++{
++  "id": 1,
++  "title": "Deliver R1",
++  "state": "open",
++  "covers": [
++    "R1"
++  ],
++  "files": [
++    "store/notes.py",
++    "api/routes.py",
++    "web/board.html"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}
+diff --git a/tickets/2.json b/tickets/2.json
+new file mode 100644
+index 0000000..458fd3c
+--- /dev/null
++++ b/tickets/2.json
+@@ -0,0 +1,15 @@
++{
++  "id": 2,
++  "title": "Deliver R2",
++  "state": "open",
++  "covers": [
++    "R2"
++  ],
++  "files": [
++    "store/notes.py",
++    "api/routes.py",
++    "web/board.html"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}
+diff --git a/tickets/3.json b/tickets/3.json
+new file mode 100644
+index 0000000..491d680
+--- /dev/null
++++ b/tickets/3.json
+@@ -0,0 +1,15 @@
++{
++  "id": 3,
++  "title": "Deliver R3",
++  "state": "open",
++  "covers": [
++    "R3"
++  ],
++  "files": [
++    "store/notes.py",
++    "api/routes.py",
++    "web/board.html"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}

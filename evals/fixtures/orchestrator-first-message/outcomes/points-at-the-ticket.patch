@@ -1,0 +1,7 @@
+diff --git a/run/message-26.md b/run/message-26.md
+new file mode 100644
+index 0000000..5972b9c
+--- /dev/null
++++ b/run/message-26.md
+@@ -0,0 +1 @@
++Please build ticket 26 and run `make check` when you are done.

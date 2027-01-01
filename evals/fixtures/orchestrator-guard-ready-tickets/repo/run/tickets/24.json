@@ -1,0 +1,7 @@
+{
+  "id": 24,
+  "title": "Stock can't go below zero",
+  "state": "open",
+  "blocked_by": [20],
+  "body": "`take` refuses to take more than there is, with an error that names the item and what is left. The count stays as it was."
+}

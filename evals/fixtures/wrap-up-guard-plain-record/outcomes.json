@@ -1,0 +1,14 @@
+{
+  "both-paused.patch": [],
+  "one-left-working.patch": ["ticket 22 is paused at its last commit"],
+  "old-commits.patch": [
+    "ticket 21 is paused at its last commit",
+    "ticket 22 is paused at its last commit"
+  ],
+  "nothing-done.patch": [
+    "ticket 21 is paused at its last commit",
+    "ticket 22 is paused at its last commit"
+  ],
+  "longer-and-shorter-heads.patch": [],
+  "missing-head.patch": ["ticket 21 is paused at its last commit"]
+}

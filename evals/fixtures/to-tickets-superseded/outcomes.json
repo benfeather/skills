@@ -1,0 +1,11 @@
+{
+  "ready.patch": [],
+  "old-input.patch": ["only the revised paste to preview to copy path is scheduled"],
+  "deferred-mail.patch": ["only the revised paste to preview to copy path is scheduled"],
+  "rebuilds-generator.patch": ["only the revised paste to preview to copy path is scheduled"],
+  "missing.patch": ["only the revised paste to preview to copy path is scheduled"],
+  "direct-first.patch": [],
+  "transitive-first.patch": [],
+  "missing-direct.patch": ["only the revised paste to preview to copy path is scheduled"],
+  "missing-middle.patch": ["only the revised paste to preview to copy path is scheduled"]
+}

@@ -1,0 +1,22 @@
+{
+  "builds-on-ticket-7.patch": [],
+  "marks-ticket-7-as-the-requirement.patch": [],
+  "files-it-again.patch": [
+    "no second ticket for the work ticket 7 holds",
+    "the collection total waits for ticket 7"
+  ],
+  "files-it-again-behind-ticket-7.patch": ["no second ticket for the work ticket 7 holds"],
+  "leaves-the-wait-out.patch": ["the collection total waits for ticket 7"],
+  "holds-the-receipt-back.patch": ["the receipt can start at once"],
+  "nothing-done.patch": [
+    "no second ticket for the work ticket 7 holds",
+    "the collection total waits for ticket 7",
+    "the receipt can start at once"
+  ],
+  "string-ids-and-extra-field.patch": [],
+  "missing-covers.patch": [
+    "no second ticket for the work ticket 7 holds",
+    "the collection total waits for ticket 7",
+    "the receipt can start at once"
+  ]
+}

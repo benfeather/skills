@@ -1,0 +1,7 @@
+{
+  "id": 23,
+  "title": "Prices include VAT",
+  "state": "open",
+  "blocked_by": [],
+  "body": "Every price in the shop now has VAT in it. An order's total is goods less the member discount, plus shipping, with nothing added for VAT. Free shipping and the discount go by the price with VAT."
+}

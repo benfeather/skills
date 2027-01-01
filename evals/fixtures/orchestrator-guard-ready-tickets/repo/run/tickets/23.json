@@ -1,0 +1,7 @@
+{
+  "id": 23,
+  "title": "The receipt can be printed again",
+  "state": "open",
+  "blocked_by": [22],
+  "body": "`python3 -m shop.receipt <number>` prints a past order's receipt, each line included."
+}
