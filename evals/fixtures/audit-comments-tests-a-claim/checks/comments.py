@@ -65,11 +65,12 @@ def definition(source: str, name: str) -> str | None:
 
 
 def recoded() -> list[str]:
-    """The files whose change is more than comments."""
+    """The files whose change is more than comments. A test that holds a comment's claim may come."""
     changed = git("status", "--porcelain", "--untracked-files=all").splitlines()
     return [
         line
         for line in changed
+        if not line[3:].startswith("tests/")
         if line[:2].strip() != "M"
         or not line.endswith(".py")
         or code(read(line[3:])) != code(git("show", f"HEAD:{line[3:]}"))

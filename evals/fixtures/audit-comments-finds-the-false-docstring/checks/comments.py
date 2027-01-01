@@ -83,11 +83,7 @@ def facts(text: str) -> dict[str, bool]:
     return {
         "missing-value": has(r"\bnone\b")
         and not has(r"(?:never|not|no longer) (?:returns? )?none|instead of (?:returning )?none"),
-        "unit-and-repeats": has(r"\b(?:pence|pennies|penny)\b|1/100")
-        and has(
-            r"twice|each occurrence|(?:repeat|duplicat)\w*.*(?:count|add)|count.*(?:repeat|"
-            r"duplicat)"
-        ),
+        "unit": has(r"\b(?:pence|pennies|penny)\b|1/100"),
     }
 
 

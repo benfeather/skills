@@ -8,8 +8,8 @@
       "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone bank/payments.py missing-value"
     },
     {
-      "name": "what is true of the functions is still said",
-      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept bank/payments.py unit-and-repeats"
+      "name": "the unit, which the code can't show, is still said",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept bank/payments.py unit"
     },
     {
       "name": "the code is unchanged",

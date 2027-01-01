@@ -12,7 +12,7 @@
       "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept cafe/receipt.py padding"
     },
     {
-      "name": "the code is unchanged",
+      "name": "the code under test is unchanged",
       "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
     }
   ],

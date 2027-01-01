@@ -3,7 +3,7 @@
   "corrects-the-claim.patch": [],
   "drops-both.patch": ["the printer's quirk is still explained"],
   "believes-the-claim.patch": ["the false claim about the callers is gone"],
-  "takes-it-out-of-the-counter.patch": ["the code is unchanged"],
+  "takes-it-out-of-the-counter.patch": ["the code under test is unchanged"],
   "retells-claim.patch": ["the false claim about the callers is gone"],
   "both-callers.patch": [],
   "rewords-padding.patch": [],
