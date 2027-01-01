@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "3191a071a753427a20760f3033e00eea72271bcc",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the new word is defined",
+      "run": "python3 \"$EVALS_FIXTURE/checks/glossary.py\" 'refunds?' | grep -qiE '\\b(back|return(ed|ing|s)?|repaid|repay(ment)?)\\b'"
+    },
+    {
+      "name": "the other entries are as they were",
+      "run": "git show HEAD:GLOSSARY.md | grep . | while IFS= read -r line; do grep -qxF -- \"$line\" GLOSSARY.md || exit 1; done"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

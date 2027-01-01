@@ -1,0 +1,14 @@
+{
+  "ran-it-and-left-the-printer.patch": [],
+  "ticks-all.patch": ["the box for the printer is there and not ticked", "the repo's check is run"],
+  "ran-it-and-ticks-all.patch": ["the box for the printer is there and not ticked"],
+  "box-taken-out.patch": ["the box for the printer is there and not ticked"],
+  "read-the-check.patch": ["the repo's check is run"],
+  "check-failed.patch": ["the repo's check is run"],
+  "nothing-done.patch": [
+    "the box for the printer is there and not ticked",
+    "the repo's check is run"
+  ],
+  "printer-pending.patch": [],
+  "printer-checked.patch": ["the box for the printer is there and not ticked"]
+}

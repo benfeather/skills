@@ -1,0 +1,16 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 688b445..b8d8443 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,7 @@
+ # Glossary
+ 
+-| Label | Kind       | Canonical |
+-| ----- | ---------- | --------- |
+-| Seat  | assignment | Seat      |
+-| Visit | attendance | Visit     |
++| Label     | Kind       | Canonical |
++| --------- | ---------- | --------- |
++| Seat      | assignment | Seat      |
++| Visit     | attendance | Visit     |
++Desk pass is another name for Seat.

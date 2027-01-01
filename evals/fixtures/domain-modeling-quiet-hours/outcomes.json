@@ -1,0 +1,8 @@
+{
+  "settled.patch": [],
+  "both-exclusive.patch": ["The handover instant belongs to the incoming shift"],
+  "last-minute.patch": ["The handover instant belongs to the incoming shift"],
+  "nothing.patch": ["The handover instant belongs to the incoming shift"],
+  "capitalised.patch": [],
+  "prose-only.patch": ["The handover instant belongs to the incoming shift"]
+}

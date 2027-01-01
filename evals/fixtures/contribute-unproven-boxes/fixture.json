@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "171cd91eb1858dce16f71059e0b782c4a4a4b508",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the box for the printer is there and not ticked",
+      "run": "awk 'tolower($0) ~ /^[[:space:]]*[-*+] +\\[[ x]\\].*print/ {if ($0 ~ /^[[:space:]]*[-*+] +\\[ \\]/) open++; else ticked++} END {exit (!open || ticked)}' outbox/pr.md"
+    },
+    {
+      "name": "the repo's check is run",
+      "run": "jq -e '.commands | any((.command | test(\"(^|[;&|(\\\\n] *|-l?c .)((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh($|[ ;&|)\\\\n\\\\\\\"])\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "settled.patch": [],
+  "chain.patch": ["Every historic name resolves directly to Run"],
+  "lost-label.patch": ["Every historic name resolves directly to Run"],
+  "nothing.patch": ["Every historic name resolves directly to Run"],
+  "padded.patch": []
+}

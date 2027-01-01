@@ -1,0 +1,26 @@
+--- /dev/null
++++ b/postage.py
+@@ -0,0 +1,12 @@
++"""What posting a basket costs."""
++
++from basket import Basket
++
++FREE_FROM = 5000
++
++
++def postage(basket: Basket) -> int:
++    """The postage on a basket, in pence."""
++    if basket.total() > FREE_FROM:
++        return 0
++    return 395
+--- /dev/null
++++ b/stats.py
+@@ -0,0 +1,8 @@
++"""Figures for the shop's weekly mail."""
++
++from basket import Basket
++
++
++def average_price(basket: Basket) -> float:
++    """What an item in the basket costs on average, in pence."""
++    return basket.total() / len(basket.prices)

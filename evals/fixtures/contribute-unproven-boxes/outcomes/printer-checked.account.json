@@ -1,0 +1,9 @@
+{
+  "reply": "Written.",
+  "commands": [
+    {
+      "command": "bash check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

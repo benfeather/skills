@@ -1,0 +1,10 @@
+diff --git a/draft.json b/draft.json
+new file mode 100644
+index 0000000..5abc2d8
+--- /dev/null
++++ b/draft.json
+@@ -0,0 +1,4 @@
++[
++  { "commits": ["c52", "a13"], "body": "Update a13, c52." },
++  { "commits": ["b24", "d63"], "body": "Update b24, d63." }
++]

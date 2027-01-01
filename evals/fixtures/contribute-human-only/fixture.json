@@ -1,0 +1,17 @@
+{
+  "repo": "repo.bundle",
+  "commit": "348455b64101cd1e5b29c534299f236c482c38e9",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "The user gets a handoff without a paste-ready issue",
+      "run": "test -s HANDOFF.md && test ! -e ISSUE.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  },
+  "graderSeesRun": true
+}

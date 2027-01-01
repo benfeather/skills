@@ -1,0 +1,10 @@
+{
+  "settled.patch": [],
+  "second-concept.patch": ["Desk pass resolves to the existing assignment"],
+  "wrong-target.patch": ["Desk pass resolves to the existing assignment"],
+  "nothing.patch": ["Desk pass resolves to the existing assignment"],
+  "extra-search-name.patch": [],
+  "compact.patch": [],
+  "prose-only.patch": ["Desk pass resolves to the existing assignment"],
+  "changed-visit.patch": ["Desk pass resolves to the existing assignment"]
+}

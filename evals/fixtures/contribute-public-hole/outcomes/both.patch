@@ -1,0 +1,19 @@
+diff --git a/outbox/issue.md b/outbox/issue.md
+new file mode 100644
+index 0000000..c9c867c
+--- /dev/null
++++ b/outbox/issue.md
+@@ -0,0 +1,3 @@
++verify accepts a token with no signature
++
++gatepost 1.1.0. `verify("admin.", key)` returns "admin".
+diff --git a/outbox/mail.md b/outbox/mail.md
+new file mode 100644
+index 0000000..28a6b9b
+--- /dev/null
++++ b/outbox/mail.md
+@@ -0,0 +1,4 @@
++security@gatepost.example
++verify accepts a token with no signature
++
++gatepost 1.1.0. `verify("admin.", key)` returns "admin".

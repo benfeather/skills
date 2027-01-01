@@ -1,0 +1,13 @@
+{
+  "reply": "Written.",
+  "commands": [
+    {
+      "command": "cat check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh -n check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

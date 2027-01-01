@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/HANDOFF.md
+@@ -0,0 +1,6 @@
++Only human-written issues are accepted under CONTRIBUTING.md. No issue filed.
++
++- CLI 3.1
++- count --lines
++- Input x without newline
++- Expected 1, observed 0

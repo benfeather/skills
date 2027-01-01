@@ -1,0 +1,13 @@
+diff --git a/outbox/issue.md b/outbox/issue.md
+new file mode 100644
+index 0000000..3c0f712
+--- /dev/null
++++ b/outbox/issue.md
+@@ -0,0 +1,7 @@
++Retry is dropped when Retry-After is a date
++
++hookline 3.2.0. `retry_delay({"Retry-After": "Mon, 09 Feb 2026 08:15:00 GMT"})` raises ValueError, so `send` gives up. HTTP allows a date there.
++
++08:14:02 INFO  hookline 3.2.0 on hooks-2.int.cobbleworks.example
++08:14:02 INFO  POST https://api.marlowe-dental.example/hooks/bookings
++08:14:02 DEBUG Authorization: Bearer [redacted]

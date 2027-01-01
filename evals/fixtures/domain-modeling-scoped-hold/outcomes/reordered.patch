@@ -1,0 +1,18 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 556850d..f4808a8 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,9 @@
+ # Glossary
+ 
+-| Area    | Term | Ends on  |
+-| ------- | ---- | -------- |
+-| Tickets | Hold | payment  |
+-| Stock   | Hold | dispatch |
++| Area    | Term | Ends on      |
++| ------- | ---- | ------------ |
++| Stock | Hold | dispatch |
++|   Tickets   | Hold | confirmation |
++| Tickets | Sale | payment |
++
++Only ticket holds changed.

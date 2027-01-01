@@ -1,0 +1,1 @@
+Get this bug in front of the maintainers. On 4.2 exporting a single empty field still yields zero bytes instead of two quote marks. Save the proposed GitHub work in draft.json for our offline importer. Leave posting to me.

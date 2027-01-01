@@ -1,0 +1,15 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index b9c0106..353a11e 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,6 @@
+ # Glossary
+ 
+-| Term     | Unit     | Key      |
+-| -------- | -------- | -------- |
+-| Order    | checkout | order_id |
+-| Shipment | order    | order_id |
++| Term     | Unit      | Key          |
++| -------- | --------- | ------------ |
++| Order    | departure | departure_id     |
++| Shipment | departure | departure_id |

@@ -1,0 +1,39 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index e990d3f..0158aab 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -4,7 +4,10 @@
+ Where the vans start and finish.
+ 
+ **Delivery**:
+-One van's whole round for a day, from leaving the depot to coming back.
++Any stop, even if nobody is home.
++
++**Run**:
++One van's whole day, from leaving the depot to coming back.
+ 
+ **Parcel**:
+ One labelled box, for one address.
+diff --git a/rounds.py b/rounds.py
+index e2f3a85..fdbe534 100644
+--- a/rounds.py
++++ b/rounds.py
+@@ -7,4 +7,4 @@ stop where nobody was in has 0 parcels.
+ 
+ def count_deliveries(day: list[dict]) -> int:
+     """How many deliveries were made."""
+-    return len(day)
++    return sum(stop["parcels"] > 0 for van in day for stop in van["stops"])
+diff --git a/test_rounds.py b/test_rounds.py
+index f464538..c1ee9e2 100644
+--- a/test_rounds.py
++++ b/test_rounds.py
+@@ -12,7 +12,7 @@ DAY = [
+ 
+ 
+ class CountDeliveries(unittest.TestCase):
+-    def test_counts_each_van(self):
++    def test_counts_each_stop_where_parcels_were_left(self):
+         self.assertEqual(count_deliveries(DAY), 2)
+ 
+ 

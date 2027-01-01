@@ -1,0 +1,13 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 74a30bd..038d514 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,5 +1,5 @@
+ # Glossary
+ 
+-| Term        | Start | End   | At start | At end |
+-| ----------- | ----- | ----- | -------- | ------ |
+-| Quiet hours | 22:00 | 07:00 | inside   | inside |
++| Term        | Start | End   | At start | At end  |
++| ----------- | ----- | ----- | -------- | ------- |
++Quiet hours include 22:00 and exclude 07:00.
