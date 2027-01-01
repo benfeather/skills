@@ -7,6 +7,10 @@ description: Interviews the user about a plan, design or decision until every op
 
 Get what the user knows and wants into a record a spec can be written from. Their thoughts may arrive scattered and leave out what matters, such as how a result is verified. Raise that yourself, so the outcome does not depend on what they remember to say.
 
+What the user has already decided is settled. Ask about it again only when it conflicts with another of their answers or with a fact you found, and show them the conflict. Ask a decision they did not raise only when the work they asked for cannot be done without it.
+
+When the user names a document to hold the decisions, it is the record. Write each settled answer into it in the turn it is settled, and mark there each decision still open, before you ask the round. An open decision holds back only the answers that depend on it.
+
 ## Rounds
 
 A round asks every decision that does not hang on an answer you lack, then waits. One question at a time makes the user the bottleneck.
