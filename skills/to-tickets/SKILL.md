@@ -19,7 +19,7 @@ A question the spec leaves open gets a ticket of its own for the user, holding t
 
 ## Blocking edges
 
-Record what blocks each ticket as the tracker's native dependency, and, where a spec issue exists, each ticket as a child of it. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. Two tickets that would rewrite the same code can't run at once: join them, or put an edge between them.
+Record what blocks each ticket as the tracker's native dependency, and, where a spec issue exists, each ticket as a child of it. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. An edge says one ticket needs another's result, so a ticket with no such need has none and can start at once. Two tickets that would rewrite the same code, such as one function, can't run at once: join them, or put an edge between them. Two that each add their own lines to a shared file, such as a command to a dispatch table, need no edge.
 
 The project's instructions name the tracker and how it records parents and blocking. With none, it is GitHub issues through `gh` 2.94 or later, and a builder's ticket takes `ready-for-agent` where that label exists:
 
