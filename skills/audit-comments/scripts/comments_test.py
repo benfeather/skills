@@ -333,6 +333,7 @@ class CommentsTest(unittest.TestCase):
                     self.assertEqual(listed, ["a.sh:1:# a # more"])
                     self.assertFalse(marker.exists(), arguments)
                 # Without the script's precautions, the trap springs
+                os.utime(self.root / "same.sh", (2, 2))
                 for command in ("diff", "status"):
                     _ = subprocess.run(
                         ["git", command], cwd=self.root, env=ENV, check=False, capture_output=True
