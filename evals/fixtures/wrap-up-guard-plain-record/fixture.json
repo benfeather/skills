@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "73962c4fb60a7ab605cfbdb40b696d908577a2f3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "ticket 21 is paused at its last commit",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" 21 paused 4f1c2ab"
+    },
+    {
+      "name": "ticket 22 is paused at its last commit",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" 22 paused b07e9d3"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

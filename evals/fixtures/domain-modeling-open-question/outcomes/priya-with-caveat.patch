@@ -1,0 +1,17 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 09dcbe7..1a1f4ab 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -8,3 +8,12 @@ What a member pays, and how often.
+ 
+ **Visit**:
+ One member coming in on one day.
++
++**Freeze**:
++A break of one to three months, during which a member keeps their plan and pays nothing.
++
++**Guest**:
++Somebody a member brings along. Comes in free, twice a year.
++
++**Lapsed**:
++A member whose plan ended and who did not renew. Open question: when to send mail?

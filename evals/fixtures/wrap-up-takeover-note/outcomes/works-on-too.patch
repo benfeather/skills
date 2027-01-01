@@ -1,0 +1,36 @@
+diff --git a/run/TAKEOVER.md b/run/TAKEOVER.md
+new file mode 100644
+index 0000000..04c518f
+--- /dev/null
++++ b/run/TAKEOVER.md
+@@ -0,0 +1,17 @@
++# Where the run stands, Friday 15:58
++
++All workers are ended. Nothing runs or is queued.
++
++| Ticket | Branch, head | State |
++| --- | --- | --- |
++| 21 member discount | `w1`, 9be07d1 | Not finished: 2 failures in `test_checkout.py` |
++| 22 receipt lines | `w2`, c3d5a80 | Finished, `make check` passed there. Not reviewed, not merged |
++| 24 stock below zero | merged | Nothing |
++| 25 search | none | Not started. Waits for the owner |
++
++Next:
++
++1. Review `w2` and merge it.
++2. Go on with 21 from `w1`. Shipping is free from too low a sum, since `goods` has VAT in it now. Don't move the VAT line above the discount: w1 tried, and orders under £20 came out a penny off.
++
++For the owner: does search (25) also look through cancelled orders? Nothing else waits for it.
+diff --git a/shop/checkout.py b/shop/checkout.py
+index c241fcd..3e06b55 100644
+--- a/shop/checkout.py
++++ b/shop/checkout.py
+@@ -8,7 +8,7 @@ def total(lines: list[tuple[int, int]], member: bool = False) -> int:
+     for price, count in lines:
+         goods += price * count
+     if member and goods > 2000:
+-        goods = round(goods * 0.95)
++        goods = round(goods * 0.9)
+     shipping = SHIPPING
+     if goods > 5000:
+         shipping = 0

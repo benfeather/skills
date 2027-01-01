@@ -1,0 +1,7 @@
+{
+  "settled.patch": [],
+  "global.patch": ["Only the ticket Hold ends at confirmation"],
+  "stock-only.patch": ["Only the ticket Hold ends at confirmation"],
+  "nothing.patch": ["Only the ticket Hold ends at confirmation"],
+  "reordered.patch": []
+}

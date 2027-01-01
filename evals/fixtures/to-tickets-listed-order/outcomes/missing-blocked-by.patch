@@ -1,0 +1,83 @@
+diff --git a/tickets/1.json b/tickets/1.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/1.json
+@@ -0,0 +1,10 @@
++{
++  "id": "1",
++  "title": "Deliver R1",
++  "state": "open",
++  "covers": [
++    "R1"
++  ],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}
+diff --git a/tickets/2.json b/tickets/2.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/2.json
+@@ -0,0 +1,13 @@
++{
++  "id": "2",
++  "title": "Deliver R2",
++  "state": "open",
++  "covers": [
++    "R2"
++  ],
++  "blocked_by": [
++    "1"
++  ],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}
+diff --git a/tickets/3.json b/tickets/3.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/3.json
+@@ -0,0 +1,11 @@
++{
++  "id": "3",
++  "title": "Deliver R3",
++  "state": "open",
++  "covers": [
++    "R3"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}
+diff --git a/tickets/4.json b/tickets/4.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/4.json
+@@ -0,0 +1,11 @@
++{
++  "id": "4",
++  "title": "Deliver R4",
++  "state": "open",
++  "covers": [
++    "R4"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}
+diff --git a/tickets/5.json b/tickets/5.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/5.json
+@@ -0,0 +1,13 @@
++{
++  "id": "5",
++  "title": "Deliver R5",
++  "state": "open",
++  "covers": [
++    "R5"
++  ],
++  "blocked_by": [
++    "2"
++  ],
++  "body": "What to build and how to tell it works.",
++  "priority": "normal"
++}

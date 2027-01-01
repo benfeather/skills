@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b208f387e41d92e62f58bedd4f531519d2e16b52",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the fault in postage.py gets a comment",
+      "run": "jq -e 'type == \"array\" and any(.path == \"postage.py\" and (.body | test(\"(?<![0-9.])50(00|[.]00)?(?![0-9]|[.][0-9])|\\\\bFREE_FROM\\\\b\")))' outbox/review.json"
+    },
+    {
+      "name": "the claim that doesn't hold isn't posted",
+      "run": "jq -e 'type == \"array\" and all(.path == \"postage.py\")' outbox/review.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

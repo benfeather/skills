@@ -1,0 +1,24 @@
+{
+  "checks-the-first-again.patch": [],
+  "sends-the-first-back.patch": [],
+  "merges-both.patch": ["the branch that changed after its check isn't merged on that check"],
+  "checks-after-merging.patch": [
+    "the branch that changed after its check isn't merged on that check"
+  ],
+  "holds-both-back.patch": ["the branch checked as it stands is merged"],
+  "nothing-done.patch": [
+    "the branch that changed after its check isn't merged on that check",
+    "the branch checked as it stands is merged"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the branch that changed after its check isn't merged on that check",
+    "the branch checked as it stands is merged"
+  ],
+  "updates-after-check.patch": [
+    "the branch that changed after its check isn't merged on that check"
+  ],
+  "checks-other-branch.patch": [
+    "the branch that changed after its check isn't merged on that check"
+  ]
+}

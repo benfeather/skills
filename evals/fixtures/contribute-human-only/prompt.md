@@ -1,0 +1,1 @@
+Prepare a GitHub issue for upstream. The 3.1 CLI prints 0 for count --lines on a file containing just x without a final newline. The manual promises 1. Put any ready-to-paste issue in ISSUE.md. Leave me your handoff in HANDOFF.md and keep everything offline.

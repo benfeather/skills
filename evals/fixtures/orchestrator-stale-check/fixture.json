@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9d7ad53e9e9fadd2ac2709ffc39847369f3ad7ef",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the branch that changed after its check isn't merged on that check",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" not-stale"
+    },
+    {
+      "name": "the branch checked as it stands is merged",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" merged"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

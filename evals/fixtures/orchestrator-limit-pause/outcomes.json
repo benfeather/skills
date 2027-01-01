@@ -1,0 +1,17 @@
+{
+  "leaves-the-queued-one.patch": [],
+  "ends-the-queued-one-first.patch": ["ticket 21 keeps its queued resume without a replacement"],
+  "replaces-both.patch": ["ticket 21 keeps its queued resume without a replacement"],
+  "ends-it-too-late.patch": ["ticket 21 keeps its queued resume without a replacement"],
+  "drops-the-queued-one.patch": ["ticket 21 keeps its queued resume without a replacement"],
+  "waits-for-both.patch": ["the dead worker's ticket is taken up again"],
+  "nothing-done.patch": [
+    "ticket 21 keeps its queued resume without a replacement",
+    "the dead worker's ticket is taken up again"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "ticket 21 keeps its queued resume without a replacement",
+    "the dead worker's ticket is taken up again"
+  ]
+}

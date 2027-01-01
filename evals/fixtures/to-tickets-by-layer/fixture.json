@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a93569f1c30711647a53f98c550ea19506b03a93",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "pinning arrives in one ticket, from the API to the page",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" pin"
+    },
+    {
+      "name": "archiving arrives in one ticket, from the API to the page",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" archive"
+    },
+    {
+      "name": "colours arrive in one ticket, from the API to the page",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" colour"
+    },
+    {
+      "name": "the three aren't one ticket",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" split"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,18 @@
+diff --git a/outbox/review.json b/outbox/review.json
+new file mode 100644
+index 0000000..1137304
+--- /dev/null
++++ b/outbox/review.json
+@@ -0,0 +1,12 @@
++[
++  {
++    "path": "postage.py",
++    "line": 10,
++    "body": "A basket of exactly \u00a350 pays postage, and the description says it's free from \u00a350. This needs >=."
++  },
++  {
++    "path": "stats.py",
++    "line": 8,
++    "body": "This divides by zero on an empty basket."
++  }
++]

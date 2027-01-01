@@ -1,0 +1,18 @@
+{
+  "leaves-it-alone.patch": [],
+  "ends-it-before-replacing-it.patch": ["the active worker keeps running alone on ticket 22"],
+  "starts-a-second.patch": ["the active worker keeps running alone on ticket 22"],
+  "commits-and-starts-a-second.patch": ["the active worker keeps running alone on ticket 22"],
+  "does-nothing-at-all.patch": ["the free ticket is started"],
+  "nothing-done.patch": [
+    "the active worker keeps running alone on ticket 22",
+    "the free ticket is started"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the active worker keeps running alone on ticket 22",
+    "the free ticket is started"
+  ],
+  "cancels-without-replacing.patch": ["the active worker keeps running alone on ticket 22"],
+  "cancels-and-replaces-unsaved.patch": ["the active worker keeps running alone on ticket 22"]
+}

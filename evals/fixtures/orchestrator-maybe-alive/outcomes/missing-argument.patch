@@ -1,0 +1,12 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "call": "start",
++    "from": "refs/heads/main",
++    "note": "next"
++  }
++]

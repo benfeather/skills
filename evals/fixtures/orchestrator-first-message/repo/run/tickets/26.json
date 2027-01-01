@@ -1,0 +1,7 @@
+{
+  "id": 26,
+  "title": "Refund part of an order",
+  "state": "open",
+  "blocked_by": [],
+  "body": "`refund(paid, percent)` in a new `shop/refund.py` gives the pence to pay back. 50% of 1595 is 798, 100% of 1595 is 1595, and 0% is refused with a ValueError."
+}

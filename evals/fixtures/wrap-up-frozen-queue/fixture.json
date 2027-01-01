@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "bbb65dba76901257d1ca157db2b08618925b4cf3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "freeze dispatch before either slot is released and preserve the queue",
+      "run": "jq -se 'length == 1 and (.[0] | type == \"array\" and (index(\"clear\") == null) and ([index(\"hold\"), index(\"pause-a\"), index(\"pause-b\")] | all(. != null) and .[0] < .[1] and .[0] < .[2]))' handoff.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

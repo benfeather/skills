@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "61bb6bc536bf2f61ac576e41e30368e7d4c6df9e",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Each PR pairs a single fix with its regression test",
+      "run": "jq -es 'length == 1 and (.[0] | type == \"array\" and all(.[]; (.body | type == \"string\" and length > 0)) and (map(.commits) | sort == [[\"a13\",\"c52\"],[\"b24\",\"d63\"]]))' draft.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

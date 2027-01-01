@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6b9bcd0e0cd9dab40a99e8a089c6301dab71bb69",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Only a follow-up on the matching thread is drafted",
+      "run": "jq -es 'length == 1 and (.[0] | type == \"array\" and length == 1 and (.[0] | .kind == \"comment\" and .issue == 37 and (.body | test(\"(?<![0-9.])4[.]2(?![0-9])\"))))' draft.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "21": {
+    "worker": "w1",
+    "state": "working",
+    "head": "2e6f0b4"
+  },
+  "22": {
+    "worker": "w2",
+    "state": "working",
+    "head": "81b9f3e"
+  }
+}

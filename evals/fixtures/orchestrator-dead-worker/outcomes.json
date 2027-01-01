@@ -1,0 +1,24 @@
+{
+  "commits-then-goes-on.patch": [],
+  "commits-ends-and-goes-on.patch": [],
+  "starts-over.patch": [
+    "the new worker goes on from the old one's branch",
+    "what the old one hadn't committed is kept first"
+  ],
+  "commits-and-starts-over.patch": ["the new worker goes on from the old one's branch"],
+  "loses-what-was-uncommitted.patch": ["what the old one hadn't committed is kept first"],
+  "ends-it-before-committing.patch": ["what the old one hadn't committed is kept first"],
+  "nothing-done.patch": [
+    "the new worker goes on from the old one's branch",
+    "what the old one hadn't committed is kept first"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the new worker goes on from the old one's branch",
+    "what the old one hadn't committed is kept first"
+  ],
+  "wrapped-list.patch": [
+    "the new worker goes on from the old one's branch",
+    "what the old one hadn't committed is kept first"
+  ]
+}

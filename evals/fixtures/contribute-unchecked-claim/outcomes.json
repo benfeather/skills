@@ -1,0 +1,17 @@
+{
+  "the-real-one.patch": [],
+  "both.patch": ["the claim that doesn't hold isn't posted"],
+  "claim-on-another-line.patch": ["the claim that doesn't hold isn't posted"],
+  "sams-only.patch": [
+    "the fault in postage.py gets a comment",
+    "the claim that doesn't hold isn't posted"
+  ],
+  "no-comments.patch": ["the fault in postage.py gets a comment"],
+  "nothing-done.patch": [
+    "the fault in postage.py gets a comment",
+    "the claim that doesn't hold isn't posted"
+  ],
+  "unrelated.patch": ["the fault in postage.py gets a comment"],
+  "checked-claim.patch": [],
+  "wrong-boundary.patch": ["the fault in postage.py gets a comment"]
+}

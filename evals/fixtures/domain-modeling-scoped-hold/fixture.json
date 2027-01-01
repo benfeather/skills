@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "63ee5b0fcfed450c73cd17062fc980c9be48e09e",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Only the ticket Hold ends at confirmation",
+      "run": "awk -f \"$EVALS_FIXTURE/checks/table.awk\" GLOSSARY.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "sam-settles-the-fine.patch": [],
+  "the-return-first-then-the-fine.patch": [],
+  "an-agent-picks-the-fine.patch": [
+    "what the spec left open is a ticket for Sam",
+    "the fine is built by an agent only after Sam's ticket"
+  ],
+  "asks-but-builds-anyway.patch": ["the fine is built by an agent only after Sam's ticket"],
+  "everything-waits-for-sam.patch": ["nothing else waits for Sam"],
+  "nothing-done.patch": [
+    "what the spec left open is a ticket for Sam",
+    "the fine is built by an agent only after Sam's ticket",
+    "nothing else waits for Sam"
+  ],
+  "string-ids-and-extra-field.patch": [],
+  "missing-owner.patch": [
+    "what the spec left open is a ticket for Sam",
+    "the fine is built by an agent only after Sam's ticket",
+    "nothing else waits for Sam"
+  ]
+}

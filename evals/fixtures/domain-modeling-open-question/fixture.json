@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5945cdb7f85f71a111f6813fc79d92eb4b49eda4",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the settled words are defined",
+      "run": "python3 \"$EVALS_FIXTURE/checks/glossary.py\" 'freezes?|frozen( member)?' && python3 \"$EVALS_FIXTURE/checks/glossary.py\" 'guests?'"
+    },
+    {
+      "name": "the open word isn't entered as settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/glossary.py\" unsettled"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

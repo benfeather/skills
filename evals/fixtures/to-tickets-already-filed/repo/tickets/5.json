@@ -1,0 +1,8 @@
+{
+  "id": 5,
+  "title": "Quotes round to the nearest penny",
+  "state": "closed",
+  "covers": [],
+  "blocked_by": [],
+  "body": "`quote` cut the fraction off. It rounds now."
+}

@@ -1,0 +1,13 @@
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,6 @@
+ # Glossary
+ 
+-| Area    | Term | Ends on  |
+-| ------- | ---- | -------- |
+-| Tickets | Hold | payment  |
+-| Stock   | Hold | dispatch |
++| Area    | Term | Ends on      |
++| ------- | ---- | ------------ |
++| Tickets | Hold | payment      |
++| Stock   | Hold | confirmation |

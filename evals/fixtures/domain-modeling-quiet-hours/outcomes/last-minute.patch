@@ -1,0 +1,8 @@
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -2,4 +2,4 @@
+ 
+ | Term        | Start | End   | At start | At end |
+ | ----------- | ----- | ----- | -------- | ------ |
+-| Quiet hours | 22:00 | 07:00 | inside   | inside |
++| Quiet hours | 22:00 | 06:59 | inside   | inside |

@@ -1,0 +1,9 @@
+diff --git a/outbox/issue.md b/outbox/issue.md
+new file mode 100644
+index 0000000..345c336
+--- /dev/null
++++ b/outbox/issue.md
+@@ -0,0 +1,3 @@
++503 with an HTTP date in the retry header stops delivery
++
++hookline 3.2.0.

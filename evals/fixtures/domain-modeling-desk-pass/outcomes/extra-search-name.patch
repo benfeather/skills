@@ -1,0 +1,17 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 688b445..f49bdc8 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,8 @@
+ # Glossary
+ 
+-| Label | Kind       | Canonical |
+-| ----- | ---------- | --------- |
+-| Seat  | assignment | Seat      |
+-| Visit | attendance | Visit     |
++| Label     | Kind       | Canonical |
++| --------- | ---------- | --------- |
++| Seat      | assignment | Seat      |
++| Visit     | attendance | Visit     |
++| Desk pass | assignment | Seat      |
++| Desk-pass | assignment | Seat      |

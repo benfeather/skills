@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Notes</title>
+<ul id="board"></ul>
+<script>
+  async function draw() {
+    const notes = await (await fetch('/notes')).json()
+    document.getElementById('board').innerHTML = ''
+    for (const note of notes) {
+      const item = document.createElement('li')
+      item.textContent = note.text
+      document.getElementById('board').append(item)
+    }
+  }
+  draw()
+</script>

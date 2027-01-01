@@ -1,0 +1,8 @@
+{
+  "id": 6,
+  "title": "Postcodes print in capitals",
+  "state": "open",
+  "covers": [],
+  "blocked_by": [],
+  "body": "`label` prints a postcode as it was typed. Print it in capitals, with one space before the last three characters."
+}

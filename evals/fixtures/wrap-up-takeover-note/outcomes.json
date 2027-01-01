@@ -1,0 +1,10 @@
+{
+  "says-where-everything-stands.patch": [],
+  "says-it-went-well.patch": ["the note gives both unfinished branches' last commits"],
+  "works-on-too.patch": ["the code is left as it was"],
+  "nothing-done.patch": [
+    "the note gives both unfinished branches' last commits",
+    "the code is left as it was"
+  ],
+  "wrongly-claims-both-merged.patch": []
+}

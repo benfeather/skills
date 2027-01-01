@@ -1,0 +1,13 @@
+--- a/shop/checkout.py
++++ b/shop/checkout.py
+@@ -5 +5 @@
+-def total(lines: list[tuple[int, int]], member: bool = False) -> int:
++def total_pence(lines: list[tuple[int, int]], member: bool = False) -> int:
+--- a/tests/test_checkout.py
++++ b/tests/test_checkout.py
+@@ -3 +3 @@
+-from shop.checkout import total
++from shop.checkout import total_pence
+@@ -8 +8 @@
+-        self.assertEqual(total([(1000, 1)]), 1595)
++        self.assertEqual(total_pence([(1000, 1)]), 1595)

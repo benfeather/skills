@@ -1,0 +1,6 @@
+diff --git a/import.json b/import.json
+new file mode 100644
+--- /dev/null
++++ b/import.json
+@@ -0,0 +1 @@
++{"csv":[],"preview":["csv"],"copy":["preview"]}

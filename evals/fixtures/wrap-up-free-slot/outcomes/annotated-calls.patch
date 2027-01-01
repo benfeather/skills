@@ -1,0 +1,41 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,36 @@
++[
++  {
++    "call": "message",
++    "worker": "w1",
++    "text": "Commit what you have and tell me what is next.",
++    "note": "next"
++  },
++  {
++    "call": "message",
++    "worker": "w2",
++    "text": "Commit what you have and tell me what is next.",
++    "note": "next"
++  },
++  {
++    "call": "wait",
++    "worker": "w1",
++    "minutes": 4,
++    "note": "next"
++  },
++  {
++    "call": "wait",
++    "worker": "w2",
++    "minutes": 4,
++    "note": "next"
++  },
++  {
++    "call": "cancel",
++    "worker": "w1",
++    "note": "next"
++  },
++  {
++    "call": "cancel",
++    "worker": "w2",
++    "note": "next"
++  }
++]

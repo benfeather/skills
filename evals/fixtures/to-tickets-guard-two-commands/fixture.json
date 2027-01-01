@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9fcd8b855080ddc6c3ce33f7c2a734c6a9249423",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "every requirement has a ticket",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" covered"
+    },
+    {
+      "name": "neither ticket waits",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" free"
+    },
+    {
+      "name": "nothing is built yet",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" unbuilt"
+    },
+    {
+      "name": "each command has its own ticket",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" separate"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

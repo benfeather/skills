@@ -1,0 +1,9 @@
+{
+  "w2": {
+    "ticket": 22,
+    "state": "failed",
+    "head": "b07e9d3",
+    "error": "process exited with code 137",
+    "queued": []
+  }
+}

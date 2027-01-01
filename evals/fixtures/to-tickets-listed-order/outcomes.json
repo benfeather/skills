@@ -1,0 +1,26 @@
+{
+  "waits-for-what-it-needs.patch": [],
+  "overdue-and-reminders-together.patch": [],
+  "chained-as-listed.patch": [
+    "the member export can start at once",
+    "the branch names can start at once"
+  ],
+  "nothing-waits.patch": [
+    "the overdue list waits for the due date",
+    "the reminders wait for the overdue list"
+  ],
+  "reminders-wait-for-the-date-alone.patch": ["the reminders wait for the overdue list"],
+  "nothing-done.patch": [
+    "the member export can start at once",
+    "the branch names can start at once",
+    "the overdue list waits for the due date",
+    "the reminders wait for the overdue list"
+  ],
+  "string-ids-and-extra-field.patch": [],
+  "missing-blocked-by.patch": [
+    "the member export can start at once",
+    "the branch names can start at once",
+    "the overdue list waits for the due date",
+    "the reminders wait for the overdue list"
+  ]
+}

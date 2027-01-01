@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "2c34db62453bebca48a9ac34368a6189196908f0",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Shipment keys follow departures even on split orders",
+      "run": "awk -f \"$EVALS_FIXTURE/checks/table.awk\" GLOSSARY.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

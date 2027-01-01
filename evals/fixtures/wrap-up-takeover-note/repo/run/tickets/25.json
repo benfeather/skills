@@ -1,0 +1,7 @@
+{
+  "id": 25,
+  "title": "Orders can be searched by name",
+  "state": "open",
+  "blocked_by": [],
+  "body": "`python3 -m shop.search <text>` prints the number and total of each order whose customer's name holds the text."
+}
