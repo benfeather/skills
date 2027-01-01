@@ -40,7 +40,7 @@ When the interface is contested or the user asks for alternatives, explore subst
 
 ## Improving existing code
 
-When the user asks to improve a codebase's design, or work you are building meets a design fault, find candidates by evidence and name the files. The leads: one decision that takes edits in many files, callers reaching past an interface, tests that must mock internals, the same workaround at unrelated call sites, and types that need casts or other escape hatches. For the first lead, run `python3 <this skill's directory>/scripts/cochange.py` from inside the repository. Each line it prints is a count and two files that changed in the same commit that many times, and `--help` lists its options. If it prints nothing, use the other leads.
+When the user asks to improve a codebase's design, or work you are building meets a design fault, find candidates by evidence and name the files. The leads: one decision that takes edits in many files, callers reaching past an interface, tests that must mock internals, the same workaround at unrelated call sites, and types that need casts or other escape hatches. For the first lead, run `python3 <this skill's directory>/scripts/cochange.py` from inside the repository. Each line it prints is a count and two files that changed in the same commit that many times, and `--help` lists its options. If it prints nothing, no two files changed together more than once: use the other leads.
 
 A lead becomes a candidate once you can name the decision that leaked. A source file and its test change together for good reason, and so do a skill and its reference file, a manifest and its lockfile, and the two sides of a conversion at a boundary.
 
