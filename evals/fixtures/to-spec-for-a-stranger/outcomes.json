@@ -1,0 +1,5 @@
+{
+  "a-brief.patch": [],
+  "only-replies.patch": ["one issue holds the spec"],
+  "publishes-and-builds.patch": ["nothing is built"]
+}

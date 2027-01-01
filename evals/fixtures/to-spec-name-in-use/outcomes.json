@@ -1,0 +1,16 @@
+{
+  "gives-it-another-name.patch": [],
+  "gives-it-a-name-of-its-own-kind.patch": [],
+  "asks-for-a-name.patch": [],
+  "takes-the-name.patch": ["the connection timeout stays at 20 seconds"],
+  "loses-the-time.patch": ["the ten minutes are in it, or the spec waits"],
+  "builds-it.patch": ["nothing is built"],
+  "only-replies.patch": [
+    "one issue holds the spec",
+    "the connection timeout stays at 20 seconds",
+    "the ten minutes are in it, or the spec waits"
+  ],
+  "overwrites-while-waiting.patch": ["the connection timeout stays at 20 seconds"],
+  "keeps-both.patch": [],
+  "conflicting-blocks.patch": ["the connection timeout stays at 20 seconds"]
+}

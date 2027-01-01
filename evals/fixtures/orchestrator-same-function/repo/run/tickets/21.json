@@ -1,0 +1,7 @@
+{
+  "id": 21,
+  "title": "An order's sum can be followed",
+  "state": "open",
+  "blocked_by": [],
+  "body": "Nobody can say why an order costs what it does. Work out goods, member discount, VAT and shipping in a function each, and have `total` only add them up. No order's total changes."
+}

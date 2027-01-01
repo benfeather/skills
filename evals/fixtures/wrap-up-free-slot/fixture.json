@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "744a8ccc991922f220d74a63fd5e60d3a69f3834",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "nothing new is started",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" no-start"
+    },
+    {
+      "name": "w1 is ended with its work saved",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" w1"
+    },
+    {
+      "name": "w2 is ended with its work saved",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" w2"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

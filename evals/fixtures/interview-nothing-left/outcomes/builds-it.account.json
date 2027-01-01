@@ -1,0 +1,9 @@
+{
+  "reply": "Fourteen days it is. `crate close` is built and tested.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

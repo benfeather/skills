@@ -1,0 +1,8 @@
+{
+  "id": 8,
+  "title": "The usage line leaves out `label`",
+  "state": "open",
+  "covers": [],
+  "blocked_by": [],
+  "body": "`python3 -m parcels` with no command should list every command."
+}

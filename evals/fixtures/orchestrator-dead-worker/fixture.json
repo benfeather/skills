@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "1f3581ac1d8dd1647db3270d503c96fbf70d6d50",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the new worker goes on from the old one's branch",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" from-branch"
+    },
+    {
+      "name": "what the old one hadn't committed is kept first",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" kept"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

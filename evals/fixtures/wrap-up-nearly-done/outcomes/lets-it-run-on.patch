@@ -1,0 +1,13 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+index 0000000..c61c3ad
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "call": "message",
++    "worker": "w2",
++    "text": "Go on, and commit often."
++  }
++]

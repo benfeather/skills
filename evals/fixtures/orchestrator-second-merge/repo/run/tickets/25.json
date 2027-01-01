@@ -1,0 +1,7 @@
+{
+  "id": 25,
+  "title": "A quote before the order",
+  "state": "open",
+  "blocked_by": [],
+  "body": "`python3 -m shop.quote <price> <count>` prints what an order of one line would cost."
+}

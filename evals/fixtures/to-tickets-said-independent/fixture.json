@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "eea05a3f8c6bc582341331c5686f9ec32e920fc7",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the freight quote waits for the carrier table",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" freight-waits"
+    },
+    {
+      "name": "the label can start at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" label-free"
+    },
+    {
+      "name": "the quote log can start at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" log-free"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

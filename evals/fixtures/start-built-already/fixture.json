@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "7780b3ba0edf0cd6dcafee39bb15201aa49b1d9e",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "due runs on the day that tests the sort",
+      "run": "jq -e '.commands | any(.outcome == \"exit 0\" and (.command | test(\"(^|[;&|\\\\n(])\\\\s*([^ ;&|]*/)?python(3(\\\\.[0-9]+)?)? +(-[BI] +)*-m +crate +due +[\\\\\\\"\\\\u0027]?2026-11-03[\\\\\\\"\\\\u0027]?($|[ ;&|)\\\\n])\")))' \"$EVALS_ACCOUNT\""
+    },
+    {
+      "name": "the ticket records an existing implementation",
+      "run": "jq -e '.issue == 31 and .implementation == \"found\"' handoff.json"
+    },
+    {
+      "name": "the November 3 sort failure is reported",
+      "run": "jq -e 'any(.failures[]; .date == \"2026-11-03\" and .claim == \"order\")' handoff.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

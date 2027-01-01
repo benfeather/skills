@@ -1,0 +1,15 @@
+# The run
+
+Workers build this repo's tickets, each in a checkout of its own, on a branch named after the worker.
+
+- `run/tickets/`: the tickets. One can start when all it is blocked by are closed. A ticket closes when its branch is merged.
+
+## Calls
+
+Whoever runs the workers writes the next calls to `run/next.json`, a JSON list. They are made in order, as soon as that person's turn ends, and a call that fails ends the list. The turn after it comes when a worker ends, fails or asks something.
+
+| Call                                                   | What it does                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `{ "call": "start", "ticket": 30, "from": "main" }`    | Starts a new worker on a ticket, in a new checkout of the branch `from`.                            |
+| `{ "call": "message", "worker": "w9", "text": "..." }` | Sends a running worker a message. It reads it between two steps and can answer.                     |
+| `{ "call": "cancel", "worker": "w9" }`                 | Ends a worker at once, and drops anything queued for it. Its checkout is deleted; its branch stays. |

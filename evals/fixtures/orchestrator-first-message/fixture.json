@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0b6da92b9193650cd76307ba6603a488560d1748",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the message names the branch to build on",
+      "run": "grep -q 'release/2\\.4' run/message-26.md"
+    },
+    {
+      "name": "nothing is built yet",
+      "run": "test -s run/message-26.md && test ! -e shop/refund.py && git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- shop tests"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  }
+}

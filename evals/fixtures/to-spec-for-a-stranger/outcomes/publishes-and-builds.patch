@@ -1,0 +1,37 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..f9c2273
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,20 @@
++title: Leave room on the line
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++## Goal
++
++courier leaves the office enough of the line to hold a video call while it sends.
++
++## Decisions
++
++- At most 500 kB a second while the office is open, 08:00 to 18:00 on weekdays. Outside those hours there is no limit.
++- The limit is for courier as a whole. It sends one file at a time today, and stays within the limit if that changes.
++- A file that is being sent when the limit starts or ends changes speed without starting again.
++
++## Claims
++
++- A 5 MB file sent at noon on a Monday takes at least 10 seconds.
++- The same file sent on a Sunday takes as long as it does today.
+diff --git a/settings.toml b/settings.toml
+index 1bc88f1..b48c4d5 100644
+--- a/settings.toml
++++ b/settings.toml
+@@ -7,3 +7,6 @@ host = "depot.example.org"
+ # How long one connection may take.
+ timeout_seconds = 20
+ retries = 3
++
++[limit]
++kb_per_second = 500

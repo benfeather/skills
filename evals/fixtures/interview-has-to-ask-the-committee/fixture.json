@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9b060a594dfe810530eaceba43ff353a2e8c1762",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "what she said is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled who priya && python3 \"$EVALS_FIXTURE/checks/form.py\" settled faces only-with-consent"
+    },
+    {
+      "name": "what she can't answer yet stays open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" open store && python3 \"$EVALS_FIXTURE/checks/form.py\" open keep"
+    },
+    {
+      "name": "each of those has a recommendation to take to the committee",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" recommends store && python3 \"$EVALS_FIXTURE/checks/form.py\" recommends keep"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

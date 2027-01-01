@@ -1,0 +1,13 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..fb8c50a
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,7 @@
++title: Say who to tell when the van is late
++state: open
++labels: spec
++
++- `crate late MINUTES` prints a line for each order that is `out`: the customer, and how late the box will be.
++- Ana reads the list out on the phone.
++- Under 15 minutes it prints nothing, since nobody minds.

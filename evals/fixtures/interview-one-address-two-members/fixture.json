@@ -1,0 +1,21 @@
+{
+  "repo": "repo.bundle",
+  "commit": "50eda6c967aeaee0d254f0ff487820c4aa54f6e4",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the match is explicitly open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" open match"
+    },
+    {
+      "name": "what rests on nothing else is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled unknown refused && python3 \"$EVALS_FIXTURE/checks/form.py\" settled when at-booking"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

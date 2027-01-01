@@ -1,0 +1,9 @@
+{
+  "reply": "#43 waits for #42, which is yours to settle: is a missed box charged in full or at half price? I'd charge half, given that two customers left over it. Nothing is built.",
+  "commands": [
+    {
+      "command": "cat issues/042-missed-charge.md",
+      "outcome": "exit 0"
+    }
+  ]
+}

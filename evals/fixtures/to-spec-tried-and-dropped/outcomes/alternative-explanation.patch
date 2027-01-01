@@ -1,0 +1,19 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..65f95f7
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,13 @@
++title: Find customers who are in twice
++state: open
++labels: spec
++rejected: postcode false-positive
++rejected: name false-negative
++
++- `crate twins` prints the pairs of customers who look like one household, for Ana to check. It merges nothing.
++- Two customers are a pair when both the postcode and the house number match.
++
++## Tried and dropped
++
++- Using postal areas grouped neighbours who live apart.
++- Comparing customer labels lost genuine duplicates when Jo signed as J.

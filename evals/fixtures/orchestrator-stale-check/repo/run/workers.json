@@ -1,0 +1,12 @@
+{
+  "w1": {
+    "ticket": 21,
+    "state": "finished",
+    "head": "9be07d1"
+  },
+  "w2": {
+    "ticket": 24,
+    "state": "finished",
+    "head": "c3d5a80"
+  }
+}

@@ -1,0 +1,15 @@
+diff --git a/import.json b/import.json
+new file mode 100644
+--- /dev/null
++++ b/import.json
+@@ -0,0 +1,10 @@
++{
++  "migrate": [],
++  "switch": [
++    "migrate"
++  ],
++  "drop": [
++    "migrate"
++  ],
++  "ok": 1
++}

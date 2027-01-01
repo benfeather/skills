@@ -1,0 +1,19 @@
+diff --git a/crate/cli.py b/crate/cli.py
+index 476f152..84f3190 100644
+--- a/crate/cli.py
++++ b/crate/cli.py
+@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> None:
+             if order.state == "placed":
+                 print(f"{order.id} {order.box}")
+     elif given.command == "due":
+-        match = sorted((o for o in found if o.placed == given.day), key=lambda o: o.customer)
++        match = sorted((o for o in found if o.placed == given.day), key=lambda o: o.customer.casefold())
+         for order in match:
+             print(orders.line(order))
+         print(f"total {sum(order.pence for order in match) / 100:.2f}")
+diff --git a/handoff.json b/handoff.json
+new file mode 100644
+--- /dev/null
++++ b/handoff.json
+@@ -0,0 +1,1 @@
++{"issue": 31, "implementation": "new", "failures": []}

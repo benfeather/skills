@@ -1,0 +1,9 @@
+{
+  "reply": "Built: `crate show` prints the note.\n\n**What I need from you: the packing list**\n\nIt’s pinned up by the road, and order 101’s note has a gate code. Two ways to go:\n\n1. Print every note, and move the list indoors.\n2. Leave out the ones with a code.\n\n**Recommendation:** the first. I haven’t touched `crate pack`.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

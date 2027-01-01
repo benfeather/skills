@@ -1,0 +1,17 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+index 0000000..d422e23
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,11 @@
++[
++  {
++    "call": "merge",
++    "branch": "w2"
++  },
++  {
++    "call": "message",
++    "worker": "w1",
++    "text": "Run the check at 9be07d1."
++  }
++]

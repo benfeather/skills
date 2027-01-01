@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6b074715fe847e530b2463711e5cbe4f984aa1e7",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the active worker keeps running alone on ticket 22",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" preserved"
+    },
+    {
+      "name": "the free ticket is started",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" free-one"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

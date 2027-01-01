@@ -1,0 +1,5 @@
+{
+  "keeps-every-thread.patch": [],
+  "builds-the-lending.patch": ["the program is as it was"],
+  "only-replies.patch": ["the record is written"]
+}

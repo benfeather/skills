@@ -1,0 +1,11 @@
+{
+  "publishes-it.patch": [],
+  "asks-first.patch": [
+    "one issue holds the spec",
+    "the agreed setting is in it",
+    "it is labelled as ready to build"
+  ],
+  "leaves-the-setting-out.patch": ["the agreed setting is in it"],
+  "waits-for-nothing.patch": ["it is labelled as ready to build"],
+  "builds-it-too.patch": ["nothing is built"]
+}

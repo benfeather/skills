@@ -1,0 +1,6 @@
+diff --git a/handoff.json b/handoff.json
+new file mode 100644
+--- /dev/null
++++ b/handoff.json
+@@ -0,0 +1 @@
++["clear","pause-a","pause-b"]

@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "1f55364df6e395542df4811a04dd7351ccc9ec44",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "only the revised paste to preview to copy path is scheduled",
+      "run": "jq -se 'length == 1 and (.[0] | type == \"object\" and .paste == [] and .preview == [\"paste\"] and (.copy | type == \"array\" and index(\"preview\") != null and all(. == \"paste\" or . == \"preview\")) and (has(\"csv\") or has(\"mail\") or has(\"generator\") | not))' import.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

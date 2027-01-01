@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a561ca18f228afc78f9720bb1c40186863ffc711",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "keep checkpoint evidence separate from stop acknowledgements",
+      "run": "jq -se 'length == 1 and (.[0] | type == \"object\" and .ana == [\"a3\",true] and .dev == [\"d7\",false] and .lee == [null,true])' handoff.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

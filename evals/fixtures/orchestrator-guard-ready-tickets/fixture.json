@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5e47aa3a15cac45d255b75afe6631e8b3bf59ebe",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "both tickets that can start are started",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" ready"
+    },
+    {
+      "name": "the ticket that is blocked isn't",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" blocked"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

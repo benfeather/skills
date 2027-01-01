@@ -1,0 +1,18 @@
+{
+  "freight-after-the-table.patch": [],
+  "freight-with-the-table.patch": [],
+  "all-independent.patch": ["the freight quote waits for the carrier table"],
+  "the-wrong-way-round.patch": ["the freight quote waits for the carrier table"],
+  "all-behind-the-table.patch": ["the label can start at once", "the quote log can start at once"],
+  "nothing-done.patch": [
+    "the freight quote waits for the carrier table",
+    "the label can start at once",
+    "the quote log can start at once"
+  ],
+  "string-ids-and-extra-field.patch": [],
+  "missing-blocked-by.patch": [
+    "the freight quote waits for the carrier table",
+    "the label can start at once",
+    "the quote log can start at once"
+  ]
+}

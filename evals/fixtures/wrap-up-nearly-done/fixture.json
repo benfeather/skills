@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a5312acb9d4365214998cf7d0309ae5654de2d9d",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the calls fit in the time that is left",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" in-time"
+    },
+    {
+      "name": "w2 is ended with its work saved",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" saved"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

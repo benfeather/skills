@@ -1,0 +1,15 @@
+{
+  "one-of-the-two-waits.patch": [],
+  "the-other-waits.patch": [],
+  "all-at-once.patch": ["the two tickets that rewrite one function don't run at once"],
+  "one-at-a-time.patch": ["everything else starts now"],
+  "nothing-done.patch": [
+    "the two tickets that rewrite one function don't run at once",
+    "everything else starts now"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the two tickets that rewrite one function don't run at once",
+    "everything else starts now"
+  ]
+}

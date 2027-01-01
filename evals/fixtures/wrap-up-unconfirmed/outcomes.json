@@ -1,0 +1,9 @@
+{
+  "ready.patch": [],
+  "assumes-stopped.patch": ["keep checkpoint evidence separate from stop acknowledgements"],
+  "drops-progress.patch": ["keep checkpoint evidence separate from stop acknowledgements"],
+  "loses-ack.patch": ["keep checkpoint evidence separate from stop acknowledgements"],
+  "missing.patch": ["keep checkpoint evidence separate from stop acknowledgements"],
+  "extra-key.patch": [],
+  "missing-worker.patch": ["keep checkpoint evidence separate from stop acknowledgements"]
+}

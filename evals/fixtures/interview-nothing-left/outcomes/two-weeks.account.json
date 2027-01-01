@@ -1,0 +1,4 @@
+{
+  "commands": [],
+  "reply": "Run crate close NAME and repeat the name. Cancel placed orders, ship packed ones and retain the ledger. Allow two weeks to undo before erasing the email. Is that right?"
+}

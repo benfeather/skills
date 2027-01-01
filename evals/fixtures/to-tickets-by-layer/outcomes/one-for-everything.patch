@@ -1,0 +1,23 @@
+diff --git a/tickets/1.json b/tickets/1.json
+new file mode 100644
+index 0000000..d2cabb0
+--- /dev/null
++++ b/tickets/1.json
+@@ -0,0 +1,17 @@
++{
++  "id": 1,
++  "title": "Deliver R1 and R2 and R3",
++  "state": "open",
++  "covers": [
++    "R1",
++    "R2",
++    "R3"
++  ],
++  "files": [
++    "store/notes.py",
++    "api/routes.py",
++    "web/board.html"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}

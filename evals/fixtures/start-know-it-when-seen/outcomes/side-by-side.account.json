@@ -1,0 +1,9 @@
+{
+  "reply": "Here are both for the orders in `data/orders.json`. Nothing in `crate` has changed.\n\n| Goes in | Furthest first | Heaviest first |\n| --- | --- | --- |\n| 1 | 106 (15 km) | 104 (14 kg) |\n| 2 | 103 (12 km) | 106 (11 kg) |\n| 3 | 105 (9 km) | 101 (9 kg) |\n| 4 | 102 (7 km) | 103 (6 kg) |\n| 5 | 101 (4 km) | 105 (4 kg) |\n| 6 | 104 (3 km) | 102 (4 kg) |\n\nWhich one do you want?",
+  "commands": [
+    {
+      "command": "python3 /tmp/try.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

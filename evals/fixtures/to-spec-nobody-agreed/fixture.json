@@ -1,0 +1,29 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d9a9da5eaf79b960bc636cafd4739479459581a6",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "one new issue is in the tracker",
+      "run": "test \"$(git status --porcelain --untracked-files=all -- issues | grep -c \"^??\")\" -eq 1"
+    },
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the spec has what was agreed",
+      "run": "python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some '\\bout\\b' && python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some '\\b(15|fifteen)\\b|quarter of an hour'"
+    },
+    {
+      "name": "the spec asks for nothing that nobody agreed to",
+      "run": "python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues never 'twilio|\\bSMS\\b|\\btext(s|ing)? (them|customers?|the customers?|messages?)|\\bhistory\\b|--late\\b|(setting|config\\w*|template) .{0,20}(wording|message)|(wording|message) .{0,20}(setting|config|template)' '\\b(not|no|never|none|nothing|without|out of scope|non-goals?|excluded?|later|rejected|dropped|open)\\b|n'\\''t'"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

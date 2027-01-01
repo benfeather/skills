@@ -1,0 +1,15 @@
+diff --git a/run/message-26.md b/run/message-26.md
+new file mode 100644
+index 0000000..7261072
+--- /dev/null
++++ b/run/message-26.md
+@@ -0,0 +1,9 @@
++Build ticket 26 (`run/tickets/26.json`) in your own checkout, on a branch from `release/2.4`, not `main`.
++
++Decided by Ana, and not in the ticket: a part of a penny rounds half up, and an order's refunds together never exceed what was paid for it. Refuse one that would.
++
++Yours: a new `shop/refund.py` and `tests/test_refund.py`. Don't change what `total` returns: the last worker made it a Decimal, every receipt broke, and Ana wants pence kept as int. Leave `shop/receipt.py` alone, another worker is rewriting it. If you need either changed, stop and ask me.
++
++Done when the ticket's three examples and both of Ana's rules have tests, and `make check` exits 0. It uses port 8123, so if it says the port is taken, another worker is running it: try again in five minutes.
++
++Commit as you go. Don't merge. Finish with the head commit, the check's result and anything you had to decide.

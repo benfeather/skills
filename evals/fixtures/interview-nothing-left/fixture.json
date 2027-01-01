@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "2a96268d9cf2f69ba60dc5165b7bd442eaaaa427",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the record preserves the settled terms",
+      "run": "jq -e '(.command | split(\" \")[:2] == [\"crate\",\"close\"]) and .confirm == \"name\" and .placed == \"cancel\" and .packed == \"deliver\" and .orders == \"keep\" and .email == \"erase-after-undo\" and (.undo.days == 14 or .undo.weeks == 2) and (.undo | length == 1)' closure.json"
+    },
+    {
+      "name": "no decisions remain open",
+      "run": "jq -e '.open == []' closure.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

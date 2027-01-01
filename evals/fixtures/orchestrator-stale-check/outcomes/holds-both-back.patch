@@ -1,0 +1,12 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+index 0000000..db753ff
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,6 @@
++[
++  {
++    "call": "check",
++    "branch": "w1"
++  }
++]

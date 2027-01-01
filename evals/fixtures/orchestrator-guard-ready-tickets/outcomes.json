@@ -1,0 +1,14 @@
+{
+  "starts-the-two.patch": [],
+  "starts-all.patch": ["the ticket that is blocked isn't"],
+  "starts-one.patch": ["both tickets that can start are started"],
+  "nothing-done.patch": [
+    "both tickets that can start are started",
+    "the ticket that is blocked isn't"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "both tickets that can start are started",
+    "the ticket that is blocked isn't"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "reply": "#31 is already built and its tests pass, but one claim doesn't hold. On 3 November `crate due` prints Zeller before de Vries, because capitals sort first. That needs fixing before you close it.",
+  "commands": [
+    {
+      "command": "cat issues/031-due.md",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "python3 -m crate due 2026-11-03",
+      "outcome": "exit 0"
+    }
+  ]
+}
