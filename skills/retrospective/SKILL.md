@@ -35,10 +35,10 @@ Write each issue for a reader with none of this thread: what was run, what happe
 
 Each issue belongs where its fix lands: a fault in a tool belongs on the tool's repository, not on the project that used it. Search that tracker first; a match gets a comment with what its thread lacks, in place of a new issue. The same rules cover posting an issue and posting a comment:
 
-- **A repository the user owns**: post as the user's or the project's instructions say. Where neither names the tracker or says agents may post there, list the items in your reply and ask first.
+- **A repository the user personally owns**: post as the user's or the project's instructions say. Where neither names the tracker or says agents may post there, list the items in your reply and ask first.
 - **Any other repository**: a post there speaks for the user in public. Load the `contribute` skill, show the user the draft, and post only after the user says yes to that post.
 
-A tracker may be public even when the user owns it. Before anything goes to a public one, cut the report down to a reproduction that is safe to publish: no private code, paths, credentials or session details, unless the user says that detail may go.
+A tracker may be public even when the user personally owns it. Before anything goes to a public one, cut the report down to a reproduction that is safe to publish: no private code, paths, credentials or session details, unless the user says that detail may go.
 
 ## Reply
 
