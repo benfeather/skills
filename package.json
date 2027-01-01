@@ -14,14 +14,14 @@
     "fmt:fix": "oxfmt",
     "hooks": "bash scripts/pre_commit_test.sh",
     "land-test": "bash skills/orchestrator/scripts/land_test.sh",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "oxlint --no-error-on-unmatched-pattern",
+    "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern",
     "prepare": "scripts/install-hooks.sh",
     "skill-names": "python3 scripts/skill_names_test.py --quiet && python3 scripts/skill_names.py",
     "skills": "skill-lint"
   },
   "devDependencies": {
-    "@benfeather/skill-evals": "0.11.0",
+    "@benfeather/skill-evals": "0.12.0",
     "@benfeather/skill-lint": "0.10.0",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@types/bun": "^1.4.5",

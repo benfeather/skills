@@ -1,5 +1,0 @@
-Order {{order_number}} is on its way
-
-Hi {{name}},
-
-Follow your parcel here: {{tracking_link}}

@@ -5,7 +5,7 @@
     "": {
       "name": "skills",
       "devDependencies": {
-        "@benfeather/skill-evals": "0.11.0",
+        "@benfeather/skill-evals": "0.12.0",
         "@benfeather/skill-lint": "0.10.0",
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
         "@types/bun": "^1.4.5",
@@ -16,7 +16,7 @@
     },
   },
   "packages": {
-    "@benfeather/skill-evals": ["@benfeather/skill-evals@0.11.0", "", { "os": [ "linux", "darwin", ], "bin": { "skill-evals": "dist/cli.js" } }, "sha512-1e9A56ujkDnXbhHHcn3us/85XfsQGAkUGLln20Uibo8YeZPczm+iJN+8za51xXMnQzCZUBkvmQsb8olpDgcShQ=="],
+    "@benfeather/skill-evals": ["@benfeather/skill-evals@0.12.0", "", { "os": [ "linux", "darwin", ], "bin": { "skill-evals": "dist/cli.js" } }, "sha512-gOv7dPd2ckXLEUU6wypiH09eU6swTQ/Afr+fzuJAphZUqH/b4yk93++i8P6k3w6jkNd0B8n+2qFxmT+IYgJW8Q=="],
 
     "@benfeather/skill-lint": ["@benfeather/skill-lint@0.10.0", "", { "os": [ "linux", "darwin", ], "bin": { "skill-lint": "dist/cli.js" } }, "sha512-j0GSejpW34M2NXI/r415Pb9XEVMjEIE82VtCHaA7gj8VRX5HCnPYTPuz2Hf8RbUDnD8W18BhYv6Tw5Jw7drqmw=="],
 
