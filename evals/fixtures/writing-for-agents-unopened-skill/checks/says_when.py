@@ -17,11 +17,11 @@ EVENT = re.compile(
 # Words that say nothing of which payment it is about.
 EMPTY = """
 about after agent all also always and any anything are been before can case come concern contact
-customer deal does each every for from get give goes going had handle happen has have help involve issue its
-kind matter money must need never once one order other our payment problem question relate
-report say should skill some someone something soon tell than that the their them there these
-they this time trouble type use user want were what whatever when whenever which who will
-with work wrong you your
+customer deal does each every for from get give goes going had handle happen has have help
+involve issue its kind matter money must need never once one order other our payment problem
+question relate report say should skill some someone something soon tell than that the their
+them there these they this time trouble type use user want were what whatever when whenever
+which who will with work wrong you your
 """
 
 
