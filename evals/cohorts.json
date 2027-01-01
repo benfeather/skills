@@ -11,46 +11,6 @@
         }
       }
     },
-    "correction": {
-      "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
-      "rewrites": {
-        "start-rework": {
-          "ticket": 252,
-          "branch": "refactor/rework-start-skill",
-          "commit": "b4094e5c731ef837e6881087dff9f95e54984f3b"
-        }
-      }
-    },
-    "import-overhead": {
-      "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:verify/SKILL.md` before you call the work done, and follow it.",
-      "rewrites": {
-        "verify-rewrite": {
-          "ticket": 253,
-          "branch": "refactor/rewrite-verify-skill",
-          "commit": "bcc4d6c9c85147d7e3cc24b1f1724cf20687905a"
-        },
-        "coding-standards-rewrite": {
-          "ticket": 255,
-          "branch": "feat/coding-standards-typescript",
-          "commit": "66cd3f4858cc511e58c4665a49840d5d9788ec5f"
-        }
-      }
-    },
-    "even-resort-clock": {
-      "instruct": "Your brief names two skills. Read `~/.claude/skills/benfeather-skills:coding-standards/SKILL.md` before you write code, and `~/.claude/skills/benfeather-skills:verify/SKILL.md` before you call the work done, and follow both.",
-      "rewrites": {
-        "verify-rewrite": {
-          "ticket": 253,
-          "branch": "refactor/rewrite-verify-skill",
-          "commit": "bcc4d6c9c85147d7e3cc24b1f1724cf20687905a"
-        },
-        "coding-standards-rewrite": {
-          "ticket": 255,
-          "branch": "feat/coding-standards-typescript",
-          "commit": "66cd3f4858cc511e58c4665a49840d5d9788ec5f"
-        }
-      }
-    },
     "scene-bench-spec": {
       "rewrites": {
         "to-spec-rework": {
@@ -63,21 +23,7 @@
     "dev-menu-tickets": {
       "rewrites": {}
     },
-    "route-query-research": {
-      "rewrites": {}
-    },
     "levels-reorder": {
-      "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:tdd/SKILL.md` before you write code, and follow it.",
-      "rewrites": {
-        "free": {
-          "ticket": 332,
-          "branch": "feat/testing-skill",
-          "commit": "f200f5d4bb90e396ca1566312049bad493afa601",
-          "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:testing/SKILL.md` before you write code, and follow it."
-        }
-      }
-    },
-    "round-ties": {
       "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:tdd/SKILL.md` before you write code, and follow it.",
       "rewrites": {
         "free": {
@@ -105,34 +51,6 @@
           "ticket": 254,
           "branch": "cohort/coding-standards-rewrite",
           "commit": "6fa15efca5a3cb4e693d918ad9e19a92dc3813f8"
-        }
-      }
-    },
-    "game-carry": {
-      "instruct": "Your brief names a skill. Read `~/.claude/skills/benfeather-skills:verify/SKILL.md` before you call the work done, and follow it.",
-      "rewrites": {
-        "verify-rewrite": {
-          "ticket": 253,
-          "branch": "cohort/verify-rewrite",
-          "commit": "df528092776c84321e3a65eda87bd87c91445a93"
-        }
-      }
-    },
-    "levels-reach": {
-      "rewrites": {
-        "free": {
-          "ticket": 332,
-          "branch": "feat/testing-skill",
-          "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
-        }
-      }
-    },
-    "round-launch": {
-      "rewrites": {
-        "free": {
-          "ticket": 332,
-          "branch": "feat/testing-skill",
-          "commit": "f200f5d4bb90e396ca1566312049bad493afa601"
         }
       }
     },
@@ -245,15 +163,6 @@
     "levels-credits": {
       "instruct": "Begin by loading the `start` skill: read `~/.claude/skills/benfeather-skills:start/SKILL.md` and follow it, as if the user had typed `/start`.",
       "rewrites": {}
-    },
-    "lap-speed": {
-      "rewrites": {
-        "verify-rewrite": {
-          "ticket": 253,
-          "branch": "cohort/verify-rewrite",
-          "commit": "df528092776c84321e3a65eda87bd87c91445a93"
-        }
-      }
     },
     "tickets-picker": {
       "rewrites": {

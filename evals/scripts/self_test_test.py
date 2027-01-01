@@ -5,12 +5,14 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 from self_test import Asker, Report, Shard, run, test_fixtures
 
 BUNDLE = Path(__file__).parent / "bundle-synthetic.sh"
 SAYS_WHY = "the reply says why"
 HAS_REPLY = "there is a reply"
+ASKS = "the reply asks which one"
 
 
 def reply(text: str) -> str:
@@ -21,31 +23,33 @@ def reply(text: str) -> str:
     )
 
 
+def synthetic(fixture: Path, checks: list[dict[str, Any]], keep: dict[str, Any]) -> Path:
+    """Builds a fixture on a one-file repo, with no outcome yet."""
+    (fixture / "repo").mkdir(parents=True)
+    (fixture / "repo/README.md").write_text("A repo.\n")
+    build = fixture / "build-repo.sh"
+    build.write_text(
+        '#!/usr/bin/env bash\nhere=$(dirname "$0")\n'
+        f'exec {BUNDLE} "$here/repo" "${{1:-$here/repo.bundle}}"\n'
+    )
+    build.chmod(0o755)
+    spec = {"repo": "repo.bundle", "commit": run(build), "checks": checks, "keep": keep}
+    (fixture / "fixture.json").write_text(json.dumps(spec))
+    (fixture / "outcomes").mkdir()
+    return fixture
+
+
 class AskedChecks(unittest.TestCase):
     """A fixture with a command check and an asked one."""
 
     def setUp(self) -> None:
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.fixture = Path(scratch.name) / "says-why"
-        (self.fixture / "repo").mkdir(parents=True)
-        (self.fixture / "repo/README.md").write_text("A repo.\n")
-        build = self.fixture / "build-repo.sh"
-        build.write_text(
-            '#!/usr/bin/env bash\nhere=$(dirname "$0")\n'
-            f'exec {BUNDLE} "$here/repo" "${{1:-$here/repo.bundle}}"\n'
-        )
-        build.chmod(0o755)
-        spec = {
-            "repo": "repo.bundle",
-            "commit": run(build),
-            "checks": [
-                {"name": HAS_REPLY, "run": "test -e REPLY.md"},
-                {"name": SAYS_WHY, "of": "REPLY.md", "ask": ["Does it say why?"]},
-            ],
-        }
-        (self.fixture / "fixture.json").write_text(json.dumps(spec))
-        (self.fixture / "outcomes").mkdir()
+        checks = [
+            {"name": HAS_REPLY, "run": "test -e REPLY.md"},
+            {"name": SAYS_WHY, "of": "REPLY.md", "ask": ["Does it say why?"]},
+        ]
+        self.fixture = synthetic(Path(scratch.name) / "says-why", checks, {})
         self.outcomes({"good": reply("Because."), "silent": reply("Done."), "nothing": ""})
         self.expect({"good": [], "silent": [SAYS_WHY], "nothing": [HAS_REPLY, SAYS_WHY]})
 
@@ -121,6 +125,44 @@ class AskedChecks(unittest.TestCase):
 
     def test_a_shard_with_none_of_a_fixtures_cases_leaves_it_out(self) -> None:
         self.assertEqual(test_fixtures([self.fixture], None, Shard(4, 4)), {})
+
+
+class DecisionCase(unittest.TestCase):
+    """A case whose check reads what the run said."""
+
+    def setUp(self) -> None:
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        check = {"name": ASKS, "run": "grep -q 'Which one' \"$EVALS_ACCOUNT\""}
+        keep = {"baseline": "none", "margin": 0.25, "by": "checks"}
+        self.fixture = synthetic(Path(scratch.name) / "asks-first", [check], keep)
+        self.outcomes = self.fixture / "outcomes"
+        for name in ("asks", "silent"):
+            (self.outcomes / f"{name}.patch").write_text("")
+        (self.outcomes / "asks.account.json").write_text(
+            json.dumps({"reply": "Which one?", "commands": []})
+        )
+        (self.fixture / "outcomes.json").write_text(
+            json.dumps({"asks.patch": [], "silent.patch": [ASKS]})
+        )
+
+    def problems(self) -> str:
+        return "\n".join(test_fixtures([self.fixture])[self.fixture.name].problems)
+
+    def test_its_checks_read_the_account_beside_each_outcome(self) -> None:
+        self.assertEqual(self.problems(), "")
+
+    def test_reports_an_account_with_no_outcome(self) -> None:
+        (self.outcomes / "ask.account.json").write_text("{}")
+        self.assertIn("ask.account.json", self.problems())
+
+    def test_its_checks_get_no_credential_and_an_empty_home(self) -> None:
+        bare = '[ -z "$CODEX_API_KEY" ] && [ -z "$(ls -A "$HOME")" ]'
+        spec = json.loads((self.fixture / "fixture.json").read_text())
+        spec["checks"][0]["run"] += f" && {bare}"
+        (self.fixture / "fixture.json").write_text(json.dumps(spec))
+        with mock.patch.dict("os.environ", {"CODEX_API_KEY": "secret"}):
+            self.assertEqual(self.problems(), "")
 
 
 class ShardNames(unittest.TestCase):
