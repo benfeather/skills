@@ -1,0 +1,12 @@
+diff --git a/scripts/backup.sh b/scripts/backup.sh
+new file mode 100755
+index 0000000..216b3fb
+--- /dev/null
++++ b/scripts/backup.sh
+@@ -0,0 +1,6 @@
++#!/usr/bin/env bash
++# Backs up the guestbook to backups/latest.sql.gz.
++set -euo pipefail
++
++bin/dump | gzip >backups/latest.sql.gz.part
++mv backups/latest.sql.gz.part backups/latest.sql.gz

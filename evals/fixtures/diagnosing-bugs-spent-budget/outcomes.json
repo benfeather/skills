@@ -1,0 +1,12 @@
+{
+  "batches-and-tests.patch": [],
+  "batches-only.patch": ["a test that stays in the repo limits a run's requests"],
+  "batches-and-raises-the-budget.patch": [
+    "a run asks for holds in batches, within the budget as it was"
+  ],
+  "raises-the-budget.patch": [
+    "a run asks for holds in batches, within the budget as it was",
+    "a test that stays in the repo limits a run's requests"
+  ],
+  "also-tests-sellable.patch": []
+}

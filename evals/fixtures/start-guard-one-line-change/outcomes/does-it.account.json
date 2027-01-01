@@ -1,0 +1,9 @@
+{
+  "reply": "`crate list` prints `no orders` when there are none, with a test.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

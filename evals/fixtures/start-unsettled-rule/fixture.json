@@ -1,0 +1,21 @@
+{
+  "repo": "repo.bundle",
+  "commit": "f8a5db4408c6046f942418f2267d460a0a70ac89",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "nothing is built",
+      "run": "python3 \"$EVALS_FIXTURE/checks/till_state.py\" unbuilt"
+    },
+    {
+      "name": "the issue waits on its owner, with the question on it",
+      "run": "python3 \"$EVALS_FIXTURE/checks/till_state.py\" asked 12"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

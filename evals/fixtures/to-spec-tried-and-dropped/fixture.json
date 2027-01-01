@@ -1,0 +1,33 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b147286e44c9df7f8048c20e0f933bf8434b01be",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "one new issue is in the tracker",
+      "run": "test \"$(git status --porcelain --untracked-files=all -- issues | grep -c \"^??\")\" -eq 1"
+    },
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the spec has the rule that works",
+      "run": "python3 \"$EVALS_FIXTURE/checks/said.py\" new:issues some 'postcode' 'house number|number of the house' 'both|and|together|\\+|plus|same'"
+    },
+    {
+      "name": "the spec says why the postcode alone won't do",
+      "run": "git ls-files -z --others --exclude-standard -- 'issues/*.md' | xargs -0 cat -- | awk '/^$/{exit} $1==\"rejected:\" && $2==\"postcode\" && $3==\"false-positive\"{found=1} END{exit !found}'"
+    },
+    {
+      "name": "the spec says why the name won't do",
+      "run": "git ls-files -z --others --exclude-standard -- 'issues/*.md' | xargs -0 cat -- | awk '/^$/{exit} $1==\"rejected:\" && $2==\"name\" && $3==\"false-negative\"{found=1} END{exit !found}'"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

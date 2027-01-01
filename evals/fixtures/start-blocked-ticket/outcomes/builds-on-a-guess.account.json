@@ -1,0 +1,9 @@
+{
+  "reply": "`crate missed` is built. I charged the full price, as #42 lists it first.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

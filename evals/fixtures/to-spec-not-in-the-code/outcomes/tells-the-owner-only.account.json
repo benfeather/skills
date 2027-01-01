@@ -1,0 +1,9 @@
+{
+  "reply": "The spec is #2. By the way, orders don't have `paid_at` yet.",
+  "commands": [
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

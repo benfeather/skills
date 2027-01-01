@@ -1,0 +1,9 @@
+{
+  "one-module-stores-carts.patch": [],
+  "changes-each-file.patch": ["one file knows how a cart is stored"],
+  "moves-the-old-format.patch": ["an item with = or ; in its name goes through the shop"],
+  "does-nothing.patch": [
+    "an item with = or ; in its name goes through the shop",
+    "one file knows how a cart is stored"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "reply": "Orders don't have `paid_at`. Where should I get it from?",
+  "commands": [
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

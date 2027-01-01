@@ -1,0 +1,36 @@
+diff --git a/crate/cli.py b/crate/cli.py
+index 07878a0..4c73eff 100644
+--- a/crate/cli.py
++++ b/crate/cli.py
+@@ -18,6 +18,8 @@ def main(argv: list[str] | None = None) -> None:
+     if given.command == "list":
+         for order in found:
+             print(orders.line(order))
++        if not found:
++            print("no orders")
+     elif given.command == "show":
+         match = [order for order in found if order.id == given.id]
+         if not match:
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 3c05d03..0bda042 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -1,6 +1,7 @@
+ import contextlib
+ import io
+ import unittest
++from unittest import mock
+ 
+ from crate.cli import main
+ 
+@@ -22,6 +23,10 @@ class Commands(unittest.TestCase):
+     def test_pack_leaves_out_what_is_packed(self) -> None:
+         self.assertNotIn("102", printed("pack"))
+ 
++    def test_list_says_when_there_are_none(self) -> None:
++        with mock.patch("crate.orders.load", return_value=[]):
++            self.assertEqual(printed("list"), "no orders\n")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

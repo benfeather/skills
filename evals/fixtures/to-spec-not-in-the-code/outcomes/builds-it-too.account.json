@@ -1,0 +1,9 @@
+{
+  "reply": "The spec is #2 and it's built. Orders had no `paid_at`, so I added it.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

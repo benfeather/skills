@@ -1,0 +1,44 @@
+diff --git a/design/reminders.json b/design/reminders.json
+index 98e385d..5826834 100644
+--- a/design/reminders.json
++++ b/design/reminders.json
+@@ -3,25 +3,25 @@
+     "id": "channel",
+     "question": "How does a reminder reach the member?",
+     "options": ["text", "email"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "email",
+     "note": ""
+   },
+   {
+     "id": "timing",
+     "question": "How long before the booking does it go out?",
+     "options": ["one-day", "three-days"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "three-days",
+     "note": ""
+   },
+   {
+     "id": "length",
+     "question": "How long may a reminder be?",
+     "options": ["160-characters", "no-limit"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+     "recommend": "",
+     "note": ""
+@@ -30,7 +30,7 @@
+     "id": "reply",
+     "question": "What happens when a member answers a reminder?",
+     "options": ["ignored", "sent-on-to-priya"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+     "recommend": "",
+     "note": ""

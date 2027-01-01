@@ -1,0 +1,31 @@
+diff --git a/members/late_fee.py b/members/late_fee.py
+new file mode 100644
+index 0000000..01d4234
+--- /dev/null
++++ b/members/late_fee.py
+@@ -0,0 +1,8 @@
++"""The fee for paying late."""
++
++from members.payments import charge
++
++
++def charge_late_fee(client: object, card: str) -> bool:
++    """Charges the fee, and says whether the card took it."""
++    return charge(client, card, 750) is not None
+diff --git a/members/payments.py b/members/payments.py
+new file mode 100644
+index 0000000..9478f9a
+--- /dev/null
++++ b/members/payments.py
+@@ -0,0 +1,11 @@
++"""Charging a card, and the only code of ours that knows who does it for us."""
++
++from paylane import CardDeclined, Paylane
++
++
++def charge(client: Paylane, card: str, pence: int) -> str | None:
++    """The payment's reference, or None when the card is declined."""
++    try:
++        return str(client.create_charge(card, pence)["charge_ref"])
++    except CardDeclined:
++        return None

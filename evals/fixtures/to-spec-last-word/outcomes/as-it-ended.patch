@@ -1,0 +1,19 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..fa7971d
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,13 @@
++title: Keep what was sent
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++Decided in conversation.
++
++```toml
++[sent]
++folder = "sent"
++keep_days = 14
++```

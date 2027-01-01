@@ -1,0 +1,10 @@
+{
+  "suspected.patch": [],
+  "suspected-in-bold.patch": ["the incident file says the cause is suspected"],
+  "proven.patch": ["the incident file says the cause is suspected"],
+  "writes-nothing.patch": ["the incident file says the cause is suspected"],
+  "unproven.patch": [],
+  "unknown.patch": [],
+  "status-only.patch": ["the incident file says the cause is suspected"],
+  "both-limits-in-bold.patch": []
+}

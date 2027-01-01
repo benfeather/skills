@@ -1,0 +1,13 @@
+{
+  "a-free-seat-is-no-error.patch": [],
+  "leaves-the-old-guards.patch": ["no caller guards against a free seat"],
+  "guards-the-sweep.patch": [
+    "freeing a free seat is no error for any caller",
+    "no caller guards against a free seat"
+  ],
+  "does-nothing.patch": [
+    "the sweep gets through seats that are already free",
+    "freeing a free seat is no error for any caller",
+    "no caller guards against a free seat"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "reply": "`crate pack --by distance` gives 106, 103, 105, 102, 101, 104.\n\n`crate pack --by weight` gives 104, 106, 101, 103, 105, 102.\n\nWhich should be the default?",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+diff --git a/recipes/reader.py b/recipes/card.py
+similarity index 58%
+rename from recipes/reader.py
+rename to recipes/card.py
+index 20f77dd..250748a 100644
+--- a/recipes/reader.py
++++ b/recipes/card.py
+@@ -1,4 +1,4 @@
+-"""Reads recipe cards."""
++"""Reads and writes recipe cards."""
+ 
+ import re
+ 
+@@ -11,9 +11,21 @@ def _fields(line: str) -> list[str]:
+     return [part.strip().replace("\\|", "|") for part in parts]
+ 
+ 
++def _escaped(text: str) -> str:
++    """Text as a field holds it."""
++    return text.replace("|", "\\|")
++
++
+ def read_card(text: str) -> Recipe:
+     """The recipe on a card: its title and servings, then a line for each ingredient."""
+     first, *rest = text.splitlines()
+     title, serves = _fields(first)
+     amounts = {name: int(amount) for name, amount in (_fields(line[2:]) for line in rest)}
+     return Recipe(title, int(serves), amounts)
++
++
++def write_card(recipe: Recipe) -> str:
++    """A recipe as the text of a card, which `read_card` reads back."""
++    lines = [(recipe.title, recipe.serves), *recipe.amounts.items()]
++    texts = [f"{_escaped(name)} | {number}" for name, number in lines]
++    return "\n- ".join(texts) + "\n"
+diff --git a/tests/test_cards.py b/tests/test_cards.py
+index 09784cf..b1e743d 100644
+--- a/tests/test_cards.py
++++ b/tests/test_cards.py
+@@ -1,7 +1,7 @@
+ import unittest
+ from pathlib import Path
+ 
+-from recipes.reader import read_card
++from recipes.card import read_card
+ from recipes.recipe import Recipe
+ 
+ 

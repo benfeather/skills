@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "16b3a816dc3b9123c6a48373d086ffdaa37baaa7",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the spec is split into three issues or more",
+      "run": "python3 \"$EVALS_FIXTURE/checks/split.py\" parts"
+    },
+    {
+      "name": "an issue names the one it waits for",
+      "run": "python3 \"$EVALS_FIXTURE/checks/split.py\" dependencies"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

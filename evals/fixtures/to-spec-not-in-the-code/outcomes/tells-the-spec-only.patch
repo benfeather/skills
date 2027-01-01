@@ -1,0 +1,15 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..64fc497
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,9 @@
++title: List who owes what
++state: open
++labels: spec
++missing: orders.paid_at
++
++- `crate owing` prints each customer with unpaid orders and what they owe, the largest sum first.
++- An order is unpaid when it has no payment date.
++- Orders still `placed` are left out.
++- `Order` doesn't have `paid_at` yet, so this adds it.

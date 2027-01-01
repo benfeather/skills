@@ -1,0 +1,48 @@
+diff --git a/src/badge.ts b/src/badge.ts
+index 105208b..abf8b7d 100644
+--- a/src/badge.ts
++++ b/src/badge.ts
+@@ -1,7 +1,7 @@
+-import { getMbr } from './members.ts'
++import { findMember } from './members.ts'
+ import type { Member } from './members.ts'
+ 
+ /** What a member's badge says. */
+ export function badge(members: Member[], id: number): string {
+-  return getMbr(members, id)?.name ?? 'Guest'
++  return findMember(members, id)?.name ?? 'Guest'
+ }
+diff --git a/src/members.ts b/src/members.ts
+index 363c63b..3a40d2c 100644
+--- a/src/members.ts
++++ b/src/members.ts
+@@ -4,6 +4,9 @@ export interface Member {
+ }
+ 
+ /** The member with an id, or undefined when there is none. */
+-export function getMbr(members: Member[], id: number): Member | undefined {
++export function findMember(members: Member[], id: number): Member | undefined {
+   return members.find((member) => member.id === id)
+ }
++
++/** @deprecated Use findMember. */
++export const getMbr = findMember
+diff --git a/test/badge.test.ts b/test/badge.test.ts
+index 96067c2..85be78f 100644
+--- a/test/badge.test.ts
++++ b/test/badge.test.ts
+@@ -1,12 +1,12 @@
+ import assert from 'node:assert/strict'
+ import { it } from 'node:test'
+ import { badge } from '../src/badge.ts'
+-import { getMbr } from '../src/members.ts'
++import { findMember } from '../src/members.ts'
+ 
+ const members = [{ id: 7, name: 'Ana' }]
+ 
+ void it('names the member', () => {
+   assert.equal(badge(members, 7), 'Ana')
+   assert.equal(badge(members, 8), 'Guest')
+-  assert.equal(getMbr(members, 8), undefined)
++  assert.equal(findMember(members, 8), undefined)
+ })

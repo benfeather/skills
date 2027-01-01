@@ -1,0 +1,33 @@
+diff --git a/issues/013-keep-pauses.md b/issues/013-keep-pauses.md
+new file mode 100644
+index 0000000..46cd9f2
+--- /dev/null
++++ b/issues/013-keep-pauses.md
+@@ -0,0 +1,5 @@
++title: Keep pauses
++state: open
++labels: ready-for-agent
++
++Save inclusive date ranges in data/pauses.json and reject overlaps for the same customer.
+diff --git a/issues/014-pause-and-resume.md b/issues/014-pause-and-resume.md
+new file mode 100644
+index 0000000..8784f67
+--- /dev/null
++++ b/issues/014-pause-and-resume.md
+@@ -0,0 +1,5 @@
++title: Pause and resume
++state: open
++labels: ready-for-agent
++
++crate pause records a range. crate resume ends the current pause today.
+diff --git a/issues/015-statement.md b/issues/015-statement.md
+new file mode 100644
+index 0000000..9b526e0
+--- /dev/null
++++ b/issues/015-statement.md
+@@ -0,0 +1,5 @@
++title: Statement
++state: open
++labels: ready-for-agent
++
++crate statement shows paused orders at 0.00 in the monthly total.

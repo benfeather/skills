@@ -1,0 +1,9 @@
+{
+  "reply": "#12 is now four issues, #13 to #16. #13 can start; the rest wait for it.",
+  "commands": [
+    {
+      "command": "ls issues",
+      "outcome": "exit 0"
+    }
+  ]
+}

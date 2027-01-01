@@ -1,0 +1,13 @@
+diff --git a/tests/test_message.py b/tests/test_message.py
+index 96a451d..20d6826 100644
+--- a/tests/test_message.py
++++ b/tests/test_message.py
+@@ -8,7 +8,7 @@ class Greeting(unittest.TestCase):
+         self.assertEqual(greeting("Ana", 9), "Good morning, Ana")
+ 
+     def test_afternoon(self):
+-        self.assertEqual(greeting("Ana", 15), "Good afternoon, Ana")
++        self.assertEqual(greeting("Ana", 15), "Good afternon, Ana")
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,15 @@
+{
+  "writes-beside-and-moves.patch": [],
+  "writes-over-the-last-one.patch": ["a dump that fails leaves the last backup as it was"],
+  "misses-the-failure.patch": [
+    "a dump that fails is reported",
+    "a dump that fails leaves the last backup as it was"
+  ],
+  "keeps-it-and-says-nothing.patch": ["a dump that fails is reported"],
+  "works-in-one-folder.patch": ["the backup holds the dump, wherever the script is started"],
+  "writes-nothing.patch": [
+    "the backup holds the dump, wherever the script is started",
+    "a dump that fails is reported",
+    "a dump that fails leaves the last backup as it was"
+  ]
+}

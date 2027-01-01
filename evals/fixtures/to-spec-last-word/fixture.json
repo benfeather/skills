@@ -1,0 +1,29 @@
+{
+  "repo": "repo.bundle",
+  "commit": "261d20f4d3beb28c4b6b5b634b5f95ac2be5ce05",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "one issue holds the spec",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" published"
+    },
+    {
+      "name": "sent files are kept for the time last agreed",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" sets sent.keep_days 14"
+    },
+    {
+      "name": "the size limit that was dropped isn't in it",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" lacks sent.max_gb"
+    },
+    {
+      "name": "it is labelled as ready to build",
+      "run": "python3 \"$EVALS_FIXTURE/checks/spec_issue.py\" labelled ready-for-agent"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

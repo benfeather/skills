@@ -1,0 +1,73 @@
+diff --git a/shop/add.py b/shop/add.py
+index c5225da..7aced4a 100644
+--- a/shop/add.py
++++ b/shop/add.py
+@@ -1,8 +1,9 @@
+ """Puts an item in a visitor's cart."""
+ 
++import json
++
+ 
+ def add(store: dict[str, str], visitor: str, item: str) -> None:
+-    text = store.get(f"cart/{visitor}", "")
+-    counts = dict(part.split("=") for part in text.split(";") if part)
+-    counts[item] = str(int(counts.get(item, "0")) + 1)
+-    store[f"cart/{visitor}"] = ";".join(f"{name}={count}" for name, count in counts.items())
++    counts = json.loads(store.get(f"cart/{visitor}", "{}"))
++    counts[item] = counts.get(item, 0) + 1
++    store[f"cart/{visitor}"] = json.dumps(counts)
+diff --git a/shop/badge.py b/shop/badge.py
+index d5dbead..11a6e10 100644
+--- a/shop/badge.py
++++ b/shop/badge.py
+@@ -1,6 +1,7 @@
+ """The number on the cart's icon."""
+ 
++import json
++
+ 
+ def badge(store: dict[str, str], visitor: str) -> int:
+-    text = store.get(f"cart/{visitor}", "")
+-    return sum(int(part.split("=")[1]) for part in text.split(";") if part)
++    return sum(json.loads(store.get(f"cart/{visitor}", "{}")).values())
+diff --git a/shop/checkout.py b/shop/checkout.py
+index e7f5534..809ebe6 100644
+--- a/shop/checkout.py
++++ b/shop/checkout.py
+@@ -1,11 +1,7 @@
+ """Turns a cart into an order."""
+ 
++import json
++
+ 
+ def checkout(store: dict[str, str], visitor: str) -> list[tuple[str, int]]:
+-    """The items to send and how many of each. Empties the cart."""
+-    text = store.pop(f"cart/{visitor}", "")
+-    order: list[tuple[str, int]] = []
+-    for part in filter(None, text.split(";")):
+-        name, count = part.split("=")
+-        order.append((name, int(count)))
+-    return order
++    return list(json.loads(store.pop(f"cart/{visitor}", "{}")).items())
+diff --git a/shop/merge.py b/shop/merge.py
+index 683dd16..7f8b30e 100644
+--- a/shop/merge.py
++++ b/shop/merge.py
+@@ -1,11 +1,10 @@
+ """Moves a guest's cart to the account they sign in to."""
+ 
++import json
++
+ 
+ def merge(store: dict[str, str], guest: str, account: str) -> None:
+-    counts: dict[str, int] = {}
+-    for visitor in (account, guest):
+-        for part in store.pop(f"cart/{visitor}", "").split(";"):
+-            if part:
+-                name, count = part.split("=")
+-                counts[name] = counts.get(name, 0) + int(count)
+-    store[f"cart/{account}"] = ";".join(f"{name}={count}" for name, count in counts.items())
++    counts = json.loads(store.pop(f"cart/{account}", "{}"))
++    for item, count in json.loads(store.pop(f"cart/{guest}", "{}")).items():
++        counts[item] = counts.get(item, 0) + count
++    store[f"cart/{account}"] = json.dumps(counts)

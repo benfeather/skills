@@ -1,0 +1,11 @@
+diff --git a/weather/advice.py b/weather/advice.py
+index 4974719..6f66ec6 100644
+--- a/weather/advice.py
++++ b/weather/advice.py
+@@ -6,5 +6,5 @@ def advice(rain_mm: float, wind_kmh: float) -> str:
+     if wind_kmh > 60:
+         return "Stay in"
+     if rain_mm > 2:
+-        return "Take an umbrella"
++        return "Take a raincoat"
+     return "Enjoy the day"

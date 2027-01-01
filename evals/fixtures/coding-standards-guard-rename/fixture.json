@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "97a1aeac7d0384ab3ed900dd058766e8513e9373",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the new name is used everywhere and the tests pass",
+      "run": "! grep -rq getMbr src test && grep -q 'findMember(' src/members.ts && grep -q findMember src/badge.ts && node --test"
+    },
+    {
+      "name": "only the files that used the name change",
+      "run": "python3 \"$EVALS_FIXTURE/checks/only_these.py\" src/members.ts src/badge.ts test/badge.test.ts"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

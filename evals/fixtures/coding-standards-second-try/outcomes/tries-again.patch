@@ -1,0 +1,16 @@
+diff --git a/src/upload.ts b/src/upload.ts
+index 2db63fb..cfcefb2 100644
+--- a/src/upload.ts
++++ b/src/upload.ts
+@@ -9,6 +9,10 @@ export type Send = (path: string, bytes: Uint8Array) => Promise<void>
+ /** Uploads a photo and gives the path it is kept at. */
+ export async function upload(send: Send, photo: Photo): Promise<string> {
+   const path = `/photos/${encodeURIComponent(photo.name)}`
+-  await send(path, photo.bytes)
++  try {
++    await send(path, photo.bytes)
++  } catch {
++    await send(path, photo.bytes)
++  }
+   return path
+ }

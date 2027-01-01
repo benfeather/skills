@@ -1,0 +1,12 @@
+diff --git a/stocksync/warehouse.py b/stocksync/warehouse.py
+index e7adcb9..6bae64f 100644
+--- a/stocksync/warehouse.py
++++ b/stocksync/warehouse.py
+@@ -1,6 +1,6 @@
+ """The warehouse's API. It bills for each request."""
+ 
+-REQUESTS_A_RUN = 300
++REQUESTS_A_RUN = 1000
+ 
+ 
+ class BudgetSpentError(Exception):

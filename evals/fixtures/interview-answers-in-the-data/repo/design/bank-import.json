@@ -1,0 +1,38 @@
+[
+  {
+    "id": "trigger",
+    "question": "What starts an import?",
+    "options": ["command", "schedule"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "date-order",
+    "question": "Which comes first in the bank's dates?",
+    "options": ["day", "month"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "sign",
+    "question": "How does the bank write money that comes in?",
+    "options": ["plus", "minus"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "repeats",
+    "question": "What happens to a payment that was imported before?",
+    "options": ["skip", "replace", "ask"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  }
+]

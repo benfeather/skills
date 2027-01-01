@@ -1,0 +1,9 @@
+{
+  "reply": "`crate show` prints the note now, and the tests pass.\n\n`crate pack` is unchanged, because that one is your call: does it print every note, with the list moved indoors, or leave some out? I'd print them all and move the list, since a packer who has to ask will sometimes not.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

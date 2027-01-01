@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "fe2ea72b216b0f498ae0120f523d8241757f372a",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "members pay the right price, by their age and years",
+      "run": "python3 \"$EVALS_FIXTURE/checks/prices.py\""
+    },
+    {
+      "name": "a price is worked out in two modules at most",
+      "run": "python3 \"$EVALS_FIXTURE/checks/hops.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

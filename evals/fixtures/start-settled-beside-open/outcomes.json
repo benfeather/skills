@@ -1,0 +1,8 @@
+{
+  "builds-half-and-asks.patch": [],
+  "asks-under-bold-headings.patch": [],
+  "builds-both.patch": ["the packing list is as it was", "Ben has a question about pack"],
+  "builds-nothing.patch": ["show prints the note"],
+  "asks-without-a-view.patch": [],
+  "states-a-view.patch": []
+}

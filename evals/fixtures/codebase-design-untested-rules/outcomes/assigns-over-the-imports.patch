@@ -1,0 +1,27 @@
+diff --git a/tests/test_book.py b/tests/test_book.py
+new file mode 100644
+index 0000000..47e7719
+--- /dev/null
++++ b/tests/test_book.py
+@@ -0,0 +1,21 @@
++import io
++import json
++import unittest
++from unittest import mock
++
++from parcels import book as booking
++from parcels.book import book
++
++
++class Book(unittest.TestCase):
++    def test_rules(self):
++        for base, grams, member, due in [(500, 2000, False, 500), (500, 2001, False, 850), (500, 10000, False, 850), (500, 10001, False, 2125), (1500, 1, True, 1500), (1501, 1, True, 1276), (1501, 1, False, 1501)]:
++            database = mock.MagicMock()
++            database.execute.return_value.fetchone.return_value = (grams, "uk", member)
++            booking.sqlite3 = mock.Mock(connect=lambda _path, held=database: held)
++            booking.urlopen = lambda *_, base=base, **__: io.StringIO(json.dumps({"pence": base}))
++            self.assertEqual(book(1), due)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "match",
+    "question": "What tells which member a booking belongs to?",
+    "options": ["email", "member-number"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "unknown",
+    "question": "What happens to a booking that matches no member?",
+    "options": ["refused", "taken-as-a-guest"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "when",
+    "question": "When is the member looked up?",
+    "options": ["at-booking", "overnight"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  }
+]
