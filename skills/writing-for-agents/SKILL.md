@@ -69,4 +69,4 @@ Test when a passage was written after a failure, or when cutting it is contested
 3. Run every case several times, each in a fresh context on the same model, against the previous text and against no text at all. A difference inside run-to-run noise is no difference.
 4. Repeat for each product and model family the text ships to.
 
-Run these with `skill-evals` where the project has it. To audit existing instruction text and prune it by blinded ablation, load the `no-prose` skill.
+Run these with `skill-evals` where the project has it. To audit existing instruction text and prune it by blinded ablation, load the `audit-prose` skill.

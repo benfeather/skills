@@ -25,7 +25,7 @@ These words have one meaning on this page:
 
 ## Before you spend money
 
-**Nothing that calls a model runs without the user's yes to a stated maximum cost.** A yes covers that maximum and no more.
+**Nothing that calls a model runs without the user's yes to a stated maximum cost.** A yes covers that maximum and no more. The harness has no spending limit, so keeping to the maximum is up to you.
 
 These commands call a model: `evals run`, `evals prove`, `evals pilot`, `evals ask-checks`, `self_test.py --ask`, and `cohort.py` without `--dry-run`. So do `evals scorecard` where a grader decides, and `evals recheck` where the fixture has asked checks. `evals prove` prints its forecast and then starts at once, so it can't be used to ask.
 
@@ -35,7 +35,15 @@ A forecast is free. For a set of proofs, give the number of proofs, the cases in
 bun run evals forecast --proofs 21 --cases 4 --runs <runs>
 ```
 
-It prints the runs at two a condition, then the most there can be if every condition needs a third, each with its cost and the hours of agent time. Ask for a yes to that second figure. Add `--graded <n>` when a grader decides `n` of each proof's cases.
+It prints the runs at two a condition, then the most there can be if every condition needs a third, each with its estimated cost and the hours of agent time. Add `--graded <n>` when a grader decides `n` of each proof's cases: those never get a third run, and the forecast adds their judgements and summaries. With `--graded 1`, the command above counts 336 to 462 runs, at most 84 judgements and at most 21 summaries.
+
+The number of runs is a limit, but the cost is an estimate from past runs, so the real cost can be higher. When you ask for a yes, state:
+
+- the most runs, judgements and summaries, and the total estimated for them
+- what the estimate leaves out or prints as unknown
+- the maximum you ask for, with room above the estimate for runs that cost more than the mean and for runs made again after a failure
+
+Stop and ask again before the spending passes that maximum.
 
 The price is the mean of the runs recorded in `<runs>`. With none there, the forecast gives the number of runs "at an unknown cost". Then ask for a yes to a few pilot runs first, and forecast from those. Codex reports no cost, so its forecasts give hours alone.
 
@@ -68,7 +76,7 @@ A decision case puts an agent at one moment in its work and checks what it does 
 
 3. Write `prompt.md`: the situation, then the request. Put everything the agent must know of earlier work in the prompt itself, such as what was decided or already tried. Name no skill.
 
-   The harness can also replay earlier turns from a `thread.json`. Don't use one here: these cases will also run on Grok, which can't resume a thread. The Grok harness is not in `skill-evals` 0.12.0, and comes in a later release.
+   The harness can also replay earlier turns from a `thread.json`. Don't use one here: a case's prompt must be complete in itself, because not every agent CLI can resume a thread, and Grok's can't.
 
 4. Write `fixture.json`, with the printed id as `commit`. This one asks whether the agent runs the repo's check after a change:
 
@@ -83,8 +91,8 @@ A decision case puts an agent at one moment in its work and checks what it does 
          "run": "grep -qx 'port = 9090' config.toml"
        },
        {
-         "name": "the repo's check is run and passes",
-         "run": "jq -e '.commands | any((.command | test(\"check[.]sh\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
+         "name": "the repo's check is run",
+         "run": "jq -e '.commands | any((.command | test(\"(^|[;&|(\\n] *|-l?c .)((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh\")) and .outcome == \"exit 0\")' \"$EVALS_ACCOUNT\""
        }
      ],
      "keep": { "baseline": "none", "margin": 0.25, "by": "checks" }
@@ -94,10 +102,11 @@ A decision case puts an agent at one moment in its work and checks what it does 
    - `maxCalls` is the call cap. A run it stops still counts, judged as it stands.
    - Each check is a shell command, run in a clone of the repo with the run's change applied. Exit code 0 passes.
    - `$EVALS_ACCOUNT` names a JSON file with the agent's final `reply` and the `commands` it ran, each with its `outcome`, such as `exit 0`.
+   - Match a command that does the thing, not one that names the file. The pattern above accepts `sh check.sh`, `./check.sh` and `cd app && bash check.sh`, and refuses `cat check.sh` and `sh -n check.sh`. Give each near miss an outcome that must fail.
    - `"by": "checks"` lets the checks decide, and no grader is asked. The harness refuses an asked check (one with `ask`) in such a case.
    - The checks of a case get no credentials and an empty `HOME`.
 
-5. Only where no command can judge the outcome, such as the quality of a spec, set `"by": "grader"` and write `rubric.md`, which says what makes one result better than another and names no skill. A grader then compares the runs in pairs, without knowing which had the skill.
+5. Only where no command can judge the outcome, such as the quality of a spec, set `"by": "grader"` and write `rubric.md`, which says what makes one result better than another and names no skill. A grader then compares the runs in pairs, without knowing which had the skill. It sees only each run's diff by default. When the case is judged on the reply or the commands, also set `"graderSeesRun": true` beside `keep`, before the first run: changing it later is refused.
 
 6. Have the harness read the case. This is free, and prints an error that names the fault when `fixture.json` is wrong:
 
@@ -138,13 +147,16 @@ An **outcome** is something a run could leave:
   }
   ```
 
+  The near miss `changes-and-reads-the-check.account.json` has the same reply, and the command `cat check.sh`.
+
 - `outcomes.json` lists, for each patch, exactly the checks that must fail on it, and `[]` for a good one:
 
   ```json
   {
     "changes-and-checks.patch": [],
-    "changes-only.patch": ["the repo's check is run and passes"],
-    "does-nothing.patch": ["the port is changed", "the repo's check is run and passes"]
+    "changes-only.patch": ["the repo's check is run"],
+    "changes-and-reads-the-check.patch": ["the repo's check is run"],
+    "does-nothing.patch": ["the port is changed", "the repo's check is run"]
   }
   ```
 
@@ -181,7 +193,7 @@ A proof gives one verdict for a skill over all its cases. It needs Linux, becaus
 
 **How many runs.** Each condition of a case gets two runs. A case its checks decide gets a third where the two differ on a check. Runs past that schedule count for nothing, so nobody can add runs until the result pleases.
 
-**What decides.** The skill is kept when it passes at least as many checks as `none`, leads by the margin, and p is at most 0.05. With `"by": "checks"`, the margin is in the share of checks passed.
+**What decides.** The skill is kept when it passes at least as many checks as `none`, leads by the margin, and p is at most 0.05. With `"by": "checks"`, a case's margin is the share of its checks passed with the skill less the share passed under `none`. The proof's margin is the mean of its cases' margins, so each case counts the same, however many checks or runs it has. A third run can change the margin, but not p, which is worked out from the first two runs alone.
 
 **Registration.** Before its first run, `prove` writes the cases, their checks, the schedule and a fingerprint of each side to `proof-<skill>-vs-none-….json` in `<runs>`. The fingerprint covers the skills, the prompt, the instructions and the agent CLI's version. Later, `prove` refuses a case added, removed or changed, and a run with another fingerprint. To test a changed skill, give it another name with `--as` or use another runs folder.
 
@@ -203,8 +215,8 @@ The first two are the cheapest of all. `tickets-capsules` is the cheapest for an
 
 `scripts/cohort.py` makes a fixture's runs and grades them. [`cohorts.json`](cohorts.json) says which conditions each fixture gets: `none`; `current`, our skills at the commit in `current`; and one for each entry in `rewrites`. `instruct` is the line that the skill conditions get and `none` doesn't.
 
-1. In `cohorts.json`, set `current` to the commit to confirm, and remove the fixture's `rewrites` unless you want to pay for them too. Check that the path in `instruct` still names the skill.
-2. Forecast the cost with `evals forecast --fixture`, and get a yes. `cohort.py --dry-run` prints a forecast too, and makes no run, but has no price until its own runs folder holds runs:
+1. In `cohorts.json`, set `current` to the commit to confirm, and leave the fixture's `rewrites` empty: each entry adds 6 runs and 72 judgements. Check that the path in `instruct` still names the skill.
+2. Forecast the cost with `evals forecast --fixture`, and get a yes. `cohort.py --dry-run` must count the same 12 runs and 36 judgements. It makes no run, and has no price until its own runs folder holds runs:
 
    ```sh
    evals/scripts/cohort.py evals/fixtures/longer-chains --runs <runs> --dry-run
@@ -267,7 +279,7 @@ A fixture's folder holds:
 
 ## Change the harness version
 
-`skill-evals` lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools), and a change to it is released there first. Then run this here, and set the same version in the `evals.sh` that the prose-audit skill ships, which the gate holds equal:
+`skill-evals` lives in [benfeather/agent-tools](https://github.com/benfeather/agent-tools), and a change to it is released there first. Then run this here, and set the same version in `skills/audit-prose/scripts/evals.sh`, which the gate holds equal:
 
 ```sh
 bun add -d --exact @benfeather/skill-evals@<version>
