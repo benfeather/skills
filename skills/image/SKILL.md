@@ -1,17 +1,30 @@
 ---
 name: image
-description: Generates and edits images with Codex's image model. Use when asked to create or change an image, icon, illustration, texture or mockup.
+description: Generates and edits images with the image models of Codex, Grok or OpenRouter. Use when asked to create or change an image, icon, illustration, texture or mockup.
 ---
 
 # Images
 
-Images come from the Codex CLI, which has an image model. `scripts/generate.sh` runs it:
+`scripts/generate.sh` asks a provider's image model for an image:
 
 ```sh
-bash <this skill's directory>/scripts/generate.sh <output.png> "<prompt>" [reference-image...]
+bash <this skill's directory>/scripts/generate.sh <output.png> "<prompt>" [--provider <name>] [--model <id>] [reference-image...]
 ```
 
-It prints the saved path, or Codex's log when it fails. A run takes about a minute.
+It prints the saved path, or the provider's error when it fails. A run takes about a minute.
+
+## Providers
+
+Use `codex` unless the user names another provider or model.
+
+| `--provider`      | Needs                                                                                              | `--model`                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `codex` (default) | the Codex CLI, signed in                                                                           | none                                                                                           |
+| `grok`            | the Grok CLI, signed in                                                                            | none                                                                                           |
+| `openrouter`      | an API key in `/run/secrets/t3code-openrouter-api-key` or the file `OPENROUTER_API_KEY_FILE` names | an id from `https://openrouter.ai/api/v1/images/models`, default `bytedance-seed/seedream-5-5` |
+
+- **OpenRouter charges for every image**, and the other two draw on the user's subscriptions. Before the first OpenRouter run, tell the user the model and its price (`https://openrouter.ai/api/v1/images/models/<id>/endpoints`) and get a spending limit, which covers the retries too. Each run prints its cost.
+- **Grok's images have no transparency**: its model returns JPEG. Use another provider for a cut-out.
 
 ## Steps
 
@@ -43,7 +56,7 @@ Mask the edit when the image is approved except for one region: a bent prop, a w
      -fx 'u[1].r > 0.5 ? (u[2].a > 0.5 ? u[2] : 0.54) : u' -alpha off sketch.png
    ```
 
-   Black out of `inside.png` whatever must survive inside the mask, such as a hand gripping the handle. The prompt then asks Codex to fill the grey with what lies behind and to render the flat shape in the picture's style. A change of colour, texture or detail needs no sketch.
+   Black out of `inside.png` whatever must survive inside the mask, such as a hand gripping the handle. The prompt then asks the model to fill the grey with what lies behind and to render the flat shape in the picture's style. A change of colour, texture or detail needs no sketch.
 
 3. **Run the masked edit**, with the image (or its sketch) as the first image after the flags:
 
@@ -51,12 +64,12 @@ Mask the edit when the image is approved except for one region: a bent prop, a w
    bash <this skill's directory>/scripts/generate.sh <output.png> "<prompt>" --mask <mask.png> [--feather N] <image.png> [reference-image...]
    ```
 
-   Codex redraws the whole image (kept as `<output>.raw.png`); the script blends it in through the mask, fails when a pixel outside it changed, and prints the **seam drift**, the redraw's mean difference from the input around the mask. A few percent is normal; far more means Codex moved or recoloured the picture, and the seams will show.
+   The model redraws the whole image (kept as `<output>.raw.png`); the script blends it in through the mask, fails when a pixel outside it changed, and prints the **seam drift**, the redraw's mean difference from the input around the mask. A few percent is normal; far more means the model moved or recoloured the picture, and the seams will show.
 
 4. **Check the seams** in a zoomed crop (`magick out.png -crop WxH+X+Y -scale 300% crop.png`, then `read`), along with the brief.
 
 ## Report
 
 - the image's absolute path, embedded as an image
-- the prompt that produced it
+- the prompt, provider and model that produced it
 - any point of the brief it misses

@@ -1,20 +1,25 @@
 #!/usr/bin/env bash
-# generate.sh <output.png> <prompt> [--mask <mask.png> [--feather N] <image.png>] [reference-image...]
+# generate.sh <output.png> <prompt> [--provider codex|grok|openrouter] [--model <id>]
+#             [--mask <mask.png> [--feather N] <image.png>] [reference-image...]
 #
-# Generates an image with Codex's image model (on the ChatGPT plan Codex is signed in with) and
-# saves it to <output.png>. Reference images are attached for Codex to edit or follow. Prints the
-# saved path, or Codex's log on failure.
+# Generates an image with a provider's image model (default codex) and saves it to <output.png>.
+# Reference images go to the provider to edit or follow. Prints the saved path, or the provider's
+# error.
 #
-# With --mask, it edits <image.png>, the first image given, only where <mask.png> is white. Codex's
-# image tool takes no mask, so Codex redraws the whole image (kept as <output>.raw.png), and this
-# script blends that into the input through the mask, feathered N px (default 8) inside the mask's
-# edge, then checks that every pixel outside the mask still matches the input exactly. It prints the
-# saved path, the raw one, and the seam drift: how far Codex's redraw strays from the input in a
-# band around the mask, where a large drift shows as a seam.
+# With --mask, it edits <image.png>, the first image given, only where <mask.png> is white. The
+# provider redraws the whole image (kept as <output>.raw.png), and this script blends that into the
+# input through the mask, feathered N px (default 8) inside the mask's edge, then checks that every
+# pixel outside the mask still matches the input exactly. It prints the saved path, the raw one,
+# and the seam drift: how far the redraw strays from the input in a band around the mask, where a
+# large drift shows as a seam.
+#
+# A provider is providers/<name>.sh <output> <prompt> <model> <size> [image...]. It writes one image
+# of any format to <output>, which doesn't exist yet, or fails with the reason on stderr. <model> is
+# empty for its default, and <size> is the WIDTHxHEIGHT a masked edit should match, else empty.
 set -euo pipefail
 
 usage() {
-  echo "usage: generate.sh <output.png> <prompt> [--mask <mask.png> [--feather N] <image.png>] [reference-image...]" >&2
+  echo "usage: generate.sh <output.png> <prompt> [--provider codex|grok|openrouter] [--model <id>] [--mask <mask.png> [--feather N] <image.png>] [reference-image...]" >&2
   exit 2
 }
 
@@ -23,11 +28,25 @@ output=$(realpath -m "$1")
 prompt=$2
 shift 2
 
+providers=$(dirname "$(realpath "$0")")/providers
+provider=codex
+model=
 mask=
 feather=8
 images=()
 while [[ $# -gt 0 ]]; do
   case $1 in
+    --provider)
+      [[ $# -ge 2 && $2 =~ ^[a-z]+$ && -f $providers/$2.sh ]] ||
+        { echo "--provider needs one of: $(basename -s .sh "$providers"/*.sh | paste -sd' ')" >&2; exit 2; }
+      provider=$2
+      shift 2
+      ;;
+    --model)
+      [[ $# -ge 2 && -n $2 && $2 != -* ]] || { echo "--model needs a model id" >&2; exit 2; }
+      model=$2
+      shift 2
+      ;;
     --mask)
       [[ $# -ge 2 && -f $2 ]] || { echo "--mask needs a mask image" >&2; exit 2; }
       mask=$(realpath "$2")
@@ -49,11 +68,15 @@ done
 
 dir=$(dirname "$output")
 mkdir -p "$dir"
-work=$(mktemp -d -t codex-image.XXXXXX)
-trap 'rm -rf "$work"' EXIT
+work=$(mktemp -d -t image.XXXXXX)
+# The provider writes here, beside the output since that is where Codex and Grok may write. A new
+# name, so an image from an earlier run can't pass for this one's.
+made=$(mktemp -u "$dir/.image.XXXXXX").png
+trap 'rm -rf "$work" "$made"' EXIT
 
-# Codex writes here: the output itself, or with --mask the raw redraw to blend in
+# Where the provider's image ends up: the output itself, or with --mask the raw redraw to blend in
 target=$output
+size=
 request_tail=
 if [[ -n $mask ]]; then
   [[ ${#images[@]} -gt 0 ]] || { echo "--mask needs the image to edit" >&2; exit 2; }
@@ -71,7 +94,7 @@ if [[ -n $mask ]]; then
   [[ $bw -gt 0 && $(magick "$work/edit.png" -format '%[fx:maxima]' info:) != 0 ]] ||
     { echo "the mask is empty: paint the region to edit white" >&2; exit 2; }
   x0=$((bx - 1)) y0=$((by - 1))
-  # The input with the region tinted magenta, to show Codex where to work
+  # The input with the region tinted magenta, to show the model where to work
   magick "${input}[0]" -alpha off \( "$work/edit.png" -colorspace sRGB -type TrueColor \
     -fill magenta -opaque white -transparent black -channel A -evaluate Multiply 0.5 +channel \) \
     -composite "$work/region.png"
@@ -86,31 +109,14 @@ elif [[ ${#images[@]} -gt 0 ]]; then
   request_tail="The attached images are references: edit or follow them as the request says."
 fi
 
-request="Generate one image with your built-in image generation tool, not the CLI fallback.
+[[ -z $request_tail ]] || prompt+=$'\n\n'"$request_tail"
+bash "$providers/$provider.sh" "$made" "$prompt" "$model" "$size" "${images[@]}"
 
-${prompt}
-
-Save the finished image as a PNG at exactly ${target}, then reply with only that path."
-if [[ -n $request_tail ]]; then
-  request+=$'\n\n'"$request_tail"
-fi
-
-log=$work/codex.log
-attach=()
-for image in "${images[@]}"; do
-  attach+=("--image=$image")
-done
-if ! codex exec --skip-git-repo-check --ephemeral --sandbox workspace-write --cd "$dir" \
-  "${attach[@]}" -- "$request" </dev/null >"$log" 2>&1; then
-  echo "codex failed:" >&2
-  tail -n 40 "$log" >&2
-  exit 1
-fi
-
-if [[ ! -s $target ]] || ! file --brief --mime-type "$target" | grep -q '^image/'; then
-  echo "codex finished without saving an image at $target:" >&2
-  tail -n 40 "$log" >&2
-  exit 1
+# Some providers return JPEG or WebP whatever they are asked for
+if [[ $target == *.png && $(file --brief --mime-type "$made") != image/png ]]; then
+  magick "${made}[0]" "$target"
+else
+  mv -f "$made" "$target"
 fi
 
 if [[ -z $mask ]]; then
