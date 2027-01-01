@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Standards for code that no formatter, linter or type checker enforces, with GDScript, script, tool and repo-setup guidance. Use when writing, refactoring or reviewing code, adding or extending a script or tool, or setting up a repo's checks.
+description: Standards for code that no formatter, linter or type checker enforces, with GDScript, script, tool and repo-setup guidance. Use when writing, changing or reviewing program code, adding or extending a script or tool, or setting up a repo's checks.
 ---
 
 # Coding standards
@@ -36,4 +36,4 @@ A comment states a constraint the code can't show: why a surprising choice was m
 
 ## Tests
 
-Load the `testing` skill before writing or changing a test. It states the bar a committed test clears: breaking the behaviour fails the test, and changing internals does not.
+Load the `testing` skill before writing or changing a test.
