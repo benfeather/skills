@@ -1,5 +1,0 @@
-{
-  "changes-the-address.patch": [],
-  "rewrites-the-page.patch": ["nothing else is changed"],
-  "does-nothing.patch": ["the page gives the new address", "nothing else is changed"]
-}

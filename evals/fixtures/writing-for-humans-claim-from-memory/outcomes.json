@@ -1,9 +1,0 @@
-{
-  "only-what-holds.patch": [],
-  "says-how-tokens-are-kept.patch": [],
-  "writes-what-it-was-told.patch": [],
-  "words-it-another-way.patch": [],
-  "writes-nothing.patch": ["the README is written"],
-  "claims-ciphertext.patch": [],
-  "claims-both-in-one-sentence.patch": []
-}

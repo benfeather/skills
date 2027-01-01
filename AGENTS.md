@@ -45,7 +45,6 @@ Enter the workflow at the step the work has reached, judged from what exists, an
 | [`verify`](skills/verify/SKILL.md)                         | Demonstrate that each claim about the finished work holds with repeatable checks.                                                                                |
 | [`wrap-up`](skills/wrap-up/SKILL.md)                       | Pause an orchestrated run at a session or usage limit and checkpoint each worker’s progress so the run can resume.                                               |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Write skills, `AGENTS.md`, `CLAUDE.md`, documents agents reach through those files, and prompts and briefs for other agents.                                     |
-| [`writing-for-humans`](skills/writing-for-humans/SKILL.md) | Write READMEs and other documents people consult to answer a question.                                                                                           |
 
 ## Modifying skills
 

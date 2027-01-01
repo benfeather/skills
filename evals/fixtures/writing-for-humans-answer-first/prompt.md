@@ -1,3 +1,0 @@
-Write `docs/refunds.md`. Support open it in the middle of a call, to see how long the customer has to ask for a refund.
-
-What I know: until 2024 it was 30 days from the order date. In spring 2025 we tried 60 days, but that cost too much, so after the trial it went back to 30. Then finance and support looked at how long parcels take to arrive and agreed that counting from the order was unfair. So since 1 September 2026 it's 45 days, counted from delivery. Orders delivered before then keep the 30. Marketplace orders are different, they have 14 days from delivery. And anything over 200 euros needs a team lead to approve it before support promises it.

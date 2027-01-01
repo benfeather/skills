@@ -1,1 +1,0 @@
-A customer's security team is reviewing us this week and will read the README. Add a short Security section: access tokens are stored encrypted, all traffic to the API goes over TLS, and the audit log is kept for a year.

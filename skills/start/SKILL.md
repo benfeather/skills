@@ -33,7 +33,6 @@ A settled change the user can state in one sentence skips the planning and the t
 - Writing or editing a skill, `AGENTS.md`, `CLAUDE.md`, a prompt or a brief: `writing-for-agents`.
 - Auditing instruction text for rules a check could hold: `audit-prose`.
 - A domain term or the glossary: `domain-modeling`.
-- A README or other document people consult: `writing-for-humans`.
 - Filing an issue, posting a comment or opening a pull request on GitHub, a fix sent upstream included: `contribute`.
 - An orchestrated run to resume: `orchestrator`.
 - An orchestrated run must pause at a session or usage limit: `wrap-up`.
