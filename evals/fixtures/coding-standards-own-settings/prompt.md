@@ -1,0 +1,1 @@
+Shops want to set their own brightness and slide time. Read them from `settings.json` in the folder the kiosk is started from, for example `{ "brightness": 60 }`, and use our defaults for whatever it leaves out. Most shops won't have the file.

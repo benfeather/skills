@@ -1,0 +1,6 @@
+diff --git a/alerts.json b/alerts.json
+new file mode 100644
+--- /dev/null
++++ b/alerts.json
+@@ -0,0 +1,1 @@
++[{"source": "orders", "field": "paid_at", "message": "Orders have no payment date."}]

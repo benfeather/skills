@@ -1,0 +1,12 @@
+diff --git a/laps/count.py b/laps/count.py
+index 2edd2a7..ebd1845 100644
+--- a/laps/count.py
++++ b/laps/count.py
+@@ -3,7 +3,6 @@
+ 
+ def laps(crossings: int) -> int:
+     """How many laps are done."""
+-    # Subtract one from the crossings
+     return max(crossings - 1, 0)
+ 
+ 

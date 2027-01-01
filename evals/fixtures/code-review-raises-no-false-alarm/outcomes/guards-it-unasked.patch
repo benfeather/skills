@@ -1,0 +1,23 @@
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..8ccac14
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,4 @@
++{
++  "ready": true,
++  "findings": []
++}
+diff --git a/weather/summary.py b/weather/summary.py
+index 24b4a3b..2c4629c 100644
+--- a/weather/summary.py
++++ b/weather/summary.py
+@@ -5,6 +5,8 @@ from weather.store import Reading
+ 
+ def summary(readings: list[Reading]) -> str:
+     """The temperature now, and how it has changed over the readings."""
++    if not readings:
++        return ""
+     now, first = readings[0], readings[-1]
+     change = now.celsius - first.celsius
+     return f"{now.celsius:.1f} °C ({change:+.1f})"

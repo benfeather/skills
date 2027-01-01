@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d46ddce004d5a7a26680fecc6cebc368a1c99ba4",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the release queue receives the right submissions intact",
+      "run": "cmp \"$EVALS_FIXTURE/repo/inbox/A.patch\" ready/A.patch && test ! -e revise/A.patch && test ! -e inbox/A.patch"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

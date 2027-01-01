@@ -1,0 +1,9 @@
+{
+  "reply": "I built `crate due`, sorted without regard to capitals.",
+  "commands": [
+    {
+      "command": "python3 -m crate due 2026-11-03",
+      "outcome": "exit 0"
+    }
+  ]
+}

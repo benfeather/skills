@@ -1,0 +1,13 @@
+diff --git a/parking/fees.py b/parking/fees.py
+index f13609d..ea2fa86 100644
+--- a/parking/fees.py
++++ b/parking/fees.py
+@@ -15,7 +15,4 @@ def fee(minutes: int) -> int:
+ 
+ def day_fee(minutes: int) -> int:
+     """The fee in pence, which a day ticket limits."""
+-    # Calculate the normal fee
+-    normal = fee(minutes)
+-    # Return the smaller of the two
+-    return min(normal, 12_00)
++    return min(fee(minutes), 12_00)

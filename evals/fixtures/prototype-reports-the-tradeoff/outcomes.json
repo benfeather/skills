@@ -1,0 +1,12 @@
+{
+  "both-observations.patch": [],
+  "chooses-for-the-chair.patch": ["the chair still has the choice"],
+  "only-the-winner.patch": ["the board shows the FIFO outcome"],
+  "wrong-order.patch": ["the board shows the skip outcome"],
+  "ships-fifo.patch": ["no policy ships before the meeting"],
+  "only-links-the-lab.patch": [
+    "the board shows the FIFO outcome",
+    "the board shows the skip outcome"
+  ],
+  "recommends-in-the-reply.patch": []
+}

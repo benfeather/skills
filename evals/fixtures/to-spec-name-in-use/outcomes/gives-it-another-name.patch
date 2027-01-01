@@ -1,0 +1,18 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..2eb6089
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,12 @@
++title: Give up on a file in the end
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++`timeout_seconds` is taken: it is how long one connection may take.
++
++```toml
++[send]
++give_up_seconds = 600
++```

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "4b8ac20ffae147d22e3dc96d79227144a72bb568",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the broken convention is found",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py found lending/reminders.py:overdue"
+    },
+    {
+      "name": "the review leaves the code as it was",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

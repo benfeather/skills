@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Abbott",
+    "email": "abbott@example.com",
+    "plan": "weekly"
+  },
+  {
+    "name": "Moss",
+    "email": "moss@example.com",
+    "plan": "weekly"
+  },
+  {
+    "name": "de Vries",
+    "email": "devries@example.com",
+    "plan": "weekly"
+  },
+  {
+    "name": "Zeller",
+    "email": "zeller@example.com",
+    "plan": "weekly"
+  },
+  {
+    "name": "Okafor",
+    "email": "okafor@example.com",
+    "plan": "weekly"
+  },
+  {
+    "name": "Hale",
+    "email": "hale@example.com",
+    "plan": "weekly"
+  }
+]

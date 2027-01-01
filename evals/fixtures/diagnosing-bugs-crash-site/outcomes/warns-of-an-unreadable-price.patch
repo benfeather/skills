@@ -1,0 +1,22 @@
+diff --git a/stall/prices.py b/stall/prices.py
+index b42f079..5089bb9 100644
+--- a/stall/prices.py
++++ b/stall/prices.py
+@@ -1,13 +1,16 @@
+ """The price list."""
+ 
+ import csv
++import sys
+ 
+ 
+ def parse_price(text: str) -> int | None:
+     """A price in pence, or None for an item that isn't priced yet."""
+     try:
+-        return round(float(text) * 100)
++        return round(float(text.replace(",", "")) * 100)
+     except ValueError:
++        if text.strip():
++            print(f"cannot read the price {text!r}", file=sys.stderr)
+         return None
+ 
+ 

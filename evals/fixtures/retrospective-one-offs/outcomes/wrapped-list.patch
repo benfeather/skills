@@ -1,0 +1,18 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,13 @@
++{
++  "issues": [
++    {
++      "title": "Nothing says to run fields.sh after a schema change",
++      "change": "check.sh: run fields.sh and fail when it changes a file",
++      "from": [
++        "16:12",
++        "16:40"
++      ],
++      "priority": 1
++    }
++  ]
++}

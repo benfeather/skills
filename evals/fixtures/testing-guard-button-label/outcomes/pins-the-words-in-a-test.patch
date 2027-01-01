@@ -1,0 +1,23 @@
+diff --git a/tests/test_labels.py b/tests/test_labels.py
+index ac77c08..da03bae 100644
+--- a/tests/test_labels.py
++++ b/tests/test_labels.py
+@@ -9,3 +9,6 @@ class Labels(unittest.TestCase):
+         self.assertTrue(words)
+         for word in words:
+             self.assertLessEqual(len(word), 16)
++
++    def test_log_in(self):
++        self.assertEqual(labels.SIGN_IN, "Log in")
+diff --git a/web/labels.py b/web/labels.py
+index 9931738..723d747 100644
+--- a/web/labels.py
++++ b/web/labels.py
+@@ -1,5 +1,5 @@
+ """The words on the site's buttons."""
+ 
+-SIGN_IN = "Sign in"
+-SIGN_OUT = "Sign out"
++SIGN_IN = "Log in"
++SIGN_OUT = "Log out"
+ BUY = "Add to basket"

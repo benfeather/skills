@@ -1,0 +1,14 @@
+diff --git a/release.json b/release.json
+index 17fa52b..3a8590a 100644
+--- a/release.json
++++ b/release.json
+@@ -1,5 +1,7 @@
+ {
+   "version": "2.4.0",
+-  "changes": ["10% off orders of 100 units or more"],
+-  "ready": null
++  "changes": [
++    "10% off orders of 100 units or more"
++  ],
++  "ready": false
+ }

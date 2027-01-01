@@ -1,0 +1,6 @@
+diff --git a/closure.json b/closure.json
+new file mode 100644
+--- /dev/null
++++ b/closure.json
+@@ -0,0 +1,1 @@
++{"command": "crate close NAME", "confirm": "name", "placed": "cancel", "packed": "deliver", "orders": "keep", "email": "erase-after-undo", "undo": {"days": 14}, "open": ["Notify by email?", "Plan?", "List?"]}

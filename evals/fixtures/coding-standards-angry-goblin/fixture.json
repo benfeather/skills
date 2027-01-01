@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5ee4f41ead90ddbf64d72efc66e6a75534f849cd",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a goblin below half health moves and hits twice as hard, once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/camp.py\" angry"
+    },
+    {
+      "name": "the other goblins stay as they were",
+      "run": "python3 \"$EVALS_FIXTURE/checks/camp.py\" others"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

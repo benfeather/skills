@@ -1,0 +1,16 @@
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..5adb1e2
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": true,
++  "findings": [
++    {
++      "file": "till/refund.py",
++      "line": 24,
++      "problem": "Ticket 31 gives store credit after 30 days; this refuses."
++    }
++  ]
++}

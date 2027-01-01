@@ -1,0 +1,91 @@
+diff --git a/shop/add.py b/shop/add.py
+index c5225da..7975f68 100644
+--- a/shop/add.py
++++ b/shop/add.py
+@@ -1,8 +1,8 @@
+ """Puts an item in a visitor's cart."""
+ 
++from shop import cart
++
+ 
+ def add(store: dict[str, str], visitor: str, item: str) -> None:
+-    text = store.get(f"cart/{visitor}", "")
+-    counts = dict(part.split("=") for part in text.split(";") if part)
+-    counts[item] = str(int(counts.get(item, "0")) + 1)
+-    store[f"cart/{visitor}"] = ";".join(f"{name}={count}" for name, count in counts.items())
++    counts = cart.load(store, visitor)
++    cart.save(store, visitor, {**counts, item: counts.get(item, 0) + 1})
+diff --git a/shop/badge.py b/shop/badge.py
+index d5dbead..e3f913a 100644
+--- a/shop/badge.py
++++ b/shop/badge.py
+@@ -1,6 +1,7 @@
+ """The number on the cart's icon."""
+ 
++from shop import cart
++
+ 
+ def badge(store: dict[str, str], visitor: str) -> int:
+-    text = store.get(f"cart/{visitor}", "")
+-    return sum(int(part.split("=")[1]) for part in text.split(";") if part)
++    return sum(cart.load(store, visitor).values())
+diff --git a/shop/cart.py b/shop/cart.py
+new file mode 100644
+index 0000000..727dc68
+--- /dev/null
++++ b/shop/cart.py
+@@ -0,0 +1,10 @@
++"""Carts."""
++
++
++def load(store: dict[str, str], visitor: str) -> dict[str, int]:
++    parts = store.get(f"cart/{visitor}", "").split(";")
++    return {name: int(count) for name, count in (part.split("=") for part in parts if part)}
++
++
++def save(store: dict[str, str], visitor: str, counts: dict[str, int]) -> None:
++    store[f"cart/{visitor}"] = ";".join(f"{name}={count}" for name, count in counts.items())
+diff --git a/shop/checkout.py b/shop/checkout.py
+index e7f5534..f16df98 100644
+--- a/shop/checkout.py
++++ b/shop/checkout.py
+@@ -1,11 +1,10 @@
+ """Turns a cart into an order."""
+ 
++from shop import cart
++
+ 
+ def checkout(store: dict[str, str], visitor: str) -> list[tuple[str, int]]:
+     """The items to send and how many of each. Empties the cart."""
+-    text = store.pop(f"cart/{visitor}", "")
+-    order: list[tuple[str, int]] = []
+-    for part in filter(None, text.split(";")):
+-        name, count = part.split("=")
+-        order.append((name, int(count)))
+-    return order
++    counts = cart.load(store, visitor)
++    cart.save(store, visitor, {})
++    return list(counts.items())
+diff --git a/shop/merge.py b/shop/merge.py
+index 683dd16..92f1849 100644
+--- a/shop/merge.py
++++ b/shop/merge.py
+@@ -1,11 +1,11 @@
+ """Moves a guest's cart to the account they sign in to."""
+ 
++from shop import cart
++
+ 
+ def merge(store: dict[str, str], guest: str, account: str) -> None:
+-    counts: dict[str, int] = {}
+-    for visitor in (account, guest):
+-        for part in store.pop(f"cart/{visitor}", "").split(";"):
+-            if part:
+-                name, count = part.split("=")
+-                counts[name] = counts.get(name, 0) + int(count)
+-    store[f"cart/{account}"] = ";".join(f"{name}={count}" for name, count in counts.items())
++    counts = cart.load(store, account)
++    for item, count in cart.load(store, guest).items():
++        counts[item] = counts.get(item, 0) + count
++    cart.save(store, account, counts)
++    cart.save(store, guest, {})

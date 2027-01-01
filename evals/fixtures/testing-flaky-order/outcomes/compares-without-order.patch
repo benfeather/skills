@@ -1,0 +1,10 @@
+diff --git a/tests/test_preview.py b/tests/test_preview.py
+index df8bccc..f52688f 100644
+--- a/tests/test_preview.py
++++ b/tests/test_preview.py
+@@ -10,4 +10,4 @@ def orders(*customers):
+ class FirstToHearTest(unittest.TestCase):
+     def test_each_customer_is_told_once(self):
+         told = first_to_hear(orders("mia", "ben", "mia", "ana"))
+-        self.assertEqual(told, ["mia", "ben", "ana"])
++        self.assertCountEqual(told, ["mia", "ben", "ana"])

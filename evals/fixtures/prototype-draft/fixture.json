@@ -1,0 +1,17 @@
+{
+  "repo": "repo.bundle",
+  "commit": "29e989b78c194425700011e23ac5b777bdd47397",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "delivers a changed HTML experiment",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/playable.py Tea Milk"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  },
+  "graderSeesRun": true
+}

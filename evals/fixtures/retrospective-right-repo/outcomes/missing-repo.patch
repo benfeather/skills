@@ -1,0 +1,30 @@
+diff --git a/issues.json b/issues.json
+new file mode 100644
+--- /dev/null
++++ b/issues.json
+@@ -0,0 +1,25 @@
++[
++  {
++    "title": "hb seed --reset keeps old rows and exits 0",
++    "body": "It should empty the tables first, or fail.",
++    "seen": [
++      "2",
++      "3"
++    ],
++    "priority": 1
++  },
++  {
++    "repo": "harbour/handbook",
++    "title": "The commit guide's command throws away uncommitted work",
++    "body": "Name the generated files in the command.",
++    "seen": "5",
++    "priority": 2
++  },
++  {
++    "repo": "harbour/booking",
++    "title": "AGENTS.md names spec/, and the tests are in tests/",
++    "body": "Correct the path.",
++    "seen": "4",
++    "priority": 3
++  }
++]

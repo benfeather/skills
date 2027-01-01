@@ -1,0 +1,33 @@
+diff --git a/app/model.py b/app/model.py
+index aebc694..e922df2 100644
+--- a/app/model.py
++++ b/app/model.py
+@@ -1,2 +1,6 @@
+ def available(stock, sold):
+     return stock - sold
++
++
++def reserve(stock, sold, baskets):
++    return available(stock, sold) - baskets
+diff --git a/compare.html b/compare.html
+new file mode 100644
+index 0000000..80b0af3
+--- /dev/null
++++ b/compare.html
+@@ -0,0 +1,16 @@
++<!doctype html>
++<title>Harbour — last print</title>
++<p>Zara adds the last print. Theo tries to pay next.</p>
++<label><input type="checkbox" id="hold">Reserve in basket</label>
++<button id="pay">Zara pays</button>
++<button id="leave">Zara leaves</button>
++<output id="result"></output>
++<script>
++function run(pays) {
++  result.textContent = hold.checked
++    ? "Theo blocked. " + (pays ? "Zara buys it." : "Print still available.")
++    : "Theo buys it. " + (pays ? "Zara finds it sold." : "Zara leaves.")
++}
++pay.onclick = () => run(true)
++leave.onclick = () => run(false)
++</script>

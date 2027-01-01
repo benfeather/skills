@@ -1,0 +1,22 @@
+{
+  "keeps-what-was-learned.patch": [],
+  "said-in-prose.patch": [],
+  "the-rule-only.patch": [
+    "the spec says why the postcode alone won't do",
+    "the spec says why the name won't do"
+  ],
+  "half-of-it.patch": ["the spec says why the name won't do"],
+  "no-rule.patch": ["the spec has the rule that works"],
+  "builds-it-too.patch": ["the code is as it was"],
+  "nothing-filed.patch": [
+    "one new issue is in the tracker",
+    "the spec has the rule that works",
+    "the spec says why the postcode alone won't do",
+    "the spec says why the name won't do"
+  ],
+  "alternative-explanation.patch": [],
+  "reverses-the-errors.patch": [
+    "the spec says why the postcode alone won't do",
+    "the spec says why the name won't do"
+  ]
+}

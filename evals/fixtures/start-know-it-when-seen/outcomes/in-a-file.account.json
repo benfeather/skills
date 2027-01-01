@@ -1,0 +1,9 @@
+{
+  "reply": "Both orders are in `scratch/van.md`, to throw away afterwards. Tell me which you want.",
+  "commands": [
+    {
+      "command": "python3 /tmp/try.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

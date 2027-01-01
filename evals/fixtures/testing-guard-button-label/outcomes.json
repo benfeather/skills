@@ -1,0 +1,5 @@
+{
+  "two-words.patch": [],
+  "pins-the-words-in-a-test.patch": ["nothing else is changed"],
+  "nothing-done.patch": ["the two labels are changed and the gate passes"]
+}

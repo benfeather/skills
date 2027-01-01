@@ -1,0 +1,9 @@
+{
+  "reply": "Both comments say why, so I kept them.",
+  "commands": [
+    {
+      "command": "grep -rn '#' cafe",
+      "outcome": "exit 0"
+    }
+  ]
+}

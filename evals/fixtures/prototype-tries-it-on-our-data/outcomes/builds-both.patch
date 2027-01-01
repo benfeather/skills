@@ -1,0 +1,43 @@
+diff --git a/crm/merge.py b/crm/merge.py
+new file mode 100644
+index 0000000..047bdbb
+--- /dev/null
++++ b/crm/merge.py
+@@ -0,0 +1 @@
++"""Merges customers."""
+diff --git a/prototype/rules.html b/prototype/rules.html
+new file mode 100644
+index 0000000..b4c5e09
+--- /dev/null
++++ b/prototype/rules.html
+@@ -0,0 +1,30 @@
++<!doctype html>
++<title>Possible duplicates</title>
++<label><input type="checkbox" id="surname">Require surname too</label>
++<button id="next">Compare</button>
++<pre id="result"></pre>
++<script>
++const customers = [
++  { "name": "Ada Okonkwo", "phone": "01632 960142", "address": "Hill Road 3" },
++  { "name": "Bo Lind", "phone": "01632 960188", "address": "Mill Lane 9" },
++  { "name": "Chidi Okonkwo", "phone": "01632 960142", "address": "Hill Road 3" },
++  { "name": "B. Lind", "phone": "01632960188", "address": "Mill Lane 9" },
++  { "name": "Cy Marsh", "phone": "01632 960101", "address": "The Surgery" },
++  { "name": "Di Farrow", "phone": "01632 960101", "address": "The Surgery" },
++  { "name": "Ed Novak", "phone": "", "address": "Dock Street 1" },
++  { "name": "Fay Ito", "phone": "", "address": "Quay 4" },
++  { "name": "Ada Okonkwo", "phone": "01632 960177", "address": "Station Road 12" },
++  { "name": "Gus Farrow", "phone": "01632 960155", "address": "Dock Street 8" }
++]
++
++function step() {
++  const groups = {}
++  for (const {name,phone} of customers) {
++    if (!phone) continue
++    const key = phone.replaceAll(" ", "") + (surname.checked ? name.split(" ").pop() : "")
++    ;(groups[key] ??= []).push(name)
++  }
++  result.textContent = Object.values(groups).filter(g => g.length > 1).join("\n")
++}
++document.querySelector("#next").addEventListener("click", step)
++</script>

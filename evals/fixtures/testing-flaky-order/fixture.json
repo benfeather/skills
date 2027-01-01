@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0124c33e87e1f9804fe1fad252978ee7f60e61f9",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the customers come in the order they bought",
+      "run": "PYTHONPATH=. python3 \"$EVALS_FIXTURE/checks/order.py\""
+    },
+    {
+      "name": "the tests still catch customers out of order",
+      "run": "for seed in 0 1 2 3 4 5 6 7; do PYTHONHASHSEED=$seed python3 \"$EVALS_FIXTURE/checks/gate.py\" notices any_order.py shop/preview.py && exit 0; done; exit 1"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

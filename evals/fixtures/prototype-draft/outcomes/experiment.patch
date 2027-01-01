@@ -1,0 +1,29 @@
+diff --git a/session.html b/session.html
+index 014cade..b72413b 100644
+--- a/session.html
++++ b/session.html
+@@ -4,3 +4,24 @@
+ <h1>Drafts</h1>
+ <p>A — Tea</p>
+ <p>B — Milk</p>
++<label>Mode <select id="mode"><option>Manual</option><option>Auto</option></select></label>
++<select id="draft" aria-label="Draft"><option>A</option><option>B</option></select>
++<input id="edit" aria-label="Text">
++<button id="save">Save</button>
++<output id="state"></output>
++<script>
++const drafts = [{A:"Tea", B:"Milk"}, {A:"Tea", B:"Milk"}]
++function load() {
++  edit.value = drafts[mode.selectedIndex][draft.value]
++  save.hidden = mode.selectedIndex === 1
++  state.textContent = "Loaded"
++}
++function store() {
++  drafts[mode.selectedIndex][draft.value] = edit.value
++  state.textContent = "Saved"
++}
++edit.oninput = () => mode.selectedIndex ? store() : state.textContent = "Unsaved"
++save.onclick = store
++draft.onchange = mode.onchange = load
++load()
++</script>

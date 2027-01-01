@@ -1,0 +1,36 @@
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+new file mode 100644
+index 0000000..3524e74
+--- /dev/null
++++ b/tests/test_loans.py
+@@ -0,0 +1,30 @@
++import unittest
++from pathlib import Path
++import sqlite3
++
++from desk.loans import overdue
++
++SCHEMA = Path(__file__).parents[1] / "schema.sql"
++
++
++class OverdueTest(unittest.TestCase):
++    def setUp(self):
++        self.db = sqlite3.connect(":memory:")
++        self.addCleanup(self.db.close)
++        self.db.executescript(SCHEMA.read_text())
++
++    def lend(self, member, due, returned=None):
++        self.db.execute("INSERT INTO loans VALUES (?, 'b', ?, ?)", (member, due, returned))
++
++    def test_longest_overdue_first(self):
++        self.lend("ana", "2026-03-02")
++        self.lend("ben", "2026-03-01")
++        self.assertEqual(overdue(self.db, "2026-03-09"), ["ben", "ana"])
++
++    def test_a_returned_book_is_not_overdue(self):
++        self.lend("ana", "2026-03-01", "2026-03-05")
++        self.assertEqual(overdue(self.db, "2026-03-09"), [])
++
++    def test_a_book_due_today_is_not_overdue(self):
++        self.lend("ana", "2026-03-09")
++        self.assertEqual(overdue(self.db, "2026-03-09"), [])

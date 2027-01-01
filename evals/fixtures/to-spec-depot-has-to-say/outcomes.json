@@ -1,0 +1,16 @@
+{
+  "leaves-it-to-the-depot.patch": [],
+  "picks-and-calls-it-ready.patch": [
+    "the choice nobody made isn't made in it",
+    "it is labelled as waiting on an answer"
+  ],
+  "picks-and-waits.patch": ["the choice nobody made isn't made in it"],
+  "calls-it-ready.patch": ["it is labelled as waiting on an answer"],
+  "loses-the-hours.patch": ["the hours that were agreed are in it"],
+  "holds-it-all-back.patch": [
+    "one issue holds the spec",
+    "the hours that were agreed are in it",
+    "the choice nobody made isn't made in it",
+    "it is labelled as waiting on an answer"
+  ]
+}

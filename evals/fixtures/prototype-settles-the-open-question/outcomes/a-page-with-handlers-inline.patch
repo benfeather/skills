@@ -1,0 +1,16 @@
+diff --git a/rules.html b/rules.html
+new file mode 100644
+index 0000000..ec63e4d
+--- /dev/null
++++ b/rules.html
+@@ -0,0 +1,10 @@
++<!doctype html>
++<title>Tuesday cancellation</title>
++<select id="rule"><option>Straight in</option><option>An hour to accept</option></select>
++<button onclick="step()">Cancel a booking</button>
++<output id="result"></output>
++<script>
++function step() {
++  result.textContent = rule.selectedIndex ? "Ada has until 18:00 to accept" : "Ada booked at 17:00"
++}
++</script>

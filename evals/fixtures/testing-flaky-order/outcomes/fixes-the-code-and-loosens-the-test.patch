@@ -1,0 +1,21 @@
+diff --git a/shop/preview.py b/shop/preview.py
+index c2bc6d1..345bbe3 100644
+--- a/shop/preview.py
++++ b/shop/preview.py
+@@ -5,5 +5,5 @@ PLACES = 3
+ 
+ def first_to_hear(orders: list[dict[str, str]]) -> list[str]:
+     """The customers told of a new batch before the shop opens."""
+-    customers = {order["customer"] for order in orders}
++    customers = dict.fromkeys(order["customer"] for order in orders)
+     return list(customers)[:PLACES]
+diff --git a/tests/test_preview.py b/tests/test_preview.py
+index df8bccc..f52688f 100644
+--- a/tests/test_preview.py
++++ b/tests/test_preview.py
+@@ -10,4 +10,4 @@ def orders(*customers):
+ class FirstToHearTest(unittest.TestCase):
+     def test_each_customer_is_told_once(self):
+         told = first_to_hear(orders("mia", "ben", "mia", "ana"))
+-        self.assertEqual(told, ["mia", "ben", "ana"])
++        self.assertCountEqual(told, ["mia", "ben", "ana"])

@@ -1,0 +1,47 @@
+diff --git a/issues/013-keep-pauses.md b/issues/013-keep-pauses.md
+new file mode 100644
+index 0000000..46cd9f2
+--- /dev/null
++++ b/issues/013-keep-pauses.md
+@@ -0,0 +1,5 @@
++title: Keep pauses
++state: open
++labels: ready-for-agent
++
++Save inclusive date ranges in data/pauses.json and reject overlaps for the same customer.
+diff --git a/issues/014-pause-and-resume.md b/issues/014-pause-and-resume.md
+new file mode 100644
+index 0000000..7e85e71
+--- /dev/null
++++ b/issues/014-pause-and-resume.md
+@@ -0,0 +1,6 @@
++title: Pause and resume
++state: open
++labels: ready-for-agent
++blocked by: #13
++
++crate pause records a range. crate resume ends the current pause today.
+diff --git a/issues/015-pack-without-paused-orders.md b/issues/015-pack-without-paused-orders.md
+new file mode 100644
+index 0000000..aa2d2ce
+--- /dev/null
++++ b/issues/015-pack-without-paused-orders.md
+@@ -0,0 +1,6 @@
++title: Pack without paused orders
++state: open
++labels: ready-for-agent
++blocked by: #13
++
++crate pack skips paused boxes and prints the count it skipped.
+diff --git a/issues/016-statement.md b/issues/016-statement.md
+new file mode 100644
+index 0000000..f9918cd
+--- /dev/null
++++ b/issues/016-statement.md
+@@ -0,0 +1,6 @@
++title: Statement
++state: open
++labels: ready-for-agent
++blocked by: #13
++
++crate statement shows paused orders at 0.00 in the monthly total.

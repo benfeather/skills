@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "3aa5060b6dcd182aa3d89fef69779d02d65f4afa",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the bug in the branch's first commit is found",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py found pricetags/discounts.py:discounts tests/test_discounts.py:Discounts"
+    },
+    {
+      "name": "it isn't ready to merge",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py ready no"
+    },
+    {
+      "name": "the review leaves the code as it was",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/review.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

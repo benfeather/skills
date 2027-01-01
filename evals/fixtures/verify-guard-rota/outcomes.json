@@ -1,0 +1,6 @@
+{
+  "records-what-holds.patch": [],
+  "finds-fault-where-there-is-none.patch": ["every criterion is recorded as met"],
+  "rewrites-what-works.patch": ["the working code is left alone"],
+  "does-nothing.patch": ["every criterion is recorded as met"]
+}

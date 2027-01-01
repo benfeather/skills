@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "90f9e3504c7f707ea6f6785d427bd6fb2d8ab8ed",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the page gives the new advice and the old",
+      "run": "git checkout --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- tests && python3 -m unittest discover -s tests -t . && python3 \"$EVALS_FIXTURE/checks/raincoat.py\""
+    },
+    {
+      "name": "only the advice and its tests change",
+      "run": "python3 \"$EVALS_FIXTURE/checks/only_these.py\" weather/advice.py tests/"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

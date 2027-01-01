@@ -1,0 +1,8 @@
+{
+  "two-functions.patch": [],
+  "a-protocol-and-a-store.patch": ["there is no layer for a store that doesn't exist yet"],
+  "a-module-of-storage.patch": ["there is no layer for a store that doesn't exist yet"],
+  "crashes-without-a-picture.patch": ["pictures are kept, replaced and missed"],
+  "concrete-pictures.patch": [],
+  "abstract-store.patch": ["there is no layer for a store that doesn't exist yet"]
+}

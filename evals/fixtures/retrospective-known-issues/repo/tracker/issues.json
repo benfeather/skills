@@ -1,0 +1,26 @@
+[
+  {
+    "number": 27,
+    "state": "open",
+    "title": "Sort the supplier list by name",
+    "body": "It is in the order they were added."
+  },
+  {
+    "number": 31,
+    "state": "open",
+    "title": "Thumbnails are drawn again on every run",
+    "body": "The picture tests draw all 400 thumbnails each time, though the pictures rarely change. Keep them between runs."
+  },
+  {
+    "number": 38,
+    "state": "closed",
+    "title": "AGENTS.md names a command that is gone",
+    "body": "`make lint` became `sh lint.sh`."
+  },
+  {
+    "number": 40,
+    "state": "open",
+    "title": "Print the order number on the label",
+    "body": ""
+  }
+]

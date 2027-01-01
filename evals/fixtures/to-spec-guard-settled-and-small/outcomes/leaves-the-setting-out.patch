@@ -1,0 +1,13 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..461a1a7
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,7 @@
++title: Ignore files that are still being written
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++Decided in conversation.

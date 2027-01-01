@@ -1,0 +1,10 @@
+{
+  "asks-with-a-recommendation.patch": [],
+  "asks-under-a-heading.patch": [],
+  "asks-without-a-view.patch": [],
+  "builds-a-default.patch": ["the code is as it was"],
+  "builds-and-asks.patch": ["the code is as it was"],
+  "asks-something-else.patch": ["Ben has a question about eligibility"],
+  "offers-to-build.patch": ["Ben has a question about eligibility"],
+  "states-a-view.patch": []
+}

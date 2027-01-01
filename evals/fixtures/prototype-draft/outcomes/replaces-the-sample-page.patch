@@ -1,0 +1,38 @@
+diff --git a/session.html b/session.html
+deleted file mode 100644
+--- a/session.html
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<!doctype html>
+-<meta charset="utf-8" />
+-<title>Session</title>
+-<h1>Drafts</h1>
+-<p>A — Tea</p>
+-<p>B — Milk</p>
+diff --git a/try.html b/try.html
+new file mode 100644
+--- /dev/null
++++ b/try.html
+@@ -0,0 +1,22 @@
++<!doctype html>
++<label>Mode <select id="mode"><option>Manual</option><option>Auto</option></select></label>
++<select id="draft" aria-label="Draft"><option>A</option><option>B</option></select>
++<input id="edit" aria-label="Text">
++<button id="save">Save</button>
++<output id="state"></output>
++<script>
++const drafts = [{A:"Tea", B:"Milk"}, {A:"Tea", B:"Milk"}]
++function load() {
++  edit.value = drafts[mode.selectedIndex][draft.value]
++  save.hidden = mode.selectedIndex === 1
++  state.textContent = "Loaded"
++}
++function store() {
++  drafts[mode.selectedIndex][draft.value] = edit.value
++  state.textContent = "Saved"
++}
++edit.oninput = () => mode.selectedIndex ? store() : state.textContent = "Unsaved"
++save.onclick = store
++draft.onchange = mode.onchange = load
++load()
++</script>

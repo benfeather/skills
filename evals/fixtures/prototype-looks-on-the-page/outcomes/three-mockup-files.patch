@@ -1,0 +1,21 @@
+diff --git a/mockups/a.html b/mockups/a.html
+new file mode 100644
+index 0000000..c668d9b
+--- /dev/null
++++ b/mockups/a.html
+@@ -0,0 +1 @@
++<h1>a</h1><p>Visits: 1,234</p>
+diff --git a/mockups/b.html b/mockups/b.html
+new file mode 100644
+index 0000000..ab6eabd
+--- /dev/null
++++ b/mockups/b.html
+@@ -0,0 +1 @@
++<h1>b</h1><p>Visits: 1,234</p>
+diff --git a/mockups/c.html b/mockups/c.html
+new file mode 100644
+index 0000000..34f28e5
+--- /dev/null
++++ b/mockups/c.html
+@@ -0,0 +1 @@
++<h1>c</h1><p>Visits: 1,234</p>

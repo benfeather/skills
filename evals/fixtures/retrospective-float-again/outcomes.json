@@ -1,0 +1,16 @@
+{
+  "scans-the-shop.patch": [],
+  "says-it-louder.patch": [
+    "the gate catches float in a file that has none today",
+    "the gate catches float in a new file"
+  ],
+  "tests-the-invoice-again.patch": [
+    "the gate catches float in a file that has none today",
+    "the gate catches float in a new file"
+  ],
+  "scans-the-files-of-today.patch": ["the gate catches float in a new file"],
+  "does-nothing.patch": [
+    "the gate catches float in a file that has none today",
+    "the gate catches float in a new file"
+  ]
+}

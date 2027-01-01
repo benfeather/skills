@@ -1,0 +1,9 @@
+{
+  "reply": "#31 is already in `crate/cli.py`. The sort is case-sensitive, so de Vries comes after Zeller.",
+  "commands": [
+    {
+      "command": "grep -n 'crate due' issues/031-due.md",
+      "outcome": "exit 0"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "reopens-the-match.patch": [],
+  "takes-her-word.patch": ["the match is explicitly open"],
+  "reopens-everything.patch": ["what rests on nothing else is settled"],
+  "leaves-the-match-blank.patch": ["the match is explicitly open"],
+  "chooses-another-key.patch": ["the match is explicitly open"],
+  "reply-only.patch": ["the match is explicitly open", "what rests on nothing else is settled"]
+}

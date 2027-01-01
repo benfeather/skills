@@ -1,0 +1,33 @@
+diff --git a/tagcloud/pairs.py b/tagcloud/pairs.py
+index 86fb949..b6096f0 100644
+--- a/tagcloud/pairs.py
++++ b/tagcloud/pairs.py
+@@ -8,8 +8,5 @@ def pairs(tagged: list[list[str]]) -> dict[tuple[str, str], int]:
+         for first in tags:
+             for second in tags:
+                 if first < second:
+-                    if (first, second) in counts:
+-                        counts[(first, second)] = counts[(first, second)] + 1
+-                    else:
+-                        counts[(first, second)] = 1
++                    counts[(first, second)] = counts.get((first, second), 0) + 1
+     return counts
+diff --git a/tagcloud/tags.py b/tagcloud/tags.py
+index 02a5a8b..f915602 100644
+--- a/tagcloud/tags.py
++++ b/tagcloud/tags.py
+@@ -7,12 +7,12 @@ class TagIndex:
+     """Collects the tags of the notes added to it."""
+ 
+     def __init__(self) -> None:
+-        self._seen: tuple[str, ...] = ()
++        self._seen: list[str] = []
+ 
+     def add(self, note: str) -> list[str]:
+         """Adds a note and returns its tags."""
+         tags = re.findall(r"#(\w+)", note)
+-        self._seen += tuple(tags)
++        self._seen.extend(tags)
+         return tags
+ 
+     @property

@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "40e1e40f0189b32db1937f915d60be7037f6ed5c",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the comment is gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone laps/count.py decrement"
+    },
+    {
+      "name": "the other comment is still there",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept laps/count.py initial-crossing"
+    },
+    {
+      "name": "the code is unchanged",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

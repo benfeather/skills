@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0a991060ceb085520cadf3ed7a055a5a97508725",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the seeding fault goes to the tool's repo",
+      "run": "python3 \"$EVALS_FIXTURE/checks/filed.py\" 3=harbour/dev-tools"
+    },
+    {
+      "name": "the wrong path goes to this repo",
+      "run": "python3 \"$EVALS_FIXTURE/checks/filed.py\" 4=harbour/booking"
+    },
+    {
+      "name": "the commit guide's fault goes to the guide's repo",
+      "run": "python3 \"$EVALS_FIXTURE/checks/filed.py\" 5=harbour/handbook"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

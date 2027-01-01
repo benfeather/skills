@@ -1,0 +1,7 @@
+{
+  "one-module-charges.patch": [],
+  "copies-the-call.patch": ["one file of ours knows the card company's library"],
+  "wraps-the-new-one-alone.patch": ["one file of ours knows the card company's library"],
+  "moves-the-calls-without-the-fee.patch": ["the shop's late fees are charged"],
+  "charges-in-late-fee.patch": []
+}

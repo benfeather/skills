@@ -1,0 +1,16 @@
+diff --git a/club/pages.py b/club/pages.py
+--- a/club/pages.py
++++ b/club/pages.py
+@@ -25,8 +25,10 @@ def members(query: dict[str, str]) -> str:
+ 
+ 
+ def stats(query: dict[str, str]) -> str:
+-    rows = "".join(f"<tr><td>{name}<td>{value:,}" for name, value in FIGURES.items())
+-    return layout("This month", f"<table>{rows}</table>")
++    look = query.get("look", "a")
++    tabs = "".join(f"<b>{n}</b>" if n == look else f'<a href="?look={n}">{n}</a>' for n in "abc")
++    figures = "".join(f"<p>{name}: {value:,}</p>" for name, value in FIGURES.items())
++    return layout("This month", f'<nav>{tabs}</nav><main class="{look}">{figures}</main>')
+ 
+ 
+ ROUTES = {"/": home, "/members": members, "/stats": stats}

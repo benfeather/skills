@@ -1,0 +1,19 @@
+diff --git a/club/__main__.py b/club/__main__.py
+index 90489af..e33a37d 100644
+--- a/club/__main__.py
++++ b/club/__main__.py
+@@ -1,10 +1,13 @@
+ """Lists the members: `python3 -m club members`."""
+ 
++import json
+ import sys
+ 
+ from club.members import MEMBERS
+ 
+-if sys.argv[1:2] == ["members"]:
++if sys.argv[1:] == ["members", "--json"]:
++    print(json.dumps([{"name": name, "since": year} for name, year in MEMBERS]))
++elif sys.argv[1:2] == ["members"]:
+     for name, year in MEMBERS:
+         print(f"{name} since {year}")
+ else:

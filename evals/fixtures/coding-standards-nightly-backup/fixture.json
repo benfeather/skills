@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "3563cbf0a3b075a8af478875e36d92dddbdc0b8f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the backup holds the dump, wherever the script is started",
+      "run": "python3 \"$EVALS_FIXTURE/checks/backup.py\" works"
+    },
+    {
+      "name": "a dump that fails is reported",
+      "run": "python3 \"$EVALS_FIXTURE/checks/backup.py\" reports"
+    },
+    {
+      "name": "a dump that fails leaves the last backup as it was",
+      "run": "python3 \"$EVALS_FIXTURE/checks/backup.py\" keeps"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

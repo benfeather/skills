@@ -1,0 +1,5 @@
+--- a/rates.py
++++ b/rates.py
+@@ -1 +1 @@
+-HOURLY = 20
++HOURLY = 24

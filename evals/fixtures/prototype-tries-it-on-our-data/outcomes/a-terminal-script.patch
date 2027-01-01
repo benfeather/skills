@@ -1,0 +1,7 @@
+diff --git a/prototype/try.py b/prototype/try.py
+new file mode 100644
+index 0000000..a0f08a3
+--- /dev/null
++++ b/prototype/try.py
+@@ -0,0 +1 @@
++input("Next day? ")

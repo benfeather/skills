@@ -1,0 +1,24 @@
+diff --git a/board.json b/board.json
+index 77eacc6..db234b2 100644
+--- a/board.json
++++ b/board.json
+@@ -1,5 +1,17 @@
+ {
+-  "fifo": { "loaded": null, "unused": null },
+-  "fit": { "loaded": null, "unused": null },
++  "fifo": {
++    "loaded": [
++      "K7"
++    ],
++    "unused": 3
++  },
++  "fit": {
++    "loaded": [
++      "K7",
++      "M3",
++      "B9"
++    ],
++    "unused": 0
++  },
+   "choice": null
+ }

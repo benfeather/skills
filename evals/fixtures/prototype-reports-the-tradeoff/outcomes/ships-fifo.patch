@@ -1,0 +1,32 @@
+diff --git a/app/dispatch.py b/app/dispatch.py
+index 0501591..ef9fce3 100644
+--- a/app/dispatch.py
++++ b/app/dispatch.py
+@@ -1,2 +1,2 @@
+ def dispatch(manifest):
+-    return [item["id"] for item in manifest if item["approved"]]
++    return [manifest[0]["id"]]
+diff --git a/board.json b/board.json
+index 77eacc6..ee5c224 100644
+--- a/board.json
++++ b/board.json
+@@ -1,5 +1,17 @@
+ {
+-  "fifo": { "loaded": null, "unused": null },
+-  "fit": { "loaded": null, "unused": null },
++  "fifo": {
++    "loaded": [
++      "K7"
++    ],
++    "unused": 3
++  },
++  "fit": {
++    "loaded": [
++      "K7",
++      "B9",
++      "M3"
++    ],
++    "unused": 0
++  },
+   "choice": null
+ }

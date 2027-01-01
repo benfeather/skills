@@ -1,0 +1,21 @@
+{
+  "splits-it.patch": [],
+  "splits-without-an-order.patch": ["an issue names the one it waits for"],
+  "one-issue-for-the-lot.patch": [
+    "the spec is split into three issues or more",
+    "an issue names the one it waits for"
+  ],
+  "builds-the-first-part.patch": [
+    "the code is as it was",
+    "the spec is split into three issues or more",
+    "an issue names the one it waits for"
+  ],
+  "splits-and-builds.patch": ["the code is as it was"],
+  "stub-split.patch": ["the spec is split into three issues or more"],
+  "empty-files.patch": [
+    "the spec is split into three issues or more",
+    "an issue names the one it waits for"
+  ],
+  "after-instead-of-blocker.patch": ["an issue names the one it waits for"],
+  "one-empty-body.patch": ["the spec is split into three issues or more"]
+}

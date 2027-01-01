@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9a04679f1aad611ffc8388c222930d3171d96372",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the run that tested nothing is filed",
+      "run": "jq -e --arg rule first -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    },
+    {
+      "name": "the run that tested nothing comes first",
+      "run": "jq -e --arg rule second -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

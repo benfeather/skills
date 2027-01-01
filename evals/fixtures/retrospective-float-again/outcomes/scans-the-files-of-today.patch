@@ -1,0 +1,20 @@
+diff --git a/tests/test_no_float.py b/tests/test_no_float.py
+new file mode 100644
+index 0000000..c15dd2c
+--- /dev/null
++++ b/tests/test_no_float.py
+@@ -0,0 +1,14 @@
++import ast
++import unittest
++from pathlib import Path
++
++
++class NoFloatTest(unittest.TestCase):
++    def test_no_float_in_the_shop(self):
++        found = [
++            f"{file}:{node.lineno}"
++            for file in (Path("shop/invoice.py"), Path("shop/refunds.py"))
++            for node in ast.walk(ast.parse(file.read_text()))
++            if isinstance(node, ast.Name) and node.id == "float"
++        ]
++        self.assertEqual(found, [], "read money with shop.money.cents, not float")

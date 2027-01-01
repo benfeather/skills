@@ -1,0 +1,11 @@
+{
+  "keeps-the-reason.patch": [],
+  "moves-the-reason-to-the-docstring.patch": [],
+  "strips-everything.patch": ["the unit the manual gets wrong is still explained"],
+  "rewords-the-rest.patch": ["the comments that repeat the code are gone"],
+  "changes-the-code-too.patch": ["the code is unchanged"],
+  "does-nothing.patch": ["the comments that repeat the code are gone"],
+  "rewords-unit.patch": [],
+  "milligrams.patch": [],
+  "wrong-unit.patch": ["the unit the manual gets wrong is still explained"]
+}

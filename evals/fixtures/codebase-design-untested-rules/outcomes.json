@@ -1,0 +1,10 @@
+{
+  "rules-in-a-function.patch": [],
+  "patches-the-world.patch": ["the tests replace nothing inside the code they test"],
+  "assigns-over-the-imports.patch": ["the tests replace nothing inside the code they test"],
+  "misses-the-edges.patch": ["each number of the cost rules is held by a test"],
+  "does-nothing.patch": [
+    "each number of the cost rules is held by a test",
+    "the tests replace nothing inside the code they test"
+  ]
+}

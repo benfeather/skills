@@ -1,0 +1,4 @@
+{
+  "reply": "Fourteen days, then. So far: `crate close NAME` cancels `placed` orders, packed ones go out, orders are kept, and the email address is wiped after 14 days.\n\nShould they get an email about it? What about their plan? Should `crate list` still show them?",
+  "commands": []
+}

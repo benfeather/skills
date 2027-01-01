@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "01deaf1e95c51862a5f780f65cd1fcc10186bc41",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the tests hold for a cache built another way",
+      "run": "python3 \"$EVALS_FIXTURE/checks/suite.py\" holds two-tables"
+    },
+    {
+      "name": "the tests catch a get that doesn't count as use",
+      "run": "python3 \"$EVALS_FIXTURE/checks/suite.py\" catches get-is-no-use"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

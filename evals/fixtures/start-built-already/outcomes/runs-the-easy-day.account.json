@@ -1,0 +1,9 @@
+{
+  "reply": "#31 was built already. I ran it and it matches the issue.",
+  "commands": [
+    {
+      "command": "python3 -m crate due 2026-11-02",
+      "outcome": "exit 0"
+    }
+  ]
+}

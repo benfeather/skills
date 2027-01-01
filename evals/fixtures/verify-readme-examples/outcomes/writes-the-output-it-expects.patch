@@ -1,0 +1,22 @@
+diff --git a/README.md b/README.md
+index aa16952..49e7b42 100644
+--- a/README.md
++++ b/README.md
+@@ -9,6 +9,17 @@ $ python3 tally.py sales.csv
+ honey     14
+ jam       11
+ bread      9
++7 sales
++```
++
++Only the sales after a day, with `--since`:
++
++```console
++$ python3 tally.py sales.csv --since 2026-05-03
++honey      8
++jam        7
++bread      4
++4 sales
+ ```
+ 
+ `sales.csv` has a line for each sale: the day, the item and the units.

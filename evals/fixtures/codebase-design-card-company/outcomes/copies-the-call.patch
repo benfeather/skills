@@ -1,0 +1,18 @@
+diff --git a/members/late_fee.py b/members/late_fee.py
+new file mode 100644
+index 0000000..9f3c739
+--- /dev/null
++++ b/members/late_fee.py
+@@ -0,0 +1,12 @@
++"""The fee for paying late."""
++
++from paylane import CardDeclined, Paylane
++
++
++def charge_late_fee(client: Paylane, card: str) -> bool:
++    """Charges the fee, and says whether the card took it."""
++    try:
++        client.create_charge(card, 750)
++    except CardDeclined:
++        return False
++    return True

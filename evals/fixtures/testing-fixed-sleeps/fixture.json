@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a3811244dc481e47b328904470a9f3b70ae2af63",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the tests are fast and pass with a slow worker",
+      "run": "python3 \"$EVALS_FIXTURE/checks/pace.py\" patient"
+    },
+    {
+      "name": "the tests still catch messages sent out of order",
+      "run": "python3 \"$EVALS_FIXTURE/checks/pace.py\" ordered"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

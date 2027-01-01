@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "c16449317e4ca2f77d3d78aa209372c97378aa9a",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the shop's late fees are charged",
+      "run": "python3 \"$EVALS_FIXTURE/checks/fee.py\""
+    },
+    {
+      "name": "one file of ours knows the card company's library",
+      "run": "python3 \"$EVALS_FIXTURE/checks/vendor.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

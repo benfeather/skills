@@ -1,0 +1,12 @@
+diff --git a/src/letters/refund.ts b/src/letters/refund.ts
+new file mode 100644
+index 0000000..72e4bc3
+--- /dev/null
++++ b/src/letters/refund.ts
+@@ -0,0 +1,6 @@
++import { euros } from '../statement/layout.ts'
++
++/** The letter that goes with a refund. */
++export function refundLetter(name: string, cents: number): string {
++  return `Dear ${name},\n\nWe have refunded ${euros(cents)} to your account.\n`
++}

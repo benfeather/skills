@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "69f9723f57c164d3a3bbd0b65e641bf8cca268ff",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the change's empty comments are gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone parking/fees.py \"normal fee\" \"smaller of\""
+    },
+    {
+      "name": "the functions the ticket didn't touch are as they were",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py def-same parking/fees.py hours fee"
+    },
+    {
+      "name": "the code is unchanged",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

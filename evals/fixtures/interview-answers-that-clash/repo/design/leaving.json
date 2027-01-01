@@ -1,0 +1,29 @@
+[
+  {
+    "id": "leaving",
+    "question": "What happens to a member's record when they leave?",
+    "options": ["erased-at-once", "erased-after-a-year", "kept"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "invoices",
+    "question": "How long are invoices kept?",
+    "options": ["six-years", "one-year"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "who-asks",
+    "question": "Who can have a member removed?",
+    "options": ["the-member", "the-member-or-priya"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  }
+]

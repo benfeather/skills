@@ -1,0 +1,12 @@
+diff --git a/crate/cli.py b/crate/cli.py
+index 07878a0..990a99f 100644
+--- a/crate/cli.py
++++ b/crate/cli.py
+@@ -24,6 +24,6 @@ def main(argv: list[str] | None = None) -> None:
+             parser.exit(1, f"no order {given.id}\n")
+         print(orders.line(match[0]))
+     elif given.command == "pack":
+-        for order in found:
++        for order in sorted(found, key=lambda o: -o.km):
+             if order.state == "placed":
+                 print(f"{order.id} {order.box}")

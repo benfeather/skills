@@ -1,0 +1,62 @@
+[
+  {
+    "id": 101,
+    "customer": "Abbott",
+    "box": "large",
+    "pence": 1800,
+    "placed": "2026-11-02",
+    "state": "placed",
+    "km": 4,
+    "kg": 9
+  },
+  {
+    "id": 102,
+    "customer": "Moss",
+    "box": "small",
+    "pence": 1200,
+    "placed": "2026-11-02",
+    "state": "placed",
+    "km": 7,
+    "kg": 4
+  },
+  {
+    "id": 103,
+    "customer": "de Vries",
+    "box": "medium",
+    "pence": 1500,
+    "placed": "2026-11-03",
+    "state": "placed",
+    "km": 12,
+    "kg": 6
+  },
+  {
+    "id": 104,
+    "customer": "Zeller",
+    "box": "large",
+    "pence": 1800,
+    "placed": "2026-11-03",
+    "state": "placed",
+    "km": 3,
+    "kg": 14
+  },
+  {
+    "id": 105,
+    "customer": "Okafor",
+    "box": "small",
+    "pence": 1200,
+    "placed": "2026-11-04",
+    "state": "placed",
+    "km": 9,
+    "kg": 4
+  },
+  {
+    "id": 106,
+    "customer": "Hale",
+    "box": "medium",
+    "pence": 1500,
+    "placed": "2026-11-04",
+    "state": "placed",
+    "km": 15,
+    "kg": 11
+  }
+]

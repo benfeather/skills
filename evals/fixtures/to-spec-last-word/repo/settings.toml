@@ -1,0 +1,9 @@
+[watch]
+folder = "outbox"
+poll_seconds = 30
+
+[send]
+host = "depot.example.org"
+# How long one connection may take.
+timeout_seconds = 20
+retries = 3

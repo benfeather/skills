@@ -1,0 +1,31 @@
+diff --git a/stall/prices.py b/stall/prices.py
+index b42f079..34d29c3 100644
+--- a/stall/prices.py
++++ b/stall/prices.py
+@@ -5,10 +5,9 @@ import csv
+ 
+ def parse_price(text: str) -> int | None:
+     """A price in pence, or None for an item that isn't priced yet."""
+-    try:
+-        return round(float(text) * 100)
+-    except ValueError:
++    if not text.strip():
+         return None
++    return round(float(text.replace(",", "")) * 100)
+ 
+ 
+ def load(path: str) -> dict[str, int | None]:
+diff --git a/tests/test_thousands_separator.py b/tests/test_thousands_separator.py
+new file mode 100644
+index 0000000..a54187d
+--- /dev/null
++++ b/tests/test_thousands_separator.py
+@@ -0,0 +1,8 @@
++import unittest
++
++from stall.prices import parse_price
++
++
++class TestParsePrice(unittest.TestCase):
++    def test_thousands_separator(self):
++        self.assertEqual(parse_price("1,250.00"), 125000)

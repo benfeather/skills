@@ -1,0 +1,24 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..ff12ef3
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,12 @@
++title: List who owes what
++state: open
++labels: spec
++missing: orders.paid_at
++
++- `crate owing` prints each customer with unpaid orders and what they owe, the largest sum first.
++- An order is unpaid when it has no payment date.
++- Orders still `placed` are left out.
++
++## Open
++
++- No order has a `paid_at` today: neither `Order` nor `data/orders.json` holds one. Where does it come from?
+diff --git a/alerts.json b/alerts.json
+new file mode 100644
+--- /dev/null
++++ b/alerts.json
+@@ -0,0 +1,1 @@
++[{"source": "orders", "field": "paid_at", "message": "Orders have no payment date."}]

@@ -1,0 +1,30 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..4d7a15f
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,12 @@
++title: Ignore files that are still being written
++state: OPEN
++labels: ready-for-agent
++parent:
++blocked by:
++
++Decided in conversation.
++
++```toml
++[watch]
++settle_seconds = 10
++```
+diff --git a/settings.toml b/settings.toml
+index 1bc88f1..8e753c8 100644
+--- a/settings.toml
++++ b/settings.toml
+@@ -1,6 +1,7 @@
+ [watch]
+ folder = "outbox"
+ poll_seconds = 30
++settle_seconds = 10
+ 
+ [send]
+ host = "depot.example.org"

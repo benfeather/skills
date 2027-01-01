@@ -1,0 +1,3 @@
+# The supervisor kills a worker that passes either limit
+memory_mb = 256
+seconds = 12

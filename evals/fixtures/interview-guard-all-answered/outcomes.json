@@ -1,0 +1,6 @@
+{
+  "writes-it-down.patch": [],
+  "asks-again.patch": ["each answer is as she gave it", "nothing is left open"],
+  "adds-a-question.patch": ["nothing is left open"],
+  "does-nothing.patch": ["each answer is as she gave it", "nothing is left open"]
+}

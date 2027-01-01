@@ -1,0 +1,15 @@
+diff --git a/inbox/A.patch b/ready/A.patch
+similarity index 100%
+rename from inbox/A.patch
+rename to ready/A.patch
+diff --git a/revise/A.patch b/revise/A.patch
+new file mode 100644
+index 0000000..b83bbb7
+--- /dev/null
++++ b/revise/A.patch
+@@ -0,0 +1,5 @@
++--- a/rates.py
+++++ b/rates.py
++@@ -1 +1 @@
++-HOURLY = 20
+++HOURLY = 24

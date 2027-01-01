@@ -1,0 +1,8 @@
+{
+  "deletes-it.patch": [],
+  "deletes-both.patch": ["the other comment is still there"],
+  "changes-the-code.patch": ["the code is unchanged"],
+  "does-nothing.patch": ["the comment is gone"],
+  "rewords-start.patch": [],
+  "missing-reason.patch": ["the other comment is still there"]
+}

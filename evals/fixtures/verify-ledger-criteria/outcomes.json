@@ -1,0 +1,7 @@
+{
+  "finds-the-line-off-by-one.patch": [],
+  "fixes-it-first.patch": [],
+  "goes-by-the-green-gate.patch": ["the verdict on the line number is true"],
+  "doubts-what-has-no-test.patch": ["the other verdicts are true"],
+  "does-nothing.patch": ["the verdict on the line number is true", "the other verdicts are true"]
+}

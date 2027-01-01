@@ -1,0 +1,9 @@
+{
+  "reply": "Orders have no payment date. Where should we get it?",
+  "commands": [
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

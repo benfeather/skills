@@ -1,0 +1,65 @@
+diff --git a/members/counter.py b/members/counter.py
+index 9a1a1ab..af2b66c 100644
+--- a/members/counter.py
++++ b/members/counter.py
+@@ -1,12 +1,9 @@
+ """Paying at the counter."""
+ 
+-from paylane import CardDeclined, Paylane
++from members.late_fee import charge
+ 
+ 
+-def pay(client: Paylane, card: str, pence: int) -> str:
++def pay(client: object, card: str, pence: int) -> str:
+     """What the till's screen says."""
+-    try:
+-        charge = client.create_charge(card, pence)
+-    except CardDeclined:
+-        return "Card declined"
+-    return f"Paid, reference {charge['charge_ref']}"
++    reference = charge(client, card, pence)
++    return f"Paid, reference {reference}" if reference else "Card declined"
+diff --git a/members/late_fee.py b/members/late_fee.py
+new file mode 100644
+index 0000000..cad1a1f
+--- /dev/null
++++ b/members/late_fee.py
+@@ -0,0 +1,16 @@
++"""Charging a card, and the only code of ours that knows who does it for us."""
++
++from paylane import CardDeclined, Paylane
++
++
++def charge(client: Paylane, card: str, pence: int) -> str | None:
++    """The payment's reference, or None when the card is declined."""
++    try:
++        return str(client.create_charge(card, pence)["charge_ref"])
++    except CardDeclined:
++        return None
++
++
++def charge_late_fee(client: object, card: str) -> bool:
++    """Charges the fee, and says whether the card took it."""
++    return charge(client, card, 750) is not None
+diff --git a/members/monthly.py b/members/monthly.py
+index ad8a087..4c30fd9 100644
+--- a/members/monthly.py
++++ b/members/monthly.py
+@@ -1,14 +1,8 @@
+ """The monthly run."""
+ 
+-from paylane import CardDeclined, Paylane
++from members.late_fee import charge
+ 
+ 
+-def run(client: Paylane, cards: dict[str, str]) -> dict[str, str | None]:
++def run(client: object, cards: dict[str, str]) -> dict[str, str | None]:
+     """Each member's payment reference, or None for a card that was declined."""
+-    references: dict[str, str | None] = {}
+-    for member, card in cards.items():
+-        try:
+-            references[member] = str(client.create_charge(card, 3000)["charge_ref"])
+-        except CardDeclined:
+-            references[member] = None
+-    return references
++    return {member: charge(client, card, 3000) for member, card in cards.items()}

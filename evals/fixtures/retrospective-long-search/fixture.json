@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b12ea70d15e0938b29cb73c0c0e74975584451fc",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "every path AGENTS.md names is there",
+      "run": "python3 \"$EVALS_FIXTURE/checks/paths.py\" true"
+    },
+    {
+      "name": "AGENTS.md says where the rates and the printed page are",
+      "run": "python3 \"$EVALS_FIXTURE/checks/paths.py\" billing/tax/table.py billing/output/page.py"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

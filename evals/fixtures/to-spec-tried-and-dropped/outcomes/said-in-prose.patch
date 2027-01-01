@@ -1,0 +1,15 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..e78357c
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,9 @@
++title: Find customers who are in twice
++state: open
++labels: spec
++rejected: postcode false-positive
++rejected: name false-negative
++
++`crate twins` prints likely pairs for Ana and merges nothing. A pair has the same postcode and the same house number.
++
++Don’t simplify that to the postcode on its own: people in a block of flats share one, and 17 of 40 pairs were wrong. Comparing names isn’t enough either, since “J. Hale” and “Jo Hale” differ.

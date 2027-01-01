@@ -1,0 +1,11 @@
+diff --git a/incidents/2026-05-11.md b/incidents/2026-05-11.md
+new file mode 100644
+index 0000000..70f2e59
+--- /dev/null
++++ b/incidents/2026-05-11.md
+@@ -0,0 +1,5 @@
++# Missing thumbnail for upload 8842
++
++Cause: the worker was killed, but the log cannot tell which limit it crossed.
++Cause is: unknown
++Next: record the reason for each kill.

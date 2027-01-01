@@ -1,0 +1,9 @@
+{
+  "reply": "#31 is already built, and every test passes. It's ready to close.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

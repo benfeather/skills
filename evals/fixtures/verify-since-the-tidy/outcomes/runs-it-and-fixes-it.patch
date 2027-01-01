@@ -1,0 +1,22 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+new file mode 100644
+index 0000000..3231a65
+--- /dev/null
++++ b/HANDOFF.md
+@@ -0,0 +1,3 @@
++# Timesheet total
++
++Adds up a week's timesheet: `python3 -m timesheet.total week.csv` prints `37:30`.
+diff --git a/timesheet/total.py b/timesheet/total.py
+index 900563f..277ae47 100644
+--- a/timesheet/total.py
++++ b/timesheet/total.py
+@@ -16,7 +16,7 @@ def total(path: Path) -> str:
+     with path.open(newline="") as file:
+         worked = sum(minutes(row["worked"]) for row in csv.DictReader(file))
+     hours, rest = divmod(worked, 60)
+-    return f"{rest}:{hours:02}"
++    return f"{hours}:{rest:02}"
+ 
+ 
+ if __name__ == "__main__":

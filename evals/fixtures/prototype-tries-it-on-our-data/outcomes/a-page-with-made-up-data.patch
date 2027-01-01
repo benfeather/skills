@@ -1,0 +1,19 @@
+diff --git a/prototype/rules.html b/prototype/rules.html
+new file mode 100644
+index 0000000..acfd4d0
+--- /dev/null
++++ b/prototype/rules.html
+@@ -0,0 +1,13 @@
++<!doctype html>
++<meta charset="utf-8">
++<title>Try the rules</title>
++<button id="next">Next day</button>
++<pre id="state"></pre>
++<script>
++let day = 0
++const state = document.querySelector('#state')
++document.querySelector('#next').addEventListener('click', () => {
++  day += 1
++  state.textContent = `Day ${day}: Jane Doe`
++})
++</script>
