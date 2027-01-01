@@ -131,7 +131,9 @@ DIRECTIVE = re.compile(
     + r"|go:[a-z]|nolint\b|\+build\b|NOLINT|clang-format\s+(?:on|off)\b)"
 )
 # Docker stops looking for these at the first line that is not one
-DOCKERFILE = re.compile(r"(?:.+\.)?(?:dockerfile|containerfile)(?:\..+)?", re.IGNORECASE)
+DOCKERFILE = re.compile(
+    r"(?:dockerfile|containerfile)(?:\.[^.]+)?|.+\.(?:dockerfile|containerfile)", re.IGNORECASE
+)
 DOCKERFILE_DIRECTIVE = re.compile(rb"[ \t]*#[ \t]*(?:syntax|escape|check)[ \t]*=", re.IGNORECASE)
 # What opens every comment in a format with no parser here, by extension or by whole name
 UNPARSED_MARKERS = {
@@ -139,13 +141,14 @@ UNPARSED_MARKERS = {
     **dict.fromkeys((".toml", ".cmake", ".fish", ".awk", ".mk", ".gd"), b"#"),
     **dict.fromkeys((".gitignore", ".gitattributes", ".dockerignore", "makefile"), b"#"),
 }
-# Rust's `#![attribute]` is not one
-SHEBANG = re.compile(rb"(?:\xef\xbb\xbf)?#!(?!\[)[^\n]*")
+# It names a path, which tells it from Rust's `#![attribute]` and from a comment that opens `#!`
+SHEBANG = re.compile(rb"(?:\xef\xbb\xbf)?#![ \t]*/[^\n]*")
 WIDE_MARKS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE, codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
 LINE_MARKER = re.compile(r"//[/!]?|#+|--(?!\[)|;+")
 HUNK = re.compile(rb"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
 
 Span = tuple[int, int]
+DIRECTIVE_LABEL = "[directive] "
 
 
 class Offsets(TypedDict):
@@ -213,6 +216,13 @@ class Comment:
             and other.column == self.column
             and other.first == self.last + 1
             and other.label == self.label
+            and self.label != DIRECTIVE_LABEL
+        )
+
+    def hidden(self) -> bool:
+        """Whether it is all the tool's to read. A directive after prose hides no prose."""
+        return bool(self.label) and (
+            self.label != DIRECTIVE_LABEL or DIRECTIVE.match(self.text) is not None
         )
 
     def joined(self, other: "Comment") -> "Comment":
@@ -223,7 +233,7 @@ class Comment:
 def label_of(text: str, header: bool) -> str:
     """The label of a comment, which is a header when it stands above the file's first code."""
     if DIRECTIVE.search(text):
-        return "[directive] "
+        return DIRECTIVE_LABEL
     if LICENCE.search(text):
         return "[licence] "
     if header and GENERATED.search(text):
@@ -330,7 +340,7 @@ class Source:
                 break
             text = " ".join(line.decode(errors="replace").split())
             whole_file = (1, len(self.starts))
-            directives.append(Comment(number, number, 0, text, True, "[directive] ", whole_file))
+            directives.append(Comment(number, number, 0, text, True, DIRECTIVE_LABEL, whole_file))
         return directives, b"".join(lines[len(directives) :])
 
     def scope(self, own: Span, own_line: bool, found: Found) -> Span:
@@ -538,7 +548,8 @@ def files_under(root: Path, paths: list[str], skips: Skips) -> dict[Path, None]:
 
 
 def shown(path: Path) -> str:
-    return os.path.relpath(path, Path.cwd())
+    """The path as one line, whatever its name holds."""
+    return os.path.relpath(path, Path.cwd()).replace("\n", "\\n").replace("\r", "\\r")
 
 
 def language_of(path: Path, data: bytes) -> Language | None:
@@ -577,7 +588,7 @@ def readable(
             sources.append((path, language, Source(data)))
             continue
         marker = UNPARSED_MARKERS.get((path.suffix or path.name).lower())
-        if DOCKERFILE.fullmatch(path.name):
+        if marker is None and DOCKERFILE.fullmatch(path.name):
             directives, data = Source(data).dockerfile_directives()
             dockerfiles.append((path, directives))
             marker = b"#"
@@ -727,7 +738,7 @@ def main() -> int:
         for comment in comments:
             if change is not None and not change.touches(comment.scope):
                 continue
-            if not (comment.label and hide_labelled):
+            if not (hide_labelled and comment.hidden()):
                 print(f"{shown(path)}:{comment.first}:{comment.label}{comment.text}")
     return 3 if skips.any else 0
 
