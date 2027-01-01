@@ -11,7 +11,11 @@ Audit a finished change's comments against one rule: a comment states only a con
 
 The diff or files the user names. Otherwise the branch's changes since its merge base with the default branch, uncommitted work included.
 
-List the comments with `python3 <this skill's directory>/scripts/comments.py`, run from inside the repository, adding the paths when the user named files. Read any file it reports as skipped yourself.
+List the comments with `python3 <this skill's directory>/scripts/comments.py`, run from inside the repository. When the user named files, add `--` and their paths. Exit status 3 means the list is incomplete: read the files it reports as skipped yourself. When a program it needs is missing and can't be supplied, find the comments by hand.
+
+For a diff, the script ties a comment to the one statement that follows it, and a comment above a file's first code to the whole file. Read the comments around the changed code for any that it missed, such as one that describes several statements.
+
+Markdown prose and fenced examples are outside this audit.
 
 Judge the comments the diff adds or edits, and the existing comments that describe code it changed, since the change may have made them false. Leave every other comment as it is.
 

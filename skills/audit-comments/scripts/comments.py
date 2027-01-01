@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """List the comments of a change, or every comment under the given paths.
 
 With no PATH, list the comments a change concerns: those on lines it added or edited, and those
@@ -10,16 +9,18 @@ and a comment above a file's first code to the whole file.
 With PATHs, list every comment in the files under them, leaving out what git ignores.
 
 Usage: comments.py [--base REF] [--hide-labelled]
-       comments.py [--hide-labelled] PATH ...
+       comments.py [--hide-labelled] [--] PATH ...
 Output: one line per comment, path:line:text, with paths relative to the current directory. A
 comment that spans lines, or a run of line comments, is joined on its first line. A Python string
-that stands alone as a statement counts as a comment. A shebang does not. The text starts with
+that stands alone as a statement counts as a comment. A shebang does not. A labelled comment is
+never joined with an ordinary one. The text starts with
 [licence], [generated] or [directive] when the comment is one of those.
 A symbolic link to a file or folder in the repository counts as what it points to, listed once
 under its real path. With no PATH, a link is left out, as its target has its own changes.
 Standard error: "skipped: path: reason" for each file whose comments may be missing from the list:
 one with no parser, one that can't be read, one whose real location is outside the repository.
-Binary and empty files hold no comments and are left out without a report.
+Binary and empty files are left out without a report, and so are files with no parser that hold no
+comment marker of their format, such as Markdown with no "<!--" and TOML with no "#".
 Exit status: 0 when the list is complete, even if it is empty; 3 when something was skipped, so
 the list is incomplete; 2 on bad usage or when git or ast-grep fails, with no list.
 
@@ -30,6 +31,8 @@ $TREE_SITTER_GDSCRIPT.
 """
 
 import argparse
+import ast
+import codecs
 import json
 import os
 import re
@@ -39,6 +42,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import warnings
 from bisect import bisect_right
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
@@ -104,8 +108,8 @@ INTERPRETERS = (
 )
 
 LICENCE = re.compile(
-    r"SPDX-License-Identifier|@licen[cs]e\b|copyright\s+(?:\(c\)|©|\d{4})|licensed under"
-    + r"|permission is hereby granted",
+    r"\bSPDX-[A-Z][\w-]*:|@licen[cs]e\b|copyright\s+(?:\(c\)|©|\d{4})|licensed under"
+    + r"|permission is hereby granted|all rights reserved",
     re.IGNORECASE,
 )
 GENERATED = re.compile(
@@ -126,6 +130,18 @@ DIRECTIVE = re.compile(
     + r"|codespell|yaml-language-server|stylua|deadnix|statix|phpcs|ktlint):?\s*[\w=:$-]"
     + r"|go:[a-z]|nolint\b|\+build\b|NOLINT|clang-format\s+(?:on|off)\b)"
 )
+# Docker stops looking for these at the first line that is not one
+DOCKERFILE = re.compile(r"(?:.+\.)?(?:dockerfile|containerfile)(?:\..+)?", re.IGNORECASE)
+DOCKERFILE_DIRECTIVE = re.compile(rb"[ \t]*#[ \t]*(?:syntax|escape|check)[ \t]*=", re.IGNORECASE)
+# What opens every comment in a format with no parser here, by extension or by whole name
+UNPARSED_MARKERS = {
+    **dict.fromkeys((".md", ".markdown"), b"<!--"),
+    **dict.fromkeys((".toml", ".cmake", ".fish", ".awk", ".mk", ".gd"), b"#"),
+    **dict.fromkeys((".gitignore", ".gitattributes", ".dockerignore", "makefile"), b"#"),
+}
+# Rust's `#![attribute]` is not one
+SHEBANG = re.compile(rb"(?:\xef\xbb\xbf)?#!(?!\[)[^\n]*")
+WIDE_MARKS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE, codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
 LINE_MARKER = re.compile(r"//[/!]?|#+|--(?!\[)|;+")
 HUNK = re.compile(rb"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
 
@@ -182,24 +198,9 @@ class Comment:
     column: int
     text: str
     own_line: bool
-    # Above the file's first code
-    header: bool
+    label: str
     # The lines whose change concerns the comment, its own included
     scope: Span
-
-    @property
-    def directive(self) -> bool:
-        return DIRECTIVE.search(self.text) is not None
-
-    @property
-    def label(self) -> str:
-        if self.directive:
-            return "[directive] "
-        if LICENCE.search(self.text):
-            return "[licence] "
-        if self.header and GENERATED.search(self.text):
-            return "[generated] "
-        return ""
 
     def continued_by(self, other: "Comment") -> bool:
         """Whether the two are lines of one run of line comments."""
@@ -211,12 +212,23 @@ class Comment:
             and other.own_line
             and other.column == self.column
             and other.first == self.last + 1
-            and other.directive == self.directive
+            and other.label == self.label
         )
 
     def joined(self, other: "Comment") -> "Comment":
         scope = (min(self.scope[0], other.scope[0]), max(self.scope[1], other.scope[1]))
         return replace(self, last=other.last, text=f"{self.text} {other.text}", scope=scope)
+
+
+def label_of(text: str, header: bool) -> str:
+    """The label of a comment, which is a header when it stands above the file's first code."""
+    if DIRECTIVE.search(text):
+        return "[directive] "
+    if LICENCE.search(text):
+        return "[licence] "
+    if header and GENERATED.search(text):
+        return "[generated] "
+    return ""
 
 
 @dataclass
@@ -244,14 +256,16 @@ class Source:
 
     def comments(self, found: dict[int, Found]) -> list[Comment]:
         comments: list[Comment] = []
-        header, previous_end = True, 0
+        shebang = SHEBANG.match(self.data)
+        header, previous_end = True, shebang.end() if shebang else 0
         for start, one in sorted(found.items()):
+            if shebang and start < shebang.end():
+                continue
             header = header and not self.data[previous_end:start].strip(b"\xef\xbb\xbf \t\r\n")
-            previous_end = one.end
+            # A comment can stand inside a parenthesised docstring
+            previous_end = max(previous_end, one.end)
             text = self.data[start : one.end].decode()
             first, last = self.lines((start, one.end))
-            if first == 1 and text.startswith("#!"):
-                continue
             line_start = self.starts[first - 1]
             own_line = not self.data[line_start:start].strip()
             comment = Comment(
@@ -260,7 +274,7 @@ class Source:
                 column=start - line_start,
                 text=" ".join(text.split()),
                 own_line=own_line,
-                header=header,
+                label=label_of(" ".join(text.split()), header),
                 scope=(1, len(self.starts)) if header else self.scope((first, last), own_line, one),
             )
             if comments and comments[-1].continued_by(comment):
@@ -268,6 +282,56 @@ class Source:
             else:
                 comments.append(comment)
         return comments
+
+    def docstrings(self) -> dict[int, Found]:
+        """Each string that stands alone as a Python statement, with the code that holds it.
+
+        Raises SyntaxError or ValueError when this Python can't parse the file.
+        """
+        if re.search(rb"\r(?!\n)", self.data):
+            raise ValueError("a lone carriage return, which only Python counts as a line's end")
+        text = self.data.decode("utf-8-sig")
+        mark = len(self.data) - len(text.encode())
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            tree = ast.parse(text)
+
+        def span(node: ast.stmt | ast.excepthandler) -> Span:
+            last, column = node.end_lineno or node.lineno, node.end_col_offset or 0
+            start = self.starts[node.lineno - 1] + node.col_offset
+            end = self.starts[last - 1] + column
+            return (
+                start + (mark if node.lineno == 1 else 0),
+                end + (mark if last == 1 else 0),
+            )
+
+        found: dict[int, Found] = {}
+        for owner in ast.walk(tree):
+            for node in ast.iter_child_nodes(owner):
+                match node:
+                    case ast.Expr(value=ast.Constant(value=str())):
+                        start, end = span(node)
+                        scope = (start, end)
+                        if isinstance(owner, ast.Module):
+                            scope = (0, len(self.data))
+                        elif isinstance(owner, ast.stmt | ast.excepthandler):
+                            scope = span(owner)
+                        found[start] = Found(end, {"docstring": scope})
+                    case _:
+                        pass
+        return found
+
+    def dockerfile_directives(self) -> tuple[list[Comment], bytes]:
+        """A Dockerfile's parser directives, and the rest of the file."""
+        directives: list[Comment] = []
+        lines = self.data.removeprefix(codecs.BOM_UTF8).splitlines(keepends=True)
+        for number, line in enumerate(lines, start=1):
+            if not DOCKERFILE_DIRECTIVE.match(line):
+                break
+            text = " ".join(line.decode(errors="replace").split())
+            whole_file = (1, len(self.starts))
+            directives.append(Comment(number, number, 0, text, True, "[directive] ", whole_file))
+        return directives, b"".join(lines[len(directives) :])
 
     def scope(self, own: Span, own_line: bool, found: Found) -> Span:
         first, last = own
@@ -341,6 +405,23 @@ def list_files(root: Path, skips: Skips, *arguments: str) -> list[str]:
     if result.stderr:
         skips.add(root, result.stderr.decode(errors="replace").strip())
     return names(result.stdout)
+
+
+def repository_root() -> Path:
+    """The folder that holds the nearest `.git`, a file in a linked worktree or a submodule.
+
+    Git's own answer follows `core.worktree`, by which a hostile repository could have the files
+    outside it listed.
+    """
+    told = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n"))).resolve()
+    here = Path.cwd()
+    root = next((one for one in (here, *here.parents) if os.path.lexists(one / ".git")), None)
+    if root != told:
+        raise CommentsError(
+            f"git takes {told} as the working tree, but the nearest .git is in {root}: "
+            + "check core.worktree in the repository's configuration, and GIT_WORK_TREE"
+        )
+    return told
 
 
 def names(output: bytes) -> list[str]:
@@ -467,8 +548,14 @@ def language_of(path: Path, data: bytes) -> Language | None:
     return next((language for pattern, language in INTERPRETERS if pattern.match(shebang)), None)
 
 
-def readable(paths: Iterable[Path], skips: Skips) -> list[tuple[Path, Language, Source]]:
-    """The files that have a parser, after reporting each text file that has none."""
+def readable(
+    paths: Iterable[Path], skips: Skips
+) -> tuple[list[tuple[Path, Language, Source]], list[tuple[Path, list[Comment]]]]:
+    """The files that have a parser, and the directives of each Dockerfile, which has none.
+
+    Reports each other text file that may hold a comment.
+    """
+    dockerfiles: list[tuple[Path, list[Comment]]] = []
     sources: list[tuple[Path, Language, Source]] = []
     parser = os.environ.get(GDSCRIPT_VARIABLE, "")
     for path in sorted(paths):
@@ -480,16 +567,27 @@ def readable(paths: Iterable[Path], skips: Skips) -> list[tuple[Path, Language, 
         except OSError as error:
             skips.add(path, error.strerror or "unreadable")
             continue
+        if data.startswith(WIDE_MARKS):
+            skips.add(path, "unsupported encoding: UTF-16 or UTF-32")
+            continue
         if b"\0" in data or not data.strip():
             continue
         language = language_of(path, data)
+        if language is not None and (language.name != "gdscript" or Path(parser).is_file()):
+            sources.append((path, language, Source(data)))
+            continue
+        marker = UNPARSED_MARKERS.get((path.suffix or path.name).lower())
+        if DOCKERFILE.fullmatch(path.name):
+            directives, data = Source(data).dockerfile_directives()
+            dockerfiles.append((path, directives))
+            marker = b"#"
+        if marker is not None and marker not in data:
+            continue
         if language is None:
             skips.add(path, f"no parser for {path.suffix or 'a file with no extension'}")
-        elif language.name == "gdscript" and not Path(parser).is_file():
-            skips.add(path, f"no GDScript parser: {GDSCRIPT_FIX}")
         else:
-            sources.append((path, language, Source(data)))
-    return sources
+            skips.add(path, f"no GDScript parser: {GDSCRIPT_FIX}")
+    return sources, dockerfiles
 
 
 def rules(language: Language) -> list[dict[str, object]]:
@@ -513,13 +611,6 @@ def rules(language: Language) -> list[dict[str, object]]:
         "after": {**comment, "precedes": {"any": after, "stopBy": "end"}},
         "before": {**comment, "follows": {"pattern": code, "not": comment, "stopBy": "end"}},
     }
-    if language.name == "Python":
-        owner = [
-            {"kind": "module", "pattern": code},
-            {"kind": "block", "inside": {"pattern": code}},
-        ]
-        statement = {"kind": "expression_statement", "inside": {"any": owner}}
-        found["docstring"] = {"kind": "string", "inside": statement}
     return [
         {
             "id": f"{language.name}.{name}",
@@ -548,10 +639,8 @@ def scan(
         return []
     program = shutil.which("ast-grep")
     if program is None:
-        script = shlex.quote(sys.argv[0])
-        raise CommentsError(
-            f"ast-grep is not installed: run nix shell nixpkgs#ast-grep -c python3 {script}"
-        )
+        command = ["nix", "shell", "nixpkgs#ast-grep", "-c", "python3", *sys.argv]
+        raise CommentsError(f"ast-grep is not installed: run {shlex.join(command)}")
     languages = {language.name: language for _, language, _ in sources}
     if "Html" in languages:
         # ast-grep parses a page's scripts and styles as these
@@ -579,7 +668,9 @@ def scan(
     log = result.stderr.decode(errors="replace")
     if result.returncode != 0:
         raise CommentsError(f"ast-grep failed: {log.strip()}")
+    unread: set[int] = set()
     for refused in re.finditer(r"entity\|file\|source/(\d+)\.\w+: skipped=(\w+)", log):
+        unread.add(int(refused[1]))
         skips.add(sources[int(refused[1])][0], f"ast-grep refused it: {refused[2]}")
     found: list[dict[int, Found]] = [{} for _ in sources]
     for line in result.stdout.splitlines():
@@ -591,6 +682,15 @@ def scan(
         )
         if captured:
             comment.code[match["ruleId"].split(".")[1]] = offsets(captured)
+    for index, (path, language, source) in enumerate(sources):
+        if language.name == "Python" and index not in unread:
+            try:
+                found[index] |= source.docstrings()
+            except (SyntaxError, ValueError, RecursionError, MemoryError) as error:
+                reason = error.msg if isinstance(error, SyntaxError) else str(error)
+                skips.add(
+                    path, f"its docstrings are not listed, as Python can't parse it: {reason}"
+                )
     return [
         (path, source.comments(matches))
         for (path, _, source), matches in zip(sources, found, strict=True)
@@ -615,9 +715,10 @@ def main() -> int:
         parser.error("--base compares a change: give it or PATHs, not both")
     skips = Skips()
     try:
-        root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n"))).resolve()
+        root = repository_root()
         files = files_under(root, paths, skips) if paths else changed_files(root, base, skips)
-        listed = scan(readable(files, skips), skips)
+        sources, dockerfiles = readable(files, skips)
+        listed = sorted([*dockerfiles, *scan(sources, skips)], key=lambda one: one[0])
     except CommentsError as error:
         print(f"comments.py: {error}", file=sys.stderr)
         return 2
