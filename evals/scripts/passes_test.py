@@ -111,7 +111,10 @@ class RememberedPasses(unittest.TestCase):
         repo = repo or self.repo
         command = ["python3", repo / "evals/scripts/self_test.py", *flags, fixture or repo / ONE]
         return subprocess.run(
-            command, env={**os.environ, "PATH": SHELL_PATH, **(env or {})}, capture_output=True, text=True
+            command,
+            env={**os.environ, "PATH": SHELL_PATH, **(env or {})},
+            capture_output=True,
+            text=True,
         )
 
     def assert_passes(self, env: dict[str, str] | None = None) -> None:
