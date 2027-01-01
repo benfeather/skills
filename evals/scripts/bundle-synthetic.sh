@@ -13,6 +13,7 @@ trap 'rm -rf "$work"' EXIT
 
 # No git variable or setting of the caller's may change the id
 unset "${!GIT_@}"
+export GIT_NO_REPLACE_OBJECTS=1 # a replace ref in this checkout would change the result too
 export GIT_AUTHOR_NAME=evals GIT_AUTHOR_EMAIL=evals@example.invalid
 export GIT_COMMITTER_NAME=evals GIT_COMMITTER_EMAIL=evals@example.invalid
 export GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'

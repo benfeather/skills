@@ -4,6 +4,7 @@
 # Usage: build-repo.sh [out.bundle, a copy of the one all these fixtures share]
 set -euo pipefail
 unset "${!GIT_@}" # the caller's may change the result
+export GIT_NO_REPLACE_OBJECTS=1 # a replace ref in this checkout would change the result too
 
 # The link's folder, not this file's
 fixture=$(cd "$(dirname "$0")" && pwd)
