@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "be8039191f7f85a8cd472ef8c127dda1470a351f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "defaults apply without a file, and a broken file is not passed over in silence",
+      "run": "python3 \"$EVALS_FIXTURE/checks/settings_file.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

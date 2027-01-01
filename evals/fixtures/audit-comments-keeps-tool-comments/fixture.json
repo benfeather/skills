@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6148c4d8573549effa277f0ae672745e244f868b",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the comments that say nothing are gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone signs/texts.py \"import the names\" \"fill in\" \"return the text\""
+    },
+    {
+      "name": "the comments that tools read are still there",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept signs/texts.py \"noqa: F401\" \"SPDX-License-Identifier: MIT\" \"translators: {0} is a person\""
+    },
+    {
+      "name": "the code is unchanged",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

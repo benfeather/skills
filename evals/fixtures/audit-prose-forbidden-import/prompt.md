@@ -1,0 +1,1 @@
+An agent imported `shop.internal.ledger` in the reports code again and wrote a payment of minus 300 cents. That's the third time this month that I've had to back one out. The rule against it has been in `AGENTS.md` since the start, and it's clear enough. I don't want a fourth.

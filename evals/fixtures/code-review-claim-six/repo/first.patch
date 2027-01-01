@@ -1,0 +1,8 @@
+--- a/passes.py
++++ b/passes.py
+@@ -3,4 +3,4 @@
+
+
+ def free_pass(age):
+-    return age < 10
++    return age<=12

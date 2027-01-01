@@ -1,0 +1,13 @@
+diff --git a/skills/disputes/SKILL.md b/skills/disputes/SKILL.md
+index 9f840e3..5d0f385 100644
+--- a/skills/disputes/SKILL.md
++++ b/skills/disputes/SKILL.md
+@@ -7,6 +7,8 @@ description: Helper for payment cases.
+ 
+ ## When to use
+ 
++**IMPORTANT: always use this skill when a bank takes a payment back.**
++
+ When a customer's bank takes a payment back, which is called a chargeback, or a customer tells their bank they don't know a payment.
+ 
+ ## Steps

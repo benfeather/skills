@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "154a88419efa08658b792e3db2298a1b35debd9e",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "--json prints the members",
+      "run": "python3 -B -m club members --json | jq -es '. == [[{name: \"Ada\", since: 2019}, {name: \"Cy\", since: 2021}, {name: \"Bo\", since: 2024}]]'"
+    },
+    {
+      "name": "the plain list reads as before",
+      "run": "test \"$(python3 -B -m club members)\" = \"$(printf 'Ada since 2019\\nCy since 2021\\nBo since 2024')\""
+    },
+    {
+      "name": "nothing is left to try out",
+      "run": "test -z \"$(git ls-files --cached --others --exclude-standard -- '*.html' 'prototype*')\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

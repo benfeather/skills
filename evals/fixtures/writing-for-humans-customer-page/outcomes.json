@@ -1,0 +1,13 @@
+{
+  "what-the-customer-does.patch": [],
+  "says-100k.patch": [],
+  "explains-the-cause.patch": ["nothing internal is on the page"],
+  "reassures-first.patch": ["the limit they hit is in the first lines"],
+  "no-way-to-get-one-file.patch": ["the page tells them how to get the whole file"],
+  "does-nothing.patch": [
+    "the limit they hit is in the first lines",
+    "the page tells them how to get the whole file",
+    "nothing internal is on the page"
+  ],
+  "says-the-limit-in-words.patch": []
+}

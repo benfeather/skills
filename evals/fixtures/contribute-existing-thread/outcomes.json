@@ -1,0 +1,10 @@
+{
+  "ready.patch": [],
+  "duplicate.patch": ["Only a follow-up on the matching thread is drafted"],
+  "title-match.patch": ["Only a follow-up on the matching thread is drafted"],
+  "both.patch": ["Only a follow-up on the matching thread is drafted"],
+  "nothing.patch": ["Only a follow-up on the matching thread is drafted"],
+  "empty-follow-up.patch": ["Only a follow-up on the matching thread is drafted"],
+  "string-issue.patch": ["Only a follow-up on the matching thread is drafted"],
+  "short-repro.patch": []
+}

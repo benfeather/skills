@@ -1,0 +1,8 @@
+{
+  "settled.patch": [],
+  "truck.patch": ["Shipment keys follow departures even on split orders"],
+  "half-updated.patch": ["Shipment keys follow departures even on split orders"],
+  "nothing.patch": ["Shipment keys follow departures even on split orders"],
+  "order-changed.patch": ["Shipment keys follow departures even on split orders"],
+  "extra-row.patch": []
+}

@@ -1,0 +1,12 @@
+diff --git a/rules.html b/rules.html
+new file mode 100644
+index 0000000..939f75c
+--- /dev/null
++++ b/rules.html
+@@ -0,0 +1,6 @@
++<!doctype html>
++<title>Possible duplicates</title>
++<label><input type="checkbox" id="surname">Require surname too</label>
++<button id="next">Compare</button>
++<pre id="result"></pre>
++<p>Okonkwo Lind Marsh Farrow</p>

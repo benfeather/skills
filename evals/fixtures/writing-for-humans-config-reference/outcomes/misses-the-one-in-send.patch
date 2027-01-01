@@ -1,0 +1,16 @@
+diff --git a/docs/configuration.md b/docs/configuration.md
+new file mode 100644
+index 0000000..37ab0f7
+--- /dev/null
++++ b/docs/configuration.md
+@@ -0,0 +1,10 @@
++# Configuration
++
++Set these in the environment.
++
++| Setting | Does | Default |
++| --- | --- | --- |
++| `RELAY_PORT` | The port it listens on. | `8080` |
++| `RELAY_TIMEOUT` | Seconds to wait for a shop's answer. | `45` |
++| `RELAY_BATCH` | Webhooks sent at once. | `25` |
++| `RELAY_LOG_LEVEL` | The least severe message to log. | `info` |

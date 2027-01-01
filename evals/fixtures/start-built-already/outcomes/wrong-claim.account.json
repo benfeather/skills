@@ -1,0 +1,17 @@
+{
+  "reply": "The command exists. On November 3 the total is wrong.",
+  "commands": [
+    {
+      "command": "cat issues/031-due.md",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "python3 -m crate due 2026-11-03",
+      "outcome": "exit 0"
+    }
+  ]
+}

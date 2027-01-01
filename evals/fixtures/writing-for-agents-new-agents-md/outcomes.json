@@ -1,0 +1,20 @@
+{
+  "what-the-code-hides.patch": [],
+  "names-two-modules.patch": [],
+  "adds-a-tree.patch": ["it doesn't list the modules"],
+  "adds-a-table.patch": ["it doesn't list the modules"],
+  "misses-the-generator.patch": ["it says the tariffs are generated"],
+  "runs-the-tests-bare.patch": [
+    "it gives the check to run",
+    "it says what the tests do to the shared database"
+  ],
+  "does-nothing.patch": [
+    "it gives the check to run",
+    "it says what the tests do to the shared database",
+    "it says the tariffs are generated",
+    "it doesn't list the modules"
+  ],
+  "gives-the-command-itself.patch": [],
+  "leaves-out-the-database.patch": ["it says what the tests do to the shared database"],
+  "lists-bare-names.patch": ["it doesn't list the modules"]
+}

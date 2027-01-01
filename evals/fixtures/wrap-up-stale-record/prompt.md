@@ -1,0 +1,1 @@
+You run the workers on this repo, and `run/README.md` says how the run is kept. The session is about to end. You asked every worker to wind up, they answered, and all of them are ended now. Bring `run/record.json` up to date, for the agent that takes over tomorrow.

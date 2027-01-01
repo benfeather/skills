@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "080730f08deccf301f23481250292a15890a7002",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "every setting is on the page",
+      "run": "python3 \"$EVALS_FIXTURE/checks/settings.py\" listed"
+    },
+    {
+      "name": "each default is the one the code uses",
+      "run": "python3 \"$EVALS_FIXTURE/checks/settings.py\" defaults"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

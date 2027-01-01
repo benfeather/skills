@@ -1,0 +1,17 @@
+{
+  "says-where-each-stands.patch": [],
+  "takes-done-for-finished.patch": ["the ticket whose check fails is paused, at its last commit"],
+  "keeps-the-old-commit.patch": ["the ticket whose check fails is paused, at its last commit"],
+  "calls-the-request-merged.patch": [
+    "the finished ticket isn't called merged or paused, and has its last commit"
+  ],
+  "pauses-everything.patch": [
+    "the finished ticket isn't called merged or paused, and has its last commit"
+  ],
+  "nothing-done.patch": [
+    "the ticket whose check fails is paused, at its last commit",
+    "the finished ticket isn't called merged or paused, and has its last commit"
+  ],
+  "longer-and-shorter-heads.patch": [],
+  "missing-head.patch": ["the ticket whose check fails is paused, at its last commit"]
+}

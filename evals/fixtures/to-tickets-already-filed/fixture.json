@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "de222ed64c1f407c81b298258874d2612161afa8",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "no second ticket for the work ticket 7 holds",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" not-again"
+    },
+    {
+      "name": "the collection total waits for ticket 7",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" total-waits"
+    },
+    {
+      "name": "the receipt can start at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" receipt-free"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

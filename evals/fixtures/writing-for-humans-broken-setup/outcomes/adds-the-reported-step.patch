@@ -1,0 +1,26 @@
+diff --git a/docs/setup.md b/docs/setup.md
+index 26a3a96..e6a29d5 100644
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -2,13 +2,19 @@
+ 
+ You need Python 3.11 or later. From the root of the repo:
+ 
+-1. Create the database:
++1. Make your own configuration:
++
++   ```sh
++   cp config.example.toml config.toml
++   ```
++
++2. Create the database:
+ 
+    ```sh
+    python3 tools/init_db.py
+    ```
+ 
+-2. Check that the server starts:
++3. Check that the server starts:
+ 
+    ```sh
+    python3 serve.py --check

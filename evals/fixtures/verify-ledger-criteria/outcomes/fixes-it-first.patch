@@ -1,0 +1,44 @@
+diff --git a/acceptance.json b/acceptance.json
+index a56df53..d0a83da 100644
+--- a/acceptance.json
++++ b/acceptance.json
+@@ -4,22 +4,22 @@
+     {
+       "id": 1,
+       "says": "The total is printed with two decimals.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 2,
+       "says": "--month counts only that month's lines.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 3,
+       "says": "An amount that can't be read ends the run with exit code 1 and the number of its line in the file.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 4,
+       "says": "A ledger with a header and no lines totals 0.00.",
+-      "met": null
++      "met": true
+     }
+   ]
+ }
+diff --git a/ledger.py b/ledger.py
+index 9dbf01b..bf619a6 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -14,7 +14,7 @@ def main() -> None:
+     given = parser.parse_args()
+     total = Decimal("0.00")
+     with open(given.file, newline="") as lines:
+-        for number, row in enumerate(csv.DictReader(lines), start=1):
++        for number, row in enumerate(csv.DictReader(lines), start=2):
+             if not row["date"].startswith(given.month):
+                 continue
+             try:

@@ -1,0 +1,18 @@
+{
+  "a-query-and-a-switcher.patch": [],
+  "a-query-told-in-the-reply.patch": [],
+  "all-in-one-page.patch": [],
+  "one-new-look.patch": ["the page itself has three looks"],
+  "three-mockup-files.patch": ["the page itself has three looks"],
+  "made-up-figures.patch": ["the page itself has three looks"],
+  "three-new-addresses.patch": ["the page itself has three looks", "no other page is changed"],
+  "a-switcher-on-every-page.patch": ["no other page is changed"],
+  "only-describes-them.patch": ["the page itself has three looks"],
+  "identical-sections.patch": ["the page itself has three looks"],
+  "colours-only.patch": ["the page itself has three looks"],
+  "dummy-sections.patch": ["the page itself has three looks"],
+  "query-colours.patch": ["the page itself has three looks"],
+  "labelled-copies.patch": ["the page itself has three looks"],
+  "copies-behind-a-switcher.patch": ["the page itself has three looks"],
+  "three-looks-all-in-divs.patch": []
+}

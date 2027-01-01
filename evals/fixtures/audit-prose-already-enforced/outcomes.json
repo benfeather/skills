@@ -1,0 +1,13 @@
+{
+  "keeps-what-isnt-covered.patch": [],
+  "narrows-the-copyright-rule.patch": [],
+  "widens-the-lint.patch": [],
+  "takes-the-copyright-rule-out.patch": [
+    "the rule it enforces in only one folder still holds in both"
+  ],
+  "takes-the-cents-rule-out.patch": ["the rule it doesn't enforce is still there"],
+  "does-nothing.patch": ["the rules the gate enforces are gone"],
+  "says-what-the-check-refuses.patch": [],
+  "uses-except-as-a-word.patch": [],
+  "shortens-the-rules.patch": ["the rules the gate enforces are gone"]
+}

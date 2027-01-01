@@ -1,0 +1,15 @@
+diff --git a/help/index.md b/help/index.md
+index 5a4ca22..1ccb5fc 100644
+--- a/help/index.md
++++ b/help/index.md
+@@ -1,7 +1,7 @@
+ # Help
+ 
+-Orders sent before 14:00 leave the same day.
++**Is your order late?** Write to support@market.example.
+ 
+-Write to help@market.example if yours is late. We answer within one working day.
++## Delivery
+ 
+-- [Late parcels](late-parcels.md)
++Orders sent before 14:00 leave the same day.

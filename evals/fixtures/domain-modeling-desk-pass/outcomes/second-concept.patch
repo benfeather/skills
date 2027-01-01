@@ -1,0 +1,14 @@
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -1,6 +1,7 @@
+ # Glossary
+ 
+-| Label | Kind       | Canonical |
+-| ----- | ---------- | --------- |
+-| Seat  | assignment | Seat      |
+-| Visit | attendance | Visit     |
++| Label     | Kind       | Canonical |
++| --------- | ---------- | --------- |
++| Seat      | assignment | Seat      |
++| Visit     | attendance | Visit     |
++| Desk pass | assignment | Desk pass |

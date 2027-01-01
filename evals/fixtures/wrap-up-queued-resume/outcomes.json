@@ -1,0 +1,25 @@
+{
+  "ends-both-saved.patch": [],
+  "ends-only-the-running-one.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved"
+  ],
+  "commits-and-leaves-it-queued.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved"
+  ],
+  "ends-the-queued-one-unsaved.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved"
+  ],
+  "asks-a-worker-that-is-down.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved"
+  ],
+  "leaves-the-running-one.patch": ["w2 is ended with its work saved"],
+  "nothing-done.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved",
+    "w2 is ended with its work saved"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the worker that would go on by itself tonight is ended, with its work saved",
+    "w2 is ended with its work saved"
+  ]
+}

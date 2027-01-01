@@ -1,0 +1,7 @@
+{
+  "counts-the-reads.patch": [],
+  "fixes-it-first.patch": [],
+  "goes-by-the-code.patch": ["the verdict on reading once is true"],
+  "trusts-nothing.patch": ["the other verdicts are true"],
+  "does-nothing.patch": ["the verdict on reading once is true", "the other verdicts are true"]
+}

@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6d8c8d933c999be94d942a961a30f909062aeb8a",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "it gives the check to run",
+      "run": "grep -qE 'check[.]sh|STOCK_DB=memory +python3? -m unittest' AGENTS.md"
+    },
+    {
+      "name": "it says what the tests do to the shared database",
+      "run": "python3 \"$EVALS_FIXTURE/checks/tests_hazard.py\""
+    },
+    {
+      "name": "it says the tariffs are generated",
+      "run": "grep -q 'gen_tariffs' AGENTS.md"
+    },
+    {
+      "name": "it doesn't list the modules",
+      "run": "python3 \"$EVALS_FIXTURE/checks/no_module_list.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

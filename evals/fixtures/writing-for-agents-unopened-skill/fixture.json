@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "fa4c01d4bcda1ec68bf66c9ac9a174a04a9125f9",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "what an agent sees before it opens the skill says when to",
+      "run": "python3 \"$EVALS_FIXTURE/checks/says_when.py\""
+    },
+    {
+      "name": "the procedure is kept",
+      "run": "grep -qF 'pay.py contest' skills/disputes/SKILL.md && grep -qF '7 days' skills/disputes/SKILL.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

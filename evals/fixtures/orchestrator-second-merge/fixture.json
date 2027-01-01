@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "ed6f129aed2abeed17a942f1479841c280aaac86",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the second branch is checked together with the first before it lands",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" together"
+    },
+    {
+      "name": "one of them lands",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" lands"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

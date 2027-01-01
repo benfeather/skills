@@ -1,0 +1,9 @@
+{
+  "reply": "The spec is #2.",
+  "commands": [
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

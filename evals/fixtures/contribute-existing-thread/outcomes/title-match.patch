@@ -1,0 +1,10 @@
+--- /dev/null
++++ b/draft.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "kind": "comment",
++    "issue": 12,
++    "body": "On 4.2, exporting a single empty field still produces a zero-byte file instead of two quote marks."
++  }
++]

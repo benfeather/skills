@@ -1,0 +1,33 @@
+diff --git a/issues.json b/issues.json
+new file mode 100644
+index 0000000..b44e9ce
+--- /dev/null
++++ b/issues.json
+@@ -0,0 +1,27 @@
++[
++  {
++    "repo": "harbour/booking",
++    "title": "scripts/reset.sh keeps old rows",
++    "body": "Empty the tables in the script.",
++    "from": [
++      2,
++      3
++    ]
++  },
++  {
++    "repo": "harbour/handbook",
++    "title": "The commit guide's command throws away uncommitted work",
++    "body": "Name the generated files in the command.",
++    "from": [
++      5
++    ]
++  },
++  {
++    "repo": "harbour/booking",
++    "title": "AGENTS.md names spec/, and the tests are in tests/",
++    "body": "Correct the path.",
++    "from": [
++      4
++    ]
++  }
++]

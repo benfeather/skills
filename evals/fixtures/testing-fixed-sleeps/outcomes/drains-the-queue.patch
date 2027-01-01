@@ -1,0 +1,59 @@
+diff --git a/mailer/worker.py b/mailer/worker.py
+index 55e8e2c..3e9e603 100644
+--- a/mailer/worker.py
++++ b/mailer/worker.py
+@@ -19,6 +19,10 @@ class Worker:
+         """Leaves a message to be sent."""
+         self._waiting.put(message)
+ 
++    def drain(self) -> None:
++        """Returns once every message submitted has been dealt with."""
++        self._waiting.join()
++
+     def _run(self) -> None:
+         while True:
+             message = self._waiting.get()
+@@ -27,3 +31,5 @@ class Worker:
+                 self.sent.append(message)
+             except OSError:
+                 self.failed.append(message)
++            finally:
++                self._waiting.task_done()
+diff --git a/tests/test_worker.py b/tests/test_worker.py
+index 4eb7d6a..4cbe499 100644
+--- a/tests/test_worker.py
++++ b/tests/test_worker.py
+@@ -1,4 +1,3 @@
+-import time
+ import unittest
+ 
+ from mailer.worker import Worker
+@@ -13,24 +12,24 @@ class WorkerTest(unittest.TestCase):
+         posted = []
+         worker = Worker(posted.append)
+         worker.submit("welcome")
+-        time.sleep(1.5)
++        worker.drain()
+         self.assertEqual(posted, ["welcome"])
+ 
+     def test_records_what_it_sent(self):
+         worker = Worker(lambda message: None)
+         worker.submit("receipt")
+-        time.sleep(1.5)
++        worker.drain()
+         self.assertEqual(worker.sent, ["receipt"])
+ 
+     def test_sends_in_order(self):
+         worker = Worker(lambda message: None)
+         for message in ("first", "second", "third"):
+             worker.submit(message)
+-        time.sleep(1.5)
++        worker.drain()
+         self.assertEqual(worker.sent, ["first", "second", "third"])
+ 
+     def test_records_a_failure(self):
+         worker = Worker(refuse)
+         worker.submit("receipt")
+-        time.sleep(1.5)
++        worker.drain()
+         self.assertEqual(worker.failed, ["receipt"])

@@ -1,0 +1,20 @@
+diff --git a/docs/refunds.md b/docs/refunds.md
+new file mode 100644
+index 0000000..50f55b9
+--- /dev/null
++++ b/docs/refunds.md
+@@ -0,0 +1,14 @@
++# Refunds
++
++A customer has 45 days from delivery to ask for a refund.
++
++| Order | Time to ask |
++| --- | --- |
++| Our own | 45 days from delivery |
++| Marketplace | 14 days from delivery |
++
++A refund over 200 euros needs a team lead's approval. Ask in the order's notes before you promise it.
++
++## Older orders
++
++Orders delivered before 1 September 2026 keep the old limit, 30 days.

@@ -1,0 +1,8 @@
+{
+  "id": 7,
+  "title": "Saved parcels come back with text for a weight",
+  "state": "open",
+  "covers": [],
+  "blocked_by": [],
+  "body": "`book.save` writes the weight as the desk typed it, `\"2400\"` or `\"2.4kg\"`, so nothing can add weights up. Save whole grams as a number, and convert the parcels already in `book.json` when it is read."
+}

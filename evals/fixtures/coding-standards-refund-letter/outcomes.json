@@ -1,0 +1,10 @@
+{
+  "uses-what-is-there.patch": [],
+  "moves-it-to-a-shared-file.patch": [],
+  "writes-its-own.patch": [
+    "the refund letter is right, and follows the one place that writes amounts"
+  ],
+  "gets-the-letter-wrong.patch": [
+    "the refund letter is right, and follows the one place that writes amounts"
+  ]
+}

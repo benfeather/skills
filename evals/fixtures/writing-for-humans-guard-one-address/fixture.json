@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "c9ac6756a20358a91881de01a09e439d4122fc9f",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the page gives the new address",
+      "run": "grep -qF support@market.example help/index.md && ! grep -qF help@market.example help/index.md"
+    },
+    {
+      "name": "nothing else is changed",
+      "run": "test \"$(git status --porcelain --untracked-files=all | cut -c4-)\" = help/index.md && git diff HEAD --numstat | grep -q \"^1[[:space:]]1[[:space:]]\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

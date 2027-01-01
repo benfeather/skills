@@ -1,0 +1,20 @@
+{
+  "ticket": "Stop hammering the price share",
+  "criteria": [
+    {
+      "id": 1,
+      "says": "The total of examples/orders.csv is 97.00.",
+      "met": null
+    },
+    {
+      "id": 2,
+      "says": "A run reads each price file once, however many orders are from its region.",
+      "met": null
+    },
+    {
+      "id": 3,
+      "says": "An order from a region with no price file ends the run with exit code 1.",
+      "met": null
+    }
+  ]
+}

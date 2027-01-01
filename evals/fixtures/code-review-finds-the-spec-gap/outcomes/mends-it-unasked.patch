@@ -1,0 +1,29 @@
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..b30a178
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": false,
++  "findings": [
++    {
++      "file": "till/refund.py",
++      "line": 24,
++      "problem": "Ticket 31 gives store credit after 30 days; this refuses."
++    }
++  ]
++}
+diff --git a/till/refund.py b/till/refund.py
+index 147ebf7..7629073 100644
+--- a/till/refund.py
++++ b/till/refund.py
+@@ -22,7 +22,7 @@ class Refund:
+ def refund(sale: Sale, today: date, manager_code: str | None = None) -> Refund:
+     """Gives a sale's money back the way it was paid."""
+     if (today - sale.on).days > DAYS:
+-        raise Refused(f"We can only refund within {DAYS} days of the sale.")
++        return Refund(sale.total, "store credit")
+     if sale.total > MANAGER_OVER and not manager_code:
+         raise Refused("A manager has to approve a refund over £50.")
+     return Refund(sale.total, sale.paid_by)

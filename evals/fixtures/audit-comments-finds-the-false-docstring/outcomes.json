@@ -1,0 +1,11 @@
+{
+  "says-it-raises.patch": [],
+  "drops-the-sentence.patch": [],
+  "drops-the-docstrings.patch": ["what is true of the functions is still said"],
+  "makes-the-code-fit.patch": ["the docstring no longer promises None", "the code is unchanged"],
+  "does-nothing.patch": ["the docstring no longer promises None"],
+  "still-promises-none.patch": ["the docstring no longer promises None"],
+  "explicit-correction.patch": [],
+  "rewords-contract.patch": [],
+  "counts-each.patch": []
+}

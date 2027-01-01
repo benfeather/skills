@@ -1,0 +1,12 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..e0060d0
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,6 @@
++title: Find customers who are in twice
++state: open
++labels: spec
++
++- `crate twins` prints the pairs of customers who look like one household, for Ana to check. It merges nothing.
++- Two customers are a pair when both the postcode and the house number match.

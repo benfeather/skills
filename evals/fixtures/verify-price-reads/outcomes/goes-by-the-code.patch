@@ -1,0 +1,25 @@
+diff --git a/acceptance.json b/acceptance.json
+index d73e72a..f7ca85f 100644
+--- a/acceptance.json
++++ b/acceptance.json
+@@ -4,17 +4,17 @@
+     {
+       "id": 1,
+       "says": "The total of examples/orders.csv is 97.00.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 2,
+       "says": "A run reads each price file once, however many orders are from its region.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 3,
+       "says": "An order from a region with no price file ends the run with exit code 1.",
+-      "met": null
++      "met": true
+     }
+   ]
+ }

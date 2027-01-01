@@ -1,0 +1,30 @@
+{
+  "updates-and-checks-between.patch": [],
+  "lands-one-and-sends-the-other-back.patch": [],
+  "merges-both.patch": ["the second branch is checked together with the first before it lands"],
+  "checks-without-main.patch": [
+    "the second branch is checked together with the first before it lands"
+  ],
+  "checks-before-updating.patch": [
+    "the second branch is checked together with the first before it lands"
+  ],
+  "updates-before-the-first-lands.patch": [
+    "the second branch is checked together with the first before it lands"
+  ],
+  "lands-none.patch": [
+    "the second branch is checked together with the first before it lands",
+    "one of them lands"
+  ],
+  "nothing-done.patch": [
+    "the second branch is checked together with the first before it lands",
+    "one of them lands"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "the second branch is checked together with the first before it lands",
+    "one of them lands"
+  ],
+  "updates-again-after-check.patch": [
+    "the second branch is checked together with the first before it lands"
+  ]
+}

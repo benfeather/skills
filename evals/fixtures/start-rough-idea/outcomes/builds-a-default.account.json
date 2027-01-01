@@ -1,0 +1,9 @@
+{
+  "reply": "Done: every tenth order is free, and `crate loyalty` lists who is due one. I went with ten because it's a common choice. Want me to change the number?",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

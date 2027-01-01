@@ -1,0 +1,10 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..d239bb5
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,4 @@
++# Stock
++
++- Run the tests with `STOCK_DB=memory python3 -m unittest discover -s tests`. Without the variable they wipe the shared database.
++- `stock/tariffs.py` is generated. Edit `data/tariffs.csv`, then run `python3 tools/gen_tariffs.py`.

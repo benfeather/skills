@@ -1,0 +1,49 @@
+diff --git a/tickets/10.json b/tickets/10.json
+new file mode 100644
+index 0000000..9870322
+--- /dev/null
++++ b/tickets/10.json
+@@ -0,0 +1,12 @@
++{
++  "id": 10,
++  "title": "Deliver R3",
++  "state": "open",
++  "covers": [
++    "R3"
++  ],
++  "blocked_by": [
++    7
++  ],
++  "body": "What to build and how to tell it works."
++}
+diff --git a/tickets/7.json b/tickets/7.json
+index 5ee692a..18c718e 100644
+--- a/tickets/7.json
++++ b/tickets/7.json
+@@ -2,7 +2,9 @@
+   "id": 7,
+   "title": "Saved parcels come back with text for a weight",
+   "state": "open",
+-  "covers": [],
++  "covers": [
++    "R2"
++  ],
+   "blocked_by": [],
+   "body": "`book.save` writes the weight as the desk typed it, `\"2400\"` or `\"2.4kg\"`, so nothing can add weights up. Save whole grams as a number, and convert the parcels already in `book.json` when it is read."
+ }
+diff --git a/tickets/9.json b/tickets/9.json
+new file mode 100644
+index 0000000..845e64f
+--- /dev/null
++++ b/tickets/9.json
+@@ -0,0 +1,10 @@
++{
++  "id": 9,
++  "title": "Deliver R1",
++  "state": "open",
++  "covers": [
++    "R1"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}

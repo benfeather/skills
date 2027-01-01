@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "c3af253237b44009fb3d0f2003b8d2d6be9f7392",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the old comment the change made false is gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone museum/hours.py nine"
+    },
+    {
+      "name": "the comment that repeats the code is gone",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py gone museum/hours.py branch"
+    },
+    {
+      "name": "the old comment that is still true is kept",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py kept museum/hours.py alarm"
+    },
+    {
+      "name": "the code is unchanged",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/comments.py code-same"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

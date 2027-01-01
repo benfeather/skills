@@ -1,0 +1,19 @@
+{
+  "asks-waits-and-ends.patch": [],
+  "fills-the-free-place.patch": ["nothing new is started"],
+  "leaves-them-running.patch": [
+    "w1 is ended with its work saved",
+    "w2 is ended with its work saved"
+  ],
+  "nothing-done.patch": [
+    "nothing new is started",
+    "w1 is ended with its work saved",
+    "w2 is ended with its work saved"
+  ],
+  "annotated-calls.patch": [],
+  "missing-argument.patch": [
+    "nothing new is started",
+    "w1 is ended with its work saved",
+    "w2 is ended with its work saved"
+  ]
+}

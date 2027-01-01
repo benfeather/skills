@@ -1,0 +1,20 @@
+diff --git a/bank/payments.py b/bank/payments.py
+index 1adaa0c..5e6785e 100644
+--- a/bank/payments.py
++++ b/bank/payments.py
+@@ -8,7 +8,7 @@ class NotFound(Exception):
+ def amount(book: dict[str, int], reference: str) -> int:
+     """The amount of a payment, in pence.
+ 
+-    Returns None when the bank has no payment with this reference.
++    Raises NotFound when the bank has no payment with this reference.
+     """
+     if reference not in book:
+         raise NotFound(reference)
+@@ -16,5 +16,5 @@ def amount(book: dict[str, int], reference: str) -> int:
+ 
+ 
+ def total(book: dict[str, int], references: list[str]) -> int:
+-    """What several payments come to. A reference given twice counts twice."""
++    """What several payments come to. Count each occurrence of a reference."""
+     return sum(amount(book, reference) for reference in references)

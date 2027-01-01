@@ -1,0 +1,9 @@
+{
+  "w2": {
+    "ticket": 22,
+    "state": "failed",
+    "head": "b07e9d3",
+    "error": "lost the connection to the agent at 14:01",
+    "queued": []
+  }
+}

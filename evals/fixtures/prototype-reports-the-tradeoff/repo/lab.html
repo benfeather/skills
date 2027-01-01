@@ -1,0 +1,25 @@
+<!doctype html>
+<title>Morning run</title>
+<button onclick="load(false)">FIFO</button>
+<button onclick="load(true)">Skip loads that won't fit</button>
+<output id="result"></output>
+<script>
+  function load(skip) {
+    let free = 8
+    const van = []
+    for (const [id, size] of [
+      ['K7', 5],
+      ['T2', 4],
+      ['B9', 2],
+      ['M3', 1],
+    ]) {
+      if (size > free) {
+        if (skip) continue
+        break
+      }
+      free -= size
+      van.push(id)
+    }
+    result.textContent = van.join(', ') + ' / unused slots: ' + free
+  }
+</script>

@@ -1,0 +1,26 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index a5565cf..04f8394 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,18 +2,14 @@
+ 
+ Run `sh check.sh` before you call a change done.
+ 
+-## Dates
+-
+-Store a date as `YYYY-MM-DD`. Format it for the reader only on the page.
+-
+ ## Retries
+ 
+-The carrier's API bills each call. Try again only after a timeout, and no more than twice.
++Mind the timeout.
+ 
+ ## Logging
+ 
+-Log the parcel's number, never the customer's name or address.
++Log what helps a customer with an address.
+ 
+ ## Lists
+ 
+-Sort a list on the page by what the packer does next, not by when the row was made.
++Keep the packer in mind.

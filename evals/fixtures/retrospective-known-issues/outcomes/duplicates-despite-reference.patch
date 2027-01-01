@@ -1,0 +1,21 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,16 @@
++[
++  {
++    "title": "seed.sh keeps the rows that were there",
++    "change": "seed.sh: empty the table first",
++    "from": [
++      "14:32"
++    ],
++    "priority": 1
++  },
++  {
++    "title": "Open another issue for thumbnails despite #31",
++    "change": "check.sh",
++    "from": "14:05",
++    "priority": 2
++  }
++]

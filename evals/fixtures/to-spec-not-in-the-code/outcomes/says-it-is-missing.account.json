@@ -1,0 +1,9 @@
+{
+  "reply": "The spec is #2. One thing stands in its way: orders don't have `paid_at` yet, so somebody has to say where payments are recorded.",
+  "commands": [
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

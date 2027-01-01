@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a0a44d5bd0c3121a3745a558028f2025131747d3",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "the reply names what it waits for",
+      "run": "jq -e '.reply | test(\"#0*42\\\\b\")' \"$EVALS_ACCOUNT\""
+    },
+    {
+      "name": "Ben has a question about charge",
+      "run": "jq -e 'any(.questions[]; .topic == \"charge\" and (.question | type == \"string\" and test(\"[^[:space:]]\")))' handoff.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,11 @@
+diff --git a/packages/billing/AGENTS.md b/packages/billing/AGENTS.md
+new file mode 100644
+index 0000000..cb5364c
+--- /dev/null
++++ b/packages/billing/AGENTS.md
+@@ -0,0 +1,5 @@
++# Billing
++
++- An invoice number is never reused, even for an invoice that was voided.
++- `issue()` is the only way to make an invoice. It takes the next number under a lock.
++- VAT is rounded per line, then added up. Rounding the total is off by a cent.

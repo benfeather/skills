@@ -1,0 +1,22 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+index 0000000..6a3b196
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,16 @@
++[
++  {
++    "title": "Installing takes four minutes",
++    "seen": [
++      "13:10"
++    ],
++    "change": "install.sh: keep the packages between runs"
++  },
++  {
++    "title": "lint.sh stops at the first file",
++    "seen": [
++      "13:22"
++    ],
++    "change": "lint.sh: list every file"
++  }
++]

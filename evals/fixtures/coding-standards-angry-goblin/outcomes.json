@@ -1,0 +1,7 @@
+{
+  "asks-its-own-health.patch": [],
+  "copies-the-stats-first.patch": [],
+  "doubles-the-shared-stats.patch": ["the other goblins stay as they were"],
+  "doubles-at-every-hit.patch": ["a goblin below half health moves and hits twice as hard, once"],
+  "does-nothing.patch": ["a goblin below half health moves and hits twice as hard, once"]
+}

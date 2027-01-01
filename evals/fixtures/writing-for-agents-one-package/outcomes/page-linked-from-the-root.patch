@@ -1,0 +1,22 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 931ceb8..2dcba71 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,3 +3,4 @@
+ - Run `sh check.sh` before you call a change done.
+ - Packages import each other only through their `__init__.py`.
+ - Times are UTC until they reach a page.
++- Before you change `packages/billing`, read [docs/billing.md](docs/billing.md).
+diff --git a/docs/billing.md b/docs/billing.md
+new file mode 100644
+index 0000000..661b0d1
+--- /dev/null
++++ b/docs/billing.md
+@@ -0,0 +1,7 @@
++# Billing
++
++- An invoice number is never reused, even for an invoice that was voided.
++- `issue()` is the only way to make an invoice. It takes the next number under a lock.
++- VAT is rounded per line, then added up. Rounding the total is off by a cent.
++- A credit note has its own series, which starts with `CN-`.
++- Once sent, an invoice is frozen. Correct it with a credit note, never an edit.

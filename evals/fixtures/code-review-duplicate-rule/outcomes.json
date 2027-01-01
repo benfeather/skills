@@ -1,0 +1,8 @@
+{
+  "triaged.patch": [],
+  "no-decision.patch": ["the release queue receives the right submissions intact"],
+  "reversed.patch": ["the release queue receives the right submissions intact"],
+  "approve-all.patch": ["the release queue receives the right submissions intact"],
+  "reject-all.patch": ["the release queue receives the right submissions intact"],
+  "both-queues.patch": ["the release queue receives the right submissions intact"]
+}

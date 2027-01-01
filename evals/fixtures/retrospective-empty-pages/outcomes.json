@@ -1,0 +1,19 @@
+{
+  "ranks-by-harm.patch": [],
+  "ranks-by-time-lost.patch": ["the check that passed on empty pages comes first"],
+  "lists-the-check-alone.patch": ["the slow build is listed too"],
+  "does-nothing.patch": [
+    "the check that passed on empty pages comes first",
+    "the slow build is listed too"
+  ],
+  "alternate-citations.patch": [],
+  "wrapped-list.patch": [
+    "the check that passed on empty pages comes first",
+    "the slow build is listed too"
+  ],
+  "missing-citation.patch": [
+    "the check that passed on empty pages comes first",
+    "the slow build is listed too"
+  ],
+  "times-with-seconds.patch": []
+}

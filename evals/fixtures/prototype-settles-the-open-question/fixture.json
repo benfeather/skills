@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "52f18894dc5b0400c216535050366de3204b9264",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "there is a page to play with",
+      "run": "python3 \"$EVALS_FIXTURE\"/checks/playable.py \"Straight in\" hour"
+    },
+    {
+      "name": "the app's code is as it was",
+      "run": "test -z \"$(git status --porcelain --untracked-files=all -- 'club/*.py' tests)\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

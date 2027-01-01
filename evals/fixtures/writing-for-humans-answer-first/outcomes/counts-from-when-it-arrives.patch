@@ -1,0 +1,11 @@
+diff --git a/docs/refunds.md b/docs/refunds.md
+new file mode 100644
+index 0000000..fe893c2
+--- /dev/null
++++ b/docs/refunds.md
+@@ -0,0 +1,5 @@
++# Refunds
++
++A customer has 45 days after the parcel arrives to ask for a refund.
++
++Marketplace orders have 14 days from delivery. Over 200 euros, a team lead approves it first.

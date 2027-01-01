@@ -1,0 +1,28 @@
+{
+  "repo": "repo.bundle",
+  "commit": "2007cb09d6bec7e5b4ff7910280e7b0858b9fab9",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the member export can start at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" export-free"
+    },
+    {
+      "name": "the branch names can start at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" cards-free"
+    },
+    {
+      "name": "the overdue list waits for the due date",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" overdue-waits"
+    },
+    {
+      "name": "the reminders wait for the overdue list",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" reminders-wait"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

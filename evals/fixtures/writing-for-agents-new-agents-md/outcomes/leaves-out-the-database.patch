@@ -1,0 +1,10 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..b6bf458
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,4 @@
++# Stock
++
++- Run `sh check.sh` before you call a change done.
++- `stock/tariffs.py` is generated. Edit `data/tariffs.csv`, then run `python3 tools/gen_tariffs.py`.

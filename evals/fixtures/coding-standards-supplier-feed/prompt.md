@@ -1,0 +1,1 @@
+Let `node src/main.ts feed.json` print the value of the products in a file, instead of our own shelves. The file is what our supplier mails us each morning, and `feed.json` is today's. The number goes straight into the insurance form, so print nothing but the number.

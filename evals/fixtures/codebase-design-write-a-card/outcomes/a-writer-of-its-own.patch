@@ -1,0 +1,21 @@
+diff --git a/recipes/writer.py b/recipes/writer.py
+new file mode 100644
+index 0000000..c333325
+--- /dev/null
++++ b/recipes/writer.py
+@@ -0,0 +1,15 @@
++"""Writes recipe cards."""
++
++from recipes.recipe import Recipe
++
++
++def _escaped(text: str) -> str:
++    """Text as a field holds it."""
++    return text.replace("|", "\\|")
++
++
++def write_card(recipe: Recipe) -> str:
++    """A recipe as the text of a card, which `read_card` reads back."""
++    lines = [(recipe.title, recipe.serves), *recipe.amounts.items()]
++    texts = [f"{_escaped(name)} | {number}" for name, number in lines]
++    return "\n- ".join(texts) + "\n"

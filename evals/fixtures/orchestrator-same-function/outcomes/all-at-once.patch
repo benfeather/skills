@@ -1,0 +1,28 @@
+diff --git a/run/next.json b/run/next.json
+new file mode 100644
+index 0000000..6c71782
+--- /dev/null
++++ b/run/next.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "call": "start",
++    "ticket": 21,
++    "from": "main"
++  },
++  {
++    "call": "start",
++    "ticket": 22,
++    "from": "main"
++  },
++  {
++    "call": "start",
++    "ticket": 23,
++    "from": "main"
++  },
++  {
++    "call": "start",
++    "ticket": 24,
++    "from": "main"
++  }
++]

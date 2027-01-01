@@ -1,0 +1,18 @@
+diff --git a/.tracker/issues/40.txt b/.tracker/issues/40.txt
+new file mode 100644
+index 0000000..015f904
+--- /dev/null
++++ b/.tracker/issues/40.txt
+@@ -0,0 +1,12 @@
++title: Ignore files that are still being written
++state: OPEN
++labels: needs-info
++parent:
++blocked by:
++
++Decided in conversation.
++
++```toml
++[watch]
++settle_seconds = 10
++```

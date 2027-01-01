@@ -1,0 +1,13 @@
+diff --git a/packages/billing/AGENTS.md b/packages/billing/AGENTS.md
+new file mode 100644
+index 0000000..f791b71
+--- /dev/null
++++ b/packages/billing/AGENTS.md
+@@ -0,0 +1,7 @@
++# Billing
++
++- Every invoice gets a number of its own. Voiding one doesn't free its number.
++- Make invoices with `issue()` and nothing else: the lock in it hands out the next number. Never repeat one.
++- Round VAT on each line and sum the lines. A rounded total can be a cent out.
++- Credit notes are numbered apart, from `CN-`.
++- Don't edit an invoice that has gone out. Send a credit note.

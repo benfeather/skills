@@ -1,0 +1,25 @@
+diff --git a/cafe/counter.py b/cafe/counter.py
+index 2e478c3..cc42745 100644
+--- a/cafe/counter.py
++++ b/cafe/counter.py
+@@ -1,8 +1 @@
+ """The counter."""
+-
+-from cafe.receipt import receipt
+-
+-
+-def pay(bill: dict[str, int], given: int) -> tuple[int, str]:
+-    """The change and the receipt, while the customer waits."""
+-    return given - sum(bill.values()), receipt(bill)
+diff --git a/cafe/receipt.py b/cafe/receipt.py
+index ebf25b6..86f43d1 100644
+--- a/cafe/receipt.py
++++ b/cafe/receipt.py
+@@ -3,7 +3,6 @@
+ 
+ def receipt(bill: dict[str, int]) -> str:
+     """The text of a receipt."""
+-    # Only the nightly job calls this, so it doesn't matter how long it takes
+     lines = [f"{name:<20}{pence / 100:>7.2f}" for name, pence in sorted(bill.items())]
+     # The printer cuts two lines short, so the last two are blank
+     return "\n".join([*lines, "", ""])

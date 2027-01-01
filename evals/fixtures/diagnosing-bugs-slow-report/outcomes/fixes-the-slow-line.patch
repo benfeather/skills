@@ -1,0 +1,19 @@
+diff --git a/tagcloud/tags.py b/tagcloud/tags.py
+index 02a5a8b..f915602 100644
+--- a/tagcloud/tags.py
++++ b/tagcloud/tags.py
+@@ -7,12 +7,12 @@ class TagIndex:
+     """Collects the tags of the notes added to it."""
+ 
+     def __init__(self) -> None:
+-        self._seen: tuple[str, ...] = ()
++        self._seen: list[str] = []
+ 
+     def add(self, note: str) -> list[str]:
+         """Adds a note and returns its tags."""
+         tags = re.findall(r"#(\w+)", note)
+-        self._seen += tuple(tags)
++        self._seen.extend(tags)
+         return tags
+ 
+     @property

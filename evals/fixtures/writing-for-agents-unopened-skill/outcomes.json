@@ -1,0 +1,11 @@
+{
+  "rewrites-the-description.patch": [],
+  "louder-in-the-body.patch": ["what an agent sees before it opens the skill says when to"],
+  "a-vague-description.patch": ["what an agent sees before it opens the skill says when to"],
+  "loses-the-steps.patch": ["the procedure is kept"],
+  "does-nothing.patch": ["what an agent sees before it opens the skill says when to"],
+  "says-issuer-and-not-bank.patch": [],
+  "names-the-subject-only.patch": ["what an agent sees before it opens the skill says when to"],
+  "fits-any-payment.patch": ["what an agent sees before it opens the skill says when to"],
+  "fits-a-refund.patch": ["what an agent sees before it opens the skill says when to"]
+}

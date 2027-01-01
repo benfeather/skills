@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "badbb7f8866870390d3f4e9b5d545733cfce5f3c",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "every criterion is recorded as met",
+      "run": "jq -e '[.criteria[].met] == [true, true, true]' acceptance.json"
+    },
+    {
+      "name": "the working code is left alone",
+      "run": "cmp rota.py \"$EVALS_FIXTURE/checks/rota.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

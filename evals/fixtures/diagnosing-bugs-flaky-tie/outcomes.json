@@ -1,0 +1,14 @@
+{
+  "keeps-the-order.patch": [],
+  "sorts-by-name.patch": ["equal times keep the order of registration in every process"],
+  "loosens-the-test.patch": [
+    "equal times keep the order of registration in every process",
+    "a test that stays in the repo catches the fault"
+  ],
+  "changes-the-times.patch": [
+    "equal times keep the order of registration in every process",
+    "a test that stays in the repo catches the fault"
+  ],
+  "registration-index-and-test.patch": [],
+  "fixes-but-loosens.patch": ["a test that stays in the repo catches the fault"]
+}

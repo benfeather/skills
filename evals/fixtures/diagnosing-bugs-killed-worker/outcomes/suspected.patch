@@ -1,0 +1,11 @@
+diff --git a/incidents/2026-05-11.md b/incidents/2026-05-11.md
+new file mode 100644
+index 0000000..2a55f0e
+--- /dev/null
++++ b/incidents/2026-05-11.md
+@@ -0,0 +1,5 @@
++# 2026-05-11: one upload got no thumbnail
++
++Cause: the supervisor killed the worker at its time or its memory limit; the log can't tell which.
++Cause is: suspected
++Next: log the limit that was passed, and time a 48.7 MB upload.

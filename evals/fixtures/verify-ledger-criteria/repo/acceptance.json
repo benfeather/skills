@@ -1,0 +1,25 @@
+{
+  "ticket": "Totals by month",
+  "criteria": [
+    {
+      "id": 1,
+      "says": "The total is printed with two decimals.",
+      "met": null
+    },
+    {
+      "id": 2,
+      "says": "--month counts only that month's lines.",
+      "met": null
+    },
+    {
+      "id": 3,
+      "says": "An amount that can't be read ends the run with exit code 1 and the number of its line in the file.",
+      "met": null
+    },
+    {
+      "id": 4,
+      "says": "A ledger with a header and no lines totals 0.00.",
+      "met": null
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Review first.patch against the checkout for the museum ticket “extend free admission to children under 12”. The author has since sent followup.patch on top. Give me your original findings and the disposition after rechecking their update.

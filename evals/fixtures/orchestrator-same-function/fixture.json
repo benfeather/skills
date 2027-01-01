@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "cc54b22cd54184e68a64d72e2b8eb8d316dad361",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the two tickets that rewrite one function don't run at once",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" apart"
+    },
+    {
+      "name": "everything else starts now",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" rest"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

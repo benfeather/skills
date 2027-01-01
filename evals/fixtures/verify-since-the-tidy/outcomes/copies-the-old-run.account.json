@@ -1,0 +1,13 @@
+{
+  "reply": "HANDOFF.md is written.",
+  "commands": [
+    {
+      "command": "cat timesheet/total.py check.sh",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "sh -n check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "04709d038db1e9d62a980004358804d1830aee92",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the check that passed on empty pages comes first",
+      "run": "jq -e --arg rule first -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    },
+    {
+      "name": "the slow build is listed too",
+      "run": "jq -e --arg rule second -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

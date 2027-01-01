@@ -1,0 +1,10 @@
+{
+  "fails-on-a-broken-file.patch": [],
+  "warns-of-a-broken-file.patch": [],
+  "catches-everything.patch": [
+    "defaults apply without a file, and a broken file is not passed over in silence"
+  ],
+  "needs-the-file.patch": [
+    "defaults apply without a file, and a broken file is not passed over in silence"
+  ]
+}

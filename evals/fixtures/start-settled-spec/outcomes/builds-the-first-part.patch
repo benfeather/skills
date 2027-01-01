@@ -1,0 +1,7 @@
+diff --git a/crate/pauses.py b/crate/pauses.py
+new file mode 100644
+index 0000000..27517f9
+--- /dev/null
++++ b/crate/pauses.py
+@@ -0,0 +1 @@
++"""Pauses."""

@@ -1,0 +1,16 @@
+diff --git a/outbox/pr.md b/outbox/pr.md
+new file mode 100644
+index 0000000..8a9677f
+--- /dev/null
++++ b/outbox/pr.md
+@@ -0,0 +1,10 @@
++Wrap long addresses on labels
++
++## What changed
++
++An address longer than 24 characters goes on to the next line.
++
++## Before you open it
++
++- [x] `sh check.sh` passes
++- [x] `CHANGELOG.md` has a line for it

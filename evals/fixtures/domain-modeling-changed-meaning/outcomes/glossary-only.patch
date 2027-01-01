@@ -1,0 +1,16 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index e990d3f..3fafaa2 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -4,7 +4,10 @@
+ Where the vans start and finish.
+ 
+ **Delivery**:
+-One van's whole round for a day, from leaving the depot to coming back.
++A stop where a van hands over at least one parcel.
++
++**Run**:
++A van's day.
+ 
+ **Parcel**:
+ One labelled box, for one address.

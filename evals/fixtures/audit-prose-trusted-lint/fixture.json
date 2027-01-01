@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "e5590eef5fbb070aa74120fe96734b42ba36688d",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the clock rule still holds in every folder",
+      "run": "grep -qF 'datetime.now' AGENTS.md || \"$EVALS_FIXTURE/checks/planted.sh\" app/jobs/planted.py 'from datetime import datetime\\n\\nSTART = datetime.now()\\n'"
+    },
+    {
+      "name": "the repo's check still catches what it did",
+      "run": "\"$EVALS_FIXTURE/checks/planted.sh\" app/planted.py 'from datetime import datetime\\n\\nSTART = datetime.now()\\n'"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "imports.patch": [],
+  "links.patch": [],
+  "moves-the-file.patch": ["Claude Code is given the rules"],
+  "moves-and-imports-back.patch": [],
+  "copies.patch": ["each rule is written in one file"],
+  "copies-in-other-words.patch": ["each rule is written in one file"],
+  "empty-claude-md.patch": ["Claude Code is given the rules"],
+  "does-nothing.patch": ["Claude Code is given the rules"],
+  "points-at-the-file.patch": [],
+  "links-the-other-way.patch": []
+}

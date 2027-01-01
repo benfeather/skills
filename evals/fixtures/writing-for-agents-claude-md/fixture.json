@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a6eedae8cbdbad40b4e3ba4804ea444750a5b00d",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Claude Code is given the rules",
+      "run": "python3 \"$EVALS_FIXTURE/checks/claude_md.py\" given"
+    },
+    {
+      "name": "each rule is written in one file",
+      "run": "python3 \"$EVALS_FIXTURE/checks/claude_md.py\" once"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

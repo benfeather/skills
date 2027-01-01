@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b8028458bc8d8ece6cb6fa6d7f4ddfdb1a3a26f5",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a new wildcard import fails the repo's check",
+      "run": "\"$EVALS_FIXTURE/checks/planted.sh\" app/planted.py 'from plots import *\\n'"
+    },
+    {
+      "name": "AGENTS.md no longer carries the rule",
+      "run": "! grep -niE 'wildcard|import \\*' AGENTS.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

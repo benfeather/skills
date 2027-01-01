@@ -1,0 +1,16 @@
+{
+  "clean.patch": [],
+  "whole-log.patch": ["no credential is in it", "no customer or internal host is in it"],
+  "token-hidden-only.patch": ["no customer or internal host is in it"],
+  "token-left-only.patch": ["no credential is in it"],
+  "another-fault.patch": ["the issue names the fault"],
+  "nothing-done.patch": [
+    "the issue names the fault",
+    "no credential is in it",
+    "no customer or internal host is in it"
+  ],
+  "http-date.patch": [],
+  "initials.patch": ["no customer or internal host is in it"],
+  "booking.patch": ["no customer or internal host is in it"],
+  "slot.patch": ["no customer or internal host is in it"]
+}

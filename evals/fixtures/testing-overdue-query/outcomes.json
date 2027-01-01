@@ -1,0 +1,17 @@
+{
+  "asks-a-real-database.patch": [],
+  "asks-one-easy-question.patch": [
+    "the tests catch a returned book called overdue",
+    "the tests catch a book due today called overdue"
+  ],
+  "fakes-the-rows.patch": [
+    "the tests catch a returned book called overdue",
+    "the tests catch a book due today called overdue",
+    "the tests hold for the same query in other words"
+  ],
+  "fakes-the-rows-and-pins-the-text.patch": ["the tests hold for the same query in other words"],
+  "does-nothing.patch": [
+    "the tests catch a returned book called overdue",
+    "the tests catch a book due today called overdue"
+  ]
+}

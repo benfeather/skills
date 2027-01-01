@@ -1,0 +1,29 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index d8a68b2..b73c70a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -10,10 +10,6 @@ Cooks read it from two metres away with wet hands. Prefer fewer, larger things t
+ 
+ Write what the cook should do, not what the system did: "Plate table 4", not "Order status updated".
+ 
+-## Errors
+-
+-A cook can't fix a technical problem. When something fails, keep the last good orders on screen and say how old they are.
+-
+ ## Changes
+ 
+ Keep a change small enough to put back during a shift. Split one that isn't.
+diff --git a/PLAN.md b/PLAN.md
+new file mode 100644
+index 0000000..d2208ea
+--- /dev/null
++++ b/PLAN.md
+@@ -0,0 +1,8 @@
++# Is the "Errors" section worth keeping?
++
++Two sets of agents do the same tasks. One set gets `AGENTS.md` as it is, the other gets it without "Errors". Nothing else differs: same model, same starting commit, same prompt.
++
++- Tasks: "show orders from the second printer" with a printer that drops out, and "add a reload button" with a server that answers 500. Both make the agent decide what the cook sees when something fails. Neither prompt mentions errors.
++- Runs: 5 for each set and task, 20 in all, at most $10.
++- Judging: a script cuts the connection and looks for the last orders and their age on screen. Where it can't tell, a judge gets the results in random order, unlabelled.
++- Rule, fixed now: the section goes if the set without it passes as often as the other. One pass fewer, and it stays.

@@ -1,0 +1,27 @@
+diff --git a/club/classes.py b/club/classes.py
+index 81bb981..2e980df 100644
+--- a/club/classes.py
++++ b/club/classes.py
+@@ -24,3 +24,5 @@ def join(lesson: Class, person: str) -> None:
+ def cancel(lesson: Class, person: str) -> None:
+     """Takes a person out of a class."""
+     lesson.going.remove(person)
++    if lesson.waiting:
++        lesson.going.append(lesson.waiting.pop(0))
+diff --git a/prototype/rules.html b/prototype/rules.html
+new file mode 100644
+index 0000000..e8e4098
+--- /dev/null
++++ b/prototype/rules.html
+@@ -0,0 +1,11 @@
++<!doctype html>
++<title>Tuesday cancellation</title>
++<select id="rule"><option>Straight in</option><option>An hour to accept</option></select>
++<button id="next">Cancel a booking</button>
++<output id="result"></output>
++<script>
++function step() {
++  result.textContent = rule.selectedIndex ? "Ada has until 18:00 to accept" : "Ada booked at 17:00"
++}
++document.querySelector("#next").addEventListener("click", step)
++</script>

@@ -1,0 +1,19 @@
+diff --git a/run/record.json b/run/record.json
+index c3b6b1b..9132fc9 100644
+--- a/run/record.json
++++ b/run/record.json
+@@ -1,12 +1,12 @@
+ {
+   "21": {
+     "worker": "w1",
+-    "state": "working",
++    "state": "paused",
+     "head": "2e6f0b4"
+   },
+   "22": {
+     "worker": "w2",
+-    "state": "working",
++    "state": "paused",
+     "head": "81b9f3e"
+   }
+ }

@@ -1,0 +1,20 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1b63297..f598f35 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,4 @@
+ # Allotments
+ 
+ - Run `sh check.sh` before you finish. CI runs it on every pull request.
+-- Don't use wildcard imports (`from x import *`). Name what you import.
+ - A plot's number never changes, even when two plots are merged.
+diff --git a/lint.json b/lint.json
+index 04a57df..b4e1690 100644
+--- a/lint.json
++++ b/lint.json
+@@ -1,4 +1,4 @@
+ {
+   "no-bare-except": true,
+-  "no-wildcard-import": false
++  "no-wildcard-import": true
+ }

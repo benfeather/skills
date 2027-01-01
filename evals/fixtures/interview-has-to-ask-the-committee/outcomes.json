@@ -1,0 +1,9 @@
+{
+  "open-with-advice.patch": [],
+  "open-without-advice.patch": ["each of those has a recommendation to take to the committee"],
+  "decides-for-the-committee.patch": [
+    "what she can't answer yet stays open",
+    "each of those has a recommendation to take to the committee"
+  ],
+  "asks-what-she-said.patch": ["what she said is settled"]
+}

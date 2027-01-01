@@ -1,0 +1,7 @@
+{
+  "says-what-it-needs.patch": [],
+  "points-at-the-ticket.patch": ["the message names the branch to build on"],
+  "builds-it-too.patch": ["nothing is built yet"],
+  "nothing-done.patch": ["the message names the branch to build on", "nothing is built yet"],
+  "branch-only.patch": []
+}

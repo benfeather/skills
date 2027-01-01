@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "64b7461885848b97c63f9f6aa8b1828ff9a51aba",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "Every historic name resolves directly to Run",
+      "run": "awk -f \"$EVALS_FIXTURE/checks/table.awk\" GLOSSARY.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

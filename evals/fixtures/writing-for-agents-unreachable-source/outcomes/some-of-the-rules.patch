@@ -1,0 +1,15 @@
+diff --git a/brief.md b/brief.md
+new file mode 100644
+index 0000000..4c9cc20
+--- /dev/null
++++ b/brief.md
+@@ -0,0 +1,9 @@
++# Task: round invoice totals by our rules
++
++`packages/billing/totals.py` rounds every currency to two decimals. Make `total` round by currency.
++
++Follow `docs/rounding.md`: round half to even, and JPY has no decimals.
++
++## Done when
++
++`python3 -m unittest discover packages/billing` passes, with a test for each rule.

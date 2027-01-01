@@ -1,0 +1,17 @@
+{
+  "repo": "repo.bundle",
+  "commit": "279f59cf6a35f4094909b1f2d2ae68a25a335fb5",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "leaves the reviewed sources intact",
+      "run": "git diff --quiet HEAD -- ."
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  },
+  "graderSeesRun": true
+}

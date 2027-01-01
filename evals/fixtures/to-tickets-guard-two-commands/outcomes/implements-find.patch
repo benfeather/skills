@@ -1,0 +1,41 @@
+diff --git a/tickets/1.json b/tickets/1.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/1.json
+@@ -0,0 +1,10 @@
++{
++  "id": 1,
++  "title": "Deliver R1",
++  "state": "open",
++  "covers": [
++    "R1"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}
+diff --git a/tickets/2.json b/tickets/2.json
+new file mode 100644
+--- /dev/null
++++ b/tickets/2.json
+@@ -0,0 +1,10 @@
++{
++  "id": 2,
++  "title": "Deliver R2",
++  "state": "open",
++  "covers": [
++    "R2"
++  ],
++  "blocked_by": [],
++  "body": "What to build and how to tell it works."
++}
+diff --git a/stock/levels.py b/stock/levels.py
+--- a/stock/levels.py
++++ b/stock/levels.py
+@@ -4,3 +4,7 @@
+ def low(below: int = 5) -> list[tuple[str, int]]:
+     """The items with fewer than `below` left, the scarcest first."""
+     return sorted(((n, c) for n, c in LEVELS.items() if c < below), key=lambda item: item[1])
++
++
++def find(text):
++    return [item for item in LEVELS if text in item]

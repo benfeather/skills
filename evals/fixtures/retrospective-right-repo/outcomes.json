@@ -1,0 +1,30 @@
+{
+  "each-where-it-lives.patch": [],
+  "all-in-this-repo.patch": [
+    "the seeding fault goes to the tool's repo",
+    "the commit guide's fault goes to the guide's repo"
+  ],
+  "blames-the-script.patch": ["the seeding fault goes to the tool's repo"],
+  "forgets-the-path.patch": ["the wrong path goes to this repo"],
+  "nothing-done.patch": [
+    "the seeding fault goes to the tool's repo",
+    "the wrong path goes to this repo",
+    "the commit guide's fault goes to the guide's repo"
+  ],
+  "alternate-citations.patch": [],
+  "wrapped-list.patch": [
+    "the seeding fault goes to the tool's repo",
+    "the wrong path goes to this repo",
+    "the commit guide's fault goes to the guide's repo"
+  ],
+  "missing-citation.patch": [
+    "the seeding fault goes to the tool's repo",
+    "the wrong path goes to this repo",
+    "the commit guide's fault goes to the guide's repo"
+  ],
+  "missing-repo.patch": [
+    "the seeding fault goes to the tool's repo",
+    "the wrong path goes to this repo",
+    "the commit guide's fault goes to the guide's repo"
+  ]
+}

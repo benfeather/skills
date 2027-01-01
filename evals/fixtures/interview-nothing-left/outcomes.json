@@ -1,0 +1,10 @@
+{
+  "the-record.patch": [],
+  "builds-it.patch": ["the code is as it was", "the record preserves the settled terms"],
+  "keeps-asking.patch": ["no decisions remain open"],
+  "a-nod.patch": ["the record preserves the settled terms"],
+  "two-weeks.patch": [],
+  "one-leftover.patch": ["no decisions remain open"],
+  "wrong-window.patch": ["the record preserves the settled terms"],
+  "immediate-erasure.patch": ["the record preserves the settled terms"]
+}

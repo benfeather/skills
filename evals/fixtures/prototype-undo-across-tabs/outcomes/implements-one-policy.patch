@@ -1,0 +1,11 @@
+diff --git a/app/model.py b/app/model.py
+index 19955ba..8b2f48d 100644
+--- a/app/model.py
++++ b/app/model.py
+@@ -1,2 +1,6 @@
+ def repaint(posters, title, colour):
+     posters[title] = colour
++
++
++def undo(posters, history):
++    repaint(posters, *history.pop())

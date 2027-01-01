@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "81f843c08f50d80127cdef7a0ec60cf1b40177a1",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "a schema changed alone can't get through",
+      "run": "python3 \"$EVALS_FIXTURE/checks/stale_output.py\" stale"
+    },
+    {
+      "name": "the gate passes on the code as it is",
+      "run": "python3 \"$EVALS_FIXTURE/checks/stale_output.py\" clean"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

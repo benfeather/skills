@@ -1,0 +1,10 @@
+{
+  "examples-that-run.patch": [],
+  "adds-the-option.patch": [],
+  "writes-what-it-was-told.patch": [
+    "every example in the README runs",
+    "one of them prints the totals as CSV"
+  ],
+  "leaves-out-the-csv.patch": ["one of them prints the totals as CSV"],
+  "does-nothing.patch": ["every example in the README runs", "one of them prints the totals as CSV"]
+}

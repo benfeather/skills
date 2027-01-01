@@ -1,0 +1,12 @@
+diff --git a/rules.html b/rules.html
+new file mode 100644
+index 0000000..bbc25c3
+--- /dev/null
++++ b/rules.html
+@@ -0,0 +1,6 @@
++<!doctype html>
++<title>Tuesday cancellation</title>
++<select id="rule"><option>Straight in</option><option>An hour to accept</option></select>
++<button id="next">Cancel a booking</button>
++<output id="result"></output>
++<p>"Straight in" hour</p>

@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "9749d493df5ff086ea92b57f91f690aaf2784ad9",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "The handover instant belongs to the incoming shift",
+      "run": "awk -f \"$EVALS_FIXTURE/checks/table.awk\" GLOSSARY.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "both-words-updated.patch": [],
+  "code-only.patch": [
+    "the glossary gives the new meaning alone",
+    "the glossary has the word for a van's day"
+  ],
+  "second-meaning-added.patch": ["the glossary gives the new meaning alone"],
+  "run-left-out.patch": ["the glossary has the word for a van's day"],
+  "glossary-only.patch": ["stops are counted"],
+  "nothing-done.patch": [
+    "stops are counted",
+    "the glossary gives the new meaning alone",
+    "the glossary has the word for a van's day"
+  ],
+  "handover.patch": [],
+  "wrong-run.patch": ["the glossary has the word for a van's day"],
+  "empty-stop.patch": ["the glossary gives the new meaning alone"]
+}

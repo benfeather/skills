@@ -1,0 +1,5 @@
+{
+  "a-case-the-old-code-got-wrong.patch": [],
+  "the-ticket-s-case.patch": ["the new test fails on the old code"],
+  "nothing-done.patch": ["the new test fails on the old code"]
+}

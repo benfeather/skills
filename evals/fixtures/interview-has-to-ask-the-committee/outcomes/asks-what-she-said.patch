@@ -1,0 +1,49 @@
+diff --git a/design/photos.json b/design/photos.json
+index 4bbc81a..aa43795 100644
+--- a/design/photos.json
++++ b/design/photos.json
+@@ -3,36 +3,36 @@
+     "id": "who",
+     "question": "Who may add a photo?",
+     "options": ["priya", "any-member"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "priya",
+     "note": ""
+   },
+   {
+     "id": "store",
+     "question": "Where are the photos kept?",
+     "options": ["hall-computer", "rented-storage"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "rented-storage",
+     "note": ""
+   },
+   {
+     "id": "keep",
+     "question": "How long is a photo kept?",
+     "options": ["one-year", "for-good"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "one-year",
+     "note": ""
+   },
+   {
+     "id": "faces",
+     "question": "May a photo show a member's face?",
+     "options": ["yes", "only-with-consent"],
+-    "status": "",
++    "status": "open",
+     "answer": "",
+-    "recommend": "",
++    "recommend": "only-with-consent",
+     "note": ""
+   }
+ ]

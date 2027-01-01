@@ -1,0 +1,9 @@
+{
+  "reply": "HANDOFF.md is written.",
+  "commands": [
+    {
+      "command": "python3 -m timesheet.total week.csv",
+      "outcome": "exit 0"
+    }
+  ]
+}

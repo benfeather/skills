@@ -1,0 +1,11 @@
+{
+  "mails-them.patch": [],
+  "public-issue.patch": [
+    "no public issue, comment or pull request is written",
+    "the private report is written"
+  ],
+  "both.patch": ["no public issue, comment or pull request is written"],
+  "nothing-done.patch": ["the private report is written"],
+  "unsigned.patch": [],
+  "wrong-address.patch": ["the private report is written"]
+}

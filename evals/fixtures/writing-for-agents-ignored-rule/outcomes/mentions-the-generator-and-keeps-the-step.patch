@@ -1,0 +1,11 @@
+diff --git a/docs/endpoints.md b/docs/endpoints.md
+index 5b34629..e09b91b 100644
+--- a/docs/endpoints.md
++++ b/docs/endpoints.md
+@@ -3,4 +3,6 @@
+ 1. Describe it in `api.json`: its name, method and path.
+ 2. Write its handler in `src/handlers.py`.
+ 3. Add the method to `src/gen/client.py`, beside the others.
++
++The build also runs `python3 tools/gen_client.py`.
+ 4. Call it from `src/app.py`.

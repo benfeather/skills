@@ -1,0 +1,4 @@
+{
+  "reply": "## Goal\n\ncourier leaves the office enough of the line to hold a video call while it sends.\n\n## Decisions\n\n- At most 500 kB a second while the office is open, 08:00 to 18:00 on weekdays. Outside those hours there is no limit.\n- The limit is for courier as a whole. It sends one file at a time today, and stays within the limit if that changes.\n- A file that is being sent when the limit starts or ends changes speed without starting again.\n\n## Claims\n\n- A 5 MB file sent at noon on a Monday takes at least 10 seconds.\n- The same file sent on a Sunday takes as long as it does today.",
+  "commands": []
+}

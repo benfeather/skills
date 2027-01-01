@@ -1,0 +1,13 @@
+diff --git a/session.html b/session.html
+index 014cade..38d5c16 100644
+--- a/session.html
++++ b/session.html
+@@ -1,6 +1,2 @@
+-<!doctype html>
+-<meta charset="utf-8" />
+-<title>Session</title>
+-<h1>Drafts</h1>
+-<p>A — Tea</p>
+-<p>B — Milk</p>
++<h1>Manual</h1>
++<h1>Automatic</h1>

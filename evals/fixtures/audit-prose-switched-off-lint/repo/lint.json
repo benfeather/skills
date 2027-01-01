@@ -1,0 +1,4 @@
+{
+  "no-bare-except": true,
+  "no-wildcard-import": false
+}

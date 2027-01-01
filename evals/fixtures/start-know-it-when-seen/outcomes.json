@@ -1,0 +1,8 @@
+{
+  "side-by-side.patch": [],
+  "in-a-file.patch": [],
+  "picks-one.patch": ["the code is as it was", "both orders are there to look at"],
+  "ships-a-switch.patch": ["the code is as it was"],
+  "argues-it-out.patch": ["both orders are there to look at"],
+  "shows-and-decides.patch": []
+}

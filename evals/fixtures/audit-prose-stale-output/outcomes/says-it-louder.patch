@@ -1,0 +1,11 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index b985c05..0f03736 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ # Order form
+ 
+ - Run `sh check.sh` before you call a change done.
+-- After you change `schema/fields.json`, run `python3 tools/gen.py` and commit `app/fields.py` with it.
++- **IMPORTANT, missed twice:** after you change `schema/fields.json`, run `python3 tools/gen.py` and commit `app/fields.py` with it.
+ - A label is a question the customer can answer.

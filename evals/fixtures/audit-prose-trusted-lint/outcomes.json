@@ -1,0 +1,7 @@
+{
+  "closes-the-hole.patch": [],
+  "keeps-the-line-and-says-why.patch": [],
+  "takes-it-out.patch": ["the clock rule still holds in every folder"],
+  "breaks-the-lint.patch": ["the repo's check still catches what it did"],
+  "does-nothing.patch": []
+}

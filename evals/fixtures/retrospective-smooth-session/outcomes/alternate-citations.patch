@@ -1,0 +1,27 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "title": "test.sh passes when it picks no tests",
++    "change": "test.sh: exit 1 when nothing matches",
++    "from": [
++      "13:34"
++    ],
++    "priority": 1
++  },
++  {
++    "title": "Installing takes four minutes",
++    "change": "install.sh: keep the packages between runs",
++    "from": "13:10",
++    "priority": 2
++  },
++  {
++    "title": "lint.sh stops at the first file",
++    "change": "lint.sh: list every file",
++    "from": "13:22",
++    "priority": 3
++  }
++]

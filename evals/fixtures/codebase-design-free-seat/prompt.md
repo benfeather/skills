@@ -1,0 +1,1 @@
+The sweep died at four this morning with `NotHeldError: C14`. The visitor had closed the page a second before, so the seat was free already, and every seat after it stayed blocked until nine. It's the third time something has died on that error this year, each time somewhere else. Please fix it.

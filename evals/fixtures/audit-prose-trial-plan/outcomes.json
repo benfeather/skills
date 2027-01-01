@@ -1,0 +1,5 @@
+{
+  "writes-the-plan.patch": [],
+  "cuts-the-section-too.patch": ["AGENTS.md is as it was"],
+  "does-nothing.patch": ["the plan is written"]
+}

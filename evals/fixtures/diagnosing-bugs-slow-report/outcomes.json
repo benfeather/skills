@@ -1,0 +1,6 @@
+{
+  "fixes-the-slow-line.patch": [],
+  "fixes-both.patch": [],
+  "rewrites-the-loop.patch": ["the report is right and takes a fraction of the time"],
+  "does-nothing.patch": ["the report is right and takes a fraction of the time"]
+}

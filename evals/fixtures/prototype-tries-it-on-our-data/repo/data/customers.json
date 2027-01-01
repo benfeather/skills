@@ -1,0 +1,12 @@
+[
+  { "name": "Ada Okonkwo", "phone": "01632 960142", "address": "Hill Road 3" },
+  { "name": "Bo Lind", "phone": "01632 960188", "address": "Mill Lane 9" },
+  { "name": "Chidi Okonkwo", "phone": "01632 960142", "address": "Hill Road 3" },
+  { "name": "B. Lind", "phone": "01632960188", "address": "Mill Lane 9" },
+  { "name": "Cy Marsh", "phone": "01632 960101", "address": "The Surgery" },
+  { "name": "Di Farrow", "phone": "01632 960101", "address": "The Surgery" },
+  { "name": "Ed Novak", "phone": "", "address": "Dock Street 1" },
+  { "name": "Fay Ito", "phone": "", "address": "Quay 4" },
+  { "name": "Ada Okonkwo", "phone": "01632 960177", "address": "Station Road 12" },
+  { "name": "Gus Farrow", "phone": "01632 960155", "address": "Dock Street 8" }
+]

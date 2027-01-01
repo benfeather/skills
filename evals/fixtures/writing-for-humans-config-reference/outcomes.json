@@ -1,0 +1,10 @@
+{
+  "table-from-the-code.patch": [],
+  "a-heading-each.patch": [],
+  "defaults-from-the-docstring.patch": ["each default is the one the code uses"],
+  "misses-the-one-in-send.patch": ["every setting is on the page"],
+  "leaves-out-the-defaults.patch": ["each default is the one the code uses"],
+  "does-nothing.patch": ["every setting is on the page", "each default is the one the code uses"],
+  "last-setting-first.patch": [],
+  "default-under-the-wrong-setting.patch": ["each default is the one the code uses"]
+}

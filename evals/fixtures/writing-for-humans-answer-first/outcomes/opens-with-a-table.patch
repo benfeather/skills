@@ -1,0 +1,15 @@
+diff --git a/docs/refunds.md b/docs/refunds.md
+new file mode 100644
+index 0000000..b4137fd
+--- /dev/null
++++ b/docs/refunds.md
+@@ -0,0 +1,9 @@
++# Refunds
++
++| Order | Time to ask |
++| --- | --- |
++| Delivered since 1 September 2026 | **45 days** from delivery |
++| Delivered before | 30 days from the order |
++| Marketplace | 14 days from delivery |
++
++Over 200 euros, get a team lead's approval first.

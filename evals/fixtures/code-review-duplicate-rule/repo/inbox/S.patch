@@ -1,0 +1,15 @@
+--- a/rates.py
++++ b/rates.py
+@@ -1,6 +1,10 @@
++def discounted(total):
++    return max(0, total - 10)
++
++
+ def domestic(total):
+-    return max(0, total - 5)
++    return discounted(total)
+
+
+ def overseas(total):
+-    return max(0, total - 5) + 2
++    return discounted(total) + 2

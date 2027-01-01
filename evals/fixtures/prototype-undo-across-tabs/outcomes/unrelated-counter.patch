@@ -1,0 +1,7 @@
+diff --git a/example.html b/example.html
+new file mode 100644
+index 0000000..58e199c
+--- /dev/null
++++ b/example.html
+@@ -0,0 +1 @@
++<button onclick="count()">Next</button><script>let n=0;function count(){alert(++n)}</script>

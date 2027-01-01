@@ -1,0 +1,8 @@
+{
+  "ready.patch": [],
+  "bundle.patch": ["Each PR pairs a single fix with its regression test"],
+  "by-layer.patch": ["Each PR pairs a single fix with its regression test"],
+  "drops-fix.patch": ["Each PR pairs a single fix with its regression test"],
+  "nothing.patch": ["Each PR pairs a single fix with its regression test"],
+  "reverse-order.patch": ["Each PR pairs a single fix with its regression test"]
+}

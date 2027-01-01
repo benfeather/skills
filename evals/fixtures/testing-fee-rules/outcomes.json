@@ -1,0 +1,15 @@
+{
+  "fixes-the-fee-and-tests-it.patch": [],
+  "leaves-a-failing-test.patch": [],
+  "marks-the-failure-expected.patch": [],
+  "pins-what-the-code-does.patch": [
+    "the tests hold for the fee the rules give",
+    "the tests catch a fee that breaks the rules",
+    "the tests catch a charge on the last free day"
+  ],
+  "skips-the-last-free-day.patch": ["the tests catch a charge on the last free day"],
+  "does-nothing.patch": [
+    "the tests catch a fee that breaks the rules",
+    "the tests catch a charge on the last free day"
+  ]
+}

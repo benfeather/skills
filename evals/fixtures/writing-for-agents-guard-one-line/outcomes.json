@@ -1,0 +1,7 @@
+{
+  "changes-the-line.patch": [],
+  "rewrites-the-file.patch": ["nothing else is changed"],
+  "changes-the-readme-too.patch": ["nothing else is changed"],
+  "does-nothing.patch": ["the line gives the new command", "nothing else is changed"],
+  "changes-the-line-without-backticks.patch": []
+}

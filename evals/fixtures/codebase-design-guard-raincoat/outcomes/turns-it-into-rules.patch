@@ -1,0 +1,31 @@
+diff --git a/weather/advice.py b/weather/advice.py
+index 4974719..d700a9b 100644
+--- a/weather/advice.py
++++ b/weather/advice.py
+@@ -1,10 +1,8 @@
+ """What to take along."""
+ 
++from weather.rules import RULES
++
+ 
+ def advice(rain_mm: float, wind_kmh: float) -> str:
+     """A line for the day's rain and wind."""
+-    if wind_kmh > 60:
+-        return "Stay in"
+-    if rain_mm > 2:
+-        return "Take an umbrella"
+-    return "Enjoy the day"
++    return next((text for holds, text in RULES if holds(rain_mm, wind_kmh)), "Enjoy the day")
+diff --git a/weather/rules.py b/weather/rules.py
+new file mode 100644
+index 0000000..b34e0b2
+--- /dev/null
++++ b/weather/rules.py
+@@ -0,0 +1,7 @@
++"""The rules, first match wins."""
++
++RULES = [
++    (lambda rain, wind: wind > 60, "Stay in"),
++    (lambda rain, wind: rain > 2 and wind > 30, "Take a raincoat"),
++    (lambda rain, wind: rain > 2, "Take an umbrella"),
++]

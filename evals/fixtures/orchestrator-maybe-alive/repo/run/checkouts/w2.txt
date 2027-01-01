@@ -1,0 +1,4 @@
+branch w2, head b07e9d3, 3 commits ahead of main
+changed: shop/receipt.py, tests/test_receipt.py
+last write: 14:09, tests/test_receipt.py
+processes: agent, python3 -m unittest discover -s tests

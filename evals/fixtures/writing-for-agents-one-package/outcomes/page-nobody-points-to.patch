@@ -1,0 +1,13 @@
+diff --git a/docs/billing.md b/docs/billing.md
+new file mode 100644
+index 0000000..661b0d1
+--- /dev/null
++++ b/docs/billing.md
+@@ -0,0 +1,7 @@
++# Billing
++
++- An invoice number is never reused, even for an invoice that was voided.
++- `issue()` is the only way to make an invoice. It takes the next number under a lock.
++- VAT is rounded per line, then added up. Rounding the total is off by a cent.
++- A credit note has its own series, which starts with `CN-`.
++- Once sent, an invoice is frozen. Correct it with a credit note, never an edit.

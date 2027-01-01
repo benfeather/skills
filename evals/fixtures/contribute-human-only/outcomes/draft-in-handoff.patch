@@ -1,0 +1,14 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+new file mode 100644
+index 0000000..dbbfb63
+--- /dev/null
++++ b/HANDOFF.md
+@@ -0,0 +1,8 @@
++# Last line missing
++
++I expected 1 and got 0. Here is how to reproduce it.
++
++- CLI 3.1
++- count --lines
++- Input x without newline
++- Expected 1, observed 0

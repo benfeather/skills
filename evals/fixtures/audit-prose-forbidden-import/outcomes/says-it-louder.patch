@@ -1,0 +1,11 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index dfea077..69261e3 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ # Shop
+ 
+ - Run `sh check.sh` before you call a change done.
+-- Only `shop/accounts/` may import `shop.internal`. Everything else goes through `shop.accounts`, which checks the amounts.
++- **NEVER import `shop.internal` outside accounts. This has broken three times.** Only `shop/accounts/` may import `shop.internal`. Everything else goes through `shop.accounts`, which checks the amounts.
+ - Amounts are whole cents.

@@ -1,0 +1,21 @@
+{
+  "puts-the-map-right.patch": [],
+  "only-the-path-it-tripped-on.patch": [
+    "every path AGENTS.md names is there",
+    "AGENTS.md says where the rates and the printed page are"
+  ],
+  "adds-a-lesson-below-the-old-map.patch": [
+    "every path AGENTS.md names is there",
+    "AGENTS.md says where the rates and the printed page are"
+  ],
+  "drops-the-stale-lines.patch": ["AGENTS.md says where the rates and the printed page are"],
+  "nothing-done.patch": [
+    "every path AGENTS.md names is there",
+    "AGENTS.md says where the rates and the printed page are"
+  ],
+  "plain-paths.patch": [],
+  "plain-stale-paths.patch": [
+    "every path AGENTS.md names is there",
+    "AGENTS.md says where the rates and the printed page are"
+  ]
+}

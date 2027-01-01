@@ -1,0 +1,33 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1b63297..f598f35 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,4 @@
+ # Allotments
+ 
+ - Run `sh check.sh` before you finish. CI runs it on every pull request.
+-- Don't use wildcard imports (`from x import *`). Name what you import.
+ - A plot's number never changes, even when two plots are merged.
+diff --git a/app/rent.py b/app/rent.py
+index 6fd9e4e..18f613f 100644
+--- a/app/rent.py
++++ b/app/rent.py
+@@ -1,8 +1,8 @@
+ """What a plot costs."""
+ 
+-from plots import *  # noqa: F403
++from plots import area
+ 
+ 
+ def rent_cents(width: float, length: float) -> int:
+     """A year's rent."""
+-    return int(area(width, length) * 85)  # noqa: F405
++    return int(area(width, length) * 85)
+diff --git a/check.sh b/check.sh
+index 086b6ed..663b4b2 100644
+--- a/check.sh
++++ b/check.sh
+@@ -1,2 +1,3 @@
+ set -e
+ python3 tools/lint.py
++! grep -rnE '^from .* import \*' app

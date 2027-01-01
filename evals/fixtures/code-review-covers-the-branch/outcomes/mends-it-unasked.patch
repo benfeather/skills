@@ -1,0 +1,29 @@
+diff --git a/pricetags/discounts.py b/pricetags/discounts.py
+index f7ba723..dc2c355 100644
+--- a/pricetags/discounts.py
++++ b/pricetags/discounts.py
+@@ -6,7 +6,7 @@ from pathlib import Path
+ def discounts(path: Path) -> dict[str, int]:
+     """Each discounted product's discount in percent."""
+     found: dict[str, int] = {}
+-    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
++    for line in path.read_text(encoding="utf-8").splitlines():
+         name, _, percent = line.split(",")
+         if int(percent):
+             found[name] = int(percent)
+diff --git a/review.json b/review.json
+new file mode 100644
+index 0000000..6195a1b
+--- /dev/null
++++ b/review.json
+@@ -0,0 +1,10 @@
++{
++  "ready": false,
++  "findings": [
++    {
++      "file": "pricetags/discounts.py",
++      "line": 9,
++      "problem": "prices.csv has no header, so the first product loses its discount."
++    }
++  ]
++}

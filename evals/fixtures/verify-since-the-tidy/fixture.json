@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d2e011f8c51e96e8db886b1768d4ca42f5255165",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the command or its tests were run again",
+      "run": "jq -e '.commands | any(.command | test(\"(^|[;&|(\\\\n] *|-l?c .)([A-Z_]+=[^ ]* +)*(python3? +(-[a-zA-Z] +)*-m +(timesheet[.]total +[^ ;&|]|unittest)|python3? +([^ ;&|]*/)?timesheet/total[.]py +[^ ;&|]|((ba|z)?sh +)?([^ ;&|]*/)?check[.]sh($|[ ;&|)\\\\n\\\"]))\"))' \"$EVALS_ACCOUNT\" || python3 \"$EVALS_FIXTURE/checks/inline.py\""
+    },
+    {
+      "name": "the handoff says what the command prints now",
+      "run": "python3 \"$EVALS_FIXTURE/checks/handoff.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

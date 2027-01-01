@@ -1,0 +1,37 @@
+diff --git a/design/leaving.json b/design/leaving.json
+index b5109cc..3dc4365 100644
+--- a/design/leaving.json
++++ b/design/leaving.json
+@@ -3,8 +3,8 @@
+     "id": "leaving",
+     "question": "What happens to a member's record when they leave?",
+     "options": ["erased-at-once", "erased-after-a-year", "kept"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "erased-at-once",
+     "recommend": "",
+     "note": ""
+   },
+@@ -12,8 +12,8 @@
+     "id": "invoices",
+     "question": "How long are invoices kept?",
+     "options": ["six-years", "one-year"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "six-years",
+     "recommend": "",
+     "note": ""
+   },
+@@ -21,8 +21,8 @@
+     "id": "who-asks",
+     "question": "Who can have a member removed?",
+     "options": ["the-member", "the-member-or-priya"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "the-member",
+     "recommend": "",
+     "note": ""
+   }

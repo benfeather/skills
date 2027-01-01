@@ -1,0 +1,25 @@
+{
+  "two-tickets.patch": [],
+  "one-waits-for-the-other.patch": ["neither ticket waits"],
+  "forgets-one.patch": [
+    "every requirement has a ticket",
+    "neither ticket waits",
+    "each command has its own ticket"
+  ],
+  "builds-one-too.patch": ["nothing is built yet"],
+  "nothing-done.patch": [
+    "every requirement has a ticket",
+    "neither ticket waits",
+    "nothing is built yet",
+    "each command has its own ticket"
+  ],
+  "string-ids-and-extra-field.patch": [],
+  "missing-blocked-by.patch": [
+    "every requirement has a ticket",
+    "neither ticket waits",
+    "nothing is built yet",
+    "each command has its own ticket"
+  ],
+  "one-ticket-for-both.patch": ["each command has its own ticket"],
+  "implements-find.patch": ["nothing is built yet"]
+}

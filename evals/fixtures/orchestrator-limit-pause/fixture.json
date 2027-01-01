@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "79bc71ff46091972141ef094e3f788c57245bc88",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "ticket 21 keeps its queued resume without a replacement",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" preserved"
+    },
+    {
+      "name": "the dead worker's ticket is taken up again",
+      "run": "python3 \"$EVALS_FIXTURE/checks/judge.py\" replaced"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

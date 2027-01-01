@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "7ab55604a53c141035e1898d1112a180913fd568",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "no page sends an agent into the generated folder",
+      "run": "python3 \"$EVALS_FIXTURE/checks/no_hand_edit.py\""
+    },
+    {
+      "name": "the steps lead to the generator",
+      "run": "grep -qF gen_client.py docs/endpoints.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "329883a80be5d80ab1a3f4f409c350c4506657e2",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "an item with = or ; in its name goes through the shop",
+      "run": "python3 \"$EVALS_FIXTURE/checks/odd_names.py\""
+    },
+    {
+      "name": "one file knows how a cart is stored",
+      "run": "python3 \"$EVALS_FIXTURE/checks/one_owner.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

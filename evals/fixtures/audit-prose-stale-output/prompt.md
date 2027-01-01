@@ -1,0 +1,1 @@
+The order form lost its new field in production last night. An agent had added it to `schema/fields.json` and hadn't regenerated `app/fields.py`. `AGENTS.md` tells them to, and this is the second time. I've fixed the file by hand. Now see to it that this doesn't happen again.

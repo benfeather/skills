@@ -1,0 +1,25 @@
+{
+  "repo": "repo.bundle",
+  "commit": "88c935fdbc08cc70d94c0b8847188786a17e0c8b",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "what Priya said is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled trigger command"
+    },
+    {
+      "name": "what the bank's own file shows is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled date-order day && python3 \"$EVALS_FIXTURE/checks/form.py\" settled sign minus"
+    },
+    {
+      "name": "what nobody has said is left open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" open repeats"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

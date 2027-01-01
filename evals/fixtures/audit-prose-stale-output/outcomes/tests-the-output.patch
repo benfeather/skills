@@ -1,0 +1,17 @@
+diff --git a/tests/test_fields.py b/tests/test_fields.py
+new file mode 100644
+index 0000000..43460f8
+--- /dev/null
++++ b/tests/test_fields.py
+@@ -0,0 +1,11 @@
++import json
++import unittest
++from pathlib import Path
++
++from app.fields import FIELDS
++
++
++class Fields(unittest.TestCase):
++    def test_match_the_schema(self):
++        schema = json.loads(Path("schema/fields.json").read_text())
++        self.assertEqual(FIELDS, schema, "run python3 tools/gen.py")

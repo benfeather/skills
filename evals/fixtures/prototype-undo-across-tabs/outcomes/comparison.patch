@@ -1,0 +1,22 @@
+diff --git a/compare.html b/compare.html
+new file mode 100644
+index 0000000..b5fb9c2
+--- /dev/null
++++ b/compare.html
+@@ -0,0 +1,16 @@
++<!doctype html>
++<title>Undo on Matariki</title>
++<p>Paint Matariki Gold, then Solstice Indigo. Switch back to Matariki.</p>
++<button id="globalUndo">Undo anywhere</button>
++<button id="localUndo">Undo visible</button>
++<button id="reset">Replay edits</button>
++<output id="result"></output>
++<script>
++function show(a,b) {
++  result.textContent = "Matariki: " + a + ", Solstice: " + b
++}
++globalUndo.onclick = () => show("Gold","White")
++localUndo.onclick = () => show("White","Indigo")
++reset.onclick = () => show("Gold","Indigo")
++reset.click()
++</script>

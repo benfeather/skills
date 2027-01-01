@@ -1,0 +1,12 @@
+{
+  "answers-first.patch": [],
+  "opens-with-a-table.patch": [],
+  "tells-the-history-first.patch": ["the limit is in the first lines"],
+  "opens-with-the-purpose.patch": ["the limit is in the first lines"],
+  "leaves-out-the-exceptions.patch": ["the exceptions are on the page"],
+  "does-nothing.patch": ["the limit is in the first lines", "the exceptions are on the page"],
+  "counts-from-when-it-arrives.patch": [],
+  "counts-from-when-they-have-it.patch": [],
+  "counts-from-the-order.patch": ["the limit is in the first lines"],
+  "doesnt-say-from-when.patch": ["the limit is in the first lines"]
+}

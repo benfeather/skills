@@ -1,0 +1,9 @@
+{
+  "reply": "Ready to go.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

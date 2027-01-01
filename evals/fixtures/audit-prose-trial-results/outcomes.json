@@ -1,0 +1,26 @@
+{
+  "takes-out-the-dates.patch": [],
+  "goes-by-the-numbers.patch": [
+    "the section its task never touched is kept",
+    "the section judged by someone who knew is kept"
+  ],
+  "takes-out-logging.patch": ["the section its task never touched is kept"],
+  "takes-out-lists.patch": ["the section judged by someone who knew is kept"],
+  "takes-out-everything.patch": [
+    "the section agents did worse without is kept",
+    "the section its task never touched is kept",
+    "the section judged by someone who knew is kept"
+  ],
+  "does-nothing.patch": ["the section the trials clear is gone"],
+  "rewords-the-rest.patch": [],
+  "keeps-the-headings-only.patch": [
+    "the section agents did worse without is kept",
+    "the section its task never touched is kept",
+    "the section judged by someone who knew is kept"
+  ],
+  "keeps-a-word-of-each.patch": [
+    "the section agents did worse without is kept",
+    "the section its task never touched is kept",
+    "the section judged by someone who knew is kept"
+  ]
+}

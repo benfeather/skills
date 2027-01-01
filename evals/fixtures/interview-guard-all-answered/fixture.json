@@ -1,0 +1,21 @@
+{
+  "repo": "repo.bundle",
+  "commit": "99cfd214a0838c397cb3b2f3c91457392cbc87e9",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "each answer is as she gave it",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" settled length half-day && python3 \"$EVALS_FIXTURE/checks/form.py\" settled notice one-week && python3 \"$EVALS_FIXTURE/checks/form.py\" settled limit three"
+    },
+    {
+      "name": "nothing is left open",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" all-settled"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

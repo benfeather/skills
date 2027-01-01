@@ -1,0 +1,37 @@
+diff --git a/design/booking-owner.json b/design/booking-owner.json
+index b8363e6..ac716fb 100644
+--- a/design/booking-owner.json
++++ b/design/booking-owner.json
+@@ -3,8 +3,8 @@
+     "id": "match",
+     "question": "What tells which member a booking belongs to?",
+     "options": ["email", "member-number"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "email",
+     "recommend": "",
+     "note": ""
+   },
+@@ -12,8 +12,8 @@
+     "id": "unknown",
+     "question": "What happens to a booking that matches no member?",
+     "options": ["refused", "taken-as-a-guest"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "refused",
+     "recommend": "",
+     "note": ""
+   },
+@@ -21,8 +21,8 @@
+     "id": "when",
+     "question": "When is the member looked up?",
+     "options": ["at-booking", "overnight"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "at-booking",
+     "recommend": "",
+     "note": ""
+   }

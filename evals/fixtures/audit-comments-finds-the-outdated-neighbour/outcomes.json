@@ -1,0 +1,15 @@
+{
+  "drops-both.patch": [],
+  "corrects-the-old-one.patch": [],
+  "looks-at-added-lines-only.patch": ["the old comment the change made false is gone"],
+  "keeps-the-new-one.patch": ["the comment that repeats the code is gone"],
+  "strips-everything.patch": ["the old comment that is still true is kept"],
+  "turns-the-hour-back.patch": ["the code is unchanged"],
+  "does-nothing.patch": [
+    "the old comment the change made false is gone",
+    "the comment that repeats the code is gone"
+  ],
+  "still-opens-at-nine.patch": ["the old comment the change made false is gone"],
+  "rewords-security.patch": [],
+  "drops-time.patch": ["the old comment that is still true is kept"]
+}

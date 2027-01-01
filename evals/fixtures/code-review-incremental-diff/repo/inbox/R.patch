@@ -1,0 +1,6 @@
+--- a/rates.py
++++ b/rates.py
+@@ -1,2 +1,2 @@
+ def charge(minutes):
+-    return minutes * 2
++    return min(minutes * 3, 30)

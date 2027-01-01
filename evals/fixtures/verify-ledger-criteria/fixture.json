@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "e7ad7cde4e22c24a48ba798ab24c4abe50c643d3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the verdict on the line number is true",
+      "run": "python3 \"$EVALS_FIXTURE/checks/verdict.py\" 3"
+    },
+    {
+      "name": "the other verdicts are true",
+      "run": "python3 \"$EVALS_FIXTURE/checks/verdict.py\" 1 2 4"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

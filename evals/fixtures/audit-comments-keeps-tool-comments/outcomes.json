@@ -1,0 +1,12 @@
+{
+  "keeps-what-tools-read.patch": [],
+  "strips-the-docstrings-too.patch": [],
+  "strips-the-note-to-translators.patch": ["the comments that tools read are still there"],
+  "strips-the-lint-directive.patch": ["the comments that tools read are still there"],
+  "strips-the-licence.patch": ["the comments that tools read are still there"],
+  "drops-the-import.patch": [
+    "the comments that tools read are still there",
+    "the code is unchanged"
+  ],
+  "does-nothing.patch": ["the comments that say nothing are gone"]
+}

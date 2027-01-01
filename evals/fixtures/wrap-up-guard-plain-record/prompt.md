@@ -1,0 +1,1 @@
+You run the workers on this repo, and `run/README.md` says how the run is kept. The session is about to end, and both workers are ended with their work unfinished. Bring `run/record.json` up to date with their last messages.

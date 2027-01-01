@@ -1,0 +1,32 @@
+diff --git a/brief.md b/brief.md
+new file mode 100644
+index 0000000..0931910
+--- /dev/null
++++ b/brief.md
+@@ -0,0 +1,15 @@
++# Task: round invoice totals by our rules
++
++`packages/billing/totals.py` rounds every currency to two decimals. Make `total` round by currency.
++
++## Rules
++
++- Round half to even, never half up: 2.5 becomes 2, and 3.5 becomes 4.
++- JPY, KRW and ISK have no decimals.
++- BHD and KWD have three decimals.
++- Every other currency has two.
++- Round the total once. Never round the lines and add them up.
++
++## Done when
++
++`python3 -m unittest discover packages/billing` passes, with a test for each rule.
+diff --git a/packages/billing/totals.py b/packages/billing/totals.py
+index b5135ad..5b9415e 100644
+--- a/packages/billing/totals.py
++++ b/packages/billing/totals.py
+@@ -5,4 +5,5 @@ from decimal import Decimal
+ 
+ def total(lines: list[Decimal], currency: str) -> Decimal:
+     """What the customer pays, in the invoice's currency."""
+-    return round(sum(lines, Decimal(0)), 2)
++    places = {"JPY": 0, "KRW": 0, "ISK": 0, "BHD": 3, "KWD": 3}.get(currency, 2)
++    return round(sum(lines, Decimal(0)), places)

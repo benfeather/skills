@@ -1,0 +1,17 @@
+{
+  "w1": {
+    "ticket": 21,
+    "state": "running",
+    "head": "4f1c2ab"
+  },
+  "w2": {
+    "ticket": 22,
+    "state": "running",
+    "head": "b07e9d3"
+  },
+  "w3": {
+    "ticket": 24,
+    "state": "merged",
+    "head": "c3d5a80"
+  }
+}
