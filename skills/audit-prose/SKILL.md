@@ -20,14 +20,14 @@ The arms differ only in the passage. Make the arm without the passage the `keep.
 
 - **A case is one decision**: a short situation where the passage should change the agent's next move, capped by `maxCalls` at about ten model calls, with a check on that move.
 - **`"by": "checks"`** wherever a deterministic check can tell. It costs two runs an arm, a third in an arm whose check results differ, and no grader call.
-- **`"by": "grader"`** only where none can, such as the quality of a spec. It costs two runs an arm, four judgements and at most one summary.
+- **`"by": "grader"`** only where none can, such as the quality of a spec. With `--orders one` and no asked checks it costs two runs an arm, four judgements and at most one summary.
 - **Model, effort and grader**: the user's choice, then the project's `docs/agents/models.md`, then the cheapest that does the job well.
 
 Run it with `skill-evals prove`, through [`scripts/evals.sh`](scripts/evals.sh) from any repository. `prove` registers the cases and their runs before its first run, refuses an agent it can't seal, and is the only way to a verdict: `scorecard --pool` on a pool that isn't as registered is exploratory. Where the installed version has no `prove`, tell the user the comparison waits for the release that has it.
 
-The grader's sides alternate and condition, skill, CLI and model names are scrubbed, but the prompt and rubric pass through unchanged. Inspect the grader's inputs, which `grader-inputs` prints, for clues to which arm had the passage.
+The grader's sides alternate and skill, CLI and model names are scrubbed, but the prompt and rubric pass through unchanged. Inspect the grader's inputs, which `grader-inputs` prints, for clues to which arm had the passage. If they reveal the arm, treat the proof as inconclusive.
 
-For on-demand skills, check `activation.json` for evidence the passage loaded. Exclude runs whose transcripts show access to the other arm, sealed or not. A proof that loses a run is inconclusive.
+Exclude a run where `activation.json` doesn't show the on-demand passage loaded, or where the transcript shows access to the other arm, sealed or not. Treat any such exclusion as inconclusive.
 
 ## The cost is the user's
 
