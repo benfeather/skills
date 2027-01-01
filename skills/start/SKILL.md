@@ -17,7 +17,7 @@ A settled change the user can state in one sentence skips the planning and the t
 1. A rough outline of an idea or feature: you are here; continue at step 2.
 2. An idea, plan or decision is not settled: `interview`.
 3. A design question that trying alternatives would settle: `prototype`, then back to the interview with the result.
-4. The design is agreed and not written down: `to-spec`.
+4. The interview has returned its record, confirmed or not, and it is not written down: `to-spec`.
 5. A spec has no tickets: `to-tickets`.
 6. Tickets are ready to build: build sequential tickets in this thread, when they fit in its context, each verified against its claims and landed as the project's landing doc says before the next starts. For tickets that can run in parallel, or work that won't fit, `orchestrator`.
 7. The work is built: `audit-comments`, over the diff.

@@ -9,7 +9,7 @@ Get what the user knows and wants into a record a spec can be written from. Thei
 
 ## Rounds
 
-A round asks every decision that does not hang on an answer you lack, then waits for the reply. One question at a time makes the user the bottleneck.
+A round asks every decision that does not hang on an answer you lack, then waits. One question at a time makes the user the bottleneck.
 
 Give each question a number that stays unique for the whole interview, and a recommended answer worded so "yes" accepts it:
 

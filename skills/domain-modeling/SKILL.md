@@ -5,7 +5,7 @@ description: Tests domain terms against the glossary and edge cases, and records
 
 # Domain modeling
 
-A project's glossary gives each domain concept one name. Write an entry as soon as the user settles the term, during an interview too: a later pass records what the code ended up doing, not what was agreed.
+A project's glossary gives each domain concept one name. Write an entry as soon as the user settles the term: a later pass records what the code ended up doing, not what was agreed.
 
 The project's instructions say where it lives. Where they say nothing, follow `GLOSSARY-MAP.md` if the repository has one, which names each context's glossary. Otherwise it is `GLOSSARY.md` at the repository root. Create it when you record the first settled term.
 

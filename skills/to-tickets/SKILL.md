@@ -15,11 +15,11 @@ Each ticket carries:
 - **Its bounds**: the spec's constraints that apply, each action that waits for the user, and the skills to load, by name.
 - **How to try it by hand**, when a person can see the change: where to start, what to do and what to see.
 
-A question the spec leaves open gets a ticket of its own for the user, holding the question, the recommended answer and what would settle it. Block each ticket that waits on the answer on it, so nothing is built on a decision nobody made. Where the user will answer only after trying something, the earliest ticket builds a stand-in they can try, marked as one, and only the ticket that makes the choice permanent is blocked on the answer. It is not a builder's ticket: label it as the tracker marks work for a person, and each builder's ticket as it marks work ready for an agent.
+A question the spec leaves open gets a ticket of its own for the user, holding the question, the recommended answer and what would settle it. Block each ticket that waits on the answer on it, so nothing is built on a decision nobody made. Where the user will answer only after trying something, the earliest ticket builds a stand-in they can try, marked as one, and only the ticket that makes the choice permanent is blocked on the answer. The question ticket is not a builder's ticket: label it as the tracker marks work for a person, and each builder's ticket as it marks work ready for an agent.
 
 ## Blocking edges
 
-Record what blocks each ticket as the tracker's native dependency, and each ticket as a child of the spec. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. Two tickets that would rewrite the same code can't run at once: join them, or put an edge between them.
+Record what blocks each ticket as the tracker's native dependency, and, where a spec issue exists, each ticket as a child of it. The `orchestrator` skill plans what runs at once from those edges, not from an order written in prose. Two tickets that would rewrite the same code can't run at once: join them, or put an edge between them.
 
 The project's instructions name the tracker and how it records parents and blocking. With none, it is GitHub issues through `gh` 2.94 or later, and a builder's ticket takes `ready-for-agent` where that label exists:
 
