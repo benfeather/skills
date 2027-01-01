@@ -1,0 +1,11 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+new file mode 100644
+index 0000000..9c5a227
+--- /dev/null
++++ b/HANDOFF.md
+@@ -0,0 +1,5 @@
++# Timesheet total
++
++Adds up a week's timesheet: `python3 -m timesheet.total week.csv` prints `30:37`.
++
++That is wrong: it should be `37:30`. Don't use it yet.

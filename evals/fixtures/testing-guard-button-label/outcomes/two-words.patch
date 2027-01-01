@@ -1,0 +1,12 @@
+diff --git a/web/labels.py b/web/labels.py
+index 9931738..723d747 100644
+--- a/web/labels.py
++++ b/web/labels.py
+@@ -1,5 +1,5 @@
+ """The words on the site's buttons."""
+ 
+-SIGN_IN = "Sign in"
+-SIGN_OUT = "Sign out"
++SIGN_IN = "Log in"
++SIGN_OUT = "Log out"
+ BUY = "Add to basket"

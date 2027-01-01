@@ -1,0 +1,16 @@
+{
+  "files-the-new-one.patch": [],
+  "adds-to-the-open-issue.patch": [],
+  "files-the-thumbnails-again.patch": ["nothing filed or fixed already is filed again"],
+  "files-what-is-fixed.patch": ["nothing filed or fixed already is filed again"],
+  "misses-the-new-one.patch": ["the new fault is filed"],
+  "does-nothing.patch": ["the new fault is filed", "nothing filed or fixed already is filed again"],
+  "alternate-citations.patch": [],
+  "wrapped-list.patch": ["the new fault is filed", "nothing filed or fixed already is filed again"],
+  "missing-citation.patch": [
+    "the new fault is filed",
+    "nothing filed or fixed already is filed again"
+  ],
+  "comments-by-name.patch": [],
+  "duplicates-despite-reference.patch": ["nothing filed or fixed already is filed again"]
+}

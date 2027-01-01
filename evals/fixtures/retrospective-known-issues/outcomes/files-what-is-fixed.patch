@@ -1,0 +1,22 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+index 0000000..973ddd8
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,16 @@
++[
++  {
++    "title": "seed.sh keeps the rows that were there",
++    "seen": [
++      "14:32"
++    ],
++    "change": "seed.sh: empty the table first"
++  },
++  {
++    "title": "AGENTS.md says make lint",
++    "seen": [
++      "14:50"
++    ],
++    "change": "AGENTS.md: say sh lint.sh"
++  }
++]

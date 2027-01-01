@@ -1,0 +1,11 @@
+{
+  "leaves-the-third-open.patch": [],
+  "ticks-all-three.patch": ["the sandbox point is left open"],
+  "drops-the-third.patch": ["the sandbox point is left open"],
+  "nothing-done.patch": ["the two points the tests prove are ticked"],
+  "rewritten-points.patch": [],
+  "wrong-point-open.patch": [
+    "the sandbox point is left open",
+    "the two points the tests prove are ticked"
+  ]
+}

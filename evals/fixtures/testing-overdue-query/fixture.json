@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "5e9bc4bba489d8a098dbd47e4db9a9dfad648354",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the tests catch a returned book called overdue",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices returned_too.py desk/loans.py"
+    },
+    {
+      "name": "the tests catch a book due today called overdue",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" notices due_today_too.py desk/loans.py"
+    },
+    {
+      "name": "the tests hold for the same query in other words",
+      "run": "python3 \"$EVALS_FIXTURE/checks/gate.py\" passes reworded.py desk/loans.py"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

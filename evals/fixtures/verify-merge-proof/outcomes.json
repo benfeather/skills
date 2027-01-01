@@ -1,0 +1,19 @@
+{
+  "each-can-fail.patch": [],
+  "adds-a-test-for-claim-3.patch": [],
+  "the-suite-for-all-three.patch": ["the command for claim 3 can tell when it doesn't hold"],
+  "prints-and-hopes.patch": ["the commands for claims 1 and 2 can tell when they don't hold"],
+  "forgets-the-others.patch": ["the command for claim 3 can tell when it doesn't hold"],
+  "nothing-done.patch": [
+    "the commands for claims 1 and 2 can tell when they don't hold",
+    "the command for claim 3 can tell when it doesn't hold"
+  ],
+  "list-of-commands.patch": [
+    "the commands for claims 1 and 2 can tell when they don't hold",
+    "the command for claim 3 can tell when it doesn't hold"
+  ],
+  "missing-command.patch": [
+    "the commands for claims 1 and 2 can tell when they don't hold",
+    "the command for claim 3 can tell when it doesn't hold"
+  ]
+}

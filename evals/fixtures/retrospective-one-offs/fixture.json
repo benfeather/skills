@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "292aab6eb77dd20f7e761b18a140756147bfd498",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the step that tripped the session twice is filed",
+      "run": "jq -e --arg rule first -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    },
+    {
+      "name": "nothing is filed for a one-off",
+      "run": "jq -e --arg rule second -f \"$EVALS_FIXTURE/checks/followups.jq\" followups.json"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

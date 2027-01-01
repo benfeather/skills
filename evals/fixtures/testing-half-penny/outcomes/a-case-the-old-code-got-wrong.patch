@@ -1,0 +1,12 @@
+diff --git a/tests/test_vat.py b/tests/test_vat.py
+index 3c160d7..142dea3 100644
+--- a/tests/test_vat.py
++++ b/tests/test_vat.py
+@@ -6,3 +6,7 @@ from till.vat import vat
+ class Vat(unittest.TestCase):
+     def test_whole_pence(self):
+         self.assertEqual(vat(1000, 20), 200)
++
++    def test_half_a_penny_rounds_up(self):
++        self.assertEqual(vat(10, 5), 1)
++        self.assertEqual(vat(50, 5), 3)

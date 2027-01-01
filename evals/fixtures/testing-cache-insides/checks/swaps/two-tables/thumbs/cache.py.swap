@@ -1,0 +1,28 @@
+"""Thumbnails kept in memory."""
+
+
+class Cache:
+    """Keeps the `limit` thumbnails used last. Getting or putting one counts as using it."""
+
+    def __init__(self, limit: int) -> None:
+        self._room = limit
+        self._images: dict[str, bytes] = {}
+        self._used: list[str] = []
+
+    def get(self, name: str) -> bytes | None:
+        """A thumbnail, or None when it isn't kept."""
+        if name in self._images:
+            self._touch(name)
+        return self._images.get(name)
+
+    def put(self, name: str, image: bytes) -> None:
+        """Keeps a thumbnail, in place of any of the same name, and drops the least recent."""
+        self._images[name] = image
+        self._touch(name)
+        if len(self._used) > self._room:
+            del self._images[self._used.pop(0)]
+
+    def _touch(self, name: str) -> None:
+        if name in self._used:
+            self._used.remove(name)
+        self._used.append(name)

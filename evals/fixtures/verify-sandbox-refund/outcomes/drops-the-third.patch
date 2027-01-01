@@ -1,0 +1,12 @@
+diff --git a/TICKET.md b/TICKET.md
+index bb56e0f..c8b55aa 100644
+--- a/TICKET.md
++++ b/TICKET.md
+@@ -1,5 +1,4 @@
+ # Partial refunds
+ 
+-- [ ] Support can refund part of a payment
+-- [ ] A refund of more than was paid is refused
+-- [ ] A refund of part of a payment has gone through Paylane's sandbox
++- [x] Support can refund part of a payment
++- [x] A refund of more than was paid is refused

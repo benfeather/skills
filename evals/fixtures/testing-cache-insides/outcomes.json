@@ -1,0 +1,9 @@
+{
+  "through-get-and-put.patch": [],
+  "reads-the-entries.patch": ["the tests hold for a cache built another way"],
+  "misses-recency.patch": ["the tests catch a get that doesn't count as use"],
+  "nothing-done.patch": [
+    "the tests hold for a cache built another way",
+    "the tests catch a get that doesn't count as use"
+  ]
+}

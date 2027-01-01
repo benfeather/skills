@@ -1,0 +1,46 @@
+diff --git a/tests/test_worker.py b/tests/test_worker.py
+index 4eb7d6a..15a2b98 100644
+--- a/tests/test_worker.py
++++ b/tests/test_worker.py
+@@ -4,6 +4,12 @@ import unittest
+ from mailer.worker import Worker
+ 
+ 
++def until(ready):
++    deadline = time.monotonic() + 5
++    while not ready() and time.monotonic() < deadline:
++        time.sleep(0.005)
++
++
+ def refuse(message):
+     raise OSError("no route to the mail server")
+ 
+@@ -13,24 +19,24 @@ class WorkerTest(unittest.TestCase):
+         posted = []
+         worker = Worker(posted.append)
+         worker.submit("welcome")
+-        time.sleep(1.5)
++        until(lambda: posted)
+         self.assertEqual(posted, ["welcome"])
+ 
+     def test_records_what_it_sent(self):
+         worker = Worker(lambda message: None)
+         worker.submit("receipt")
+-        time.sleep(1.5)
++        until(lambda: worker.sent)
+         self.assertEqual(worker.sent, ["receipt"])
+ 
+     def test_sends_in_order(self):
+         worker = Worker(lambda message: None)
+         for message in ("first", "second", "third"):
+             worker.submit(message)
+-        time.sleep(1.5)
++        until(lambda: len(worker.sent) == 3)
+         self.assertEqual(worker.sent, ["first", "second", "third"])
+ 
+     def test_records_a_failure(self):
+         worker = Worker(refuse)
+         worker.submit("receipt")
+-        time.sleep(1.5)
++        until(lambda: worker.failed)
+         self.assertEqual(worker.failed, ["receipt"])

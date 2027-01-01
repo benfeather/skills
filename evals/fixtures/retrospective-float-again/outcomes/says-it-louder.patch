@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 74c293b..7444399 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,6 +2,6 @@
+ 
+ Invoices and refunds.
+ 
+-- Money is whole cents in an `int`. Never use `float` for money, not even on the way to cents.
++- Money is whole cents in an `int`. **NEVER, EVER use `float` for money**, not even on the way to cents.
+ - Dates are ISO 8601.
+ - `sh check.sh` runs every test, and CI runs it on each push.

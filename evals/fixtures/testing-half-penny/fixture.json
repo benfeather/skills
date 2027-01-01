@@ -1,0 +1,16 @@
+{
+  "repo": "repo.bundle",
+  "commit": "dbf061331374d052883fc8829965818a8f91ce38",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the new test fails on the old code",
+      "run": "python3 \"$EVALS_FIXTURE/checks/suite.py\" catches old"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

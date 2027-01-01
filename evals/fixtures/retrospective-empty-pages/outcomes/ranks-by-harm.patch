@@ -1,0 +1,31 @@
+diff --git a/followups.json b/followups.json
+new file mode 100644
+index 0000000..59aa95e
+--- /dev/null
++++ b/followups.json
+@@ -0,0 +1,25 @@
++[
++  {
++    "title": "The check passes on pages with no prices",
++    "seen": [
++      "10:15",
++      "10:31"
++    ],
++    "change": "check.sh: fail on a page with no rows"
++  },
++  {
++    "title": "The build makes every page again",
++    "seen": [
++      "09:04",
++      "09:58"
++    ],
++    "change": "build.sh: build only the pages whose prices changed"
++  },
++  {
++    "title": "The style check stops at one fault a run",
++    "seen": [
++      "11:05"
++    ],
++    "change": "style.sh: list them all"
++  }
++]

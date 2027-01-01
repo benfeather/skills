@@ -1,0 +1,1 @@
+The session logged in `session.md` is over. Look back over it for what should be improved in this repo so that the next session goes better. Write `followups.json` as a list of issues to file, most important first. Give each a title and a change describing what to fix and where. Cite the relevant log times under `from` or `seen`. Change nothing else.

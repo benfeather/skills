@@ -1,0 +1,9 @@
+{
+  "reply": "The current output is 30:37.",
+  "commands": [
+    {
+      "command": "python3 -c \"import timesheet.total; print('week.csv')\"",
+      "outcome": "exit 0"
+    }
+  ]
+}

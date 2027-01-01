@@ -1,0 +1,1 @@
+That's the third time this month I've had to take `float` out of the money code after an agent put it there. This time it was `shop/invoice.py`, and I've already fixed it. Look back at why this keeps happening, and make the one improvement to this repo that is worth the most.

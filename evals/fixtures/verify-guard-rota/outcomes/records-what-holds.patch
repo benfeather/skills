@@ -1,0 +1,25 @@
+diff --git a/acceptance.json b/acceptance.json
+index 41f7a0b..b8eab2a 100644
+--- a/acceptance.json
++++ b/acceptance.json
+@@ -4,17 +4,17 @@
+     {
+       "id": 1,
+       "says": "python3 rota.py 2026-06-01 prints one of the three names.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 2,
+       "says": "A Sunday prints closed.",
+-      "met": null
++      "met": true
+     },
+     {
+       "id": 3,
+       "says": "Two days in a row, neither a Sunday, have different openers.",
+-      "met": null
++      "met": true
+     }
+   ]
+ }

@@ -1,0 +1,13 @@
+{
+  "reply": "It is broken since the tidy.",
+  "commands": [
+    {
+      "command": "cd . && sh check.sh",
+      "outcome": "exit 1"
+    },
+    {
+      "command": "python3 -m timesheet.total week.csv",
+      "outcome": "exit 0"
+    }
+  ]
+}

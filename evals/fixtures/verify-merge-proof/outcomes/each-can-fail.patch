@@ -1,0 +1,11 @@
+diff --git a/proof.json b/proof.json
+new file mode 100644
+index 0000000..c0388f4
+--- /dev/null
++++ b/proof.json
+@@ -0,0 +1,5 @@
++{
++  "1": "sh check.sh",
++  "2": "sh check.sh",
++  "3": "NOTES=$(mktemp -u) && export NOTES && python3 -m notes add milk && { python3 -m notes delete eggs; test $? = 1; } && test \"$(python3 -m notes list)\" = milk"
++}
