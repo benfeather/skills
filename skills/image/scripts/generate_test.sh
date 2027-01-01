@@ -146,7 +146,7 @@ tmp = pathlib.Path(sys.argv[1])
 RATIOS = ["1:1", "3:2", "2:3", "16:9", "auto"]
 MODELS = [
     {
-        "id": "bytedance-seed/seedream-5-5",
+        "id": "meta/muse-image-2",
         "supported_parameters": {
             "aspect_ratio": {"type": "enum", "values": RATIOS},
             "resolution": {"type": "enum", "values": ["2K", "1K", "1.5K"]},
@@ -217,7 +217,7 @@ says "cost: \$0.02"
 is_pixel "$tmp/out/or.png" 5,5 0000FF
 sent .path '"/api/v1/images"'
 sent .auth "\"Bearer $secret\""
-sent .body '{"model":"bytedance-seed/seedream-5-5","prompt":"a cat","aspect_ratio":"auto","resolution":"1K","output_format":"png"}'
+sent .body '{"model":"meta/muse-image-2","prompt":"a cat","aspect_ratio":"auto","resolution":"1K","output_format":"png"}'
 
 run 0 "$tmp/out/or-edit.png" "a cat" --provider openrouter --mask "$tmp/mask.png" "$tmp/input.png"
 is_pixel "$tmp/out/or-edit.png" 60,40 0000F

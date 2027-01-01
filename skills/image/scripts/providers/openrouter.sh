@@ -6,7 +6,7 @@
 # generate.sh calls it and documents the arguments. Prints the cost on stderr.
 set -euo pipefail
 
-output=$1 prompt=$2 model=${3:-bytedance-seed/seedream-5-5} size=$4
+output=$1 prompt=$2 model=${3:-meta/muse-image-2} size=$4
 shift 4
 api=https://openrouter.ai/api/v1
 

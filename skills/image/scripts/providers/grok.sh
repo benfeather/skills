@@ -20,8 +20,9 @@ if [[ $# -gt 0 ]]; then
   done
 fi
 
-# No --sandbox: it refuses to start when ~/.grok/config.toml is a symlink, as a dotfiles manager
-# makes it. Headless, the agent needs --always-approve to copy the image out of ~/.grok.
+# No --sandbox: the image tool saves under ~/.grok/agent-host/projects, which the workspace profile
+# makes read-only, and --add-dir refuses that folder as untrusted (grok 2.0.31). Headless, the
+# agent needs --always-approve to copy the image out of ~/.grok.
 run_image_agent grok "$output" \
   grok --cwd "$(dirname "$output")" --always-approve --no-memory --no-subagents \
   --disable-web-search --single "$request"

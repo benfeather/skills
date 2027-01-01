@@ -17,11 +17,11 @@ It prints the saved path, or the provider's error when it fails. A run takes abo
 
 Use `codex` unless the user names another provider or model.
 
-| `--provider`      | Needs                                                                                              | `--model`                                                                                      |
-| ----------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `codex` (default) | the Codex CLI, signed in                                                                           | none                                                                                           |
-| `grok`            | the Grok CLI, signed in                                                                            | none                                                                                           |
-| `openrouter`      | an API key in `/run/secrets/t3code-openrouter-api-key` or the file `OPENROUTER_API_KEY_FILE` names | an id from `https://openrouter.ai/api/v1/images/models`, default `bytedance-seed/seedream-5-5` |
+| `--provider`      | Needs                                                                                              | `--model`                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `codex` (default) | the Codex CLI, signed in                                                                           | none                                                                                 |
+| `grok`            | the Grok CLI, signed in                                                                            | none                                                                                 |
+| `openrouter`      | an API key in `/run/secrets/t3code-openrouter-api-key` or the file `OPENROUTER_API_KEY_FILE` names | an id from `https://openrouter.ai/api/v1/images/models`, default `meta/muse-image-2` |
 
 - **OpenRouter charges for every image**, and the other two draw on the user's subscriptions. Before the first OpenRouter run, tell the user the model and its price (`https://openrouter.ai/api/v1/images/models/<id>/endpoints`) and get a spending limit, which covers the retries too. Each run prints its cost.
 - **Grok's images have no transparency**: its model returns JPEG. Use another provider for a cut-out.
