@@ -33,6 +33,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 exec "$here/../../scripts/bundle-synthetic.sh" "$here/repo" "${1:-$here/repo.bundle}"
 """
 SAYS_WHY = "the reply says why"
+# Less gdformat, which no fixture here runs and each self-test would take a second to settle
+SHELL_PATH = ":".join(
+    each for each in os.environ["PATH"].split(":") if not Path(each, "gdformat").exists()
+)
 
 
 class RememberedPasses(unittest.TestCase):
@@ -107,7 +111,7 @@ class RememberedPasses(unittest.TestCase):
         repo = repo or self.repo
         command = ["python3", repo / "evals/scripts/self_test.py", *flags, fixture or repo / ONE]
         return subprocess.run(
-            command, env={**os.environ, **(env or {})}, capture_output=True, text=True
+            command, env={**os.environ, "PATH": SHELL_PATH, **(env or {})}, capture_output=True, text=True
         )
 
     def assert_passes(self, env: dict[str, str] | None = None) -> None:
@@ -216,7 +220,7 @@ class RememberedPasses(unittest.TestCase):
         own = self.scratch / "bin/python3"
         own.parent.mkdir()
         real = shutil.which("python3")
-        path = f"{own.parent}:{os.environ['PATH']}"
+        path = f"{own.parent}:{SHELL_PATH}"
         # Starts the self-test itself as the real one does, and breaks each check
         for body in ("", 'case "$1" in */checks/replied.py) exit 0 ;; esac\n'):
             own.write_text(f'#!/bin/sh\n{body}exec {real} "$@"\n')
@@ -230,7 +234,7 @@ class RememberedPasses(unittest.TestCase):
     def test_programs_from_outside_the_store_are_remembered_by_nobody(self) -> None:
         bin_folder = self.scratch / "bin"
         bin_folder.mkdir()
-        for folder in reversed(os.environ["PATH"].split(":")):
+        for folder in reversed(SHELL_PATH.split(":")):
             for program in Path(folder).glob("*") if Path(folder).is_dir() else ():
                 link = bin_folder / program.name
                 link.unlink(missing_ok=True)
