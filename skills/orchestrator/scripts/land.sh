@@ -3,7 +3,7 @@
 #
 #   land.sh <branch> [--into <base>] [--title <title>] [--body-file <file>] [--closes <n>]...
 #           [--check '<cmd>'] [--before-cleanup '<cmd>'] [--after-land '<cmd>'] [--rebase] [--allow-default]
-#           [--ci-timeout <seconds>] [--no-ci]
+#           [--ci-timeout <seconds>] [--no-ci] [-h | --help]
 #
 # In order: bring the base into the branch in its worktree (a merge, or a rebase with --rebase), and
 # pin the commit that comes of it and the base's tip; run the frozen install of each lockfile (Bun,
@@ -35,7 +35,7 @@ warn() { say "warning: $*"; }
 trap 'echo "land: FAILED: line $LINENO exited $?" >&2' ERR
 
 usage() {
-  sed -n '4,5p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '4,/^#$/{/^#$/!p;}' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 

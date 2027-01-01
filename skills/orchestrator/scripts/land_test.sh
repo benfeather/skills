@@ -382,5 +382,13 @@ lands --no-ci --check "tail -f /dev/null >/dev/null 2>&1 & echo \$! >'$GH_CI/lef
 flock -n "$main/.git/land.lock" true || fail "it keeps the next landing waiting"
 kill "$(cat "$GH_CI/left")"
 
+
+# --help names every flag the parser takes, so a flag added to one is added to the other.
+case='--help lists every flag'
+out=$(bash "$land" --help 2>&1) && fail "--help exited 0"
+for flag in $(sed -n '/^while ((\$# > 0)); do$/,/^done$/p' "$land" | sed -n 's/^  \(-[a-z| -]*\)).*/\1/p' | tr -d '|'); do
+  grep -qE -- "(\[| )$flag( |\])" <<<"$out" || fail "--help leaves out $flag"
+done
+
 ((failures == 0)) || exit 1
 echo "land_test: ok"

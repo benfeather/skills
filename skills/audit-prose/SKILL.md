@@ -1,7 +1,7 @@
 ---
 name: audit-prose
-description: Audits existing agent-facing prose. Moves rules a check can enforce into code, types, lints or tests, and tests blind which other passages can go. Use when asked to audit, prune or shrink AGENTS.md, CLAUDE.md, skills or rules.
-compatibility: The comparison needs Linux, Bun to run `@benfeather/skill-evals` in a release that has `prove`, and a credential for each agent CLI it drives.
+description: Audits existing agent-facing prose. Moves rules a check can enforce into code, types, lints or tests, and tests blind which other passages can go. Use when asked to audit, prune, shorten or cut a passage from AGENTS.md, CLAUDE.md, a skill or rules.
+compatibility: The comparison needs Linux, Bun to run `@benfeather/skill-evals`, and a credential for each agent CLI it drives.
 ---
 
 # Audit prose
@@ -16,22 +16,30 @@ Audit the instruction text the user names, or else the repository's `AGENTS.md`,
 
 ## Compare two arms
 
-The arms differ only in the passage. Make the arm without the passage the `keep.baseline`. Pool at least two cases per passage, with one for each behaviour the passage protects.
+The arms differ only in the passage. Each is a condition folder holding the text under test: a skill in `skills/<name>/`, or the text of `AGENTS.md` or `CLAUDE.md` as the folder's `AGENTS.md`. Where the passage is in a skill, that `AGENTS.md` is the same line in both arms, telling the agent to load the skill.
 
-- **A case is one decision**: a short situation where the passage should change the agent's next move, capped by `maxCalls` at about ten model calls, with a check on that move.
+The arm with the passage is `--condition`. The arm without it is the `keep.baseline` of every case, written as its folder's bare name, so run from the folder that holds it. Name neither arm `none`, `ours` or `upstream`, which `skill-evals` keeps for conditions of its own:
+
+```sh
+<this skill's directory>/scripts/evals.sh prove --cases <case>,<case> --condition <arm with the passage> --runs <runs>
+```
+
+Pool at least two cases per passage, with one for each behaviour the passage protects.
+
+- **A case is one decision**: a short situation where the passage should change the agent's next move, capped by `maxCalls` at about ten model calls, with a check on that move. It is a folder with `prompt.md` and a `fixture.json` that gives `repo`, `commit`, `maxCalls`, `checks` and `keep`, such as `"keep": { "baseline": "<arm without the passage>", "margin": 0.25, "by": "checks" }`. [Write a decision case](https://github.com/benfeather/skills/blob/master/evals/README.md#write-a-decision-case) describes the files; its `"baseline": "none"` and its "Prove a skill" recipe compare a whole skill with no skills, which is another comparison.
 - **`"by": "checks"`** wherever a deterministic check can tell. It costs two runs an arm, a third in an arm whose check results differ, and no grader call.
 - **`"by": "grader"`** only where none can, such as the quality of a spec. With `--orders one` and no asked checks it costs two runs an arm, four judgements and at most one summary.
 - **Model, effort and grader**: the user's choice, then the project's `docs/agents/models.md`, then the cheapest that does the job well.
 
-Run it with `skill-evals prove`, through [`scripts/evals.sh`](scripts/evals.sh) from any repository. `prove` registers the cases and their runs before its first run, refuses an agent it can't seal, and is the only way to a verdict: `scorecard --pool` on a pool that isn't as registered is exploratory. Where the installed version has no `prove`, tell the user the comparison waits for the release that has it.
+[`scripts/evals.sh`](scripts/evals.sh) runs `skill-evals` at the version these commands were written for, from any repository, and is the only way to run it: a `skill-evals` elsewhere on the machine may be another version. `prove` registers the cases and their runs before its first run, refuses an agent it can't seal, and is the only way to a verdict: `scorecard --pool` on a pool that isn't as registered is exploratory.
 
 The grader's sides alternate and skill, CLI and model names are scrubbed, but the prompt and rubric pass through unchanged. Inspect the grader's inputs, which `grader-inputs` prints, for clues to which arm had the passage. If they reveal the arm, treat the proof as inconclusive.
 
-Exclude a run where `activation.json` doesn't show the on-demand passage loaded, or where the transcript shows access to the other arm, sealed or not. Treat any such exclusion as inconclusive.
+Exclude a run where the transcript shows access to the other arm, sealed or not. Where the passage is in a skill, also exclude a run whose `activation.json` doesn't show that skill opened; text in `AGENTS.md` or `CLAUDE.md` is always loaded and never shows there. Treat any such exclusion as inconclusive.
 
 ## The cost is the user's
 
-Tell the user the comparison's size first. Use `forecast` where recorded costs exist and name the calls it can't price. Without approval, run at most one case once for the audit, with deterministic checks only, in a separate runs directory: a run in the proof's own directory can invalidate its registration. Get the user's yes to the maximum remaining runs and grader calls before starting them.
+Tell the user the comparison's size first. Use `forecast`, which starts nothing, and name the calls it can't price: `forecast --proofs <n> --cases <n> --runs <dir>`, with `--graded <n>` for the cases a grader decides, for proofs, or `forecast --fixture <case> --runs <dir> --new-runs <n> --judgements <n>` for one case. Both price from the runs recorded in `<dir>`. Start no run before the user's yes to the maximum runs and grader calls. A trial `run` of one case goes in a runs directory apart from the proof's, because a run in the proof's own directory can invalidate its registration.
 
 ## Act on the verdict
 

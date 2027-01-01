@@ -1,6 +1,6 @@
 # Godot repo setup
 
-The default toolchain for a new Godot repo, and the target when the user asks to change an existing one's tooling. Each value is a starting point that the project tunes in its own config.
+The default toolchain for a new Godot repo, and the target when the user asks to change an existing one's tooling. Each value is a starting point that the project tunes in its own config. Load the `godot` skill for how to run `godot-cli`.
 
 **Engine**: the current stable Godot 4, pinned in `project.godot`. Add-ons are vendored, pinned and trimmed to what is used.
 

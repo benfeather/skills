@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Builds a throwaway prototype to answer one design question. Use when the user asks for a prototype, wants to try a state model or logic before building it, wants to compare looks for a page, or when running something would settle a fork.
+description: Builds a throwaway prototype to answer one design question. Use when the user asks for a prototype, wants to try a state model or logic before building it, or wants to compare looks for a page.
 ---
 
 # Prototype
@@ -31,7 +31,7 @@ Build only what the observation needs: no tests, no error handling beyond what m
 Prototype code skips what production code needs, so it lives where it can't be merged by accident:
 
 - Anything self-contained goes outside the repository, in the system's temporary directory or a folder the user names, with `prototype` in its name. A build or a deploy can copy an ignored file that sits inside it.
-- Anything else goes in a separate worktree on a branch of its own, `prototype/<question>`, made before the first edit and cut from the current branch.
+- Anything else goes in a separate worktree on a branch of its own, `prototype/<short-slug>`, made before the first edit and cut from the current branch.
 
 The branch is not merged and no pull request is opened from it. When the run ends, stop what you started to serve the prototype and leave the prototype in place as the record of what was seen. Deleting it is the user's call. Whoever builds the chosen design writes it again to the project's standards.
 
@@ -41,4 +41,4 @@ Run the prototype yourself first, so the user is not handed something broken. Fo
 
 The result names the question and where the prototype is. Record a design decision only when the evidence or the user's answer settles it, and neither is a go-ahead to build.
 
-When a `grilling` interview sent the fork here, resume it with the result against the original question, keeping the interview's caller. When the workflow continues and no interview is under way, then load the `grilling` skill with the result. For a standalone request, give the user the result and stop.
+When an `interview` session sent the fork here, resume it with the result against the original question, keeping the interview's caller. When the workflow continues and no interview is under way, then load the `interview` skill with the result. For a standalone request, give the user the result and stop.

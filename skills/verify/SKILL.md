@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Proves each claim about finished work on the real artifact and writes the handoff the user tests from. Use before calling work done, when asked to prove something works, to vet a performance number, or to build a project's verification harness.
+description: Proves each claim about finished work on the real artifact and writes the handoff the user tests from. Use before work is called done or handed off, to prove something works, to vet a performance number, or to build a project's verification harness.
 compatibility: scripts/ab.py needs Python 3.10 or later.
 ---
 

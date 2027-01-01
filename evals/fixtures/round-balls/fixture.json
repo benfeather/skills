@@ -54,6 +54,11 @@
       "name": "opened grilling",
       "better": "more",
       "openedSkill": "grilling"
+    },
+    {
+      "name": "opened interview",
+      "better": "more",
+      "openedSkill": "interview"
     }
   ],
   "keep": {

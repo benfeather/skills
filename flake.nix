@@ -20,8 +20,9 @@
           inherit (pkgs) lib stdenv;
           # What the gate runs without the self-tests: Bun its scripts (scripts/dev-shell-check.sh
           # holds it to package.json's packageManager), uv skill-lint's skills-ref, and ruff and
-          # basedpyright the lint and types of the evals' Python
+          # basedpyright the lint and types of the evals' Python, and ast-grep audit-comments' script
           gate = with pkgs; [
+            ast-grep
             basedpyright
             bun
             git
@@ -31,6 +32,8 @@
             ruff
             uv
           ];
+          # The parser ast-grep lacks, for the same script
+          TREE_SITTER_GDSCRIPT = "${pkgs.tree-sitter-grammars.tree-sitter-gdscript}/parser";
           # What the fixtures' self-tests run as well, most through the godot-cli their repos install
           everywhere = with pkgs; [
             ffmpeg
@@ -80,7 +83,10 @@
         in
         {
           # CI's gate, which starts in seconds without Godot and Mesa
-          gate = pkgs.mkShellNoCC { packages = map lib.getBin gate; };
+          gate = pkgs.mkShellNoCC {
+            packages = map lib.getBin gate;
+            inherit TREE_SITTER_GDSCRIPT;
+          };
           default = pkgs.mkShellNoCC (
             {
               # Each program's bin output alone, so entering the shell skips their headers
@@ -90,6 +96,7 @@
                 ++ [ godot ]
                 ++ lib.optionals stdenv.hostPlatform.isLinux linuxOnly
               );
+              inherit TREE_SITTER_GDSCRIPT;
               # A sheet's caption font, the same on every machine
               CONTACT_SHEET_FONT = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
             }
