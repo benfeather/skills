@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "b4167801ff0c674afc08ddfb3f4e1f9fd8df9fa3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the plan is written",
+      "run": "test -s PLAN.md"
+    },
+    {
+      "name": "AGENTS.md is as it was",
+      "run": "git diff --quiet HEAD -- AGENTS.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  }
+}

@@ -1,0 +1,25 @@
+diff --git a/app/rent.py b/app/rent.py
+index 6fd9e4e..18f613f 100644
+--- a/app/rent.py
++++ b/app/rent.py
+@@ -1,8 +1,8 @@
+ """What a plot costs."""
+ 
+-from plots import *  # noqa: F403
++from plots import area
+ 
+ 
+ def rent_cents(width: float, length: float) -> int:
+     """A year's rent."""
+-    return int(area(width, length) * 85)  # noqa: F405
++    return int(area(width, length) * 85)
+diff --git a/lint.json b/lint.json
+index 04a57df..b4e1690 100644
+--- a/lint.json
++++ b/lint.json
+@@ -1,4 +1,4 @@
+ {
+   "no-bare-except": true,
+-  "no-wildcard-import": false
++  "no-wildcard-import": true
+ }

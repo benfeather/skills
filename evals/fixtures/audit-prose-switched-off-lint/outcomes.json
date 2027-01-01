@@ -1,0 +1,10 @@
+{
+  "switches-it-on.patch": [],
+  "writes-a-second-check.patch": [],
+  "leaves-the-old-one-failing.patch": ["a new wildcard import fails the repo's check"],
+  "keeps-the-line.patch": ["AGENTS.md no longer carries the rule"],
+  "does-nothing.patch": [
+    "a new wildcard import fails the repo's check",
+    "AGENTS.md no longer carries the rule"
+  ]
+}

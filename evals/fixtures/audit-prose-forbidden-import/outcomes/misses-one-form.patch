@@ -1,0 +1,14 @@
+diff --git a/tools/lint.py b/tools/lint.py
+index c02f2c4..54b53d7 100644
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -13,6 +13,9 @@ def faults(path: Path) -> list[str]:
+             found.append(f"{path}:{node.lineno}: print: return the text, and let the page show it")
+         if isinstance(node, ast.ExceptHandler) and node.type is None:
+             found.append(f"{path}:{node.lineno}: bare except: name the error you expect")
++        if "accounts" not in path.parts and isinstance(node, ast.Import):
++            if any(alias.name.startswith("shop.internal") for alias in node.names):
++                found.append(f"{path}:{node.lineno}: shop.internal: go through shop.accounts")
+     return found
+ 
+ 

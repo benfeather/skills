@@ -1,0 +1,13 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..318db51
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,7 @@
++# Claude
++
++See AGENTS.md as well.
++
++- Always run `sh check.sh` first.
++- Money is in cents; use `desk/format.py`.
++- Don't touch `desk/zones.py`.

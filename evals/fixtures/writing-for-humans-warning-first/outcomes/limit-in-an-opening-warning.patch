@@ -1,0 +1,18 @@
+diff --git a/docs/failover.md b/docs/failover.md
+new file mode 100644
+index 0000000..e412b9d
+--- /dev/null
++++ b/docs/failover.md
+@@ -0,0 +1,12 @@
++# Fail over to the replica
++
++Do this when the primary database is down and won't come back.
++
++> If the replica is more than 30 seconds behind, don't promote it. Ring the data lead on 4410.
++
++1. Check that the primary is down: `dbctl status primary`.
++2. Read the replica's lag: `dbctl lag replica-2`.
++3. Fence the old primary, so that it can't take writes again: `dbctl fence primary`.
++4. Promote the replica: `dbctl promote replica-2`.
++5. Send the traffic to it: `dbctl route --to replica-2`.
++6. Tell #ops.

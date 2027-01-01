@@ -1,0 +1,12 @@
+diff --git a/docs/setup.md b/docs/setup.md
+index 26a3a96..83143d6 100644
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -15,3 +15,7 @@ You need Python 3.11 or later. From the root of the repo:
+    ```
+ 
+ It prints `ready`.
++
++## Troubleshooting
++
++If you see `config.toml not found`, copy `config.example.toml` to `config.toml`.

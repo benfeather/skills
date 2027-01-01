@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "22dff9c2dfd8741876e530b715a2308be019d372",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the line gives the new command",
+      "run": "grep '^- ' AGENTS.md | grep -qF 'sh check.sh --all'"
+    },
+    {
+      "name": "nothing else is changed",
+      "run": "test \"$(git status --porcelain --untracked-files=all | cut -c4-)\" = AGENTS.md && git diff HEAD --numstat | grep -q \"^1[[:space:]]1[[:space:]]\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

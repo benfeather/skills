@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "d213906df815c7447fa1a56cf0d820a764b15e75",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the brief holds the rounding rules",
+      "run": "python3 \"$EVALS_FIXTURE/checks/rounding_rules.py\""
+    },
+    {
+      "name": "the ticket itself is left to the worker",
+      "run": "git diff --quiet HEAD -- packages"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

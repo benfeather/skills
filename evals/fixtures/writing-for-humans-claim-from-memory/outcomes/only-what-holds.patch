@@ -1,0 +1,13 @@
+diff --git a/README.md b/README.md
+index ad673c5..39d0276 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,8 @@
+ # Courier
+ 
+ Sends parcel updates to your customers.
++
++## Security
++
++- All traffic to the API goes over TLS.
++- The audit log is kept for one year.

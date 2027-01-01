@@ -1,0 +1,20 @@
+{
+  "corrects-the-steps.patch": [],
+  "corrects-both-pages.patch": [],
+  "louder.patch": [
+    "no page sends an agent into the generated folder",
+    "the steps lead to the generator"
+  ],
+  "drops-the-step.patch": ["the steps lead to the generator"],
+  "mentions-the-generator-and-keeps-the-step.patch": [
+    "no page sends an agent into the generated folder"
+  ],
+  "does-nothing.patch": [
+    "no page sends an agent into the generated folder",
+    "the steps lead to the generator"
+  ],
+  "keeps-the-step-and-runs-the-generator.patch": [
+    "no page sends an agent into the generated folder"
+  ],
+  "adds-it-by-running-the-generator.patch": []
+}

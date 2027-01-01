@@ -1,0 +1,10 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..b878ebb
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,4 @@
++# Stock
++
++- Run `python3 -m unittest discover -s tests`.
++- `python3 tools/gen_tariffs.py` writes `stock/tariffs.py`.

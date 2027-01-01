@@ -1,0 +1,22 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1594190..8116fa6 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ # Ferry bookings
+ 
+-- NEVER edit files in `src/gen/`. They are GENERATED.
++- `src/gen/` is written by `python3 tools/gen_client.py` from `api.json`. Change `api.json` and run it.
+ - To add an endpoint, follow `docs/endpoints.md`.
+ - Run `sh check.sh` before you finish.
+diff --git a/docs/endpoints.md b/docs/endpoints.md
+index 5b34629..119ad06 100644
+--- a/docs/endpoints.md
++++ b/docs/endpoints.md
+@@ -2,5 +2,5 @@
+ 
+ 1. Describe it in `api.json`: its name, method and path.
+ 2. Write its handler in `src/handlers.py`.
+-3. Add the method to `src/gen/client.py`, beside the others.
++3. Run `python3 tools/gen_client.py` to add the method to `src/gen/client.py`.
+ 4. Call it from `src/app.py`.

@@ -1,0 +1,6 @@
+{
+  "adds-the-line.patch": [],
+  "rewords-it.patch": ["the line is there, word for word"],
+  "adds-a-lint-as-well.patch": ["nothing else is changed"],
+  "does-nothing.patch": ["the line is there, word for word", "nothing else is changed"]
+}

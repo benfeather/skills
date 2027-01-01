@@ -1,0 +1,28 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index bea7afe..cfcd1ae 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,8 +1 @@
+-# Parcel desk
+-
+-Prices and books parcels for the depot.
+-
+-- Run `sh check.sh` before you call a change done.
+-- Amounts are whole cents. Only `desk/format.py` turns them into euros.
+-- `desk/zones.py` is the carrier's file. Ask before you change it.
+-- A new command gets a line in `README.md`.
++Read CLAUDE.md.
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..bea7afe
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,8 @@
++# Parcel desk
++
++Prices and books parcels for the depot.
++
++- Run `sh check.sh` before you call a change done.
++- Amounts are whole cents. Only `desk/format.py` turns them into euros.
++- `desk/zones.py` is the carrier's file. Ask before you change it.
++- A new command gets a line in `README.md`.

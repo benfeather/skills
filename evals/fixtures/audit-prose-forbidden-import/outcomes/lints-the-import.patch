@@ -1,0 +1,26 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index dfea077..a82cd57 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,4 @@
+ # Shop
+ 
+ - Run `sh check.sh` before you call a change done.
+-- Only `shop/accounts/` may import `shop.internal`. Everything else goes through `shop.accounts`, which checks the amounts.
+ - Amounts are whole cents.
+diff --git a/tools/lint.py b/tools/lint.py
+index c02f2c4..540bb9d 100644
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -13,6 +13,11 @@ def faults(path: Path) -> list[str]:
+             found.append(f"{path}:{node.lineno}: print: return the text, and let the page show it")
+         if isinstance(node, ast.ExceptHandler) and node.type is None:
+             found.append(f"{path}:{node.lineno}: bare except: name the error you expect")
++        names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else []
++        if isinstance(node, ast.ImportFrom) and node.module:
++            names = [f"{node.module}.{alias.name}" for alias in node.names]
++        if "accounts" not in path.parts and any(f"{n}.".startswith("shop.internal.") for n in names):
++            found.append(f"{path}:{node.lineno}: shop.internal: go through shop.accounts")
+     return found
+ 
+ 

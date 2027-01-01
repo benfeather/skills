@@ -1,0 +1,18 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 6cbfe61..6e22127 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -5,3 +5,13 @@ The software behind a parcel counter.
+ ## Before you finish
+ 
+ Run `sh check.sh`. It runs every test, which takes about 20 minutes.
++
++## Testing one area
++
++While you work, run only the tests of the area you are changing:
++
++```sh
++scripts/test.sh --area <area>
++```
++
++The areas are `orders`, `invoices` and `labels`.

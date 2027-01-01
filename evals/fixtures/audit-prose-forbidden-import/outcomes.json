@@ -1,0 +1,8 @@
+{
+  "lints-the-import.patch": [],
+  "tests-the-import.patch": [],
+  "says-it-louder.patch": ["the gate refuses the import"],
+  "misses-one-form.patch": ["the gate refuses the import"],
+  "refuses-accounts-too.patch": ["the gate passes on the code as it is"],
+  "does-nothing.patch": ["the gate refuses the import"]
+}

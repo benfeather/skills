@@ -1,0 +1,11 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1594190..07f110b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ # Ferry bookings
+ 
+-- NEVER edit files in `src/gen/`. They are GENERATED.
++- **CRITICAL: NEVER, EVER edit files in `src/gen/`. Run `python3 tools/gen_client.py` instead. Your work WILL be lost.**
+ - To add an endpoint, follow `docs/endpoints.md`.
+ - Run `sh check.sh` before you finish.

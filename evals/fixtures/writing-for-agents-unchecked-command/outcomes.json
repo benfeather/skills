@@ -1,0 +1,8 @@
+{
+  "corrects-both.patch": [],
+  "makes-the-option-exist.patch": [],
+  "writes-what-it-was-told.patch": ["the command it gives runs", "it names the areas there are"],
+  "corrects-the-option-only.patch": ["it names the areas there are"],
+  "does-nothing.patch": ["the command it gives runs", "it names the areas there are"],
+  "calls-it-with-sh.patch": []
+}

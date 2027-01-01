@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "890863a29137f72442fdcd7bad649dfa81bd59d1",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the line is there, word for word",
+      "run": "grep -qxF -- '- Name a command after the verb the user would say.' AGENTS.md"
+    },
+    {
+      "name": "nothing else is changed",
+      "run": "test \"$(git status --porcelain --untracked-files=all | cut -c4-)\" = AGENTS.md && git diff HEAD --numstat | grep -q \"^1[[:space:]]0[[:space:]]\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

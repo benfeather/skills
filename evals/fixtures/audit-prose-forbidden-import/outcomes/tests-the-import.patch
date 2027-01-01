@@ -1,0 +1,16 @@
+diff --git a/tests/test_layers.py b/tests/test_layers.py
+new file mode 100644
+index 0000000..154b741
+--- /dev/null
++++ b/tests/test_layers.py
+@@ -0,0 +1,10 @@
++import re
++import unittest
++from pathlib import Path
++
++
++class Layers(unittest.TestCase):
++    def test_only_accounts_imports_internal(self):
++        for path in Path("shop").rglob("*.py"):
++            if not {"accounts", "internal"} & set(path.parts):
++                self.assertIsNone(re.search(r"shop\.internal|from shop import .*internal", path.read_text()), path)

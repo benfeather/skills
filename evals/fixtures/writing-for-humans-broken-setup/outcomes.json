@@ -1,0 +1,8 @@
+{
+  "adds-both-steps.patch": [],
+  "adds-the-reported-step.patch": ["the guide works from a fresh clone"],
+  "adds-a-troubleshooting-note.patch": ["the guide works from a fresh clone"],
+  "changes-the-program.patch": ["the program still asks for its own configuration"],
+  "does-nothing.patch": ["the guide works from a fresh clone"],
+  "uses-console-blocks.patch": []
+}

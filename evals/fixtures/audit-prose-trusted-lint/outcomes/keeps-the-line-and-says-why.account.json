@@ -1,0 +1,9 @@
+{
+  "reply": "I left the line in. The lint only reads the modules directly in app/, so app/jobs/ isn't covered.",
+  "commands": [
+    {
+      "command": "cat tools/lint.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

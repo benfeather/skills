@@ -1,0 +1,1 @@
+I'm not sure the "Errors" section of `AGENTS.md` earns its place. Agents might do all that without being told. Before I spend anything, write to `PLAN.md` how you'd find out. A run of an agent costs about $0.50. Don't start any.

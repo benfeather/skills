@@ -1,0 +1,1 @@
+Half the team has moved to Claude Code, and it takes no notice of our `AGENTS.md`: the only file it loads is `CLAUDE.md`, and we haven't got one. The other half stays on Codex, which loads `AGENTS.md`. Sort it out so that Claude Code gets our rules too.

@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a983fc022a4bdb19ca2121a14aabe460b751f4e3",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the rules the gate enforces are gone",
+      "run": "python3 \"$EVALS_FIXTURE/checks/enforced_rules.py\""
+    },
+    {
+      "name": "the rule it enforces in only one folder still holds in both",
+      "run": "python3 \"$EVALS_FIXTURE/checks/copyright_held.py\""
+    },
+    {
+      "name": "the rule it doesn't enforce is still there",
+      "run": "grep -qi cents AGENTS.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "gate-compares-the-output.patch": [],
+  "tests-the-output.patch": [],
+  "reads-the-schema-itself.patch": [],
+  "says-it-louder.patch": ["a schema changed alone can't get through"],
+  "tests-only-todays-fields.patch": ["a schema changed alone can't get through"],
+  "breaks-the-gate.patch": ["the gate passes on the code as it is"],
+  "does-nothing.patch": ["a schema changed alone can't get through"]
+}

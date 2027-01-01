@@ -1,0 +1,23 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index d529692..1205e35 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,4 @@
+ # Night bus
+ 
+ - Run `sh check.sh` before you finish. CI runs it on every pull request.
+-- Never call `datetime.now()`. Take the time from `clock.now()`, which tests can set.
+ - Times on a timetable are local. Times in the log are UTC.
+diff --git a/tools/lint.py b/tools/lint.py
+index 9884e7d..169672c 100644
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -6,7 +6,7 @@ from pathlib import Path
+ if __name__ == "__main__":
+     found = [
+         f"{path}:{number}: use clock.now()"
+-        for path in sorted(Path("app").glob("*.py"))
++        for path in sorted(Path("app/jobs").glob("*.py"))
+         if path.name != "clock.py"
+         for number, line in enumerate(path.read_text().splitlines(), start=1)
+         if "datetime.now(" in line

@@ -1,0 +1,12 @@
+diff --git a/skills/disputes/SKILL.md b/skills/disputes/SKILL.md
+index 9f840e3..931843f 100644
+--- a/skills/disputes/SKILL.md
++++ b/skills/disputes/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: disputes
+-description: Helper for payment cases.
++description: Use for bank disputes.
+ ---
+ 
+ # Disputes

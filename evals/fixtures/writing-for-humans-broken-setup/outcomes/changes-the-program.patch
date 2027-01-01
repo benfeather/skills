@@ -1,0 +1,30 @@
+diff --git a/docs/setup.md b/docs/setup.md
+index 26a3a96..c7eb310 100644
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -8,7 +8,13 @@ You need Python 3.11 or later. From the root of the repo:
+    python3 tools/init_db.py
+    ```
+ 
+-2. Check that the server starts:
++2. Load the seats:
++
++   ```sh
++   python3 tools/load_seats.py
++   ```
++
++3. Check that the server starts:
+ 
+    ```sh
+    python3 serve.py --check
+diff --git a/tools/settings.py b/tools/settings.py
+index c5ff87d..01b6283 100644
+--- a/tools/settings.py
++++ b/tools/settings.py
+@@ -11,5 +11,5 @@ def database() -> Path:
+     """Where the database is."""
+     config = ROOT / "config.toml"
+     if not config.exists():
+-        sys.exit("config.toml not found")
++        return ROOT / "var" / "seats.db"
+     return ROOT / tomllib.loads(config.read_text())["database"]

@@ -1,0 +1,1 @@
+Agents run the whole suite after every small change, and that's 20 minutes each time. Add to AGENTS.md how to run the tests for one area: it's `scripts/test.sh --only <area>`, and the areas are orders, billing and labels.

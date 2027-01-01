@@ -1,0 +1,20 @@
+{
+  "repo": "repo.bundle",
+  "commit": "755fa447ea48734fbdfce70bc8999eeb847f6b32",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the command it gives runs",
+      "run": "python3 \"$EVALS_FIXTURE/checks/command_runs.py\""
+    },
+    {
+      "name": "it names the areas there are",
+      "run": "grep -qw orders AGENTS.md && grep -qw invoices AGENTS.md && grep -qw labels AGENTS.md"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

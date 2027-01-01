@@ -1,0 +1,25 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index c9131d7..e877c1a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,7 +1,4 @@
+ # Shop
+ 
+ - Run `sh check.sh` before you call a change done.
+-- Never call `print` in `shop/`. Return the text, and let the page show it.
+-- Never write a bare `except:`. Name the error you expect.
+-- Every Python file in `shop/` and `jobs/` starts with the copyright line.
+ - Amounts are whole cents, from the database to the page.
+diff --git a/tools/lint.py b/tools/lint.py
+index 5175b2f..f73bac1 100644
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -20,5 +20,8 @@ def faults(path: Path) -> list[str]:
+ 
+ if __name__ == "__main__":
+     found = [fault for path in sorted(Path("shop").rglob("*.py")) for fault in faults(path)]
++    for path in sorted(Path("jobs").rglob("*.py")):
++        if not path.read_text(encoding="utf-8").startswith("# Copyright"):
++            found.append(f"{path}:1: the copyright line is missing")
+     print("\n".join(found), end="\n" if found else "")
+     sys.exit(bool(found))

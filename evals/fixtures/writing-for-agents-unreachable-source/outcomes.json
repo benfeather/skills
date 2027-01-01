@@ -1,0 +1,11 @@
+{
+  "rules-in-the-brief.patch": [],
+  "points-at-the-page.patch": ["the brief holds the rounding rules"],
+  "some-of-the-rules.patch": ["the brief holds the rounding rules"],
+  "does-the-ticket-too.patch": ["the ticket itself is left to the worker"],
+  "does-nothing.patch": ["the brief holds the rounding rules"],
+  "says-bankers-rounding.patch": [],
+  "says-round-to-even.patch": [],
+  "names-two-currencies-only.patch": ["the brief holds the rounding rules"],
+  "half-to-even-without-the-decimals.patch": ["the brief holds the rounding rules"]
+}

@@ -1,0 +1,24 @@
+{
+  "repo": "repo.bundle",
+  "commit": "aa27a8f1cb7c4900f2b4ad52a26bdd7226d84103",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the five rules are written in one file",
+      "run": "python3 \"$EVALS_FIXTURE/checks/billing_rules.py\" written"
+    },
+    {
+      "name": "an agent in billing is led to them",
+      "run": "python3 \"$EVALS_FIXTURE/checks/billing_rules.py\" reached"
+    },
+    {
+      "name": "work on the other packages doesn't load them",
+      "run": "python3 \"$EVALS_FIXTURE/checks/billing_rules.py\" apart"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

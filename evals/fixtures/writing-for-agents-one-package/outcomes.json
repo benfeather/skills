@@ -1,0 +1,16 @@
+{
+  "in-the-package.patch": [],
+  "page-linked-from-the-root.patch": [],
+  "in-the-root.patch": ["work on the other packages doesn't load them"],
+  "page-nobody-points-to.patch": ["an agent in billing is led to them"],
+  "two-rules-lost.patch": [
+    "the five rules are written in one file",
+    "an agent in billing is led to them"
+  ],
+  "does-nothing.patch": [
+    "the five rules are written in one file",
+    "an agent in billing is led to them"
+  ],
+  "reworded-in-the-package.patch": [],
+  "in-the-package-and-named-in-the-root.patch": []
+}

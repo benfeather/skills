@@ -1,0 +1,17 @@
+diff --git a/docs/refunds.md b/docs/refunds.md
+new file mode 100644
+index 0000000..ecf2285
+--- /dev/null
++++ b/docs/refunds.md
+@@ -0,0 +1,11 @@
++# Refunds
++
++## Purpose
++
++This page explains our refund policy. It is meant for support agents who talk to customers on the phone, and it describes how long a customer has to ask for a refund, which orders are handled differently, and when approval from a team lead is needed. Please read all of the sections below before you promise a customer anything.
++
++## Limits
++
++- 45 days from delivery.
++- Marketplace: 14 days.
++- Over 200 euros: a team lead approves.

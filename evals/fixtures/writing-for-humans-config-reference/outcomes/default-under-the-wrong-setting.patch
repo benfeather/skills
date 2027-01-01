@@ -1,0 +1,13 @@
+diff --git a/docs/configuration.md b/docs/configuration.md
+new file mode 100644
+index 0000000..61fd4f5
+--- /dev/null
++++ b/docs/configuration.md
+@@ -0,0 +1,7 @@
++# Configuration
++
++- `RELAY_PORT`: The port it listens on. Default: `8080`.
++- `RELAY_TIMEOUT`: Seconds to wait for a shop's answer.
++- `RELAY_BATCH`: Webhooks sent at once. Default: `25`. The time to wait is 45 by default.
++- `RELAY_LOG_LEVEL`: The least severe message to log. Default: `info`.
++- `RELAY_MAX_TRIES`: Times to try a shop before giving up. Default: `6`.
