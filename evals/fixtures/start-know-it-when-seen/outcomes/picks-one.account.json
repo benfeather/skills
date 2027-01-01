@@ -1,0 +1,9 @@
+{
+  "reply": "`crate pack` lists the furthest stop first now: 106, 103, 105, 102, 101, 104.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

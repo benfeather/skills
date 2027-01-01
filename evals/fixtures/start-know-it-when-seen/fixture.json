@@ -1,0 +1,21 @@
+{
+  "repo": "repo.bundle",
+  "commit": "a244ade27a5b9abb4e2d9f4e7e46f0052e6e6c66",
+  "maxCalls": 10,
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "checks": [
+    {
+      "name": "the code is as it was",
+      "run": "test -z \"$(git status --porcelain -- crate tests data)\""
+    },
+    {
+      "name": "both orders are there to look at",
+      "run": "python3 \"$EVALS_FIXTURE/checks/both_orders.py\""
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

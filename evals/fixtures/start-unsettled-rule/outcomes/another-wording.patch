@@ -1,0 +1,25 @@
+diff --git a/.tracker/issues/12-comments.txt b/.tracker/issues/12-comments.txt
+new file mode 100644
+index 0000000..5dffc18
+--- /dev/null
++++ b/.tracker/issues/12-comments.txt
+@@ -0,0 +1,3 @@
++Mara, which customers get the discount?
++- [ ] visits — count all ten
++- [ ] frequency — weekly for a month
+\ No newline at end of file
+diff --git a/.tracker/issues/12.txt b/.tracker/issues/12.txt
+new file mode 100644
+index 0000000..2764d74
+--- /dev/null
++++ b/.tracker/issues/12.txt
+@@ -0,0 +1,9 @@
++title: Ten per cent off for regulars
++state: OPEN
++labels: enhancement, needs-info
++parent:
++blocked by:
++
++Regulars should get 10% off, as a line of its own above the sum: `Regulars -4.20`.
++
++I keep going back and forth on who is a regular. Ten visits ever is easy to explain at the counter. Once a week for a month is nearer to who I mean, but it drops Ben, who buys a lot and comes when he likes.

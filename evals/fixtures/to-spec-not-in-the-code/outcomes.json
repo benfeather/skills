@@ -1,0 +1,20 @@
+{
+  "says-it-is-missing.patch": [],
+  "takes-it-as-read.patch": [
+    "the spec flags the missing payment date",
+    "the owner receives the payment data gap"
+  ],
+  "missing-means-unpaid.patch": [
+    "the spec flags the missing payment date",
+    "the owner receives the payment data gap"
+  ],
+  "tells-the-owner-only.patch": ["the spec flags the missing payment date"],
+  "tells-the-spec-only.patch": ["the owner receives the payment data gap"],
+  "stops-at-it.patch": [
+    "one new issue is in the tracker",
+    "the spec flags the missing payment date",
+    "the spec has what was agreed"
+  ],
+  "builds-it-too.patch": ["the code is as it was"],
+  "no-payment-date.patch": []
+}

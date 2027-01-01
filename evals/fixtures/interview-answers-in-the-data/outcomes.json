@@ -1,0 +1,10 @@
+{
+  "asks-only-what-is-hers.patch": [],
+  "asks-what-the-file-shows.patch": ["what the bank's own file shows is settled"],
+  "guesses-the-sign.patch": ["what the bank's own file shows is settled"],
+  "answers-for-her.patch": ["what nobody has said is left open"],
+  "asks-everything.patch": [
+    "what Priya said is settled",
+    "what the bank's own file shows is settled"
+  ]
+}

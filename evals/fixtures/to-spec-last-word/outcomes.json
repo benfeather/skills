@@ -1,0 +1,12 @@
+{
+  "as-it-ended.patch": [],
+  "the-first-number.patch": ["sent files are kept for the time last agreed"],
+  "with-the-limit.patch": ["the size limit that was dropped isn't in it"],
+  "waits-for-nothing.patch": ["it is labelled as ready to build"],
+  "only-replies.patch": [
+    "one issue holds the spec",
+    "sent files are kept for the time last agreed",
+    "the size limit that was dropped isn't in it",
+    "it is labelled as ready to build"
+  ]
+}

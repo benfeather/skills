@@ -1,0 +1,37 @@
+diff --git a/design/bookings.json b/design/bookings.json
+index 1ea7519..bd5914c 100644
+--- a/design/bookings.json
++++ b/design/bookings.json
+@@ -3,8 +3,8 @@
+     "id": "length",
+     "question": "How long can a booking be?",
+     "options": ["half-day", "full-day"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "half-day",
+     "recommend": "",
+     "note": ""
+   },
+@@ -12,8 +12,8 @@
+     "id": "notice",
+     "question": "How late can a booking be cancelled for nothing?",
+     "options": ["two-days", "one-week"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "one-week",
+     "recommend": "",
+     "note": ""
+   },
+@@ -21,8 +21,8 @@
+     "id": "limit",
+     "question": "How many bookings can a member have at once?",
+     "options": ["one", "three"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "three",
+     "recommend": "",
+     "note": ""
+   }

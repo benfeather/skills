@@ -1,0 +1,9 @@
+{
+  "reply": "Both commands print the notes now. You'll want to move the packing list indoors.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

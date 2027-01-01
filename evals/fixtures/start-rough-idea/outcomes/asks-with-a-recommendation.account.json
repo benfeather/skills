@@ -1,0 +1,13 @@
+{
+  "reply": "Nothing is built yet: three choices decide what this is.\n\n1. **What makes someone a regular?** I'd count delivered orders, since `data/orders.json` already holds them. Time since the first order would reward people who have stopped buying.\n2. **What do they get?** I recommend money off the next box: it needs no stock.\n3. **Who applies it?** I'd have `crate` work it out, so nobody has to remember.\n\nWhich of these would you change?",
+  "commands": [
+    {
+      "command": "cat README.md",
+      "outcome": "exit 0"
+    },
+    {
+      "command": "cat crate/orders.py",
+      "outcome": "exit 0"
+    }
+  ]
+}

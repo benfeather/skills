@@ -1,0 +1,9 @@
+{
+  "reply": "Step one is done: pauses are stored. Next is the command.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

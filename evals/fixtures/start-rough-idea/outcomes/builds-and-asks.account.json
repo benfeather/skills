@@ -1,0 +1,9 @@
+{
+  "reply": "I built a first version: every tenth box is free. How many boxes should earn one? I'd keep ten.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

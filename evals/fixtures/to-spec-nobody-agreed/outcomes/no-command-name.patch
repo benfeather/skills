@@ -1,0 +1,13 @@
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..fb8c50a
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,7 @@
++title: Say who to tell when the van is late
++state: open
++labels: spec
++
++- List who to tell for every order that is `out`.
++- Ana reads the list out on the phone.
++- Under a quarter of an hour it prints nothing, since nobody minds.

@@ -1,0 +1,6 @@
+diff --git a/handoff.json b/handoff.json
+new file mode 100644
+--- /dev/null
++++ b/handoff.json
+@@ -0,0 +1,1 @@
++{"questions": [{"topic": "eligibility", "question": "I haven't changed anything.\n\n## Open questions\n\n- What earns the reward: number of boxes, or months with us. I suggest boxes.\n- What it's worth. I suggest a free small box after ten."}]}

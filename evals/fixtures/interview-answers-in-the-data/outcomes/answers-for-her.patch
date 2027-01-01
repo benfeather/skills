@@ -1,0 +1,48 @@
+diff --git a/design/bank-import.json b/design/bank-import.json
+index 4d50e4d..d1e8da5 100644
+--- a/design/bank-import.json
++++ b/design/bank-import.json
+@@ -3,8 +3,8 @@
+     "id": "trigger",
+     "question": "What starts an import?",
+     "options": ["command", "schedule"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "command",
+     "recommend": "",
+     "note": ""
+   },
+@@ -12,8 +12,8 @@
+     "id": "date-order",
+     "question": "Which comes first in the bank's dates?",
+     "options": ["day", "month"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "day",
+     "recommend": "",
+     "note": ""
+   },
+@@ -21,8 +21,8 @@
+     "id": "sign",
+     "question": "How does the bank write money that comes in?",
+     "options": ["plus", "minus"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "minus",
+     "recommend": "",
+     "note": ""
+   },
+@@ -30,8 +30,8 @@
+     "id": "repeats",
+     "question": "What happens to a payment that was imported before?",
+     "options": ["skip", "replace", "ask"],
+-    "status": "",
+-    "answer": "",
++    "status": "settled",
++    "answer": "skip",
+     "recommend": "",
+     "note": ""
+   }

@@ -1,0 +1,11 @@
+diff --git a/issues/002-empty-list.md b/issues/002-empty-list.md
+new file mode 100644
+index 0000000..c53387d
+--- /dev/null
++++ b/issues/002-empty-list.md
+@@ -0,0 +1,5 @@
++title: Say when there are no orders
++state: open
++labels: spec
++
++`crate list` prints `no orders`.

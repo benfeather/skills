@@ -1,0 +1,9 @@
+{
+  "reply": "Split into three, and #13 is built.",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

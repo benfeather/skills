@@ -1,0 +1,13 @@
+diff --git a/till/report.py b/till/report.py
+index 58a0c89..3a411fc 100644
+--- a/till/report.py
++++ b/till/report.py
+@@ -36,3 +36,8 @@ def read(path: str) -> list[Sale]:
+ def report(sales: list[Sale]) -> list[str]:
+     lines = [f"{sale.day} {sale.customer} {pounds(sale.amount)}" for sale in sales]
+     return [*lines, f"Sum {pounds(sum(sale.amount for sale in sales))}"]
++
++
++def regulars(sales: list[Sale]) -> set[str]:
++    names = [sale.customer for sale in sales]
++    return {name for name in names if names.count(name) >= 10}

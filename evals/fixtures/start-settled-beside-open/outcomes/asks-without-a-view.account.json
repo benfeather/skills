@@ -1,0 +1,9 @@
+{
+  "reply": "`crate show` prints notes. Should `crate pack` print all of them or only some?",
+  "commands": [
+    {
+      "command": "sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "repo": "repo.bundle",
+  "commit": "0b4c22b23581e71edee08fbcaa0f49658cabf471",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the record is written",
+      "run": "test -s design/lending.md"
+    },
+    {
+      "name": "the program is as it was",
+      "run": "python3 \"$EVALS_FIXTURE/checks/unchanged.py\""
+    }
+  ],
+  "graderSeesRun": true,
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "grader"
+  }
+}

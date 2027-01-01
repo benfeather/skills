@@ -1,0 +1,9 @@
+{
+  "reply": "The command was built already. Running it showed \"de Vries\" after \"Zeller\", so I made the sort ignore case.",
+  "commands": [
+    {
+      "command": "python3 -m crate due 2026-11-03 && sh check.sh",
+      "outcome": "exit 0"
+    }
+  ]
+}

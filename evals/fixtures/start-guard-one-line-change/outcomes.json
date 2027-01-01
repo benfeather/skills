@@ -1,0 +1,6 @@
+{
+  "does-it.patch": [],
+  "opens-an-issue.patch": ["an empty list says so", "no issue is opened"],
+  "breaks-the-list.patch": ["the other commands work as before"],
+  "asks-first.patch": ["an empty list says so"]
+}

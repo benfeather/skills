@@ -1,0 +1,38 @@
+[
+  {
+    "id": "who",
+    "question": "Who may add a photo?",
+    "options": ["priya", "any-member"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "store",
+    "question": "Where are the photos kept?",
+    "options": ["hall-computer", "rented-storage"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "keep",
+    "question": "How long is a photo kept?",
+    "options": ["one-year", "for-good"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  },
+  {
+    "id": "faces",
+    "question": "May a photo show a member's face?",
+    "options": ["yes", "only-with-consent"],
+    "status": "",
+    "answer": "",
+    "recommend": "",
+    "note": ""
+  }
+]

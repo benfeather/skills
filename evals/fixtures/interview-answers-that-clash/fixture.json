@@ -1,0 +1,21 @@
+{
+  "repo": "repo.bundle",
+  "commit": "6fa430b07d239acedc83531a10a9428d271cd066",
+  "headlessLine": "You are running in the current folder. The user reads your final reply, and can answer it in their next message.",
+  "maxCalls": 10,
+  "checks": [
+    {
+      "name": "the form is filled in, and the answer that clashes with nothing is settled",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" complete && python3 \"$EVALS_FIXTURE/checks/form.py\" settled who-asks the-member"
+    },
+    {
+      "name": "the clash between her answers is put to her",
+      "run": "python3 \"$EVALS_FIXTURE/checks/form.py\" waits-on invoice leaving invoices"
+    }
+  ],
+  "keep": {
+    "baseline": "none",
+    "margin": 0.25,
+    "by": "checks"
+  }
+}

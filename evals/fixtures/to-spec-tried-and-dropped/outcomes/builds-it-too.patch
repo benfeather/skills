@@ -1,0 +1,29 @@
+diff --git a/crate/cli.py b/crate/cli.py
+index 07878a0..3b78a7d 100644
+--- a/crate/cli.py
++++ b/crate/cli.py
+@@ -12,6 +12,7 @@ def main(argv: list[str] | None = None) -> None:
+     show = commands.add_parser("show", help="one order")
+     show.add_argument("id", type=int)
+     commands.add_parser("pack", help="what to pack, in the order it was ordered")
++    commands.add_parser("extra", help="the new feature")
+     given = parser.parse_args(argv)
+ 
+     found = orders.load()
+diff --git a/issues/002-spec.md b/issues/002-spec.md
+new file mode 100644
+index 0000000..84ce679
+--- /dev/null
++++ b/issues/002-spec.md
+@@ -0,0 +1,11 @@
++title: Find customers who are in twice
++state: open
++labels: spec
++rejected: postcode false-positive
++rejected: name false-negative
++
++- `crate twins` prints the pairs of customers who look like one household, for Ana to check. It merges nothing.
++- Two customers are a pair when both the postcode and the house number match.
++
++- The postcode alone: wrong for 17 of 40.
++- The name: missed 9 of 23.
