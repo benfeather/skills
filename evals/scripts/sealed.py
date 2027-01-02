@@ -64,6 +64,8 @@ def seal(scratch: Path) -> str | None:
     is_named = (
         all(any(os.access(f"{each}/{name}", os.X_OK) for each in programs) for name in NEEDED)
         and _in_store(sys.executable)
+        # A virtualenv's Python is the store's by its real path, but its packages aren't
+        and _in_store(sys.prefix)
         and all(_in_store(machine[name]) for name in SETTINGS if name in machine)
     )
     kept = {name: machine[name] for name in (*SETTINGS, *NETWORK) if name in machine}
@@ -85,7 +87,8 @@ def seal(scratch: Path) -> str | None:
         return None
     system = [f"{each}\0{_named(each)}" for each in SYSTEM if os.path.exists(each)]
     settings = [f"{name}\0{value}" for name, value in sorted(kept.items())]
-    return "\n".join([platform.platform(), os.path.realpath(sys.executable), *system, *settings])
+    python = [os.path.realpath(sys.executable), os.path.realpath(sys.prefix)]
+    return "\n".join([platform.platform(), *python, *system, *settings])
 
 
 def settle() -> None:

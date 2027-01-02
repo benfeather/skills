@@ -100,12 +100,19 @@ tied() { "$@"; }
 # on macOS, the leased pushes below still refuse the later of two landings.
 if command -v flock >/dev/null && command -v setpriv >/dev/null; then
   tied() { setpriv --pdeathsig KILL "$@"; }
+  # Whether process $1 holds land.lock itself. A variable alone could come from the caller.
+  holds_turn() {
+    awk -v pid="$1" -v inode="$(stat -Lc %i "$common/land.lock")" '
+      $2 == "FLOCK" && $5 == pid { n = split($6, file, ":"); if (file[n] == inode) held = 1 }
+      END { exit !held }' /proc/locks
+  }
   if [[ -z ${LAND_TURN:-} ]]; then
     flock -n "$common/land.lock" true || say "another landing of this repository is running: waiting for it"
-    LAND_TURN=$$ exec flock -o "$common/land.lock" setpriv --pdeathsig KILL bash "$0" "${arguments[@]}"
+    LAND_TURN=1 exec flock -o "$common/land.lock" setpriv --pdeathsig KILL bash "$0" "${arguments[@]}"
   fi
-  # flock kept the pid the script had. Another parent means it died before setpriv tied this to it.
-  [[ $PPID == "$LAND_TURN" ]] || die TURN_LOST "the process that held this landing's turn is gone: land again"
+  # flock is the parent, unless it died before setpriv tied this to it.
+  holds_turn "$PPID" ||
+    die TURN_LOST "no parent process holds this landing's turn: it is gone, or LAND_TURN came from your environment. Unset LAND_TURN, then land again"
 fi
 unset LAND_TURN
 
