@@ -13,7 +13,7 @@ Use the script in place of its steps by hand: it lands the exact commit that the
 With two or more reviewed branches waiting, name them all in one call, `land.sh <branch> <branch>… --closes <n> --closes <n>`: one gate and one CI run judge them together, through one PR that closes every ticket. Land a branch alone when its change is risky enough that you may have to revert it.
 
 - **`MERGE_CONFLICT`** names the branch that doesn't merge. Land the others, then that one alone.
-- **A failed check or CI**: find the branch at fault from the output, and land the others without it. When the output doesn't tell, run the failing check in each branch's own worktree. When each passes alone, the fault is in how they combine: land one, and bring the base into the next. Close the failed batch's PR once no later batch starts with the same branch, which would reuse it.
+- **A failed check or CI**: find the branch at fault from the output, and land the others without it. When the output doesn't tell, run the failing check in each branch's own worktree. When each passes alone, the fault is in how they combine: land one, and bring the base into the next. A refused batch's PR is closed, and the next try opens another. A CI run that outlasts `--ci-timeout` starts again from nothing, so give a batch the time it needs.
 
 ## Refusals and options
 

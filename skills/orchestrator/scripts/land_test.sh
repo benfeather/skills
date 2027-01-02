@@ -27,9 +27,13 @@ cat >"$tmp/bin/gh" <<'STUB'
 set -euo pipefail
 case "$1 $2" in
 'repo view') echo trunk ;;
-'pr list') echo "7 OPEN https://github.com/o/r/pull/7" ;;
+'pr list') [[ " $* " == *' land-batch/'* ]] || echo "7 OPEN https://github.com/o/r/pull/7" ;;
+'pr create')
+  printf '%s\n' "$@" >"$GH_CI/created"
+  echo https://github.com/o/r/pull/8
+  ;;
+'pr close') echo "$3" >>"$GH_CI/closed" ;;
 'pr view') echo OPEN ;;
-'pr edit') printf '%s\n' "$@" >"$GH_CI/edited" ;;
 'api --paginate')
   case $3 in
   */check-runs\?*)
@@ -388,7 +392,8 @@ add_second() {
 }
 expect_batch_gone() {
   [[ -z $(git -C "$main" branch --list 'land-batch/*') ]] || fail "the batch's branch is kept"
-  ! git -C "$main" worktree list --porcelain | grep -q land-batch || fail "the batch's worktree is kept"
+  [[ $(git -C "$main" worktree list --porcelain | grep -c '^worktree ') == 3 ]] || fail "the batch's worktree is kept"
+  [[ -z $(git -C "$remote" branch --list 'land-batch/*') ]] || fail "the remote keeps the batch's branch"
 }
 
 case='batch'
@@ -401,7 +406,7 @@ git -C "$main" merge-base --is-ancestor "$second_tip" "$(git -C "$remote" rev-pa
 [[ ! -e $wt && ! -e $second ]] || fail "a landed branch's worktree is kept"
 [[ $(git -C "$main" branch --format='%(refname:short)') == master ]] || fail "a landed branch is kept"
 [[ $(git -C "$remote" branch --format='%(refname:short)') == master ]] || fail "the remote keeps a branch"
-[[ $(grep -c 'Closes #[34]$' "$GH_CI/edited") == 2 ]] || fail "the PR doesn't close both"
+[[ $(grep -c 'Closes #[34]$' "$GH_CI/created") == 2 ]] || fail "the PR doesn't close both"
 
 case='batch conflict'
 setup batch-conflict clean
@@ -422,9 +427,24 @@ expect_unlanded
 expect_untouched
 [[ $(git -C "$second" rev-parse HEAD) == "$second_tip" ]] || fail "the second branch moved"
 expect_batch_gone
-# The fix gives the batch another history than the one it pushed
+[[ $(cat "$GH_CI/closed") == 8 ]] || fail "the refused batch's PR is open"
+land_refuses "${batch[@]}" --check 'git switch -q --detach && false'
+expect_batch_gone
 echo fixed >"$second/added" && git -C "$second" commit -qam fix --amend
 lands "${batch[@]}"
+
+# A branch of the user's that looks like a batch's is theirs, and so is a commit made in the batch.
+case='batch beside work that looks like its own'
+setup batch-foreign clean
+add_second added
+git -C "$main" branch land-batch/task master
+land_refuses "${batch[@]}" --check 'git commit -q --allow-empty -m mine && git branch -f mine && false'
+expect_code CHECK_FAILED
+expect_output "holds changes or commits this landing didn't make"
+git -C "$main" rev-parse -q --verify land-batch/task >/dev/null || fail "another's branch was deleted"
+kept=$(git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)
+[[ $(git -C "$kept" log -1 --format=%s) == mine ]] || fail "the commit's worktree was removed"
+rm -rf "$kept"
 
 case='LAND_TURN set by the caller'
 setup forged-turn clean

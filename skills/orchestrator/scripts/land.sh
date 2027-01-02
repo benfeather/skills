@@ -17,10 +17,10 @@
 # --before-cleanup in the worktree and remove the worktree and the branch, locally and on the remote.
 #
 # Several branches land as a batch, judged once: each is merged, in the order given, into a new
-# branch `land-batch/<first branch>` off the base, in a temporary worktree with a frozen install of
-# every lockfile. That branch lands as above, through one PR that takes --title and --body-file each
-# time, and each branch's own worktree is then cleaned up as above. A refusal leaves the branches as
-# they were and removes the batch's worktree.
+# branch `land-batch/<time>-<pid>` off the base, in a temporary worktree with a frozen install of
+# every lockfile. That branch lands as above, through a PR of its own, so --title and --body-file are
+# required, and each branch's own worktree is then cleaned up as above. A refusal leaves the
+# branches as they were, closes the batch's PR and removes its branch and worktree.
 #
 # Each command runs in bash with LAND_BRANCH, LAND_BASE, LAND_COMMIT (the pinned commit) and
 # LAND_FROM (the base's tip before the landing) set; LAND_BRANCH is the batch's branch for --check,
@@ -185,23 +185,35 @@ base_tip=$(tip "$base")
 out=$(mktemp)
 # The tip of each branch to land, and where a refusal says to fix what it names
 tips=() place="in $wt"
-batch_branch=land-batch/${branches[0]}
-# Runs on every exit: a landed batch's worktree is gone by then, and a refused one is rebuilt next time.
-drop_batch() {
-  local left
+# The batch's worktree once made, its HEAD as this script left it, and how far it got
+batch_wt='' batch_head='' pushed=0 published=0 pr=''
+# Runs on every exit. A refused batch is undone, since the next try makes another: its PR, its
+# branches and its worktree go, unless someone else's work is in them.
+undo_batch() {
   rm -f "$out"
-  ((batch)) || return 0
-  left=$(checkout_of "$batch_branch")
-  [[ -z $left ]] || git -C "$main" worktree remove --force "$left" || true
-  git -C "$main" update-ref -d "refs/heads/$batch_branch" 2>/dev/null || true
+  [[ -n $batch_wt ]] && ((published == 0)) || return 0
+  if [[ -n $pr ]]; then
+    gh pr close "$pr" --repo "$repo" --comment "This batch was refused; its branches land another way." >/dev/null ||
+      warn "closing PR #$pr failed: close it by hand"
+  fi
+  if ((pushed)); then
+    git -C "$main" push -q "--force-with-lease=refs/heads/$branch:$batch_head" "$remote" ":refs/heads/$branch" ||
+      warn "deleting $remote/$branch failed: delete it by hand"
+  fi
+  if [[ $(git -C "$batch_wt" rev-parse HEAD) == "$batch_head" && $(tip "$branch") == "$batch_head" ]] &&
+    git -C "$main" worktree remove "$batch_wt"; then
+    git -C "$main" update-ref -d "refs/heads/$branch" "$batch_head" || warn "deleting $branch failed: delete it by hand"
+  else
+    warn "$batch_wt holds changes or commits this landing didn't make: kept it and $branch; remove them by hand"
+  fi
 }
-trap drop_batch EXIT
+trap undo_batch EXIT
 if ((batch)); then
-  branch=$batch_branch place="on the branch at fault"
-  drop_batch # what a killed landing left
-  out=$(mktemp)
+  # A name no other landing has, so nothing of theirs can be replaced or removed
+  branch=land-batch/$(date +%Y%m%d-%H%M%S)-$$ place="on the branch at fault"
   wt=$(mktemp -d)
   git -C "$main" worktree add -q -b "$branch" "$wt" "$base_tip"
+  batch_wt=$wt batch_head=$base_tip
   for b in "${branches[@]}"; do
     pinned=$(tip "$b")
     tips+=("$pinned")
@@ -211,8 +223,10 @@ if ((batch)); then
       unmerged=$(git -C "$wt" diff --name-only --diff-filter=U | paste -sd ' ' -)
       prior=${branches[*]:0:${#tips[@]}-1}
       [[ -n $unmerged ]] || tail -n 20 "$out" | sed 's/^/  | /' >&2
+      git -C "$wt" merge --abort 2>/dev/null || true
       die MERGE_CONFLICT "merging $b into $base${prior:+ after $prior} fails${unmerged:+ with conflicts in $unmerged}: nothing changed. Land the others without $b, then land $b alone, which leaves the conflict in its worktree to resolve"
     fi
+    batch_head=$(git -C "$wt" rev-parse HEAD)
   done
   say "batched ${branches[*]} on $base (${base_tip:0:9})"
 fi
@@ -329,10 +343,10 @@ fi
 # ---- 3. Push the branch (the project's pre-push hook is its gate there) ----
 
 push_flags=()
-# A batch is merged anew each time, so it replaces what an earlier try pushed.
-((rebase == 0 && batch == 0)) || push_flags=("--force-with-lease=refs/heads/$branch:$remote_branch")
+((rebase == 0)) || push_flags=("--force-with-lease=refs/heads/$branch:$remote_branch")
 tied git -C "$wt" push -q "${push_flags[@]}" "$remote" "$checked:refs/heads/$branch" ||
   die PUSH_FAILED "the push of $branch failed: read its output above, fix $place, then land again"
+pushed=1
 
 # ---- 4. Open the PR, or reuse the open one, its body closing each --closes issue ----
 
@@ -360,11 +374,7 @@ if [[ ${pr_state:-} != OPEN ]]; then
   say "opened PR #$pr $pr_url"
 else
   say "reusing open PR #$pr $pr_url"
-  if ((batch)); then
-    # An earlier try may have held other branches, whose issues its body would close.
-    gh pr edit "$pr" --repo "$repo" --title "$title" --body "$(with_closes "$(cat "$body_file")")" >/dev/null ||
-      die GH_FAILED "giving PR #$pr this batch's title and body failed: nothing landed"
-  elif ((${#closes[@]} > 0)); then
+  if ((${#closes[@]} > 0)); then
     old=$(gh pr view "$pr" --repo "$repo" --json body --jq .body) || die GH_FAILED "gh pr view $pr failed"
     new=$(with_closes "$old")
     if [[ $new != "$old" ]]; then
@@ -380,7 +390,7 @@ fi
 if [[ -n $check ]]; then
   say "check: $check"
   (cd "$wt" && bash -c "$check") | tee "$out" ||
-    die CHECK_FAILED "the check failed in $wt: fix and commit $place, then land again. Nothing landed, and PR #$pr stays open"
+    die CHECK_FAILED "the check failed in $wt: fix and commit $place, then land again. Nothing landed"
   said=$(sed -nE 's/^Checked: ([0-9a-f]{40}).*/\1/p' "$out" | tail -n 1)
   [[ -z $said || $said == "$checked" ]] ||
     die UNCHECKED_HEAD "the check judged ${said:0:9}, not the pinned ${checked:0:9}: land again"
@@ -439,6 +449,7 @@ state=$(gh pr view "$pr" --repo "$repo" --json state --jq .state) || die GH_FAIL
   die PR_CLOSED "PR #$pr is $state, closed while $branch was checked and pushed: reopen it (gh pr reopen $pr --repo $repo) if it should land, then land again"
 tied git -C "$main" push -q "--force-with-lease=refs/heads/$base:$remote_tip" "$remote" "$checked:refs/heads/$base" ||
   die BASE_PUSH_FAILED "pushing ${checked:0:9} to $remote/$base failed ($remote moved past ${remote_tip:0:9}, or the hook refused); nothing landed: fetch, then land again"
+published=1
 say "pushed ${checked:0:9} to $remote/$base"
 
 # ---- 8. Close the issues GitHub won't ----
