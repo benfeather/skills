@@ -162,7 +162,7 @@ An **outcome** is something a run could leave:
 
 At least one outcome must pass every check, and each check must fail on at least one.
 
-`bun run check` runs the self-test of each fixture the branch changed. It runs all of them when something they share changed (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`), or with `EVALS_SELF_TESTS=all`. CI chooses the same way, and splits the outcomes over parallel jobs with `--shard <n>/<of>`.
+`bun run check` runs the self-test of each fixture the branch changed. A fixture that reads another's files does so through a link, and a change to what its links lead to counts as its own. It runs all of them when something they share changed (`evals/scripts/`, `evals/testbed/`, `bun.lock`, the flake or `.github/`), or with `EVALS_SELF_TESTS=all`. CI chooses the same way, and splits the outcomes over parallel jobs with `--shard <n>/<of>`.
 
 Self-tests run sealed from your environment: an empty home, a few variables and, in the dev shell, its programs alone (`scripts/sealed.py`). A fixture that passed there is skipped until something a self-test rests on changes: any file, ignored or not, of `evals/fixtures/`, `evals/scripts/` or `evals/testbed/`, `bun.lock`, the flake, the dev shell or the system. Nothing is remembered outside the dev shell, under `--ask`, or while a link there leads out of those folders. Every worktree of a clone shares the passes, in its `.git/evals-passes/`, so a landing doesn't repeat its worker's. `EVALS_SELF_TESTS=all` skips none.
 

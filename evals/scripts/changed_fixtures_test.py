@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from changed_fixtures import BASE, changed_files, fixtures_in, git, to_test
+from changed_fixtures import BASE, changed_files, fixtures_in, git, links_in, to_test
 
 FIXTURES = ("one", "two")
 OWN_CONFIG = (
@@ -39,7 +39,7 @@ class ChangedFixtures(unittest.TestCase):
         git(self.repo, *OWN_CONFIG, "commit", "--quiet", "--no-verify", "--message", "Change")
 
     def chosen(self) -> list[str]:
-        return to_test(FIXTURES, changed_files(self.repo))
+        return to_test(FIXTURES, changed_files(self.repo), links_in(self.repo))
 
     def test_none_for_a_change_elsewhere(self) -> None:
         self.write("README.md", "changed\n")
@@ -73,7 +73,7 @@ class ChangedFixtures(unittest.TestCase):
     def test_all_for_the_code_they_rest_on(self) -> None:
         for path in ("evals/scripts/self_test.py", "evals/testbed/suites.py", "flake.lock"):
             with self.subTest(path):
-                self.assertEqual(to_test(FIXTURES, [path]), ["one", "two"])
+                self.assertEqual(to_test(FIXTURES, [path], {}), ["one", "two"])
 
     def test_none_for_what_master_changed_since(self) -> None:
         fork = git(self.repo, "rev-parse", "HEAD").strip()
@@ -91,7 +91,37 @@ class ChangedFixtures(unittest.TestCase):
         self.assertEqual(fixtures_in(self.repo), ["new", "two"])
 
     def test_not_one_whose_name_starts_with_anothers(self) -> None:
-        self.assertEqual(to_test(["one", "one-more"], ["evals/fixtures/one-more/x"]), ["one-more"])
+        changed = ["evals/fixtures/one-more/x"]
+        self.assertEqual(to_test(["one", "one-more"], changed, {}), ["one-more"])
+
+    def test_those_whose_links_reach_a_change(self) -> None:
+        shared = self.repo / "evals/fixtures/one/repo/README.md"
+        self.write("evals/fixtures/one/repo/README.md")
+        (self.repo / "evals/fixtures/two/repo").symlink_to("../one/repo")
+        self.commit()
+        git(self.repo, "update-ref", f"refs/remotes/{BASE}", "HEAD")
+        for change in (lambda: shared.write_text("changed\n"), shared.unlink):
+            change()
+            self.assertEqual(self.chosen(), ["one", "two"])
+
+    def test_one_whose_link_passes_through_what_became_a_loop(self) -> None:
+        for loop in ("evals/fixtures/two/repo", "evals/fixtures/two/repo/deeper"):
+            links = {
+                "evals/fixtures/two/repo": loop,
+                "evals/fixtures/three/guide.md": "evals/fixtures/two/repo/README.md",
+            }
+            with self.subTest(loop):
+                chosen = to_test([*FIXTURES, "three"], ["evals/fixtures/two/repo"], links)
+                self.assertEqual(chosen, ["three", "two"])
+
+    def test_one_whose_link_passes_through_anothers(self) -> None:
+        links = {
+            "evals/fixtures/two/repo": "evals/fixtures/one/repo",
+            "evals/fixtures/three/guide.md": "evals/fixtures/two/repo/README.md",
+        }
+        for changed in ("evals/fixtures/one/repo/README.md", "evals/fixtures/two/repo"):
+            with self.subTest(changed):
+                self.assertIn("three", to_test([*FIXTURES, "three"], [changed], links))
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 FIXTURES = "evals/fixtures"
-# Whole, as a fixture may read another's folder: gh-short-refund builds its repo from
+# Whole, as a fixture may read another's folder: gh-short-refund's repo is a link to
 # gh-report-defect's. Outside them a self-test reads only commits, by their ids.
 FOLDERS = (FIXTURES, "evals/scripts", "evals/testbed")
 FILES = ("bun.lock", "flake.nix", "flake.lock")
