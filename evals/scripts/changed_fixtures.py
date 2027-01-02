@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Prints the fixtures whose self-tests the gate must run, as paths from evals/, one a line.
 
-A fixture's self-test runs when a file in its folder, or one that every self-test rests on, differs
-from the merge-base with origin/master, whether committed or not. EVALS_SELF_TESTS=all asks for
-every fixture and `none` for none, as CI's gate does, whose self-tests are jobs of their own.
+A fixture's self-test runs when a file in its folder, one that a link there leads to, or one that
+every self-test rests on, differs from the merge-base with origin/master, whether committed or not.
+EVALS_SELF_TESTS=all asks for every fixture and `none` for none, as CI's gate does, whose self-tests
+are jobs of their own.
 """
 
 import os
 import subprocess
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,23 +40,49 @@ def changed_files(repo: Path) -> set[str]:
     return {path for path in (differing + untracked).split("\0") if path}
 
 
+def held_in(repo: Path, folder: str) -> list[str]:
+    """Every path under a folder that git doesn't ignore, by its path from the repo's root."""
+    held = git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", folder)
+    return [path for path in held.split("\0") if path]
+
+
 def fixtures_in(repo: Path) -> list[str]:
     """The fixtures, by name: the folders that hold a file git doesn't ignore.
 
     One that a merge retired can leave its `__pycache__` behind, which makes it no fixture.
     """
-    held = git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", FIXTURES)
-    there = [path for path in held.split("\0") if path and (repo / path).exists()]
+    there = [path for path in held_in(repo, FIXTURES) if (repo / path).exists()]
     return sorted({path.removeprefix(FIXTURES).split("/")[0] for path in there})
 
 
-def to_test(fixtures: Iterable[str], changed: Iterable[str]) -> list[str]:
+def links_in(repo: Path) -> dict[str, str]:
+    """Each link under evals/, with the path it leads to, whether or not anything is there."""
+    links = [path for path in held_in(repo, "evals/") if (repo / path).is_symlink()]
+    return {path: os.path.normpath(Path(path).parent / (repo / path).readlink()) for path in links}
+
+
+def is_within(path: str, place: str) -> bool:
+    return path == place or path.startswith(f"{place}/")
+
+
+def reads(name: str, links: Mapping[str, str]) -> list[str]:
+    """A fixture's folder, and all that its links lead to, and the links there in turn."""
+    places = [f"{FIXTURES}{name}"]
+    for place in places:
+        reached = [target for link, target in links.items() if is_within(link, place)]
+        places += [target for target in dict.fromkeys(reached) if target not in places]
+    return places
+
+
+def to_test(fixtures: Iterable[str], changed: Iterable[str], links: Mapping[str, str]) -> list[str]:
     """The fixtures, by name, that these changed files can break."""
     paths = tuple(changed)
     if any(path.startswith(SHARED) for path in paths):
         return sorted(fixtures)
     return sorted(
-        name for name in fixtures if any(path.startswith(f"{FIXTURES}{name}/") for path in paths)
+        name
+        for name in fixtures
+        if any(is_within(path, place) for place in reads(name, links) for path in paths)
     )
 
 
@@ -70,7 +97,8 @@ def main() -> int:
     fixtures = fixtures_in(ROOT)
     chosen = {"all": fixtures, "none": []}.get(scope)
     try:
-        chosen = to_test(fixtures, changed_files(ROOT)) if chosen is None else chosen
+        if chosen is None:
+            chosen = to_test(fixtures, changed_files(ROOT), links_in(ROOT))
     except subprocess.CalledProcessError:
         print(f"can't compare with {BASE}: run `git fetch origin master`", file=sys.stderr)
         return 1
