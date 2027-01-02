@@ -368,6 +368,22 @@ for path in other second; do
   git -C "$remote" cat-file -e "master:$path" 2>/dev/null || fail "the remote master lacks $path"
 done
 
+case='LAND_TURN set by the caller'
+setup forged-turn clean
+out=$(
+  cd "$main"
+  export LAND_TURN=$BASHPID
+  bash "$land" task --into master --no-ci 2>&1
+  exit $? # keeps this shell, whose pid LAND_TURN names, as the script's parent
+) && fail "land.sh landed without its turn"
+expect_code TURN_LOST
+# A lock that others can share is no turn either
+out=$(cd "$main" && LAND_TURN=1 flock -s .git/land.lock bash "$land" task --into master --no-ci 2>&1) &&
+  fail "land.sh landed on a shared lock"
+expect_code TURN_LOST
+expect_unlanded
+expect_untouched
+
 case='run under the gate lock'
 setup outer-lock clean
 out=$(cd "$main" && flock "$AGENT_GATE_LOCK" bash "$land" task --into master --no-ci 2>&1) &&
