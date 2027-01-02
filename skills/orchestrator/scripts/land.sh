@@ -17,7 +17,7 @@
 # --before-cleanup in the worktree and remove the worktree and the branch, locally and on the remote.
 #
 # Several branches land as a batch, judged once: each is merged, in the order given, into a new
-# branch `land-batch/<time>-<pid>` off the base, in a temporary worktree with a frozen install of
+# branch `land-batch/<random>` off the base, in a temporary worktree with a frozen install of
 # every lockfile. That branch lands as above, through a PR of its own, so --title and --body-file are
 # required, and each branch's own worktree is then cleaned up as above. A refusal leaves the
 # branches as they were, closes the batch's PR and removes its branch and worktree.
@@ -209,9 +209,10 @@ undo_batch() {
 }
 trap undo_batch EXIT
 if ((batch)); then
-  # A name no other landing has, so nothing of theirs can be replaced or removed
-  branch=land-batch/$(date +%Y%m%d-%H%M%S)-$$ place="on the branch at fault"
   wt=$(mktemp -d)
+  # mktemp's random name, which no landing here or on another machine has, so that nothing of theirs
+  # can be replaced or removed
+  branch=land-batch/${wt##*.} place="on the branch at fault"
   git -C "$main" worktree add -q -b "$branch" "$wt" "$base_tip"
   batch_wt=$wt batch_head=$base_tip
   for b in "${branches[@]}"; do
@@ -343,6 +344,7 @@ fi
 # ---- 3. Push the branch (the project's pre-push hook is its gate there) ----
 
 push_flags=()
+((batch == 0)) || push_flags=("--force-with-lease=refs/heads/$branch:") # it must not exist yet
 ((rebase == 0)) || push_flags=("--force-with-lease=refs/heads/$branch:$remote_branch")
 tied git -C "$wt" push -q "${push_flags[@]}" "$remote" "$checked:refs/heads/$branch" ||
   die PUSH_FAILED "the push of $branch failed: read its output above, fix $place, then land again"

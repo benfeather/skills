@@ -442,7 +442,7 @@ land_refuses "${batch[@]}" --check 'git commit -q --allow-empty -m mine && git b
 expect_code CHECK_FAILED
 expect_output "holds changes or commits this landing didn't make"
 git -C "$main" rev-parse -q --verify land-batch/task >/dev/null || fail "another's branch was deleted"
-kept=$(git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)
+kept=$(sed -n "s/^land: warning: \(.*\) holds changes.*/\1/p" <<<"$out")
 [[ $(git -C "$kept" log -1 --format=%s) == mine ]] || fail "the commit's worktree was removed"
 rm -rf "$kept"
 
