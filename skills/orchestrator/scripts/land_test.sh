@@ -2,7 +2,8 @@
 # land_test.sh: land.sh's refusals when bringing the base in fails, a conflict told apart from a
 # git hook refusing the merge or rebase, and the state each leaves the worktree in; and its wait for
 # the PR's CI on the pinned commit: passing, failing, pending past --ci-timeout, no checks at all,
-# and skipped with --no-ci; the frozen install of each lockfile the base changed, before the
+# and skipped with --no-ci; its refusal to publish commits of the base that aren't pushed, its wait
+# for them, and its retries when the base moves; the frozen install of each lockfile the base changed, before the
 # merge commit's hooks and the check, and named in a conflict's refusal; its turns with another landing, a
 # base that moves during the CI wait, and its refusal to hold the machine's gate lock; and the
 # cleanup of a T3 Code worktree, outside the repository on a branch T3 named; and several branches
@@ -97,7 +98,7 @@ setup() {
   task_tip=$(git -C "$wt" rev-parse HEAD)
   remote=$dir/remote.git
   remote_master=$(git -C "$remote" rev-parse master)
-  export GH_CI=$dir/ci WT=$wt
+  export GH_CI=$dir/ci WT=$wt MAIN=$main
   mkdir "$GH_CI"
   checks check-runs '[]'
   checks status '[]'
@@ -344,6 +345,71 @@ land_refuses
 expect_code TARGET_MOVED
 expect_unlanded
 
+# Has another session commit on the local base, and push that.
+rival="git -C \"\$MAIN\" commit -q --allow-empty -m rival"
+rival_pushes="$rival && git -C \"\$MAIN\" push -q origin master"
+# A check that moves the base on its first run only
+rival_once="echo checked; [[ -e \$GH_CI/moved ]] || { touch \"\$GH_CI/moved\" && $rival_pushes; }"
+expect_checks() { [[ $(grep -c '^checked$' <<<"$out") == "$1" ]] || fail "it didn't check $1 times"; }
+expect_rival() {
+  git -C "$remote" log --format=%s master | grep -x rival >/dev/null || fail "the remote master lacks the rival's commit"
+}
+
+case='base moved during the check'
+setup base-moved clean
+land_refuses --no-ci --check "$rival_once"
+expect_code UNCHECKED_HEAD
+[[ $(git -C "$remote" log -1 --format=%s master) == rival ]] || fail "the task landed on a base it wasn't checked on"
+
+case='--retries after the base moved during the check'
+setup moved-retry clean
+lands --no-ci --retries 1 --check "$rival_once"
+expect_checks 2
+expect_rival
+
+case='--retries after the base moved during the CI wait'
+setup ci-moved-retry clean
+on_wait "$rival_pushes"
+lands --retries 1
+expect_rival
+
+case='--retries used up'
+setup retries-used clean
+land_refuses --no-ci --retries 1 --check "echo checked; $rival_pushes"
+expect_code UNCHECKED_HEAD
+expect_checks 2
+
+case='--retries on another refusal'
+setup retries-other clean
+land_refuses --no-ci --retries 3 --check 'echo checked; false'
+expect_code CHECK_FAILED
+expect_checks 1
+
+case='base with unpushed commits'
+setup unpushed clean
+bash -c "$rival"
+land_refuses --no-ci
+expect_code BASE_UNPUSHED
+expect_output ' rival'
+expect_unlanded
+expect_untouched
+
+case='--wait-base until the commits are pushed'
+setup wait-base clean
+bash -c "$rival"
+on_wait "git -C '$main' push -q origin master"
+lands --no-ci --wait-base 60
+expect_waits 15
+expect_rival
+
+case='--wait-base running out'
+setup wait-base-out clean
+bash -c "$rival"
+land_refuses --no-ci --wait-base 30
+expect_code BASE_UNPUSHED
+expect_waits '15 15'
+expect_unlanded
+
 # The first stops in its CI wait until the second has started, so they overlap every time.
 case='two landings at once'
 setup turns clean
@@ -432,6 +498,16 @@ land_refuses "${batch[@]}" --check 'git switch -q --detach && false'
 expect_batch_gone
 echo fixed >"$second/added" && git -C "$second" commit -qam fix --amend
 lands "${batch[@]}"
+
+case='--retries after the base moved during a batch'
+setup batch-moved clean
+add_second added
+lands "${batch[@]}" --retries 1 --check "$rival_once"
+expect_checks 2
+expect_rival
+[[ $(cat "$GH_CI/closed") == 8 ]] || fail "the first try's PR is open"
+[[ $(git -C "$main" branch --format='%(refname:short)') == master ]] || fail "a landed branch is kept"
+[[ $(git -C "$remote" branch --format='%(refname:short)') == master ]] || fail "the remote keeps a branch"
 
 # A branch of the user's that looks like a batch's is theirs, and so is a commit made in the batch.
 case='batch beside work that looks like its own'

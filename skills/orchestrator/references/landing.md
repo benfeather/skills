@@ -17,10 +17,11 @@ With two or more reviewed branches waiting, name them all in one call, `land.sh 
 
 ## Refusals and options
 
-After a refusal, do what its message says, then run the script again. The same refusal twice from a branch or base that moved during the check is a blocker to record, not a third run.
+After a refusal, do what its message says, then run the script again. The same refusal twice from a branch that moved during the check is a blocker to record, not a third run.
 
 - **Title**: include each ticket's number, which T3's branch name lacks. Write the body with the `contribute` skill.
 - **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. Never put the `flock` around the script, which would hold every gate on the machine while this landing waits for CI, already running beside the check; on Linux it refuses with `GATE_LOCK_HELD`. Landings of one repository take turns by themselves, so start the next without waiting. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`; that hook must take the same lock.
+- **Another session on the same base**: pass `--wait-base 1800 --retries 3`. The landing then waits for commits that session merged but hasn't pushed, and starts again when the base moves during the check. `BASE_UNPUSHED` names commits that aren't on the remote: push them only when this run made them.
 - **Dependencies**: a check that needs a build step from `prepare` runs that step itself, since the script's installs skip lifecycle scripts.
 - **`USAGE: no branch <branch>` or `NO_WORKTREE`**: the script needs the branch checked out in a worktree, and T3 removed it, or the branch came from another machine and a fetch gave you neither. Make one, which the script removes after the landing, then land again:
 

@@ -3,7 +3,7 @@
 #
 #   land.sh <branch>... [--into <base>] [--title <title>] [--body-file <file>] [--closes <n>]...
 #           [--check '<cmd>'] [--before-cleanup '<cmd>'] [--after-land '<cmd>'] [--rebase] [--allow-default]
-#           [--ci-timeout <seconds>] [--no-ci] [-h | --help]
+#           [--ci-timeout <seconds>] [--no-ci] [--wait-base <seconds>] [--retries <n>] [-h | --help]
 #
 # In order: bring the base into the branch in its worktree (a merge, or a rebase with --rebase), and
 # pin the commit that comes of it and the base's tip; run the frozen install of each lockfile (Bun,
@@ -21,6 +21,11 @@
 # every lockfile. That branch lands as above, through a PR of its own, so --title and --body-file are
 # required, and each branch's own worktree is then cleaned up as above. A refusal leaves the
 # branches as they were, closes the batch's PR and removes its branch and worktree.
+#
+# Another session can work on the same base. Landing would publish commits that the local base has and
+# the remote lacks, so it refuses them (BASE_UNPUSHED), or waits up to --wait-base seconds for their
+# author to push them. When the local base moves before the checked commit is published, --retries
+# starts the landing again on the new tip, up to that many times. No other refusal is retried.
 #
 # Each command runs in bash with LAND_BRANCH, LAND_BASE, LAND_COMMIT (the pinned commit) and
 # LAND_FROM (the base's tip before the landing) set; LAND_BRANCH is the batch's branch for --check,
@@ -50,7 +55,7 @@ usage() {
 }
 
 branches=() base='' title='' body_file='' check='' before_cleanup='' after_land='' rebase=0 allow_default=0
-ci=1 ci_timeout=1800
+ci=1 ci_timeout=1800 wait_base=0 retries=0
 closes=()
 while (($# > 0)); do
   case $1 in
@@ -65,6 +70,8 @@ while (($# > 0)); do
   --allow-default) allow_default=1; shift ;;
   --ci-timeout) ci_timeout=${2:?--ci-timeout takes seconds}; shift 2 ;;
   --no-ci) ci=0; shift ;;
+  --wait-base) wait_base=${2:?--wait-base takes seconds}; shift 2 ;;
+  --retries) retries=${2:?--retries takes a number}; shift 2 ;;
   -h | --help) usage ;;
   -*) die USAGE "unknown flag $1" ;;
   *)
@@ -85,6 +92,8 @@ for n in "${closes[@]}"; do
   [[ $n =~ ^[0-9]+$ ]] || die USAGE "--closes takes an issue number, not $n"
 done
 [[ $ci_timeout =~ ^[0-9]+$ ]] || die USAGE "--ci-timeout takes whole seconds, not $ci_timeout"
+[[ $wait_base =~ ^[0-9]+$ ]] || die USAGE "--wait-base takes whole seconds, not $wait_base"
+[[ $retries =~ ^[0-9]+$ ]] || die USAGE "--retries takes a whole number, not $retries"
 [[ -z $body_file || -f $body_file ]] || die USAGE "no body file $body_file"
 [[ -z $body_file ]] || body_file=$(realpath "$body_file")
 
@@ -176,12 +185,22 @@ done
 
 # ---- 1. Bring the base in, and pin the commit and the base's tip ----
 
-git -C "$main" fetch -q "$remote" "$base" || die FETCH_FAILED "git fetch $remote $base failed"
-remote_tip=$(git -C "$main" rev-parse "$remote/$base")
-if ! git -C "$main" merge-base --is-ancestor "$remote_tip" "refs/heads/$base"; then
-  die BASE_BEHIND "$remote/$base has commits $base lacks: bring them into $base's checkout (${base_wt:-none}) first"
-fi
-base_tip=$(tip "$base")
+base_poll=15 waited=0
+while :; do
+  git -C "$main" fetch -q "$remote" "$base" || die FETCH_FAILED "git fetch $remote $base failed"
+  remote_tip=$(git -C "$main" rev-parse "$remote/$base")
+  base_tip=$(tip "$base")
+  git -C "$main" merge-base --is-ancestor "$remote_tip" "$base_tip" ||
+    die BASE_BEHIND "$remote/$base has commits $base lacks: bring them into $base's checkout (${base_wt:-none}) first"
+  [[ $base_tip != "$remote_tip" ]] || break
+  if ((waited >= wait_base)); then
+    git -C "$main" log --oneline "$remote_tip..$base_tip" | sed 's/^/  | /' >&2
+    die BASE_UNPUSHED "$base has the commits above, which $remote/$base lacks, and landing would publish them: push them if they are yours to publish, or pass --wait-base <seconds> to wait until their author does"
+  fi
+  ((waited > 0)) || say "waiting up to ${wait_base}s for $base's unpushed commits to reach $remote"
+  sleep "$base_poll"
+  waited=$((waited + base_poll))
+done
 out=$(mktemp)
 # The tip of each branch to land, and where a refusal says to fix what it names
 tips=() place="in $wt"
@@ -208,6 +227,14 @@ undo_batch() {
   fi
 }
 trap undo_batch EXIT
+# Lands again on the base's new tip while --retries lasts, else refuses with code $1 and message $2.
+# The new run is this process, so it keeps the turn; the last --retries on its line counts.
+base_moved() {
+  ((retries > 0)) || die "$1" "$2"
+  say "$base moved past ${base_tip:0:9}: landing again on its new tip"
+  undo_batch
+  LAND_TURN=1 exec bash "$0" "${arguments[@]}" --retries "$((retries - 1))"
+}
 if ((batch)); then
   wt=$(mktemp -d)
   # mktemp's random name, which no landing here or on another machine has, so that nothing of theirs
@@ -400,7 +427,7 @@ fi
 [[ $(tip "$branch") == "$checked" && $(git -C "$wt" rev-parse HEAD) == "$checked" ]] ||
   die UNCHECKED_HEAD "$branch moved past the checked ${checked:0:9} during the check: land again"
 [[ $(tip "$base") == "$base_tip" ]] ||
-  die UNCHECKED_HEAD "$base moved past ${base_tip:0:9} during the check, so the checked commit isn't what would land: land again"
+  base_moved UNCHECKED_HEAD "$base moved past ${base_tip:0:9} during the check, so the checked commit isn't what would land: land again"
 [[ -z $(git -C "$wt" status --porcelain) ]] ||
   die DIRTY "the check left changes in $wt, which the commit lacks: commit or remove them, then land again"
 
@@ -444,7 +471,7 @@ fi
 # ---- 7. Publish the checked commit on the remote base, leased on the tip fetched ----
 
 [[ $(tip "$base") == "$base_tip" ]] ||
-  die TARGET_MOVED "$base moved past ${base_tip:0:9} after the check; nothing landed. Land again: it brings the new tip in and checks again"
+  base_moved TARGET_MOVED "$base moved past ${base_tip:0:9} after the check; nothing landed. Land again: it brings the new tip in and checks again"
 # PR_CLOSED: read last, just before the push. A PR closed during the push itself still lands.
 state=$(gh pr view "$pr" --repo "$repo" --json state --jq .state) || die GH_FAILED "gh pr view $pr failed"
 [[ $state == OPEN ]] ||
