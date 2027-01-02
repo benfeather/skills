@@ -8,10 +8,19 @@ bash <this skill's folder>/scripts/land.sh <branch> --into <base> --title <title
 
 Use the script in place of its steps by hand: it lands the exact commit that the check and CI judged, which a hand-run sequence doesn't guarantee. Read its header before your first landing for its steps, options and variables.
 
+## Several branches at once
+
+With two or more reviewed branches waiting, name them all in one call, `land.sh <branch> <branch>… --closes <n> --closes <n>`: one gate and one CI run judge them together, through one PR that closes every ticket. Land a branch alone when its change is risky enough that you may have to revert it.
+
+- **`MERGE_CONFLICT`** names the branch that doesn't merge. Land the others, then that one alone.
+- **A failed check or CI**: find the branch at fault from the output, and land the others without it. When the output doesn't tell, run the failing check in each branch's own worktree. When each passes alone, the fault is in how they combine: land one, and bring the base into the next. A refused batch's PR is closed, and the next try opens another. A CI run that outlasts `--ci-timeout` starts again from nothing, so give a batch the time it needs.
+
+## Refusals and options
+
 After a refusal, do what its message says, then run the script again. The same refusal twice from a branch or base that moved during the check is a blocker to record, not a third run.
 
-- **Title**: include the ticket number, which T3's branch name lacks. Write the body with the `contribute` skill.
-- **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. Never put the `flock` around the script, which would hold every gate on the machine while this landing waits for CI; on Linux it refuses with `GATE_LOCK_HELD`. Landings of one repository take turns by themselves, so start the next without waiting. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`; that hook must take the same lock.
+- **Title**: include each ticket's number, which T3's branch name lacks. Write the body with the `contribute` skill.
+- **Check**: the project's gate, as its doc runs it, under the machine's gate lock, which queues it behind the workers' gates: `--check 'flock /tmp/agent-gate.lock <gate>'`. Never put the `flock` around the script, which would hold every gate on the machine while this landing waits for CI, already running beside the check; on Linux it refuses with `GATE_LOCK_HELD`. Landings of one repository take turns by themselves, so start the next without waiting. A project with a dev shell runs it inside (`flock /tmp/agent-gate.lock nix develop --command <gate>`), since outside it tools are missing. Where a pre-push hook is the gate, omit `--check`; that hook must take the same lock.
 - **Dependencies**: a check that needs a build step from `prepare` runs that step itself, since the script's installs skip lifecycle scripts.
 - **`USAGE: no branch <branch>` or `NO_WORKTREE`**: the script needs the branch checked out in a worktree, and T3 removed it, or the branch came from another machine and a fetch gave you neither. Make one, which the script removes after the landing, then land again:
 

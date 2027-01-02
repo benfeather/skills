@@ -5,7 +5,8 @@
 # and skipped with --no-ci; the frozen install of each lockfile the base changed, before the
 # merge commit's hooks and the check, and named in a conflict's refusal; its turns with another landing, a
 # base that moves during the CI wait, and its refusal to hold the machine's gate lock; and the
-# cleanup of a T3 Code worktree, outside the repository on a branch T3 named. Offline: the remote is
+# cleanup of a T3 Code worktree, outside the repository on a branch T3 named; and several branches
+# landed as one batch. Offline: the remote is
 # a local bare repository, a stub `gh` names another default branch and an open PR and serves each
 # case's checks, a stub `sleep` returns at once, logging each wait and running the case's on-wait,
 # and stub `bun`, `npm` and `pnpm` log each install, run the package's `prepare` script unless
@@ -26,7 +27,12 @@ cat >"$tmp/bin/gh" <<'STUB'
 set -euo pipefail
 case "$1 $2" in
 'repo view') echo trunk ;;
-'pr list') echo "7 OPEN https://github.com/o/r/pull/7" ;;
+'pr list') [[ " $* " == *' land-batch/'* ]] || echo "7 OPEN https://github.com/o/r/pull/7" ;;
+'pr create')
+  printf '%s\n' "$@" >"$GH_CI/created"
+  echo https://github.com/o/r/pull/8
+  ;;
+'pr close') echo "$3" >>"$GH_CI/closed" ;;
 'pr view') echo OPEN ;;
 'api --paginate')
   case $3 in
@@ -368,6 +374,78 @@ for path in other second; do
   git -C "$remote" cat-file -e "master:$path" 2>/dev/null || fail "the remote master lacks $path"
 done
 
+# CI can only run beside the check if the remote has the commit by then.
+case='pushed before its check'
+setup pushed-first clean
+# shellcheck disable=SC2016 # land.sh's check expands them
+lands --no-ci --check '[[ $(git ls-remote origin "refs/heads/$LAND_BRANCH" | cut -f1) == "$LAND_COMMIT" ]]'
+
+# Adds the branch `second` in a worktree of its own ($second), which writes its name to file $1, and
+# a title and body for the batch's PR.
+add_second() {
+  second=${main%/main}/second
+  git -C "$main" worktree add -q -b second "$second" task~1
+  echo second >"$second/$1" && git -C "$second" add . && git -C "$second" commit -qm second
+  second_tip=$(git -C "$second" rev-parse HEAD)
+  echo 'Both.' >"$GH_CI/body"
+  batch=(second --no-ci --title Both --body-file "$GH_CI/body")
+}
+expect_batch_gone() {
+  [[ -z $(git -C "$main" branch --list 'land-batch/*') ]] || fail "the batch's branch is kept"
+  [[ $(git -C "$main" worktree list --porcelain | grep -c '^worktree ') == 3 ]] || fail "the batch's worktree is kept"
+  [[ -z $(git -C "$remote" branch --list 'land-batch/*') ]] || fail "the remote keeps the batch's branch"
+}
+
+case='batch'
+setup batch clean
+base_locks bun.lock
+add_second added
+lands "${batch[@]}" --closes 3 --closes 4 --check 'test -e other && test -e added && cmp bun.lock node_modules/.lock'
+git -C "$main" merge-base --is-ancestor "$second_tip" "$(git -C "$remote" rev-parse master)" ||
+  fail "the remote master lacks the second branch"
+[[ ! -e $wt && ! -e $second ]] || fail "a landed branch's worktree is kept"
+[[ $(git -C "$main" branch --format='%(refname:short)') == master ]] || fail "a landed branch is kept"
+[[ $(git -C "$remote" branch --format='%(refname:short)') == master ]] || fail "the remote keeps a branch"
+[[ $(grep -c 'Closes #[34]$' "$GH_CI/created") == 2 ]] || fail "the PR doesn't close both"
+
+case='batch conflict'
+setup batch-conflict clean
+add_second other
+land_refuses "${batch[@]}"
+expect_code MERGE_CONFLICT
+expect_output 'merging second into master after task fails with conflicts in other'
+expect_unlanded
+expect_untouched
+expect_batch_gone
+
+case='batch failing its check, then landing'
+setup batch-check clean
+add_second added
+land_refuses "${batch[@]}" --check false
+expect_code CHECK_FAILED
+expect_unlanded
+expect_untouched
+[[ $(git -C "$second" rev-parse HEAD) == "$second_tip" ]] || fail "the second branch moved"
+expect_batch_gone
+[[ $(cat "$GH_CI/closed") == 8 ]] || fail "the refused batch's PR is open"
+land_refuses "${batch[@]}" --check 'git switch -q --detach && false'
+expect_batch_gone
+echo fixed >"$second/added" && git -C "$second" commit -qam fix --amend
+lands "${batch[@]}"
+
+# A branch of the user's that looks like a batch's is theirs, and so is a commit made in the batch.
+case='batch beside work that looks like its own'
+setup batch-foreign clean
+add_second added
+git -C "$main" branch land-batch/task master
+land_refuses "${batch[@]}" --check 'git commit -q --allow-empty -m mine && git branch -f mine && false'
+expect_code CHECK_FAILED
+expect_output "holds changes or commits this landing didn't make"
+git -C "$main" rev-parse -q --verify land-batch/task >/dev/null || fail "another's branch was deleted"
+kept=$(sed -n "s/^land: warning: \(.*\) holds changes.*/\1/p" <<<"$out")
+[[ $(git -C "$kept" log -1 --format=%s) == mine ]] || fail "the commit's worktree was removed"
+rm -rf "$kept"
+
 case='LAND_TURN set by the caller'
 setup forged-turn clean
 out=$(
@@ -422,7 +500,6 @@ case='killed during its check'
 setup killed-check clean
 killed_landing --check "echo >'$GH_CI/ready'; read -r <'$GH_CI/go'"
 expect_unlanded
-[[ -z $(git -C "$remote" branch --list task) ]] || fail "it pushed the branch after its death"
 
 case='killed in the pre-push hook of the base'
 setup killed-push clean

@@ -6,7 +6,7 @@ compatibility: Requires T3 Code for its delegate tools (`delegate_task`), git wo
 
 # Orchestrating a run
 
-A **run** turns tickets into **tasks**. Each task goes to a fresh **worker**, a `delegate_task` delegate with `isolation: "worktree"`, and lands through its own pull request, one at a time. A single ticket that fits one context needs no run: do it in this thread.
+A **run** turns tickets into **tasks**. Each task goes to a fresh **worker**, a `delegate_task` delegate with `isolation: "worktree"`, and lands through a pull request, its own or one shared with the other branches that wait. A single ticket that fits one context needs no run: do it in this thread.
 
 Where the project's own orchestration or landing doc differs from this skill, follow the doc.
 
