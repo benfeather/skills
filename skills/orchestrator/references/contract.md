@@ -39,6 +39,7 @@ Commits stay on your local branch for the orchestrator to push, unless the brief
   The lock queues your gate behind the other agents' on the machine. A project with a dev shell (a `flake.nix`) runs the gate inside it, `flock /tmp/agent-gate.lock nix develop --command <gate>`, since outside it tools are missing and the failure reads as yours.
 
 - Start the gate when the load is under the project's ceiling (`uptime`; where the project names none, the core count). Above it, timing tests fail that your change never touched.
+- The user works on this machine, so reproduce a failure under load on two cores, never on all of them: `taskset -c 0,1 <command>`, where the command starts both the load and the test, since every process inherits the limit. Scale the load to those two cores, and stop it when the run ends. Where `taskset` is missing, as on macOS, start no more than two busy processes.
 - A failure outside your change may be the base's. Run the check on the base to tell, and report one the base already has in one line, unfixed.
 - A check that fails the same way twice is a blocker, not a third attempt.
 - A test run can leave an engine or a server behind. After your last run, stop by pid the processes whose command line names your worktree, and no others.
