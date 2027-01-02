@@ -115,10 +115,11 @@ tied() { "$@"; }
 # on macOS, the leased pushes below still refuse the later of two landings.
 if command -v flock >/dev/null && command -v setpriv >/dev/null; then
   tied() { setpriv --pdeathsig KILL "$@"; }
-  # Whether process $1 holds land.lock itself. A variable alone could come from the caller.
+  # Whether process $1 holds land.lock itself, for writing. A variable alone could come from the
+  # caller. Matched by inode alone, since btrfs shows stat another device than /proc/locks.
   holds_turn() {
     awk -v pid="$1" -v inode="$(stat -Lc %i "$common/land.lock")" '
-      $2 == "FLOCK" && $5 == pid { n = split($6, file, ":"); if (file[n] == inode) held = 1 }
+      $2 == "FLOCK" && $4 == "WRITE" && $5 == pid { n = split($6, file, ":"); if (file[n] == inode) held = 1 }
       END { exit !held }' /proc/locks
   }
   if [[ -z ${LAND_TURN:-} ]]; then
