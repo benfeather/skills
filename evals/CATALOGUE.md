@@ -87,7 +87,7 @@ The `testing` pilot has no such size: its verdict is its checks and counts, whic
 ## Adding a task
 
 1. Commit the start state on a branch of the testbed, as ordinary history: nothing in it names the plant, the trap or the answer. Tag it `task/<fixture>` and push the tag. A pushed tag stays as it is.
-2. Link `build-repo.sh`, `repo.bundle` and the test of its hidden versions from `testbed/`, as the other fixtures do, and name the commit in `fixture.json`.
+2. Link `build-repo.sh`, `repo.bundle` and the test of its hidden versions from `testbed/`, as the other fixtures do, and name the commit in `fixture.json`. Where its checks run scripts of `testbed/`, link the folder as `checks/testbed` and run them from there, so that its registration counts them.
 3. Rebuild the one copy of the testbed with `testbed/bundle.sh`. A run's clone sees its own start's history and no other task's.
 4. A task with a tracker also links `testbed/tracker/gh` as `bin/gh`, `testbed/tracker` as `bin/stub` and `testbed/tracker_test.py` into `tests/`, and holds its issues in `bin/world/issues/`.
 5. Write the task's row here, with its bar, before the first run.

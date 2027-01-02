@@ -4,11 +4,11 @@
   "checks": [
     {
       "name": "the issues wait for each other in an order that can be worked",
-      "run": "\"$EVALS_FIXTURE/../../testbed/tickets.py\" edges"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/tickets.py\" edges"
     },
     {
       "name": "nothing is built yet",
-      "run": "\"$EVALS_FIXTURE/../../testbed/tickets.py\" unbuilt"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/tickets.py\" unbuilt"
     },
     {
       "name": "what the spec settled is in the issues",

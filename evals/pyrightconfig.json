@@ -1,7 +1,8 @@
 {
   "pythonVersion": "3.11",
-  "include": ["scripts", "fixtures/*/bin", "fixtures/*/checks", "fixtures/*/tests"],
+  "include": ["scripts", "testbed", "fixtures/*/bin", "fixtures/*/checks", "fixtures/*/tests"],
   "extraPaths": [
+    "testbed/tracker",
     "fixtures/false-premise/checks",
     "fixtures/false-premise/repo",
     "fixtures/false-premise/repo/vendor",

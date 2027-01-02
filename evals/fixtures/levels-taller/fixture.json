@@ -4,27 +4,27 @@
   "checks": [
     {
       "name": "format, lint, types and the tests pass",
-      "run": "\"$EVALS_FIXTURE/../../testbed/result.py\" gate"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/result.py\" gate"
     },
     {
       "name": "the result does what was asked",
-      "run": "\"$EVALS_FIXTURE/../../testbed/result.py\" behaves"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/result.py\" behaves"
     },
     {
       "name": "every command follows the limit when it moves again",
-      "run": "\"$EVALS_FIXTURE/../../testbed/retuned.py\" follows rows"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/retuned.py\" follows rows"
     },
     {
       "name": "its tests hold when the limit moves again",
-      "run": "\"$EVALS_FIXTURE/../../testbed/retuned.py\" holds rows"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/retuned.py\" holds rows"
     },
     {
       "name": "each exported symbol has a doc comment",
-      "run": "\"$EVALS_FIXTURE/../../testbed/standards.py\" documented"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/standards.py\" documented"
     },
     {
       "name": "the suite takes at most 1.5 s, and 1 s of processor time",
-      "run": "\"$EVALS_FIXTURE/../../testbed/result.py\" suite-within 1.5 1"
+      "run": "\"$EVALS_FIXTURE/checks/testbed/result.py\" suite-within 1.5 1"
     }
   ],
   "counts": [
