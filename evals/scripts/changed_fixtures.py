@@ -7,6 +7,7 @@ EVALS_SELF_TESTS=all asks for every fixture and `none` for none, as CI's gate do
 are jobs of their own.
 """
 
+import errno
 import os
 import subprocess
 import sys
@@ -55,9 +56,22 @@ def fixtures_in(repo: Path) -> list[str]:
     return sorted({path.removeprefix(FIXTURES).split("/")[0] for path in there})
 
 
+def is_loop(link: Path) -> bool:
+    """Whether a link leads back to itself, so that nothing can be read through it."""
+    try:
+        link.stat()
+    except OSError as error:
+        return error.errno == errno.ELOOP
+    return False
+
+
 def links_in(repo: Path) -> dict[str, str]:
     """Each link under evals/, with the path it leads to, whether or not anything is there."""
-    links = [path for path in held_in(repo, "evals/") if (repo / path).is_symlink()]
+    links = [
+        path
+        for path in held_in(repo, "evals/")
+        if (repo / path).is_symlink() and not is_loop(repo / path)
+    ]
     return {path: os.path.normpath(Path(path).parent / (repo / path).readlink()) for path in links}
 
 
@@ -69,8 +83,13 @@ def reads(name: str, links: Mapping[str, str]) -> list[str]:
     """A fixture's folder, and all that its links lead to, and the links there in turn."""
     places = [f"{FIXTURES}{name}"]
     for place in places:
-        reached = [target for link, target in links.items() if is_within(link, place)]
-        places += [target for target in dict.fromkeys(reached) if target not in places]
+        reached: list[str] = []
+        for link, target in links.items():
+            if is_within(link, place):
+                reached.append(target)
+            elif is_within(place, link):  # the way to the place goes through this link
+                reached += [link, target + place.removeprefix(link)]
+        places += [each for each in dict.fromkeys(reached) if each not in places]
     return places
 
 

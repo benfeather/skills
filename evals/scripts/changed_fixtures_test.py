@@ -104,6 +104,15 @@ class ChangedFixtures(unittest.TestCase):
             change()
             self.assertEqual(self.chosen(), ["one", "two"])
 
+    def test_one_whose_link_passes_through_anothers(self) -> None:
+        links = {
+            "evals/fixtures/two/repo": "evals/fixtures/one/repo",
+            "evals/fixtures/three/guide.md": "evals/fixtures/two/repo/README.md",
+        }
+        for changed in ("evals/fixtures/one/repo/README.md", "evals/fixtures/two/repo"):
+            with self.subTest(changed):
+                self.assertIn("three", to_test([*FIXTURES, "three"], [changed], links))
+
 
 if __name__ == "__main__":
     unittest.main()
