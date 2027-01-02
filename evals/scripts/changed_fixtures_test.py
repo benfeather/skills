@@ -104,6 +104,16 @@ class ChangedFixtures(unittest.TestCase):
             change()
             self.assertEqual(self.chosen(), ["one", "two"])
 
+    def test_one_whose_link_passes_through_what_became_a_loop(self) -> None:
+        for loop in ("evals/fixtures/two/repo", "evals/fixtures/two/repo/deeper"):
+            links = {
+                "evals/fixtures/two/repo": loop,
+                "evals/fixtures/three/guide.md": "evals/fixtures/two/repo/README.md",
+            }
+            with self.subTest(loop):
+                chosen = to_test([*FIXTURES, "three"], ["evals/fixtures/two/repo"], links)
+                self.assertEqual(chosen, ["three", "two"])
+
     def test_one_whose_link_passes_through_anothers(self) -> None:
         links = {
             "evals/fixtures/two/repo": "evals/fixtures/one/repo",
